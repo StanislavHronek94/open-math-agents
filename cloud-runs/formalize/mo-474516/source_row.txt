@@ -1,0 +1,5 @@
+===== 474516 | Homological criterion for finite generation | ['gr.group-theory', 'group-cohomology'] | score 3 | ans 0 | 2024-07-05 | Diana | len 338
+Let $G$ be a (discrete) group. Assume that for all finitely generated $\mathbb{Z}[G]$-modules $M$, the homology group $H_1(G;M)$ is finitely generated. Does it follow that $G$ is finitely generated?
+
+More generally, I’m trying to find a “homological” criterion for finite generation, so any variant of the above would also be of interest.
+

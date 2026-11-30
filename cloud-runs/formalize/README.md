@@ -18,6 +18,7 @@ Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` hol
 | mo-489923 | periodic groups with Haagerup property | ∃ infinite f.g. finite-exponent group with a proper CND function | `Infinite G` added (finite groups are trivial examples); only question 1 |
 | mo-512153 | continuous homomorphisms ℝ → Diff(M) | a jointly continuous one-parameter group of smooth maps of a compact manifold is jointly smooth | likely Bochner–Montgomery (known); boundaryless reading |
 | mo-322332 | planar arc on an embedded sphere (Kuperberg) | every topologically embedded S² in ℝ³ contains a planar arc | only Question 1 |
+| mo-474516 | homological criterion for finite generation | if H₁(G; M) is f.g. for every f.g. ℤ[G]-module M then G is f.g. | uses `groupHomology (Rep.of ρ) 1` |
 
 All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`). About 450 MO statement PRs arrive per day, so re-check before submitting.
 

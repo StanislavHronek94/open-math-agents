@@ -72,3 +72,4 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-512153: DONE
 - mo-164333: unfaithful (quantifiers over d, n, p not determined by the source; the for-all reading fails for d = 1)
 - mo-322332: DONE (states Question 1 of two)
+- mo-474516: DONE
