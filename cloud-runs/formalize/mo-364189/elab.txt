@@ -1,0 +1,7 @@
+$ cd /opt/lean/fc && lake env lean cloud-runs/formalize/mo-364189/mo-364189.lean   (2026-11-30T11:27:54Z, Lean leanprover/lean4:v4.33.1, formal-conjectures 9097e2f9)
+/home/user/open-math-agents/cloud-runs/formalize/mo-364189/mo-364189.lean:33:8: warning: declaration uses `sorry`
+exit: 0
+
+$ python3 -I tools/lint.py statements/mo-364189.lean data/catalog.json   (file copied there temporarily)
+{"file": "statements/mo-364189.lean", "type": "statement", "problem": "mo-364189", "module": "OMAStatements.S_mo_364189", "ok": true, "kind": "statement", "polarity": "proof", "theorem": "OMA.S_mo_364189.main", "imports": "Mathlib", "errors": [], "target": ""}
+lint exit: 0
