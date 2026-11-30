@@ -52,14 +52,14 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-126139: unfaithful (a.s. convergence of M_n over n needs a joint law of the graphs G_n, which the source does not give; also a heavy random-graph setup)
 - mo-114714: slip (the stated conjecture fails numerically at s ≈ 0.1606 + 31.6992i; see mo-114714/note.md)
 - mo-510810, mo-48187, mo-470946, mo-427041, mo-122345, mo-437635, mo-504613, mo-198298, mo-440876, mo-266531, mo-514920, mo-342343, mo-501062, mo-405202, mo-317422, mo-40991, mo-250290, mo-98434, mo-168099, mo-233393, mo-32775, mo-316838, mo-44524, mo-251560, mo-346655, mo-166074, mo-259430, mo-186126: taken (dump filter candidates)
-- mo-271482: DONE
+- mo-271482: DONE at 10:32 UTC, then taken: upstream PR https://github.com/lefttosolve2/open-math-agents/pull/149562 (title mo-271482, opened 2026-11-30T10:38:27Z by another contributor). Do not submit.
 - mo-498350: DONE
 - mo-89413: DONE
 - mo-198847: DONE
 - mo-418204: DONE
 - mo-402548: DONE
 - mo-425811: open-ended (asks *what happens* for non-separable X; no claim stated)
-- mo-484931: unfaithful (the claim depends on set theory: images of co-analytic sets under Borel maps are Σ¹₂, which can be non-measurable in L; a statement could be undecidable in Lean's ZFC-like logic)
+- mo-484931: unfaithful (HYPOTHESIS, not checked: the claim may depend on set theory: images of co-analytic sets under Borel maps are Σ¹₂, which can be non-measurable in L; a statement could be undecidable in Lean's ZFC-like logic)
 - mo-320096: DONE
 - mo-307130: open-ended (asks *what is a scheme* for an explicit lattice tiling; existence is only implicit)
 - mo-485305: DONE

@@ -1,3 +1,6 @@
 $ curl raw .../statements/mo-271482.lean -> 404  (2026-11-30T10:32:12Z)
 $ GitHub search repo:lefttosolve2/open-math-agents is:pr "mo-271482" in:title, titles matching mo-271482:
 271482 titles=[]
+
+Re-check 2026-11-30T10:50:21Z: the PR for mo-271482 appeared after its first check; the other DONE ids had no PR title match.
+  mo-271482 open 2026-11-30T10:38:27Z https://github.com/lefttosolve2/open-math-agents/pull/149562
