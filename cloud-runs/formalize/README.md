@@ -23,7 +23,7 @@ Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` hol
 | mo-359854 | approximate identities: a converse | if K_λ*f → g in L² (K positive, ∫K = 1, convolutions absolutely convergent) then f = g a.e. | L² distance written with `∫⁻` to avoid Lean's junk value |
 | mo-39048 | extensions of A+ by G ≤ A× split? (Mazurov) | every extension of the additive group of a division ring by a multiplicative subgroup, acting by multiplication, splits | left-multiplication reading; license 3.0 vs 2.5 to confirm |
 
-All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`). About 450 MO statement PRs arrive per day, so re-check before submitting.
+Fifteen of the rows above (all except mo-498350) were re-checked at 11:07 UTC: no upstream PR title (`final_taken_recheck.txt`). Two finished items were taken within 25 minutes of being written, so submit soon and re-check each id right before submitting.
 
 ## Not to submit
 
