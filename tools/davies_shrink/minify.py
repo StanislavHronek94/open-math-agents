@@ -16,10 +16,17 @@ def is_word(c):
 KEEP = set('·|$@%#?!\'.«»"')
 
 CLOSE = set(')]}⟩⦄›')
+OPEN = set('([{⟨⦃‹')
 INFIX = set(',:=+-*/^<>≤≥≠∈∉∧∨↔∘•×∣)]}⟩;∪∩⊆⊂⊇⊃≃≅▸ᶜ⁻→')
+A_OK = (INFIX - set(')]}⟩ᶜ⁻')) | OPEN
+B_OK = INFIX | CLOSE
+def is_mod(c):
+    o = ord(c) if c else 0
+    return 0x1D2C <= o <= 0x1DBF or 0x2070 <= o <= 0x209F or 0x02B0 <= o <= 0x02FF
 def can_join(a, b):
+    if is_mod(a) or is_mod(b): return False
     if is_word(a) and is_word(b): return False
-    if (is_word(a) or a in CLOSE) and b not in INFIX: return False
+    if not (a in A_OK or b in B_OK): return False
     if a in KEEP or b in KEEP: return False
     if a + b in PAIRS: return False
     return True
@@ -54,26 +61,30 @@ ANCH = re.compile(r'(?:(?<![\w.])by|=>|·|<;>|(?<![\w.])then|(?<![\w.])else|(?<!
 def f_ind(n):
     return (n + 1) // 2
 
-def final_col(n, c, p):
-    """column of original content index p after transformation of line (n, c)"""
-    cc = c
-    if cc.startswith('· '):
-        k = 2
-        while k < len(cc) and cc[k] == ' ': k += 1
-        cc2 = '·' + cc[k:]
-        shift = k - 1
-        if p < k: return None
-        _, mp = squeeze_map(asciify(cc2)) if False else squeeze_map(cc2)
-        return f_ind(n) + mp[p - shift]
-    _, mp = squeeze_map(cc)
-    return f_ind(n) + mp[p]
+def bullet_split(c):
+    k = 1
+    while k < len(c) and c[k] == ' ': k += 1
+    return k
 
-def split_anchors(lines):
-    L = list(lines)
+def final_col(n, c, p, r):
+    if c.startswith('·'):
+        k = bullet_split(c)
+        if p < k: return None
+        gap = r[n + 2] - r[n] - 1
+        _, mp = squeeze_map(c[k:])
+        return r[n] + 1 + gap + mp[p - k]
+    _, mp = squeeze_map(c)
+    return r[n] + mp[p]
+
+def split_once(L, maps):
     res = []
+    changed = False
     idx = 0
+    L = list(L)
+    mp_i = list(maps) if maps else None
     while idx < len(L):
         n, c = L[idx]
+        r = mp_i[idx] if mp_i else None
         kids = []
         j = idx + 1
         while j < len(L) and L[j][0] > n:
@@ -86,21 +97,57 @@ def split_anchors(lines):
                 if m.start() == 0 and c.startswith('·'): continue
                 a = n + p
                 need = any(k >= a for k in kids)
-                if not need:
-                    fc = final_col(n, c, p)
-                    if fc is None or any(f_ind(k) >= fc for k in kids):
+                if not need and r is not None:
+                    fc = final_col(n, c, p, r)
+                    if fc is None or any(r[k] >= fc for k in kids):
                         need = True
                 if need:
                     cut = p; break
         if cut is not None:
             L[idx] = (n, c[:cut].rstrip())
             L.insert(idx + 1, (n + cut, c[cut:]))
-            res.append(L[idx]); idx += 1
-            continue
-        res.append((n, c)); idx += 1
-    return res
+            if mp_i: mp_i.insert(idx + 1, mp_i[idx])
+            changed = True
+        res.append(L[idx]); idx += 1
+    return res, changed
 
-def reindent(lines):
+def split_anchors(lines):
+    L, _ = split_once(lines, None)
+    for _ in range(6):
+        L, ch = split_once(L, rank_maps(L))
+        if not ch: break
+    return L
+
+def rank_maps(lines):
+    maps = []
+    blk = []
+    def flush():
+        vals = set()
+        for n, c in blk:
+            vals.add(n)
+            if c.startswith('·'): vals.add(n + 2)
+        r = {v: i for i, v in enumerate(sorted(vals))}
+        for _ in blk: maps.append(r)
+    for n, c in lines:
+        if n == 0 and blk:
+            flush(); blk = []
+        blk.append((n, c))
+    if blk: flush()
+    return maps
+
+def reindent(lines, sq=True, asc=True):
+    out = []
+    maps = rank_maps(lines)
+    T = lambda x: squeeze(asciify(x) if asc else x) if sq else (asciify(x) if asc else x)
+    for (n, c), r in zip(lines, maps):
+        if c.startswith('·'):
+            rest = c[bullet_split(c):]
+            gap = r[n + 2] - r[n] - 1
+            out.append((r[n], '·' + ' ' * gap + T(rest))); continue
+        out.append((r[n], T(c)))
+    return out
+
+def reindent_old(lines):
     out = []
     for n, c in lines:
         # bullets: '· ' -> '·' keeps anchor col n+2 -> n/2+1
@@ -109,19 +156,23 @@ def reindent(lines):
         out.append((f_ind(n), c))
     return out
 
-ASCII = [('→', '->'), ('≤', '<='), ('≥', '>='), ('←', '<-'), ('↦', '=>')]
+ASCII = [('→', '->'), ('←', '<-'), ('↦', '=>')]
 
 def asciify(c):
     for a, b in ASCII:
-        c = c.replace(a, b)
+        c = re.sub(r'(?<= )' + a + r'(?= )', b, c)
+        if c.startswith(a + ' '): c = b + c[len(a):]
     return c
 
 def rename(text, D, protect):
     spans = list(components(text))
     cnt = collections.Counter()
     alltok = set()
+    prevc = collections.defaultdict(set); nextc = collections.defaultdict(set)
     for a, b, q in spans:
         t = text[a:b]; alltok.add(t)
+        if a > 0: prevc[t].add(text[a - 1])
+        if b < len(text): nextc[t].add(text[b])
         if q: continue
         if t in D or t in protect: continue
         if re.fullmatch(r'(eq|proof|match)_\d+|eq_def|induct|elim|rec|mk', t): continue
@@ -143,11 +194,19 @@ def rename(text, D, protect):
                     yield x + y + z
     g = gen()
     mapping = {}
+    pool = []
+    def fits(nm, t):
+        return all(p + nm[0] not in PAIRS for p in prevc[t]) and all(nm[-1] + q not in PAIRS for q in nextc[t])
     for t, k in sorted(cnt.items(), key=lambda x: -x[1] * len(x[0].encode())):
-        while True:
-            nm = next(g)
-            if nm not in D and nm not in alltok:
-                break
+        nm = None
+        for i, c in enumerate(pool):
+            if fits(c, t):
+                nm = pool.pop(i); break
+        while nm is None:
+            c = next(g)
+            if c in D or c in alltok: continue
+            if fits(c, t): nm = c
+            else: pool.append(c)
         if len(nm.encode()) >= len(t.encode()):
             continue
         mapping[t] = nm
@@ -169,38 +228,45 @@ def main():
     ap.add_argument('--rename', action='store_true')
     ap.add_argument('--lemma', action='store_true')
     ap.add_argument('--join', action='store_true')
+    ap.add_argument('--kw', action='store_true')
     a = ap.parse_args()
     s = strip_comments(open(a.inp, encoding='utf-8').read())
+    if a.rename:
+        D = pickle.load(open(os.path.join(HERE, 'dset.pkl'), 'rb'))
+        protect = {'OMA', 'solution', 'type_of'}
+        imp = [l for l in s.split('\n') if re.match(r'import\b', l)]
+        rest = '\n'.join(l for l in s.split('\n') if not re.match(r'import\b', l))
+        rest, mp = rename(rest, D, protect)
+        s = '\n'.join(imp) + '\n' + rest
+        with open(a.out + '.map', 'w', encoding='utf-8') as f:
+            for k, v in mp.items(): f.write(f'{k} {v}\n')
     raw = [l.rstrip() for l in s.split('\n')]
     imports = [l for l in raw if re.match(r'import\b', l)]
     body = [l for l in raw if l.strip() and not re.match(r'import\b', l)]
     lines = [(len(l) - len(l.lstrip(' ')), l.lstrip(' ')) for l in body]
-    if not a.no_indent:
-        lines = split_anchors(lines)
-        lines = reindent(lines)
-    if not a.no_ascii:
-        lines = [(n, asciify(c)) for n, c in lines]
-    if not a.no_squeeze:
-        lines = [(n, squeeze(c)) for n, c in lines]
+    lines = split_anchors(lines)
+    lines = reindent(lines, not a.no_squeeze, not a.no_ascii)
     if a.lemma:
         lines = [(n, re.sub(r'^((?:private )?)theorem ', r'\1lemma ', c)) for n, c in lines]
+    if a.kw:
+        nl = []
+        for n, c in lines:
+            if n == 0:
+                c = re.sub(r'^private ', '', c)
+                c = re.sub(r'^((?:@\[\w+\] ?)?)noncomputable (def|abbrev|instance)', r'\1\2', c)
+                if re.fullmatch(r'noncomputable section', c): c = 'section'
+            nl.append((n, c))
+        lines = [(0, 'noncomputable section')] + nl
     if a.join:
         lines = join_lines(lines)
     text = '\n'.join(' ' * n + c for n, c in lines) + '\n'
-    # keep the solution header readable for the lint regex
-    if a.rename:
-        D = pickle.load(open(os.path.join(HERE, 'dset.pkl'), 'rb'))
-        protect = {'OMA', 'solution', 'type_of'}
-        text, mp = rename(text, D, protect)
-        with open(a.out + '.map', 'w', encoding='utf-8') as f:
-            for k, v in mp.items(): f.write(f'{k} {v}\n')
     text = re.sub(r'(?:lemma|theorem) OMA\.solution\s*:\s*type_of%\s*@([\w.]+)\s*:=', r'theorem OMA.solution : type_of% @\1 :=', text)
     text = '\n'.join(imports) + '\n' + text
     open(a.out, 'w', encoding='utf-8').write(text)
     print('bytes', len(text.encode()))
 
 
-BLOCKERS = re.compile(r'(?<![\w.])(by|then|else|do|from|calc|conv|fun|match|with)(?![\w.\'!?])|=>|·|<;>')
+BLOCKERS = re.compile(r'(?<![\w.])(by|then|else|do|from|calc|conv|fun|match|with|classical|first|try|all_goals|any_goals|repeat|iterate|focus|on_goal|case|next|induction|cases)(?![\w.\'!?])|=>|·|<;>|\|')
 
 def depth0_blocker(c):
     d = 0; i = 0
@@ -223,7 +289,9 @@ def join_lines(lines):
         prev = out[-1] if out else None
         ok = False
         if prev is not None and prev[0] == n and parent is not None and prev[2]:
-            if (parent.endswith(' by') or parent.endswith(':=by') or parent == 'by' or parent.endswith('=>by') or parent.endswith('(by')) or parent.startswith('·'):
+            pn = stack[-1][0]
+            bul = parent.startswith('·') and n == pn + 1 + (len(parent) - 1 - len(parent[1:].lstrip(' ')))
+            if (parent.endswith(' by') or parent.endswith(':=by') or parent == 'by' or parent.endswith('=>by') or parent.endswith('(by')) or bul:
                 if not depth0_blocker(prev[1]) and not re.match(r'(·|\||_|case\b|next\b|calc\b|<;>)', c) and not re.match(r'(case|next|·)', prev[1]):
                     ok = True
         if ok:
