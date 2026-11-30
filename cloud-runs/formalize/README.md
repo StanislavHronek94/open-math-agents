@@ -16,6 +16,7 @@ Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` hol
 | mo-47105 | nonexpansive multi-valued maps in ℓ² | fixed point exists | license 3.0 vs 2.5 to confirm (2010 post) |
 | mo-67402 | torsion in pro-p groups | ∃ f.g. pro-p G with torsion in G/cl⟨T⟩ | only question 2 (asked "anyway") |
 | mo-489923 | periodic groups with Haagerup property | ∃ infinite f.g. finite-exponent group with a proper CND function | `Infinite G` added (finite groups are trivial examples); only question 1 |
+| mo-512153 | continuous homomorphisms ℝ → Diff(M) | a jointly continuous one-parameter group of smooth maps of a compact manifold is jointly smooth | likely Bochner–Montgomery (known); boundaryless reading |
 
 All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`). About 450 MO statement PRs arrive per day, so re-check before submitting.
 
