@@ -1,0 +1,11 @@
+===== 402548 | intersection of two height 2 primes must contain a non-zero prime? | ['ac.commutative-algebra', 'prime-ideals', 'noetherian'] | score 3 | ans 0 | 2021-08-26 | user 1 | len 292
+I saw in some contexts the following statement, which I do not have a reference for this:
+
+"Kaplansky asked if in a Noetherian domain the intersection
+of two height 2 primes must contain a non-zero prime."
+
+What is the motivation of this question?
+Can you please give a reference?
+
+Thank you.
+

@@ -57,3 +57,6 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-89413: DONE
 - mo-198847: DONE
 - mo-418204: DONE
+- mo-402548: DONE
+- mo-425811: open-ended (asks *what happens* for non-separable X; no claim stated)
+- mo-484931: unfaithful (the claim depends on set theory: images of co-analytic sets under Borel maps are Σ¹₂, which can be non-measurable in L; a statement could be undecidable in Lean's ZFC-like logic)
