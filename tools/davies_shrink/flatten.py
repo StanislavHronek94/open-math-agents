@@ -18,7 +18,7 @@ def depth0_tokens(s):
         elif d == 0: yield m.start(), t
 
 BAD_START = re.compile(r'(\||case\b|next\b|calc\b|conv\b|match\b|induction\b|cases\b|rcases\b.*\bwith\s*$|_\b|_=|_<|_≤|_>|_≥)')
-ABSORB = {'try', 'first', 'all_goals', 'any_goals', 'repeat', 'iterate', 'focus', 'on_goal', 'classical', 'then', 'else', 'do', 'calc', 'conv', 'match', 'with', 'case', 'next', 'induction', 'cases'}
+ABSORB = {'suffices', 'try', 'first', 'all_goals', 'any_goals', 'repeat', 'iterate', 'focus', 'on_goal', 'classical', 'then', 'else', 'do', 'calc', 'conv', 'match', 'with', 'case', 'next', 'induction', 'cases'}
 
 def ends_by(s):
     return re.search(r'(?:^|[\s:=(>])by$', s) is not None
@@ -65,25 +65,37 @@ def build(lines):
         stack.append(node)
     return root
 
+FIELD = re.compile(r"^[A-Za-z_][\w']*(\s*\([^)]*\))*\s*:=")
 def flat(node):
     n, c, kids = node
     if not kids: return c
+    if any(FIELD.match(k[1]) for k in kids) or re.search(r'\bwhere$', c): raise Fail('field')
     if BAD_START.match(c) and kids: raise Fail('start')
     if re.search(r'(=>|\bthen|\belse|\bdo|\bcalc|\bwith)$', c): raise Fail('opener')
     cur = c
     if c.startswith('·'):
-        # bullet: first tactic is on the line, kids are its siblings
         body = c[1:].lstrip(' ')
-        if ends_by(body):
-            return '·' + flat([n, body, kids])
-        kn = set(k[0] for k in kids)
-        parts = [body] + [flat(k) for k in kids]
+        gap = len(c) - 1 - len(body)
+        colc = n + 1 + gap
+        if BAD_START.match(body) or re.match(r'(suffices|show)\b', body): raise Fail('bstart')
+        cur = body; i = 0
+        while i < len(kids) and kids[i][0] > colc and not ends_by(cur):
+            cur = cur + ' ' + flat(kids[i]); i += 1
+        if ends_by(cur) and i < len(kids) and kids[i][0] > colc:
+            return '·' + flat([colc, cur, kids[i:]])
+        rest = kids[i:]
+        if any(k[0] != colc for k in rest): raise Fail('bind')
+        parts = [cur] + [flat(k) for k in rest]
+        for p in parts[1:]:
+            if BAD_START.match(p): raise Fail('badpart')
         return '·' + seq(parts)
+    if re.match(r'(suffices|show)\b', c): raise Fail('suff')
     i = 0
+    prevlet = bool(re.match(r'(let|have)\b', c))
     while i < len(kids) and not ends_by(cur):
         k = kids[i]
         f = flat(k)
-        cur = cur + ' ' + f
+        cur = cur + (';' if i > 0 and re.match(r'(let|have)\b', kids[i-1][1]) else ' ') + f
         i += 1
     if i < len(kids):
         if not ends_by(cur): raise Fail('mode')
