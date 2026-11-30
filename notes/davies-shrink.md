@@ -9,11 +9,11 @@ File: `proofs/Erdos704.erdos_704.variants.davies_lower.lean`
 
 | measure | value |
 |---|---|
-| raw file size (what the site checks) | **674,974 bytes** (limit 524,288 = 512 KiB; over by 150,686 = 29%) |
-| size without import lines, comments, blank lines, trailing whitespace | 674,912 bytes (only the 62 bytes of the two import lines differ; no comments or blank lines are left) |
-| `tools/prooflen.py` length (no comments, no whitespace; characters, not bytes) | 537,644 |
-| starting point (8 parts concatenated, raw) | 1,080,485 bytes (−37.5%) |
-| SHA-256 | `c10b54b5038c52733ffa75fa8069e835209bc189f7ebcc542bdd20ad88884819` |
+| raw file size (what the site checks) | **671,698 bytes** (limit 524,288 = 512 KiB; over by 147,410 = 28%) |
+| size without import lines, comments, blank lines, trailing whitespace | 671,636 bytes (only the 62 bytes of the two import lines differ; no comments or blank lines are left) |
+| `tools/prooflen.py` length (no comments, no whitespace; characters, not bytes) | 538,914 |
+| starting point (8 parts concatenated, raw) | 1,080,485 bytes (−37.8%) |
+| SHA-256 | `f41f6823373bd9b4b34c9dc3713612beb4f80c0e160ccd9be8fe57efe8da2ff3` |
 
 The file is not submittable as it stands. Nothing was submitted, no lease was taken or released, and no PR was opened.
 
@@ -34,7 +34,7 @@ comments or blank lines, so the two measures differ only by the import lines. Al
 
 `tools/large_proofs.txt` is the official exception list ("Add a line only when a submitter shows the smallest
 form of the proof is larger than the cap"). One entry exists: `tarski-finite-basis-semigroups 2048` for a
-proof whose smallest verified form is 998 KiB. This file is 660 KiB. A line such as
+proof whose smallest verified form is 998 KiB. This file is 656 KiB. A line such as
 `Erdos704.erdos_704.variants.davies_lower 704` would let it through without further cuts. That is a decision
 for Stanislav and the site maintainers, not something done here.
 
@@ -46,7 +46,7 @@ Checked the way `tools/check.sh` does it: the file, then
 Lean `v4.33.1`).
 
 ```
-rc=0  time=139s (4 threads; 424s with -j1)  errors=0
+rc=0  time=131s (4 threads; ~7 min with -j1)  errors=0
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
@@ -58,7 +58,7 @@ rc=0  time=139s (4 threads; 424s with -j1)  errors=0
   of that is the memory-mapped Mathlib `.olean` files: a file with only the two imports already shows
   6.8 GB VmRSS and 0.47 GB anonymous. The site's "about 7 GB of memory" limit should be checked against the
   anonymous figure.
-- **Time.** 139 s with 4 threads and 424 s with one thread, well within the 30-minute limit.
+- **Time.** 131 s with 4 threads and about 7 minutes with one thread (measured on the 674,974-byte version), well within the 30-minute limit.
 
 ## What was done
 
@@ -96,14 +96,14 @@ from the source parts. Rough savings are given in brackets.
    `pull`, `sim`, `sqR`, `lengthZ`, `omegaD` and `comparison` were re-declared as `let`s in about 12 statements
    and proofs. They are now defined once (`abbrev`, `def` for `omegaD`); see
    `tools/davies_shrink/manual/L132.diff`.
-8. **Syntax shortening and line flattening** [~28 KB] (`ascii2.py`, `squeeze2.py`, `binders.py`, `hoist.py`,
+8. **Syntax shortening and line flattening** [~31 KB] (`ascii2.py`, `squeeze2.py`, `binders.py`, `hoist.py`,
    `flatten.py` / `flatten_loop.sh`):
    - `fun`→`λ`;
    - `≤`/`≥`/`←`/`→` in ASCII where safe;
    - no space after `∑ ∀ ∃ λ ∫` or between tactic keywords and `[`/`⟨`/`(`;
    - no space between binder groups in signatures;
    - tactic blocks flattened onto one line, with inner `by` blocks wrapped in parentheses. Any declaration
-     that failed to compile after flattening was reverted automatically (86 of about 550).
+     that failed to compile after flattening was reverted automatically (4 of about 550 after fixing the flattener).
 
 Only syntax, names, dead declarations and the L132 `let`→`def` hoisting changed. No proof argument was
 rewritten. The root statement is pinned by `type_of%`.
@@ -122,26 +122,26 @@ Tried and dropped:
 | part | bytes |
 |---|---|
 | imports + shared abbrevs | 16,858 |
-| R1 (reduction) | 30,295 |
-| R1.H1.R1 (reduction) | 42,680 |
-| R1.H3.R1 (reduction) | 11,086 |
-| leaf R1.H1.R1.H1 (Bessel certificate) | 64,710 |
-| leaf R1.H1.R1.H2 (zero distribution / log potential) | 62,444 |
-| leaf R1.H2 (integer certificates) | 111,029 |
-| leaf R1.H3.R1.H1 (filter) | 91,904 |
-| leaf R1.H3.R1.H2 (rotation / shell cubature) | 243,969 |
-| **total** | **674,975** |
+| R1 (reduction) | 29,274 |
+| R1.H1.R1 (reduction) | 42,558 |
+| R1.H3.R1 (reduction) | 10,953 |
+| leaf R1.H1.R1.H1 (Bessel certificate) | 64,496 |
+| leaf R1.H1.R1.H2 (zero distribution / log potential) | 61,904 |
+| leaf R1.H2 (integer certificates) | 110,855 |
+| leaf R1.H3.R1.H1 (filter) | 91,783 |
+| leaf R1.H3.R1.H2 (rotation / shell cubature) | 243,018 |
+| **total** | **671,699** |
 
 What is left is mostly real Lean text:
 
 | | bytes |
 |---|---|
-| leading indentation | 24,005 |
-| single spaces between tokens (≈70% between two identifiers, which Lean requires) | 61,288 |
-| newlines | 11,273 |
-| everything else (real Lean text) | ~578,000 |
+| leading indentation | 20,233 |
+| single spaces between tokens (≈70% between two identifiers, which Lean requires) | 61,823 |
+| newlines | 9,965 |
+| everything else (real Lean text) | ~580,000 |
 
-So getting under 512 KiB needs about 150 KB more of actual proof shortening, about a quarter of the remaining
+Even with no layout at all, the file would still be about 640 KB. So getting under 512 KiB needs about 120–150 KB more of actual proof shortening, about a quarter of the remaining
 proof text. The mechanical passes are close to exhausted: the last few each saved under 10 KB.
 
 ## Most promising next cuts (manual)
