@@ -1,0 +1,622 @@
+--- /tmp/claude-0/-home-user-open-math-agents/57c07a82-b6f0-5c9d-85ac-efc7b44ad4a3/scratchpad/src/L132.lean	2026-11-30 11:51:41.270996755 +0000
++++ /tmp/claude-0/-home-user-open-math-agents/57c07a82-b6f0-5c9d-85ac-efc7b44ad4a3/scratchpad/src3/L132.lean	2026-11-30 13:55:17.766936555 +0000
+@@ -41,334 +41,6 @@
+ reuse the checked proof in masmt555's Davies PR 113334. Rational cubature uses
+ Mathlib's strong law of large numbers and Cartan–Dieudonné theorem. -/
+ 
+-section
+-open MeasureTheory Finset Polynomial
+-open scoped InnerProductSpace
+-
+-namespace Davies704ShellR2.SphereMoment
+-
+-private theorem choose_second (k : ℕ) :
+-    ((2*(k+1)).choose 2 : ℝ) = (k+1:ℝ)*(2*k+1) := by
+-  have h : (2*(k+1)).choose 2 = (k+1)*(2*k+1) := by
+-    rw [Nat.choose_two_right, show 2*(k+1)-1=2*k+1 by omega]
+-    have h' : 2*(k+1)*(2*k+1) = (k+1)*(2*k+1)*2 := by ring
+-    rw [h',Nat.mul_div_cancel]
+-    decide
+-  exact_mod_cast h
+-
+-private theorem mixed_moment {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+-    (a b : Ω → ℝ) (k : ℕ)
+-    (hi : ∀ u v : ℕ, Integrable (fun x ↦ b x^u*a x^v) μ)
+-    (rad : ∀ t : ℝ, (∫ x, (a x+t*b x)^(2*(k+1)) ∂μ) =
+-      (1+t^2)^(k+1) * ∫ x, a x^(2*(k+1)) ∂μ) :
+-    (2*k+1:ℝ) * (∫ x, a x^(2*k)*b x^2 ∂μ) = ∫ x, a x^(2*(k+1)) ∂μ := by
+-  let m := 2*(k+1)
+-  let A := ∫ x, a x^m ∂μ
+-  let I (i : ℕ) := ∫ x, b x^i*a x^(m-i) ∂μ
+-  let P : ℝ[X] := ∑ i ∈ range (m+1), C ((m.choose i:ℝ)*I i)*X^i
+-  let Q : ℝ[X] := ∑ i ∈ range (k+2), C (((k+1).choose i:ℝ)*A)*X^(2*i)
+-  have heval (t : ℝ) : P.eval t = ∫ x, (a x+t*b x)^m ∂μ := by
+-    have hfun : (fun x ↦ (a x+t*b x)^m) = fun x ↦ ∑ i ∈ range (m+1),
+-          (((m.choose i:ℝ)*t^i)*(b x^i*a x^(m-i))) := by
+-      funext x
+-      rw [add_comm (a x), add_pow]
+-      apply sum_congr rfl
+-      intro i _
+-      rw [mul_pow]
+-      ring
+-    rw [hfun, integral_finsetSum _ (fun i _ ↦ (hi i _).const_mul _)]
+-    simp only [P, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X, integral_const_mul]
+-    apply sum_congr rfl
+-    intro i _
+-    dsimp [I]
+-    ring
+-  have hq (t : ℝ) : Q.eval t = (1+t^2)^(k+1)*A := by
+-    rw [add_comm 1, add_pow, sum_mul]
+-    simp only [Q, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X, one_pow, mul_one]
+-    apply sum_congr rfl
+-    intro i _
+-    rw [pow_mul]
+-    ring
+-  have he : P = Q := Polynomial.funext fun t ↦ (heval t).trans ((rad t).trans (hq t).symm)
+-  have hc := congrArg (fun p : ℝ[X] ↦ p.coeff 2) he
+-  simp only [P,Q,finsetSum_coeff,coeff_C_mul,coeff_X_pow, mul_ite, mul_one, mul_zero] at hc
+-  have hp2 : (∑ i ∈ range (m+1), if 2=i then (m.choose i:ℝ)*I i else 0) =
+-      (m.choose 2:ℝ)*I 2 := by simp [m]
+-  have hq2 : (∑ i ∈ range (k+2), if 2=2*i then ((k+1).choose i:ℝ)*A else 0) =
+-      (k+1:ℝ)*A := by
+-    simp only [show ∀ i : ℕ, (2=2*i) ↔ i=1 by intro i; omega]
+-    simp
+-  rw [hp2,hq2] at hc
+-  dsimp [m,I,A] at hc ⊢
+-  rw [choose_second, show 2*(k+1)-2 = 2*k by omega] at hc
+-  rw [show (fun x ↦ b x^2*a x^(2*k)) = fun x ↦ a x^(2*k)*b x^2 by funext x; ring] at hc
+-  nlinarith [show 0 < (k:ℝ)+1 by positivity]
+-
+-theorem sphere_moment_recurrence {d : ℕ} (j : Fin d)
+-    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsFiniteMeasure μ]
+-    (hsphere : ∀ᵐ x ∂μ, ‖x‖ = 1)
+-    (hinv : ∀ e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),
+-      MeasurePreserving e μ μ) (k : ℕ) :
+-    ((d:ℝ)+2*k) * (∫ x, (x j)^(2*(k+1)) ∂μ) =
+-      (2*k+1:ℝ) * ∫ x, (x j)^(2*k) ∂μ := by
+-  let M := ∫ x, (x j)^(2*(k+1)) ∂μ
+-  let L (i : Fin d) := ∫ x, (x j)^(2*k)*(x i)^2 ∂μ
+-  have unit_coord {x : (EuclideanSpace ℝ (Fin d))} (hx : ‖x‖=1) (i : Fin d) : |x i| ≤ 1 := by
+-    simpa [Real.norm_eq_abs,hx] using PiLp.norm_apply_le x i
+-  have integrable_coords (i i' : Fin d) (u v : ℕ) :
+-      Integrable (fun x : (EuclideanSpace ℝ (Fin d)) ↦ (x i)^u*(x i')^v) μ := by
+-    apply (integrable_const (μ:=μ) (1:ℝ)).mono' (by fun_prop)
+-    filter_upwards [hsphere] with x hx
+-    rw [Real.norm_eq_abs,abs_mul,abs_pow,abs_pow]
+-    exact mul_le_one₀ (pow_le_one₀ (abs_nonneg _) (unit_coord hx _))
+-      (by positivity) (pow_le_one₀ (abs_nonneg _) (unit_coord hx _))
+-  have hL (i : Fin d) (hij : i ≠ j) : (2*k+1:ℝ)*L i = M := by
+-    apply mixed_moment μ (fun x : (EuclideanSpace ℝ (Fin d)) ↦ x j) (fun x : (EuclideanSpace ℝ (Fin d)) ↦ x i) k (integrable_coords i j)
+-    intro t
+-    let v : (EuclideanSpace ℝ (Fin d)) := EuclideanSpace.single j 1 + t • EuclideanSpace.single i 1
+-    let w : (EuclideanSpace ℝ (Fin d)) := ‖v‖ • EuclideanSpace.single j 1
+-    have he : ‖v‖ = ‖w‖ := by simp [w,norm_smul,EuclideanSpace.single, PiLp.norm_single]
+-    let g := (ℝ ∙ (v-w))ᗮ.reflection
+-    have hg : g v = w := Submodule.reflection_sub he
+-    have hv (x : (EuclideanSpace ℝ (Fin d))) : inner ℝ v x = x j+t*x i := by
+-      simp [v, inner_add_left,real_inner_smul_left,EuclideanSpace.inner_single_left]
+-    have hw (x : (EuclideanSpace ℝ (Fin d))) : inner ℝ w x = ‖v‖*x j := by
+-      simp [w,real_inner_smul_left,EuclideanSpace.inner_single_left]
+-    have hnorm : ‖v‖^2 = 1+t^2 := by
+-      rw [← real_inner_self_eq_norm_sq, hv]
+-      simp [v,EuclideanSpace.single,PiLp.add_apply, PiLp.smul_apply,hij,hij.symm]
+-      ring
+-    have hmap := (hinv g).integral_comp g.toHomeomorph.measurableEmbedding
+-      (fun x : (EuclideanSpace ℝ (Fin d)) ↦ (inner ℝ w x)^(2*(k+1)))
+-    simp only [← hg,g.inner_map_map] at hmap
+-    calc (∫ x, (x j+t*x i)^(2*(k+1)) ∂μ) =
+-          ∫ x, (inner ℝ v x)^(2*(k+1)) ∂μ := by simp_rw [hv]
+-         _ = ∫ x, (inner ℝ w x)^(2*(k+1)) ∂μ := by simpa only [hg] using hmap
+-         _ = (1+t^2)^(k+1) * ∫ x, (x j)^(2*(k+1)) ∂μ := by
+-           simp_rw [hw, mul_pow]
+-           rw [integral_const_mul, pow_mul ‖v‖, hnorm]
+-  have hself : L j = M := by
+-    dsimp [L,M]
+-    simp_rw [← pow_add, show 2*k+2=2*(k+1) by omega]
+-  have hsum : ∑ i, L i = ∫ x, (x j)^(2*k) ∂μ := by
+-    dsimp [L]
+-    rw [← integral_finsetSum _ (fun i _ ↦ integrable_coords j i (2*k) 2)]
+-    apply integral_congr_ae
+-    filter_upwards [hsphere] with x hx
+-    rw [← mul_sum, ← EuclideanSpace.real_norm_sq_eq, hx]
+-    ring
+-  have hsum' : (∑ i ∈ (univ.erase j), (2*k+1:ℝ)*L i) = (d-1:ℕ)*M := by
+-    calc _ = ∑ _i ∈ (univ.erase j), M := by
+-            apply sum_congr rfl
+-            exact fun i hi ↦ hL i (mem_erase.mp hi).1
+-         _ = _ := by simp
+-  have heq := sum_erase_add univ (fun i ↦ (2*k+1:ℝ)*L i) (mem_univ j)
+-  rw [hsum',hself,← mul_sum,hsum] at heq
+-  have hd : 1 ≤ d := by have := j.isLt; omega
+-  rw [Nat.cast_sub hd, Nat.cast_one] at heq
+-  change ((d:ℝ)+2*k)*M = _
+-  linarith
+-
+-theorem sphere_moment_of_recurrence {d : ℕ} (j : Fin d)
+-    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
+-    (hsphere : ∀ᵐ x ∂μ, ‖x‖ = 1)
+-    (hinv : ∀ e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),
+-      MeasurePreserving e μ μ) (W : ℕ → ℝ)
+-    (hW : ∀ k : ℕ, ((d:ℝ)+2*k) * W (k+1) = (2*k+1:ℝ)*W k) (k : ℕ) :
+-    (∫ x, (x j)^(2*k) ∂μ)*W 0 = W k := by
+-  induction k with
+-  | zero => simp
+-  | succ k ih =>
+-    have h := sphere_moment_recurrence j μ hsphere hinv k
+-    have hdn : 0 < d := by have := j.isLt; omega
+-    have hd : (d:ℝ)+2*k ≠ 0 := by positivity
+-    apply mul_left_cancel₀ hd
+-    calc ((d:ℝ)+2*k) * ((∫ x, (x j)^(2*(k+1)) ∂μ)*W 0) =
+-          (2*k+1) * ((∫ x, (x j)^(2*k) ∂μ)*W 0) := by
+-            rw [← mul_assoc, h, mul_assoc]
+-         _ = ((d:ℝ)+2*k)*W (k+1) := by rw [ih,hW]
+-
+-end Davies704ShellR2.SphereMoment
+-
+-open MeasureTheory Set Finset Filter
+-open scoped InnerProductSpace
+-namespace Davies704ShellR2.SphereMoment
+-
+-private theorem coordinate_cos_series {d : ℕ} (j : Fin d)
+-    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsFiniteMeasure μ]
+-    (hsphere : ∀ᵐ x ∂μ, ‖x‖=1) (t : ℝ) :
+-    HasSum (fun n : ℕ ↦ ((-1:ℝ)^n*t^(2*n)/(2*n).factorial) * ∫ x, (x j)^(2*n) ∂μ)
+-      (∫ x, Real.cos (t*x j) ∂μ) := by
+-  let F (n : ℕ) (x : EuclideanSpace ℝ (Fin d)) := (-1:ℝ)^n*(t*x j)^(2*n)/(2*n).factorial
+-  let B (n : ℕ) := |t|^(2*n)/(2*n).factorial
+-  have hB : HasSum B (Real.cosh |t|) := Real.hasSum_cosh |t|
+-  have hsum : HasSum (fun n ↦ ∫ x, F n x ∂μ) (∫ x, Real.cos (t*x j) ∂μ) := by
+-    apply MeasureTheory.hasSum_integral_of_dominated_convergence (fun n _ ↦ B n)
+-    · intro n
+-      dsimp [F]
+-      fun_prop
+-    · intro n
+-      filter_upwards [hsphere] with x hx
+-      have hcoord : |x j| ≤ 1 := by simpa [Real.norm_eq_abs,hx] using PiLp.norm_apply_le x j
+-      simp only [F,B,Real.norm_eq_abs,abs_div,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
+-        abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) _)]
+-      gcongr
+-      exact mul_le_of_le_one_right (abs_nonneg _) hcoord
+-    · exact Eventually.of_forall (fun _ ↦ hB.summable)
+-    · simp only [hB.tsum_eq]
+-      exact integrable_const _
+-    · exact Eventually.of_forall (fun x ↦ Real.hasSum_cos (t*x j))
+-  convert hsum using 1
+-  funext n
+-  dsimp only [F]
+-  rw [← integral_const_mul]
+-  apply integral_congr_ae
+-  filter_upwards with x
+-  rw [mul_pow]
+-  ring
+-
+-set_option maxHeartbeats 1500000 in
+-theorem sphere_cosine_marginal {d : ℕ} (j : Fin d) (hd : 3 ≤ d)
+-    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
+-    (hsphere : ∀ᵐ x ∂μ, ‖x‖=1)
+-    (hinv : ∀ e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),
+-      MeasurePreserving e μ μ) (t : ℝ) :
+-    (∫ x, Real.cos (t*x j) ∂μ) =
+-      (∫ u in (-1:ℝ)..1, Real.cos (t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-      (∫ u in (-1:ℝ)..1, (1-u^2)^(((d:ℝ)-3)/2)) := by
+-  let moment (a : ℝ) (n : ℕ) : ℝ :=
+-    ∫ u in (-1:ℝ)..1, u^(2*n) * (1-u^2)^a
+-
+-  have moment_recurrence (a : ℝ) (ha : 0 ≤ a) (n : ℕ) :
+-      (2*n+2*a+3) * moment a (n+1) = (2*n+1) * moment a n := by
+-    let w (u : ℝ) := (1-u^2)^a
+-    have wc : Continuous w :=
+-      (Real.continuous_rpow_const ha).comp (by fun_prop : Continuous (fun u : ℝ => 1-u^2))
+-    let f (u : ℝ) := u^(2*n+1)*(1-u^2)^(a+1)
+-    let df (u : ℝ) := (2*(n:ℝ)+1)*(u^(2*n)*w u) -
+-      (2*(n:ℝ)+2*a+3)*(u^(2*(n+1))*w u)
+-    have fc : Continuous f := by
+-      exact (continuous_id.pow _).mul ((Real.continuous_rpow_const (by linarith : 0 ≤ a+1)).comp
+-        (by fun_prop : Continuous (fun u : ℝ => 1-u^2)))
+-    have deriv (u : ℝ) (hu : u ∈ Ioo (-1:ℝ) 1) : HasDerivAt f (df u) u := by
+-      have hu' : 0 < 1-u^2 := by nlinarith [hu.1,hu.2,mul_pos (sub_pos.mpr hu.2) (show 0 < u+1 by linarith [hu.1])]
+-      have hbase := (hasDerivAt_const u (1:ℝ)).sub (hasDerivAt_pow 2 u)
+-      have hpow := (Real.hasDerivAt_rpow_const (Or.inl hu'.ne') (p:=a+1)).comp u hbase
+-      convert (hasDerivAt_pow (2*n+1) u).mul hpow using 1
+-      all_goals try rfl
+-      simp only [df,w,Function.comp_apply,Pi.sub_apply]
+-      rw [show a+1-1=a by ring, Real.rpow_add_one hu'.ne']
+-      simp only [Nat.add_sub_cancel,Nat.cast_add,Nat.cast_mul,Nat.cast_one,Nat.cast_ofNat,
+-        pow_add,pow_one,Nat.reduceSub, zero_sub,Nat.mul_add,Nat.mul_one]
+-      ring
+-    have dc : Continuous df := by dsimp [df]; fun_prop
+-    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le (by norm_num : (-1:ℝ) ≤ 1)
+-      fc.continuousOn deriv (dc.intervalIntegrable _ _)
+-    have zero : f 1 - f (-1) = 0 := by
+-      have hp : a+1 ≠ 0 := by linarith
+-      simp [f,Real.zero_rpow hp]
+-    rw [zero] at h
+-    dsimp only [df] at h
+-    rw [intervalIntegral.integral_sub,intervalIntegral.integral_const_mul,
+-        intervalIntegral.integral_const_mul] at h
+-    · exact (sub_eq_zero.mp h).symm
+-    all_goals exact Continuous.intervalIntegrable (by fun_prop) _ _
+-
+-
+-
+-  have mass_positive (a : ℝ) (ha : 0 ≤ a) : 0 < moment a 0 := by
+-    simp only [moment,mul_zero,pow_zero,one_mul]
+-    apply intervalIntegral.intervalIntegral_pos_of_pos_on
+-    · exact ((Real.continuous_rpow_const ha).comp
+-        (by fun_prop : Continuous (fun u : ℝ => 1-u^2))).intervalIntegrable _ _
+-    · intro u hu
+-      apply Real.rpow_pos_of_pos
+-      nlinarith [mul_pos (sub_pos.mpr hu.2) (show 0 < u+1 by linarith [hu.1])]
+-    · norm_num
+-
+-
+-
+-  have cosine_moments (a x : ℝ) (ha : 0 ≤ a) :
+-      HasSum (fun n : ℕ => ((-1:ℝ)^n*x^(2*n)/(2*n).factorial)*moment a n)
+-        (∫ u in (-1:ℝ)..1, Real.cos (x*u)*(1-u^2)^a) := by
+-    let w (u : ℝ) := (1-u^2)^a
+-    have wc : Continuous w := (Real.continuous_rpow_const ha).comp
+-      (by fun_prop : Continuous (fun u : ℝ => 1-u^2))
+-    let F (n : ℕ) (u : ℝ) := ((-1:ℝ)^n*(x*u)^(2*n)/(2*n).factorial)*w u
+-    let b (n : ℕ) (u : ℝ) := (|x|^(2*n)/(2*n).factorial)*w u
+-    have hb (u : ℝ) : HasSum (fun n => b n u) (Real.cosh |x| * w u) :=
+-      (Real.hasSum_cosh |x|).mul_right _
+-    have hsum : HasSum (fun n => ∫ u in (-1:ℝ)..1, F n u)
+-        (∫ u in (-1:ℝ)..1, Real.cos (x*u)*w u) := by
+-      apply intervalIntegral.hasSum_integral_of_dominated_convergence b
+-      · intro n
+-        exact (by dsimp [F]; fun_prop : Continuous (F n)).aestronglyMeasurable
+-      · intro n
+-        filter_upwards [] with u hu
+-        rw [Set.uIoc_of_le (by norm_num : (-1:ℝ) ≤ 1)] at hu
+-        have hu' : |u| ≤ 1 := abs_le.mpr ⟨hu.1.le,hu.2⟩
+-        have hbase : 0 ≤ 1-u^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr hu.2) (show 0 ≤ u+1 by linarith [hu.1])]
+-        have hw : 0 ≤ w u := Real.rpow_nonneg hbase _
+-        simp only [F,b,Real.norm_eq_abs,abs_mul,abs_div,abs_pow,abs_neg,abs_one,one_pow,one_mul,
+-          abs_of_nonneg hw,abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) (2*n).factorial)]
+-        gcongr
+-        exact mul_le_of_le_one_right (abs_nonneg _) hu'
+-      · exact Filter.Eventually.of_forall (fun u _ => (hb u).summable)
+-      · convert (wc.intervalIntegrable (μ:=volume) (-1:ℝ) 1).const_mul (Real.cosh |x|) using 1
+-        exact funext (fun u => (hb u).tsum_eq)
+-      · exact Filter.Eventually.of_forall (fun u _ => (Real.hasSum_cos (x*u)).mul_right (w u))
+-    convert hsum using 1
+-    funext n
+-    dsimp only [F,moment]
+-    rw [← intervalIntegral.integral_const_mul]
+-    congr 1
+-    funext u
+-    dsimp [w]
+-    rw [mul_pow]
+-    ring
+-
+-
+-  let a := ((d:ℝ)-3)/2
+-  have hd' : 3 ≤ (d:ℝ) := by exact_mod_cast hd
+-  have ha : 0 ≤ a := by dsimp [a]; linarith
+-  have hw := (cosine_moments a t ha).div_const (moment a 0)
+-  have hc := coordinate_cos_series j μ hsphere t
+-  have hm (k : ℕ) : (∫ x, (x j)^(2*k) ∂μ) = moment a k / moment a 0 := by
+-    apply (eq_div_iff (mass_positive a ha).ne').mpr
+-    apply sphere_moment_of_recurrence j μ hsphere hinv
+-    intro n
+-    rw [show (d:ℝ)+2*(n:ℝ) = 2*n+2*a+3 by dsimp [a]; ring]
+-    exact moment_recurrence a ha n
+-  have hx : HasSum (fun n : ℕ ↦ ((-1:ℝ)^n*t^(2*n)/(2*n).factorial * moment a n) / moment a 0)
+-      (∫ x, Real.cos (t*x j) ∂μ) := by
+-    convert hc using 1
+-    funext n
+-    rw [hm, mul_div_assoc]
+-  simpa [moment,a] using hx.unique hw
+-
+-theorem sphere_cosine_projection {d : ℕ} (j : Fin d) (hd : 3 ≤ d)
+-    (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ]
+-    (hsphere : ∀ᵐ x ∂μ, ‖x‖=1)
+-    (hinv : ∀ e : EuclideanSpace ℝ (Fin d) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d),
+-      MeasurePreserving e μ μ) (t : ℝ) (v : EuclideanSpace ℝ (Fin d)) :
+-    (∫ x, Real.cos (t*inner ℝ v x) ∂μ) =
+-      (∫ u in (-1:ℝ)..1, Real.cos ((t*‖v‖)*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-      (∫ u in (-1:ℝ)..1, (1-u^2)^(((d:ℝ)-3)/2)) := by
+-  let w : EuclideanSpace ℝ (Fin d) := ‖v‖ • EuclideanSpace.single j 1
+-  have he : ‖v‖ = ‖w‖ := by simp [w,norm_smul,EuclideanSpace.single,PiLp.norm_single]
+-  let g := (ℝ ∙ (v-w))ᗮ.reflection
+-  have hg : g v = w := Submodule.reflection_sub he
+-  have hmap := (hinv g).integral_comp g.toHomeomorph.measurableEmbedding
+-    (fun x ↦ Real.cos (t*inner ℝ w x))
+-  simp only [← hg,g.inner_map_map] at hmap
+-  calc (∫ x, Real.cos (t*inner ℝ v x) ∂μ) = ∫ x, Real.cos (t*inner ℝ w x) ∂μ := by
+-         simpa only [hg] using hmap
+-       _ = ∫ x, Real.cos ((t*‖v‖)*x j) ∂μ := by
+-         simp [w,real_inner_smul_left,EuclideanSpace.inner_single_left,mul_assoc]
+-       _ = _ := sphere_cosine_marginal j hd μ hsphere hinv _
+-
+-end Davies704ShellR2.SphereMoment
+-end
+ 
+ section
+ open Matrix Set Filter Topology Submodule EuclideanSpace WithLp
+@@ -570,6 +242,16 @@
+ end
+ 
+ namespace Davies704ShellR2.Design
++noncomputable abbrev head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R := v (finSumFinEquiv (Sum.inl i))
++noncomputable abbrev tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R := v (finSumFinEquiv (Sum.inr i))
++noncomputable abbrev pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ := 2*Real.pi*∑ i, (w i:ℝ)*θ i
++noncomputable abbrev avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ := (1/(Fintype.card I:ℝ))*∑ i, f i
++noncomputable abbrev pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ := ∑ i, (A i j:ℝ)*θ i
++abbrev sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop := ∀ w : I → ℤ, (∑ i, ((Matrix.mulVec A w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
++noncomputable abbrev sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
++noncomputable abbrev lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ := Real.sqrt (sqR (fun i => (w i:ℝ)))
++noncomputable def omegaD (d : ℕ) (t : ℝ) : ℝ := (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) / (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
++noncomputable abbrev comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ := Real.cos (pairing (tailN w) (tailN u)) * omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
+ 
+ section
+ open Finset Matrix MeasureTheory Set Filter Topology Submodule EuclideanSpace WithLp
+@@ -583,45 +265,15 @@
+     (μ : Measure (Matrix.unitaryGroup (Fin (4+n)) ℝ)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+     (ν : Measure (Matrix.unitaryGroup (Fin 4) ℝ)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
+     (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) :
+-  let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-    v (finSumFinEquiv (Sum.inl i))
+-  let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-    v (finSumFinEquiv (Sum.inr i))
+-  let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-    2*Real.pi*∑ i, (w i:ℝ)*θ i
+-  let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+-  let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-    Real.sqrt (sqR (fun i => (w i:ℝ)))
+-  let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-    (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-    (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-  let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-    Real.cos (pairing (tailN w) (tailN u)) *
+-      omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
+   (∫ A, comparison w (A.val.transpose *ᵥ u) ∂μ) =
+         omegaD (4+n) (lengthZ w * Real.sqrt (sqR u)) := by
+   classical
+-  let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-    v (finSumFinEquiv (Sum.inl i))
+ 
+-  let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-    v (finSumFinEquiv (Sum.inr i))
+ 
+-  let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-    2*Real.pi*∑ i, (w i:ℝ)*θ i
+ 
+-  let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+ 
+-  let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-    Real.sqrt (sqR (fun i => (w i:ℝ)))
+ 
+-  let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-    (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-    (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-
+-  let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-    Real.cos (pairing (tailN w) (tailN u)) *
+-      omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
++
+ 
+   let matrixRepresentation (d : ℕ) : ((EuclideanSpace ℝ (Fin d)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin d))) ≃* (Matrix.unitaryGroup (Fin d) ℝ) :=
+     let h := (Matrix.toEuclideanCLM (𝕜 := ℝ) (n := Fin d)).symm
+@@ -737,7 +389,7 @@
+     exact transfer_haar_cosine j μ (fun s =>
+       (∫ u in (-1:ℝ)..1,Real.cos (s*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+       (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))) (fun ν _ hs hi a b =>
+-      Davies704ShellR2.SphereMoment.sphere_cosine_projection j hd ν hs hi a b) t w v
++      DaviesSphereMoment.sphere_cosine_projection j hd ν hs hi a b) t w v
+ 
+   have haar_sine_zero {d : ℕ}
+       [MeasurableSpace (Matrix.unitaryGroup (Fin d) ℝ)] [BorelSpace (Matrix.unitaryGroup (Fin d) ℝ)]
+@@ -891,27 +543,6 @@
+ set_option maxHeartbeats 12000000 in
+ set_option maxRecDepth 8000 in
+ theorem bounded_angular :
+-  let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-    v (finSumFinEquiv (Sum.inl i))
+-  let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-    v (finSumFinEquiv (Sum.inr i))
+-  let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-    2*Real.pi*∑ i, (w i:ℝ)*θ i
+-  let avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ :=
+-    (1/(Fintype.card I:ℝ))*∑ i, f i
+-  let pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ :=
+-    ∑ i, (A i j:ℝ)*θ i
+-  let sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop :=
+-    ∀ w : I → ℤ, (∑ i, ((A *ᵥ w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
+-  let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+-  let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-    Real.sqrt (sqR (fun i => (w i:ℝ)))
+-  let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-    (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-    (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-  let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-    Real.cos (pairing (tailN w) (tailN u)) *
+-      omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
+   let BoundedAngular : Prop := ∀ n : ℕ, 0 < n → ∀ L J : ℕ, 0 < L → 0 < J →
+       ∀ A : Fin J → Matrix (Fin (4+n)) (Fin (4+n)) ℤ, (∀ l, sim L (A l)) →
+       ∀ W : Finset (Fin (4+n) → ℤ), ∀ T e : ℝ, 0 < T → 0 < e →
+@@ -922,36 +553,15 @@
+            omegaD (4+n) (lengthZ w*(L*Real.sqrt (sqR u)))| ≤ e
+   BoundedAngular := by
+   classical
+-  let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-    v (finSumFinEquiv (Sum.inl i))
+ 
+-  let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-    v (finSumFinEquiv (Sum.inr i))
+ 
+-  let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-    2*Real.pi*∑ i, (w i:ℝ)*θ i
+ 
+-  let avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ :=
+-    (1/(Fintype.card I:ℝ))*∑ i, f i
+ 
+-  let pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ :=
+-    ∑ i, (A i j:ℝ)*θ i
+ 
+-  let sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop :=
+-    ∀ w : I → ℤ, (∑ i, ((A *ᵥ w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
+ 
+-  let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+ 
+-  let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-    Real.sqrt (sqR (fun i => (w i:ℝ)))
+ 
+-  let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-    (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-    (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-
+-  let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-    Real.cos (pairing (tailN w) (tailN u)) *
+-      omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
++
+ 
+   have integral_gram {I : Type} [Fintype I] [DecidableEq I] (A : Matrix I I ℤ) (L : ℕ)
+       (h : ∀ w : I → ℤ, (∑ t, ((A *ᵥ w) t)^2)=(L:ℤ)^2 * ∑ t, (w t)^2) :
+@@ -1064,7 +674,7 @@
+     rw [comparison_haar_exact μ ν, sqR_scalar _ (by positivity)]
+ 
+   have continuous_omega_four : Continuous (omegaD 4) := by
+-    dsimp only [omegaD]
++    delta omegaD
+     apply Continuous.div_const
+     apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
+     change Continuous (fun z : ℝ × ℝ => Real.cos (2*Real.pi*z.1*z.2) *
+@@ -1108,7 +718,7 @@
+       · exact continuous_subtype_val.comp (continuous_fst.comp continuous_snd)
+       · have hm : Continuous (fun z : G × P => z.1.val.transpose *ᵥ U z.2) :=
+           (continuous_subtype_val.comp continuous_fst).matrix_transpose.matrix_mulVec (hU.comp continuous_snd)
+-        dsimp only [pull]
++        delta pull
+         fun_prop
+     let K : C(G × P,ℝ) := ⟨fun z => avg (fun l => F l z),by
+       exact continuous_const.mul (continuous_finsetSum _ fun l _ => hF l)⟩
+@@ -1149,28 +759,7 @@
+ set_option maxRecDepth 8000 in
+ set_option maxHeartbeats 12000000 in
+ theorem finite_design_of_bounded :
+-  (let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-      v (finSumFinEquiv (Sum.inl i))
+-    let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-      v (finSumFinEquiv (Sum.inr i))
+-    let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-      2*Real.pi*∑ i, (w i:ℝ)*θ i
+-    let avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ :=
+-      (1/(Fintype.card I:ℝ))*∑ i, f i
+-    let pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ :=
+-      ∑ i, (A i j:ℝ)*θ i
+-    let sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop :=
+-      ∀ w : I → ℤ, (∑ i, ((A *ᵥ w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
+-    let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+-    let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-      Real.sqrt (sqR (fun i => (w i:ℝ)))
+-    let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-      (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-      (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-    let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-      Real.cos (pairing (tailN w) (tailN u)) *
+-        omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
+-    ∀ n : ℕ, 0 < n → ∀ L J : ℕ, 0 < L → 0 < J →
++    (∀ n : ℕ, 0 < n → ∀ L J : ℕ, 0 < L → 0 < J →
+         ∀ A : Fin J → Matrix (Fin (4+n)) (Fin (4+n)) ℤ, (∀ l, sim L (A l)) →
+         ∀ W : Finset (Fin (4+n) → ℤ), ∀ T e : ℝ, 0 < T → 0 < e →
+         ∃ (k : ℕ) (H : Fin k → Matrix.unitaryGroup (Fin (4+n)) ℝ), 0 < k ∧
+@@ -1178,28 +767,7 @@
+           ∀ u : Fin (4+n) → ℝ, sqR u ≤ T → ∀ w ∈ W,
+             |avg (fun i => avg (fun l => comparison w (pull (A l) ((H i).val.transpose *ᵥ u)))) -
+              omegaD (4+n) (lengthZ w*(L*Real.sqrt (sqR u)))| ≤ e) →
+-  (let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-      v (finSumFinEquiv (Sum.inl i))
+-    let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-      v (finSumFinEquiv (Sum.inr i))
+-    let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-      2*Real.pi*∑ i, (w i:ℝ)*θ i
+-    let avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ :=
+-      (1/(Fintype.card I:ℝ))*∑ i, f i
+-    let pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ :=
+-      ∑ i, (A i j:ℝ)*θ i
+-    let sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop :=
+-      ∀ w : I → ℤ, (∑ i, ((A *ᵥ w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
+-    let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+-    let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-      Real.sqrt (sqR (fun i => (w i:ℝ)))
+-    let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-      (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-      (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-    let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-      Real.cos (pairing (tailN w) (tailN u)) *
+-        omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
+-    ∀ n : ℕ, 0 < n → ∀ W : Finset (Fin (4+n) → ℤ),
++    (∀ n : ℕ, 0 < n → ∀ W : Finset (Fin (4+n) → ℤ),
+         (∀ w ∈ W, head4 w ≠ 0) → ∀ e : ℝ, 0 < e →
+         ∃ (h J : ℕ) (R : Fin J → Matrix (Fin (4+n)) (Fin (4+n)) ℤ), 0 < h ∧ 0 < J ∧
+         (∀ i, sim h (R i)) ∧
+@@ -1210,23 +778,11 @@
+           omegaD (4+n) (lengthZ w*((h:ℝ)*Real.sqrt (sqR u)))| ≤ e) := by
+   classical
+   intro integralEstimate
+-  let head4 {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin 4) : R :=
+-    v (finSumFinEquiv (Sum.inl i))
+ 
+-  let tailN {R : Type} {n : ℕ} (v : Fin (4+n) → R) (i : Fin n) : R :=
+-    v (finSumFinEquiv (Sum.inr i))
+ 
+-  let pairing {I : Type} [Fintype I] (w : I → ℤ) (θ : I → ℝ) : ℝ :=
+-    2*Real.pi*∑ i, (w i:ℝ)*θ i
+ 
+-  let avg {I : Type} [Fintype I] (f : I → ℝ) : ℝ :=
+-    (1/(Fintype.card I:ℝ))*∑ i, f i
+ 
+-  let pull {I : Type} [Fintype I] (A : Matrix I I ℤ) (θ : I → ℝ) (j : I) : ℝ :=
+-    ∑ i, (A i j:ℝ)*θ i
+ 
+-  let sim {I : Type} [Fintype I] (p : ℕ) (A : Matrix I I ℤ) : Prop :=
+-    ∀ w : I → ℤ, (∑ i, ((A *ᵥ w) i:ℝ)^2) = (p:ℝ)^2*(∑ i, (w i:ℝ)^2)
+ 
+   have sim_comp {I : Type} [Fintype I] {p q : ℕ} {A B : Matrix I I ℤ}
+       (hA : sim p A) (hB : sim q B) : sim (p*q) (A*B) := by
+@@ -1248,10 +804,7 @@
+       _ ≤ ∑ _i : I, a := sum_le_sum (fun i _ => h i)
+       _ = _ := by simp [mul_comm]
+ 
+-  let sqR {I : Type} [Fintype I] (u : I → ℝ) : ℝ := ∑ i, (u i)^2
+ 
+-  let lengthZ {I : Type} [Fintype I] (w : I → ℤ) : ℝ :=
+-    Real.sqrt (sqR (fun i => (w i:ℝ)))
+ 
+   have sparse_avg {I : Type} [Fintype I] [Nonempty I] (B : Finset I) (e : ℝ) (he : 0 ≤ e)
+       (f : I → ℝ) (all : ∀ i, |f i| ≤ 1) (outside : ∀ i ∉ B, |f i| ≤ e)
+@@ -1317,13 +870,7 @@
+     simp_rw [← sum_mul,ident]
+     simp
+ 
+-  let omegaD (d : ℕ) (t : ℝ) : ℝ :=
+-    (∫ u in (-1:ℝ)..1,Real.cos (2*Real.pi*t*u)*(1-u^2)^(((d:ℝ)-3)/2)) /
+-    (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+-
+-  let comparison {n : ℕ} (w : Fin (4+n) → ℤ) (u : Fin (4+n) → ℝ) : ℝ :=
+-    Real.cos (pairing (tailN w) (tailN u)) *
+-      omegaD 4 (lengthZ (head4 w)*Real.sqrt (sqR (head4 u)))
++
+ 
+   let Design : Prop := ∀ n : ℕ, 0 < n → ∀ W : Finset (Fin (4+n) → ℤ),
+       (∀ w ∈ W, head4 w ≠ 0) → ∀ e : ℝ, 0 < e →
+@@ -1722,7 +1269,7 @@
+       linarith
+     have hc := (Real.continuous_rpow_const ha).comp (show Continuous (fun u : ℝ => 1-u^2) by fun_prop)
+     have ht : Tendsto (omegaD d) atTop (𝓝 0) := by
+-      dsimp only [omegaD]
++      delta omegaD
+       simpa using (OMA.R_Erdos704_erdos_704_variants_davies_lower_R1_H3_R1.decay _ hc).div_const
+         (∫ u in (-1:ℝ)..1,(1-u^2)^(((d:ℝ)-3)/2))
+     have each (w : ι) (hw : w ∈ W) : ∀ᶠ t : ℝ in atTop, |omegaD d (L w*t)| ≤ e := by
+@@ -3229,7 +2776,7 @@
+     rw [Measure.map_map e.continuous.measurable hc.measurable, show e ∘ orbit =
+         orbit ∘ (fun A => H*A) from funext eq,
+       ← Measure.map_map hc.measurable (by fun_prop), map_mul_left_eq_self]
+-  have h := Davies704ShellR2.SphereMoment.sphere_cosine_projection (0 : Fin 4) (by decide) ν hs hi
++  have h := DaviesSphereMoment.sphere_cosine_projection (0 : Fin 4) (by decide) ν hs hi
+     (2*Real.pi) u
+   change (∫ x, Real.cos (2*Real.pi*inner ℝ u x) ∂μ.map orbit) = _ at h
+   rw [integral_map hc.measurable.aemeasurable (by fun_prop)] at h
