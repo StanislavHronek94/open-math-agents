@@ -1,0 +1,5 @@
+===== 163210 | Products of spaces containing no copies of $\ell_2(\Gamma)$ | ['fa.functional-analysis', 'banach-spaces'] | score 6 | ans 0 | 2014-04-12 | M.González | len 379
+Given an infinite set $\Gamma$, I would like to know if the class of Banach spaces containing no copies of $\ell_2(\Gamma)$ is stable under finite products. 
+
+When $\Gamma$ is countable the answer is positive. This is a well-known result that can be proved using the fact that a Banach space contains no copies of $\ell_2$ if and only if it is totally incomparable with $\ell_2$.
+

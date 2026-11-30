@@ -1,0 +1,3 @@
+===== 297937 | Inverse Galois problem for $2$-groups with an involution as complex conjugation | ['nt.number-theory', 'galois-theory'] | score 10 | ans 0 | 2018-04-15 | orangeskid | len 313
+It is known that the inverse Galois problem for solvable groups was solved by Shafarevich. My question is the following: given $G$ a finite $2$-group and $s$ an element of order $2$ in $G$. Can we find a Galois extension $K$ of $\mathbb{Q}$ with Galois group $G$ such that $s$ "is" the complex conjugation on $K$?
+
