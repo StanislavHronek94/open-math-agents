@@ -1,0 +1,19 @@
+===== 485305 | Questions about dense injective curves in the plane | ['gn.general-topology', 'differential-topology'] | score 3 | ans 0 | 2025-01-03 | Daniel Asimov | len 714
+Fix a choice of r ∈ {0, 1, ..., ∞, } and consider Cr functions f : ℝ → ℝ2 that are both injective and dense.
+
+Since these are all continuous, one-to-one, and dense, call such functions "COD" functions.
+
+Suppose f, g : ℝ → ℝ2 are each COD.
+
+Questions:
+
+• Are the image complements, im(f)c = ℝ2 - f(ℝ) and im(g)c = ℝ2 - g(ℝ), necessarily homeomorphic?
+
+• If so, does there always exist a homeomorphism h : ℝ2 → ℝ2 taking im(f) onto im(g) ?
+
+• Is there always a continuous family of COD functions between f and g ?
+
+(I.e., a continuous F : ℝ × [0, 1] → ℝ2 such that ft := F | ℝ × {t} : ℝ → ℝ2 is COD for all t ∈ [0, 1], with f0 = f and f1 = g .)
+
+The answers may of course depend on the degree r of differentiability.
+
