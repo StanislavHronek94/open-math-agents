@@ -2,7 +2,7 @@
 
 Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` holds `mo-<id>.lean`, `elab.txt` (Lean 4.33.1 + Mathlib via formal-conjectures 9097e2f9, plus `tools/lint.py` output), `card.md` (verbatim source, pre-checks, conventions, sha256), `source_row.txt` (dump row) and `taken.txt` (race check at writing time).
 
-## Ready for race check + Codex fidelity review (10)
+## Ready for race check + Codex fidelity review
 
 | id | title | stated claim | notes for review |
 |---|---|---|---|
@@ -21,6 +21,7 @@ All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`
 
 ## Not to submit
 
+- mo-498350: finished at 10:34 UTC, upstream PR #150106 opened at 10:56 UTC (`mo-498350/taken.txt`). Its row in the table above is kept for the record only.
 - mo-271482 (Hölder graph not σ-finite): finished at 10:32 UTC, but upstream PR #149562 with that title opened at 10:38 UTC (`mo-271482/taken.txt`).
 - mo-114714: the stated conjecture fails numerically (`mo-114714/note.md`); no statement.
 
