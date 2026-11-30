@@ -1,0 +1,5 @@
+===== 39048 | Second cohomology group | ['group-cohomology'] | score 4 | ans 0 | 2010-09-17 | Victor Mazurov | len 309
+Dear Forum,
+
+Let A be an associative division algebra (i.e. a skew field), G a subgroup of the multiplicative group of A and E an extension of the additive group A+ of A by G such that G acts on A+ by multiplication in A. Is it true that E always splits? In other words is H^(G,A)=0? Best wishes, V.D. Mazurov
+

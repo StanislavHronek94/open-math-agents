@@ -76,3 +76,4 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-133791: DONE (states the first of three chained questions)
 - mo-269413: open-ended (the main questions ask for classifications; only a side warm-up question is definite)
 - mo-359854: DONE
+- mo-39048: DONE

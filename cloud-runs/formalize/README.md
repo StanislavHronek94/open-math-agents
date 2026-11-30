@@ -21,6 +21,7 @@ Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` hol
 | mo-474516 | homological criterion for finite generation | if H₁(G; M) is f.g. for every f.g. ℤ[G]-module M then G is f.g. | uses `groupHomology (Rep.of ρ) 1` |
 | mo-133791 | S ∩ R_I finitely generated? (Kedlaya) | for a noetherian domain R, prime I, f.g. S ⊆ Frac R: S ∩ R_I is a f.g. R-algebra | first of three chained questions; possibly a disproof target |
 | mo-359854 | approximate identities: a converse | if K_λ*f → g in L² (K positive, ∫K = 1, convolutions absolutely convergent) then f = g a.e. | L² distance written with `∫⁻` to avoid Lean's junk value |
+| mo-39048 | extensions of A+ by G ≤ A× split? (Mazurov) | every extension of the additive group of a division ring by a multiplicative subgroup, acting by multiplication, splits | left-multiplication reading; license 3.0 vs 2.5 to confirm |
 
 All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`). About 450 MO statement PRs arrive per day, so re-check before submitting.
 
