@@ -60,3 +60,5 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-402548: DONE
 - mo-425811: open-ended (asks *what happens* for non-separable X; no claim stated)
 - mo-484931: unfaithful (the claim depends on set theory: images of co-analytic sets under Borel maps are Σ¹₂, which can be non-measurable in L; a statement could be undecidable in Lean's ZFC-like logic)
+- mo-320096: DONE
+- mo-307130: open-ended (asks *what is a scheme* for an explicit lattice tiling; existence is only implicit)
