@@ -1,0 +1,8 @@
+n=1 |x|                      mean=0.7976 largest_median=0.6745 ok=True
+n=1 exp(x)                   mean=1.6464 largest_median=0.9978 ok=True
+n=1 max(x,1)                 mean=1.0833 largest_median=1.0000 ok=True
+n=1 max(x,-0.3)              mean=0.2656 largest_median=-0.0008 ok=True
+n=2 max(x1,x2)               mean=0.5641 largest_median=0.5449 ok=True
+n=3 |x|^2                    mean=2.9988 largest_median=2.3649 ok=True
+n=5 max_i x_i                mean=1.1634 largest_median=1.1295 ok=True
+n=2 max(x1, 2*x2-1, 0.5)     mean=0.9283 largest_median=0.5000 ok=True

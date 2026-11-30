@@ -1,0 +1,11 @@
+===== 498350 | Proof of skew inequality for convex functions of Gaussian measure? | ['pr.probability', 'inequalities', 'convexity', 'gaussian'] | score 4 | ans 1 | 2025-07-28 | Drew Brady | len 343
+Let $X$ be a standard $n$-dimensional Gaussian random variable, and $f \colon \mathbb{R}^n \to \mathbb{R}$.
+
+It is known (see Remark 2.4.2 in this paper) that if $f$ is convex, then
+$$
+\mathbb{E} f(X) \geq \mathrm{med}(f(X)). 
+$$
+Above, $\mathrm{med}(Z)$ denotes the (largest) median of $Z$.
+
+Is there a simple/direct proof of this inequality?
+
