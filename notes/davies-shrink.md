@@ -54,7 +54,7 @@ rc=0  time=131s (4 threads; ~7 min with -j1)  errors=0
   `file larger than 512 KiB`. That covers the first import line, Mathlib-only further imports, the exact
   `theorem OMA.solution : type_of% @Erdos704.erdos_704.variants.davies_lower :=` line (once), no double
   quotes, no banned words, and only `@[simp]` attributes.
-- **Memory.** Peak is about 3.2 GB of the process's own (anonymous) memory. VmRSS peaks at 9.6 GB, but most
+- **Memory** (measured on the 674,974-byte version; the final file differs only in layout). Peak is about 3.2 GB of the process's own (anonymous) memory. VmRSS peaks at 9.6 GB, but most
   of that is the memory-mapped Mathlib `.olean` files: a file with only the two imports already shows
   6.8 GB VmRSS and 0.47 GB anonymous. The site's "about 7 GB of memory" limit should be checked against the
   anonymous figure.
