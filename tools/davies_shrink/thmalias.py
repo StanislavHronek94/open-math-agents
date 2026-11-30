@@ -55,7 +55,7 @@ def resolutions(name, opens, cur):
     return r
 KW = set(l.rstrip('\n') for l in open(os.path.join(HERE, 'tokens.txt'), encoding='utf-8')) | set(l.rstrip('\n') for l in open(os.path.join(HERE, 'strwords.txt'), encoding='utf-8'))
 EXCL = {'hasDerivAt_id'}
-cnt = collections.Counter(); bad = set()
+cnt = collections.Counter(); bad = set(); target = {}
 prevc = collections.defaultdict(set); nextc = collections.defaultdict(set)
 skip_line = re.compile(r'\s*(open|namespace|end|import|set_option)\b')
 for idx, l in enumerate(lines):
@@ -63,16 +63,23 @@ for idx, l in enumerate(lines):
     opens, cur = active[idx]
     for m in IDT.finditer(l):
         t = m.group(2)
-        if t not in thms or t in KW or t in EXCL: continue
+        if t in KW or t in EXCL: continue
         if t.split('.')[-1] in fdecl or t.split('.')[0] in fdecl: bad.add(t); continue
         if m.start() > 0 and l[m.start() - 1] == '(' and re.match(r'\s*:=', l[m.end():]): bad.add(t); continue
-        if resolutions(t, opens, cur) != {t}: bad.add(t); continue
+        r = resolutions(t, opens, cur)
+        if len(r) != 1: bad.add(t); continue
+        full = next(iter(r))
+        if full not in thms or full in KW or full in EXCL: continue
+        if full in target and target[full] != full and False: pass
+        target.setdefault(t, set()).add(full)
         cnt[t] += 1
         if m.start() > 0: prevc[t].add(l[m.start() - 1] if not m.group(1) else '@')
         if m.end() < len(l): nextc[t].add(l[m.end()])
 for m in re.finditer(r'(?:dsimp|simp_rw|unfold|delta|norm_num|field_simp|simp_all|push_cast|simpa|rw_mod_cast|simp)\??\s*(?:only\s*)?\[([^\]]*)\]', s):
     if m.group(0).startswith('dsimp'):
         for t in re.findall(r"[\w.'₀-₉]+", m.group(1)): bad.add(t)
+for t, fs in target.items():
+    if len(fs) != 1: bad.add(t)
 for t in bad: cnt.pop(t, None)
 alltok = set(re.findall(r"[\w'!?₀-ₜ]+", s))
 alpha = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
@@ -117,7 +124,7 @@ for idx, l in enumerate(lines):
     res.append(IDT.sub(lambda m: rep(m) if m.group(2) in mapping and m.group(2) not in bad else m.group(0), l))
 i = 0
 while i < len(res) and res[i].startswith('import'): i += 1
-defs = ['abbrev %s:=@%s' % (v, k) for k, v in mapping.items()]
+defs = ['abbrev %s:=@%s' % (v, next(iter(target[k]))) for k, v in mapping.items()]
 res[i:i] = defs
 t = '\n'.join(res)
 open(out, 'w', encoding='utf-8').write(t)
