@@ -1,0 +1,9 @@
+===== 133791 | Intersection of localization with finitely generated subalgebra of fraction field | ['ac.commutative-algebra', 'localization'] | score 10 | ans 1 | 2013-06-14 | kedlaya | len 452
+Let $R$ be a (commutative) noetherian integral domain. Let $I$ be a prime ideal of $R$. Let $S$ be a finitely generated $R$-subalgebra of $\mathrm{Frac}(R)$.
+
+• Is $S \cap R_I$ necessarily finitely generated as an $R$-algebra?
+
+• If not, is the image of $S \cap R_I$ in $R_I/IR_I = \mathrm{Frac}(R/I)$ finitely generated as an $R/I$-algebra?
+
+• If not, what if $R$ is not just noetherian but excellent (e.g., a finitely generated algebra over a field)?
+
