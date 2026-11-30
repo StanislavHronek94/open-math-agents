@@ -1,0 +1,29 @@
+# Formalize run, 30 Nov 2026 (cloud session)
+
+Files only; nothing here was submitted and no PR was opened. Each `mo-<id>/` holds `mo-<id>.lean`, `elab.txt` (Lean 4.33.1 + Mathlib via formal-conjectures 9097e2f9, plus `tools/lint.py` output), `card.md` (verbatim source, pre-checks, conventions, sha256), `source_row.txt` (dump row) and `taken.txt` (race check at writing time).
+
+## Ready for race check + Codex fidelity review (10)
+
+| id | title | stated claim | notes for review |
+|---|---|---|---|
+| mo-498350 | skew inequality for convex functions of Gaussian measure | E f(X) ≥ every median of f(X), f convex, X ~ N(0, I_n) | elementary-proof request: the fact is stated; `Integrable` hypothesis (non-integrable case is +∞) |
+| mo-89413 | convexity of Jacobi's θ₄(q) | θ convex on [0,1) | elementary-proof request; domain [0,1) since the series diverges at 1 |
+| mo-198847 | neighborly family of coins | no 6 unit disks in ℝ³ pairwise touching with disjoint relative interiors | flat-disk reading (source's first definition) |
+| mo-418204 | P[aV ≤ Z \| V+Z] = P[aV ≥ Z \| V+Z] a.s. iff V ~ N(0,1/a) | the iff | author doubts the *only if*; possible disproof target |
+| mo-402548 | intersection of two height 2 primes (Kaplansky) | ∃ nonzero prime ⊆ P ∩ Q | quoted question; HYPOTHESIS that literature answers it negatively — check |
+| mo-320096 | is each Choquet topological group strong Choquet? (Banakh) | yes | games encoded with explicit strategies + legality clause |
+| mo-485305 | dense injective curves in the plane | complements of two continuous injective dense curves are homeomorphic | r = 0 case (strongest); only question 1 |
+| mo-47105 | nonexpansive multi-valued maps in ℓ² | fixed point exists | license 3.0 vs 2.5 to confirm (2010 post) |
+| mo-67402 | torsion in pro-p groups | ∃ f.g. pro-p G with torsion in G/cl⟨T⟩ | only question 2 (asked "anyway") |
+| mo-489923 | periodic groups with Haagerup property | ∃ infinite f.g. finite-exponent group with a proper CND function | `Infinite G` added (finite groups are trivial examples); only question 1 |
+
+All ten re-checked at 10:51 UTC: no upstream PR title (`final_taken_recheck.txt`). About 450 MO statement PRs arrive per day, so re-check before submitting.
+
+## Not to submit
+
+- mo-271482 (Hölder graph not σ-finite): finished at 10:32 UTC, but upstream PR #149562 with that title opened at 10:38 UTC (`mo-271482/taken.txt`).
+- mo-114714: the stated conjecture fails numerically (`mo-114714/note.md`); no statement.
+
+## How "taken" was decided
+
+`pr_title_ids.json` holds every `mo-<id>` in an upstream PR title as of ~10:30 UTC (11,932 ids, made by `pr_title_harvest.py` from the GitHub search API). Per item, `tools/taken2.sh` (title search) and `tools/raw.sh` (upstream `statements/` file) were run at writing time. The per-id counts in `taken_checks.txt` came from an earlier search that also matched PR bodies, so they over-count. `status.md` uses the title-based set.

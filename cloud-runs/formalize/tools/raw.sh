@@ -1,0 +1,1 @@
+for k in 1 2 3 4 5 6; do c=$(curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/statements/mo-$1.lean); [ "$c" != 429 ] && break; sleep $((k*10)); done; echo $c

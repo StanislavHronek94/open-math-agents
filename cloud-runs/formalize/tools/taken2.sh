@@ -1,0 +1,1 @@
+for i in "$@"; do t=$(gh api -X GET search/issues -f q="repo:lefttosolve2/open-math-agents is:pr \"mo-$i\" in:title" --jq '.items[]|"\(.title)|\(.state)"' 2>&1 | grep -E "mo-$i([^0-9]|\$)" | tr '\n' ';'); echo "$i titles=[$t]"; sleep 2.1; done
