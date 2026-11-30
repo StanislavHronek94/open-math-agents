@@ -571,101 +571,9 @@ def H3:Prop:=
       0<og+ε+(1/(ι:Y))*
        ∑t:Q ι,∑w∈W,
         cw w*Real.cos (2*V*∑i:Q d,(((Γ t).mulVec w i:ℤ):Y)*θ i)
-lemma ln {M:ℕ}[NeZero M](a b c:O M):
-  Complex.exp (2*V*ό*(((a+b).val:Y)*(c.val:Y)/(M:Y)))=
-  Complex.exp (2*V*ό*((a.val:Y)*(c.val:Y)/(M:Y)))*
-  Complex.exp (2*V*ό*((b.val:Y)*(c.val:Y)/(M:Y))):=by
- have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M)
- have hval:(a+b).val=(a.val+b.val) % M:=ZMod.val_add a b
- set q:ℕ:=(a.val+b.val)/M
- have hdiv:a.val+b.val=(a+b).val+M*q:=by rw[hval,Z4]
- let n:ℤ:=-((q*c.val:ℕ):ℤ)
- have hn:(n:ℂ)=-((q:ℂ)*(c.val:ℂ)):=by dsimp[n];push_cast;ring
- have Ma:((a.val:ℂ)+(b.val:ℂ))=((a+b).val:ℂ)+(M:ℂ)*(q:ℂ):=by exact_mod_cast hdiv
- have t3:
-   (((a+b).val:ℂ)*(c.val:ℂ)/(M:ℂ))=
-   ((a.val:ℂ)*(c.val:ℂ)/(M:ℂ)+(b.val:ℂ)*(c.val:ℂ)/(M:ℂ))+(n:ℂ):=by
-  rw[hn]
-  field_simp[D3]
-  linear_combination-(c.val:ℂ)*Ma
- rw[<- Complex.exp_add]
- have cY:
-   2*(V:ℂ)*ό*(((a+b).val:Y)*(c.val:Y)/(M:Y))=
-   (2*(V:ℂ)*ό*((a.val:Y)*(c.val:Y)/(M:Y))+
-    2*(V:ℂ)*ό*((b.val:Y)*(c.val:Y)/(M:Y)))+
-   (n:ℂ)*(2*(V:ℂ)*ό):=by
-  push_cast
-  rw[t3]
-  ring
- rw[cY,Complex.exp_add,Complex.exp_int_mul_two_pi_mul_I,x4]
-lemma ie {M:ℕ}[NeZero M](z:ℤ)(c:O M):
-  Complex.exp (2*V*ό*((((z:O M).val:Y)*(c.val:Y))/(M:Y)))=
-  Complex.exp (2*V*ό*((z:Y)*((c.val:Y)/(M:Y)))):=by
- have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M)
- have z4:(((z:O M).val:ℤ):O M)=(z:O M):=by simp
- have dT:(M:ℤ)∣((z:O M).val:ℤ)-z:=
-  (V5 z ((z:O M).val:ℤ) M).mp z4.symm
- obtain⟨q,hq⟩:=dT
- let n:ℤ:=q*(c.val:ℤ)
- have hn:(n:ℂ)=(q:ℂ)*(c.val:ℂ):=by dsimp[n];push_cast;ring
- have RX:(((z:O M).val:ℂ)-(z:ℂ))=(M:ℂ)*(q:ℂ):=by exact_mod_cast hq
- have t3:
-   (((z:O M).val:ℂ)*(c.val:ℂ)/(M:ℂ))=
-   (z:ℂ)*((c.val:ℂ)/(M:ℂ))+(n:ℂ):=by
-  rw[hn]
-  field_simp[D3]
-  linear_combination (c.val:ℂ)*RX
- have cY:
-   2*(V:ℂ)*ό*((((z:O M).val:Y)*(c.val:Y))/(M:Y))=
-   2*(V:ℂ)*ό*((z:Y)*((c.val:Y)/(M:Y)))+
-   (n:ℂ)*(2*(V:ℂ)*ό):=by
-  push_cast
-  rw[t3]
-  ring
- rw[cY,Complex.exp_add,Complex.exp_int_mul_two_pi_mul_I,x4]
-lemma zn {M:ℕ}[NeZero M](x:O M):
-  (∑w:O M,Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y))))=
-   if x=0 then (M:ℂ) else 0:=by
- have zW:0<M:=NeZero.pos M
- have hM:(M:Y)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M)
- have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M)
- by_cases hx:x=0
- ·subst hx
-  simp[ZMod.card]
- ·simp only[hx,↓reduceIte]
-  have Mb:0<x.val:=Uy (λh=>hx ((ZMod.val_eq_zero x).mp h));have Pl:x.val<M:=VO x;set ζ:ℂ:=Complex.exp (2*V*ό*((x.val:Y)/(M:Y)));have hsum:
-    (∑w:O M,Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y))))=
-    ∑k∈Finset.range M,ζ^k:=by
-   have heq:∀w:O M,
-     Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y)))=
-     ζ^w.val:=by
-    intro w
-    dsimp only[ζ]
-    rw[<- Complex.exp_nat_mul]
-    congr 1
-    push_cast
-    ring
-   simp_rw[heq]
-   refine Finset.sum_bij (λw _=>w.val) (λw _=>Finset.mem_range.mpr (VO w))
-    (λa _ b _ h=>XZ M h) ?_ (λ_ _=>rfl)
-   intro k hk
-   refine⟨(k:O M),oI _,Xl (Finset.mem_range.mp hk)⟩
-  rw[hsum];have Mc:ζ≠1:=by
-   intro h1;rw[Complex.exp_eq_one_iff]at h1;obtain⟨m,hm⟩:=h1;have D4:2*V*((x.val:Y)/(M:Y))=(m:Y)*(2*V):=by have:=congrArg Complex.im hm;simpa[Complex.mul_im,Complex.mul_re]using this
-   have hdiv:(x.val:Y)/(M:Y)=(m:Y):=by
-    have uC:2*V≠0:=by positivity
-    exact n8 uC (by linarith)
-   have hmul:(x.val:Y)=(m:Y)*(M:Y):=(Z_ hM).mp hdiv;have Md:(x.val:ℤ)=m*(M:ℤ):=by exact_mod_cast hmul
-   have:(0:ℤ)< m*(M:ℤ)∧m*(M:ℤ)<(M:ℤ):=by rw[<- Md];exact⟨by exact_mod_cast Mb,by exact_mod_cast Pl⟩
-   have gx:1<= m:=by nlinarith
-   have:(M:ℤ)<= m*(M:ℤ):=by nlinarith
-   omega
-  rw[geom_sum_eq Mc];have Qb:ζ^M=1:=by
-   dsimp only[ζ];rw[<- Complex.exp_nat_mul];have:(M:ℂ)*(2*V*ό*((x.val:Y)/(M:Y)))=
-     ((x.val:ℤ):ℂ)*(2*V*ό):=by
-    push_cast;field_simp[D3]
-   rw[this,Complex.exp_int_mul_two_pi_mul_I]
-  rw[Qb,X0,zero_div]
+lemma ln {M:ℕ}[NeZero M](a b c:O M): Complex.exp (2*V*ό*(((a+b).val:Y)*(c.val:Y)/(M:Y)))= Complex.exp (2*V*ό*((a.val:Y)*(c.val:Y)/(M:Y)))* Complex.exp (2*V*ό*((b.val:Y)*(c.val:Y)/(M:Y))):=by have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M);have hval:(a+b).val=(a.val+b.val) % M:=ZMod.val_add a b;set q:ℕ:=(a.val+b.val)/M;have hdiv:a.val+b.val=(a+b).val+M*q:=(by rw[hval,Z4]);let n:ℤ:=-((q*c.val:ℕ):ℤ);have hn:(n:ℂ)=-((q:ℂ)*(c.val:ℂ)):=(by dsimp[n];push_cast;ring);have Ma:((a.val:ℂ)+(b.val:ℂ))=((a+b).val:ℂ)+(M:ℂ)*(q:ℂ):=(by exact_mod_cast hdiv);have t3: (((a+b).val:ℂ)*(c.val:ℂ)/(M:ℂ))= ((a.val:ℂ)*(c.val:ℂ)/(M:ℂ)+(b.val:ℂ)*(c.val:ℂ)/(M:ℂ))+(n:ℂ):=(by rw[hn];field_simp[D3];linear_combination-(c.val:ℂ)*Ma);rw[<- Complex.exp_add];have cY: 2*(V:ℂ)*ό*(((a+b).val:Y)*(c.val:Y)/(M:Y))= (2*(V:ℂ)*ό*((a.val:Y)*(c.val:Y)/(M:Y))+ 2*(V:ℂ)*ό*((b.val:Y)*(c.val:Y)/(M:Y)))+ (n:ℂ)*(2*(V:ℂ)*ό):=(by push_cast;rw[t3];ring);rw[cY,Complex.exp_add,Complex.exp_int_mul_two_pi_mul_I,x4]
+lemma ie {M:ℕ}[NeZero M](z:ℤ)(c:O M): Complex.exp (2*V*ό*((((z:O M).val:Y)*(c.val:Y))/(M:Y)))= Complex.exp (2*V*ό*((z:Y)*((c.val:Y)/(M:Y)))):=by have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M);have z4:(((z:O M).val:ℤ):O M)=(z:O M):=(by simp);have dT:(M:ℤ)∣((z:O M).val:ℤ)-z:= (V5 z ((z:O M).val:ℤ) M).mp z4.symm;obtain⟨q,hq⟩:=dT;let n:ℤ:=q*(c.val:ℤ);have hn:(n:ℂ)=(q:ℂ)*(c.val:ℂ):=(by dsimp[n];push_cast;ring);have RX:(((z:O M).val:ℂ)-(z:ℂ))=(M:ℂ)*(q:ℂ):=(by exact_mod_cast hq);have t3: (((z:O M).val:ℂ)*(c.val:ℂ)/(M:ℂ))= (z:ℂ)*((c.val:ℂ)/(M:ℂ))+(n:ℂ):=(by rw[hn];field_simp[D3];linear_combination (c.val:ℂ)*RX);have cY: 2*(V:ℂ)*ό*((((z:O M).val:Y)*(c.val:Y))/(M:Y))= 2*(V:ℂ)*ό*((z:Y)*((c.val:Y)/(M:Y)))+ (n:ℂ)*(2*(V:ℂ)*ό):=(by push_cast;rw[t3];ring);rw[cY,Complex.exp_add,Complex.exp_int_mul_two_pi_mul_I,x4]
+lemma zn {M:ℕ}[NeZero M](x:O M): (∑w:O M,Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y))))= if x=0 then (M:ℂ) else 0:=by have zW:0<M:=NeZero.pos M;have hM:(M:Y)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M);have D3:(M:ℂ)≠0:=Nat.cast_ne_zero.mpr (NeZero.ne M);by_cases hx:x=0;(·subst hx;simp[ZMod.card]);·simp only[hx,↓reduceIte];have Mb:0<x.val:=Uy (λh=>hx ((ZMod.val_eq_zero x).mp h));have Pl:x.val<M:=VO x;set ζ:ℂ:=Complex.exp (2*V*ό*((x.val:Y)/(M:Y)));have hsum: (∑w:O M,Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y))))= ∑k∈Finset.range M,ζ^k:=(by have heq:∀w:O M, Complex.exp (2*V*ό*((x.val:Y)*(w.val:Y)/(M:Y)))= ζ^w.val:=(by intro w;dsimp only[ζ];rw[<- Complex.exp_nat_mul];congr 1;push_cast;ring);simp_rw[heq];refine Finset.sum_bij (λw _=>w.val) (λw _=>Finset.mem_range.mpr (VO w)) (λa _ b _ h=>XZ M h) ?_ (λ_ _=>rfl);intro k hk;refine⟨(k:O M),oI _,Xl (Finset.mem_range.mp hk)⟩);rw[hsum];have Mc:ζ≠1:=(by intro h1;rw[Complex.exp_eq_one_iff]at h1;obtain⟨m,hm⟩:=h1;have D4:2*V*((x.val:Y)/(M:Y))=(m:Y)*(2*V):=(by have:=congrArg Complex.im hm;simpa[Complex.mul_im,Complex.mul_re]using this);have hdiv:(x.val:Y)/(M:Y)=(m:Y):=(by have uC:2*V≠0:=(by positivity);exact n8 uC (by linarith));have hmul:(x.val:Y)=(m:Y)*(M:Y):=(Z_ hM).mp hdiv;have Md:(x.val:ℤ)=m*(M:ℤ):=(by exact_mod_cast hmul);have:(0:ℤ)< m*(M:ℤ)∧m*(M:ℤ)<(M:ℤ):=(by rw[<- Md];exact⟨by exact_mod_cast Mb,by exact_mod_cast Pl⟩);have gx:1<= m:=(by nlinarith);have:(M:ℤ)<= m*(M:ℤ):=(by nlinarith);omega);rw[geom_sum_eq Mc];have Qb:ζ^M=1:=(by dsimp only[ζ];rw[<- Complex.exp_nat_mul];have:(M:ℂ)*(2*V*ό*((x.val:Y)/(M:Y)))= ((x.val:ℤ):ℂ)*(2*V*ό):=(by push_cast;field_simp[D3]);rw[this,Complex.exp_int_mul_two_pi_mul_I]);rw[Qb,X0,zero_div]
 lemma tj {d M:ℕ}[NeZero M](x:Q d->O M):
   (∑w:Q d->O M,
    Complex.exp (2*V*ό*
@@ -689,49 +597,9 @@ lemma tj {d M:ℕ}[NeZero M](x:Q d->O M):
   zn (x i)
  simp_rw[mw]
  by_cases hx:x=0
- ·subst hx
-  simp
- ·simp only[hx,↓reduceIte]
-  have e9:∃i:Q d,x i≠0:=by by_contra Cv;push Not at Cv;exact hx (funext Cv)
-  obtain⟨i₀,ig⟩:=e9;exact XQ (oI i₀) (by simp[ig])
-lemma z5 {d M:ℕ}[NeZero M](w x y:Q d->O M):
-  Complex.exp (2*V*ό*
-   ∑i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))=
-  Complex.exp (2*V*ό*
-   ∑i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y))*
-  ϙ ℂ (Complex.exp (2*V*ό*
-   ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
- have Na:
-   ϙ ℂ (Complex.exp (2*V*ό*
-    ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y)))=
-   Complex.exp (-(2*V*ό*
-    ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
-  rw[<- Complex.exp_conj]
-  congr 1
-  simp[KU,map_ofNat,Complex.conj_ofReal,Complex.conj_I]
- rw[Na,<-Complex.exp_add]
- have tk:∀i:Q d,
-   Complex.exp (2*V*ό*(((y i-x i).val:Y)*((w i).val:Y)/(M:Y)))*
-   Complex.exp (2*V*ό*(((x i).val:Y)*((w i).val:Y)/(M:Y)))=
-   Complex.exp (2*V*ό*(((y i).val:Y)*((w i).val:Y)/(M:Y))):=by
-  intro i
-  rw[<- ln,Yf]
- have oG:
-   Complex.exp (2*V*ό*
-    ∑i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))*
-   Complex.exp (2*V*ό*
-    ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))=
-   Complex.exp (2*V*ό*
-    ∑i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y)):=by
-  push_cast
-  simp_rw[ew,Complex.exp_sum,<-Qw]
-  exact Vz rfl λi _=>tk i
- have e9:Complex.exp (2*V*ό*
-   ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))≠0:=Complex.exp_ne_zero _
- apply mul_right_cancel₀ e9
- rw[oG,<-Complex.exp_add]
- congr 1
- ring
+ ·subst hx;simp
+ ·simp only[hx,↓reduceIte];have e9:∃i:Q d,x i≠0:=(by by_contra Cv;push Not at Cv;exact hx (funext Cv));obtain⟨i₀,ig⟩:=e9;exact XQ (oI i₀) (by simp[ig])
+lemma z5 {d M:ℕ}[NeZero M](w x y:Q d->O M): Complex.exp (2*V*ό* ∑i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))= Complex.exp (2*V*ό* ∑i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y))* ϙ ℂ (Complex.exp (2*V*ό* ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by have Na: ϙ ℂ (Complex.exp (2*V*ό* ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y)))= Complex.exp (-(2*V*ό* ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=(by rw[<- Complex.exp_conj];congr 1;simp[KU,map_ofNat,Complex.conj_ofReal,Complex.conj_I]);rw[Na,<-Complex.exp_add];have tk:∀i:Q d, Complex.exp (2*V*ό*(((y i-x i).val:Y)*((w i).val:Y)/(M:Y)))* Complex.exp (2*V*ό*(((x i).val:Y)*((w i).val:Y)/(M:Y)))= Complex.exp (2*V*ό*(((y i).val:Y)*((w i).val:Y)/(M:Y))):=(by intro i;rw[<- ln,Yf]);have oG: Complex.exp (2*V*ό* ∑i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))* Complex.exp (2*V*ό* ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))= Complex.exp (2*V*ό* ∑i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y)):=(by push_cast;simp_rw[ew,Complex.exp_sum,<-Qw];exact Vz rfl λi _=>tk i);have e9:Complex.exp (2*V*ό* ∑i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))≠0:=Complex.exp_ne_zero _;apply mul_right_cancel₀ e9;rw[oG,<-Complex.exp_add];congr 1;ring
 lemma x0 {d M:ℕ}[NeZero M](A:Ε (Q d->O M))(v:Q d->O M):
   (((∑x∈A,∑y∈A,if y-x=v then (1:Y) else 0:Y):Y):ℂ)=
   (1/((M:ℂ)^d))*
@@ -756,10 +624,8 @@ lemma x0 {d M:ℕ}[NeZero M](A:Ε (Q d->O M))(v:Q d->O M):
    rw[D5 w v (y-x),D5 w x y]
   rw[h1,tj]
   by_cases h:y-x=v
-  ·have h0:y-x-v=0:=sub_eq_zero.mpr h
-   simp[h,RY]
-  ·have h0:y-x-v≠0:=sub_ne_zero.mpr h
-   simp[h,h0]
+  ·have h0:y-x-v=0:=sub_eq_zero.mpr h;simp[h,RY]
+  ·have h0:y-x-v≠0:=sub_ne_zero.mpr h;simp[h,h0]
  conv_lhs=>simp only[Complex.ofReal_sum]
  simp_rw[Qc,<-ew]
  congr 1
@@ -827,11 +693,9 @@ lemma tn {ι d M:ℕ}[NeZero M]
       (∑t:Q ι,Complex.exp (-(f (neg t):ℂ)*ό)):=by rw[two_mul];congr 1
    _=∑t:Q ι,(Complex.exp (-(f t:ℂ)*ό)+
       Complex.exp ((f t:ℂ)*ό)):=by
-       rw[<- f_];refine b_ rfl λt _=> ?_
-       rw[Nb t];push_cast;simp
+       rw[<- f_];refine b_ rfl λt _=> ?_;rw[Nb t];push_cast;simp
    _=∑t:Q ι,(2:ℂ)*(Real.cos (f t):ℂ):=by
-       refine b_ rfl λt _=> ?_
-       rw[Complex.exp_mul_I,Complex.exp_mul_I];simp only[Complex.cos_neg,Complex.sin_neg,<-Complex.ofReal_cos];ring
+       refine b_ rfl λt _=> ?_;rw[Complex.exp_mul_I,Complex.exp_mul_I];simp only[Complex.cos_neg,Complex.sin_neg,<-Complex.ofReal_cos];ring
    _=(2:ℂ)*∑t:Q ι,(Real.cos (f t):ℂ):=by rw[ew]
  have heq:(∑t:Q ι,Complex.exp (-(2*(V:ℂ)*ό*
    ∑i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))))=
@@ -1297,9 +1161,7 @@ lemma ff (m:ℕ)(hm:1<= m):
   have t8:(0:Y)<(k:Y):=by exact_mod_cast hk
   have dk:(0:Y)<((k+1:ℕ):Y):=by positivity
   have iE:=Real.exp_pos 1
-  have iF:(1:Y)<=((k+1:ℕ):Y)*Real.log (((k+1:ℕ):Y)/(k:Y)):=by
-   have h1:=Real.one_sub_inv_le_log_of_pos (SV dk t8);have hinv:1-(((k+1:ℕ):Y)/(k:Y))⁻¹=1/((k+1:ℕ):Y):=by push_cast;field_simp[t8.ne',(by positivity:(k:Y)+1≠0)];ring
-   rw[hinv]at h1;have hmul:=eu h1 dk.le;rwa[mul_one_div_cancel dk.ne']at hmul
+  have iF:(1:Y)<=((k+1:ℕ):Y)*Real.log (((k+1:ℕ):Y)/(k:Y)):=by have h1:=Real.one_sub_inv_le_log_of_pos (SV dk t8);have hinv:1-(((k+1:ℕ):Y)/(k:Y))⁻¹=1/((k+1:ℕ):Y):=(by push_cast;field_simp[t8.ne',(by positivity:(k:Y)+1≠0)];ring);rw[hinv]at h1;have hmul:=eu h1 dk.le;rwa[mul_one_div_cancel dk.ne']at hmul
   have sx:Real.exp 1<=(((k+1:ℕ):Y)/(k:Y))^(k+1):=by
    calc
        Real.exp 1<=Real.exp (((k+1:ℕ):Y)*Real.log (((k+1:ℕ):Y)/(k:Y))):=
@@ -1350,20 +1212,13 @@ lemma p9 (d:ℕ)(hd:6<=d):
   Real.Gamma (ν+1)*(2/ν)^ν≤
    2*Real.exp 2*(ν+1)^2*Real.exp ((Real.log 2-1)*ν):=by
  intro ν
- have B5:(2:Y)<=ν:=by
-  have:(6:Y)<=(d:Y):=by exact_mod_cast hd
-  dsimp[ν];linarith
+ have B5:(2:Y)<=ν:=by have:(6:Y)<=(d:Y):=(by exact_mod_cast hd);dsimp[ν];linarith
  have aJ:0<ν:=by linarith
  have iE:0<Real.exp 1:=Real.exp_pos 1
- have Ae:(ν/Real.exp 1)^ν*(2/ν)^ν=Real.exp ((Real.log 2-1)*ν):=by
-  rw[<- Real.mul_rpow (by positivity) (by positivity)];have hmul:ν/Real.exp 1*(2/ν)=2/Real.exp 1:=by field_simp[aJ.ne',iE.ne']
-  rw[hmul,Real.rpow_def_of_pos (by positivity),Real.log_div (by norm_num) iE.ne',
-   Real.log_exp]
+ have Ae:(ν/Real.exp 1)^ν*(2/ν)^ν=Real.exp ((Real.log 2-1)*ν):=by rw[<- Real.mul_rpow (by positivity) (by positivity)];have hmul:ν/Real.exp 1*(2/ν)=2/Real.exp 1:=(by field_simp[aJ.ne',iE.ne']);rw[hmul,Real.rpow_def_of_pos (by positivity),Real.log_div (by norm_num) iE.ne', Real.log_exp]
  rcases Nat.even_or_odd d with⟨m,rfl⟩ | ⟨m,rfl⟩
  ·have t9:3<= m:=by omega
-  have x6:ν=((m-1:ℕ):Y):=by
-   dsimp[ν];have:(m:Y)-1=((m-1:ℕ):Y):=by rw[Nat.cast_sub (by omega)];simp
-   push_cast;linarith
+  have x6:ν=((m-1:ℕ):Y):=by dsimp[ν];have:(m:Y)-1=((m-1:ℕ):Y):=(by rw[Nat.cast_sub (by omega)];simp);push_cast;linarith
   have Mm:Real.Gamma (ν+1)=((m-1).factorial:Y):=by rw[x6,Real.Gamma_nat_eq_factorial]
   have tq:=ff (m-1) (by omega);rw[<- x6,<-Mm]at tq;have Ij:(ν/Real.exp 1)^(m-1)=(ν/Real.exp 1)^ν:=by rw[x6,Real.rpow_natCast]
   rw[Ij]at tq;have z9:Real.Gamma (ν+1)*(2/ν)^ν≤
@@ -1374,9 +1229,7 @@ lemma p9 (d:ℕ)(hd:6<=d):
         ez tq (by positivity)
     _=Real.exp 1*ν*((ν/Real.exp 1)^ν*(2/ν)^ν):=by ring
     _=Real.exp 1*ν*Real.exp ((Real.log 2-1)*ν):=by rw[Ae]
-  have J3:Real.exp 1*ν<=2*Real.exp 2*(ν+1)^2:=by
-   have Vo:Real.exp 1<=Real.exp 2:=Real.exp_le_exp.mpr (by norm_num);have h1:ν<=(ν+1)^2:=by nlinarith
-   nlinarith[Real.exp_pos 1,Real.exp_pos 2]
+  have J3:Real.exp 1*ν<=2*Real.exp 2*(ν+1)^2:=by have Vo:Real.exp 1<=Real.exp 2:=Real.exp_le_exp.mpr (by norm_num);have h1:ν<=(ν+1)^2:=(by nlinarith);nlinarith[Real.exp_pos 1,Real.exp_pos 2]
   exact z9.trans (ez J3 (Real.exp_pos _).le)
  ·have t9:3<= m:=by omega
   have Af:ν+1=(m:Y)+1/2:=by dsimp[ν];push_cast;ring
@@ -1648,10 +1501,7 @@ lemma iq {c ε:Y}(qu:0<c)
    2*Real.exp 2*((d:Y)/2)^2*Real.exp (2*Real.log 2-4*ε)*
     Real.exp (-(a*(d:Y)))) atTop (𝓝 0):=by
   have fj:Tendsto (λx:Y=>x^2*Real.exp (-(a*x))) atTop (𝓝 0):=by
-   have FZ:Tendsto (λx:Y=>(27/a^3)/x) atTop (𝓝 0):=
-    tendsto_const_nhds.div_atTop abb
-   refine squeeze_zero' (eventually_atTop.mpr ⟨1,λx _=>by positivity⟩) ?_ FZ;filter_upwards[yE (1:Y)]with x hx
-   have gA:0<x:=by linarith
+   have FZ:Tendsto (λx:Y=>(27/a^3)/x) atTop (𝓝 0):= tendsto_const_nhds.div_atTop abb;refine squeeze_zero' (eventually_atTop.mpr ⟨1,λx _=>by positivity⟩) ?_ FZ;filter_upwards[yE (1:Y)]with x hx;have gA:0<x:=by linarith
    have Ir:(a*x/3)^3<=Real.exp (a*x):=by
     have h1:a*x/3<=Real.exp (a*x/3):=by linarith[Real.add_one_le_exp (a*x/3)]
     calc
@@ -1659,9 +1509,7 @@ lemma iq {c ε:Y}(qu:0<c)
          VJ (by positivity) h1 3
       _=Real.exp ((3:ℕ)*(a*x/3)):=(Real.exp_nat_mul _ 3).symm
       _=Real.exp (a*x):=by congr 1;push_cast;ring
-   rw[Real.exp_neg,<-Qi];rw[W8 (Real.exp_pos _) gA];have hmul:(27/a^3)*(a*x/3)^3=x^3:=by field_simp[aw.ne'];ring
-   have hle:x^3<=(27/a^3)*Real.exp (a*x):=by rw[<- hmul];exact eu Ir (by positivity)
-   nlinarith
+   rw[Real.exp_neg,<-Qi];rw[W8 (Real.exp_pos _) gA];have hmul:(27/a^3)*(a*x/3)^3=x^3:=(by field_simp[aw.ne'];ring);have hle:x^3<=(27/a^3)*Real.exp (a*x):=(by rw[<- hmul];exact eu Ir (by positivity));nlinarith
   have hcomp:=fj.comp SU
   have hmul:=hcomp.const_mul (2*Real.exp 2*(1/4)*Real.exp (2*Real.log 2-4*ε))
   rw[mul_zero]at hmul
@@ -1717,9 +1565,7 @@ lemma gB {d Ld kd:ℕ}{c ε:Y}
         (1-u^2)^(((d:Y)-3)/2))/
       (∫u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))):=by
  let ν:Y:=(d:Y)/2-1
- have B5:(2:Y)<=ν:=by
-  have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-  dsimp[ν];linarith
+ have B5:(2:Y)<=ν:=by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);dsimp[ν];linarith
  have aJ:0<ν:=by linarith
  let m:ℕ:=Nat.floor (ν/2)
  have zY:(m:Y)<=ν/2:=X3 (by linarith)
@@ -1779,31 +1625,20 @@ lemma gB {d Ld kd:ℕ}{c ε:Y}
       y⁻¹^Ld*∏ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=by
      calc
          ∏ℓ:Q Ld,(1-s^2/(jd ℓ)^2)
-        =∏ℓ:Q Ld,(y⁻¹*(y-ν^2/(jd ℓ)^2)):=by
-          refine Vz rfl λℓ _=> ?_
-          dsimp[y];have PC:jd ℓ≠0:=by dsimp[ν]at aJ;linarith[(uU ℓ).1]
-          field_simp[aJ.ne',ve.ne',PC]
+        =∏ℓ:Q Ld,(y⁻¹*(y-ν^2/(jd ℓ)^2)):=by refine Vz rfl λℓ _=> ?_;dsimp[y];have PC:jd ℓ≠0:=(by dsimp[ν]at aJ;linarith[(uU ℓ).1]);field_simp[aJ.ne',ve.ne',PC]
       _=(∏Vq:Q Ld,y⁻¹)*∏ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=Qw
       _=y⁻¹^Ld*∏ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=by simp
     have h2:∏i:Q kd,(1-td i*s^2/ν^2)=
       y⁻¹^kd*∏i:Q kd,(y-td i):=by
      calc
          ∏i:Q kd,(1-td i*s^2/ν^2)
-        =∏i:Q kd,(y⁻¹*(y-td i)):=by
-          refine Vz rfl λi _=> ?_
-          dsimp[y];field_simp[aJ.ne',ve.ne']
+        =∏i:Q kd,(y⁻¹*(y-td i)):=by refine Vz rfl λi _=> ?_;dsimp[y];field_simp[aJ.ne',ve.ne']
       _=(∏_i:Q kd,y⁻¹)*∏i:Q kd,(y-td i):=Qw
       _=y⁻¹^kd*∏i:Q kd,(y-td i):=by simp
     change Ld+kd=m at uS
     rw[h1,h2,<-uS,RJ];ring
-   have Kc:(2/s)^ν=(2/ν)^ν*y^(ν/2):=by
-    have Iu:y^(ν/2)=(ν/s)^ν:=by dsimp[y];rw[<- WJ,<-Real.rpow_natCast (ν/s) 2,<-Real.rpow_mul (by positivity)];congr 1;push_cast;ring
-    rw[Iu,<-Real.mul_rpow (by positivity) (by positivity)];congr 1;field_simp[aJ.ne',ve.ne']
-   have Oy:y⁻¹^m*y^(ν/2)<=1:=by
-    rw[<- Real.rpow_natCast y⁻¹ m,Real.inv_rpow ly.le,<-Real.rpow_neg ly.le,
-     <-Real.rpow_add ly]
-    have Iv:0<=-(m:Y)+ν/2:=by linarith
-    exact Real.rpow_le_one ly.le (by linarith) Iv
+   have Kc:(2/s)^ν=(2/ν)^ν*y^(ν/2):=by have Iu:y^(ν/2)=(ν/s)^ν:=(by dsimp[y];rw[<- WJ,<-Real.rpow_natCast (ν/s) 2,<-Real.rpow_mul (by positivity)];congr 1;push_cast;ring);rw[Iu,<-Real.mul_rpow (by positivity) (by positivity)];congr 1;field_simp[aJ.ne',ve.ne']
+   have Oy:y⁻¹^m*y^(ν/2)<=1:=by rw[<- Real.rpow_natCast y⁻¹ m,Real.inv_rpow ly.le,<-Real.rpow_neg ly.le, <-Real.rpow_add ly];have Iv:0<=-(m:Y)+ν/2:=(by linarith);exact Real.rpow_le_one ly.le (by linarith) Iv
    have Vr:=p9 d uG;have hR:=CD y ⟨ly.le,Mr⟩;have RN: |(∏ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
      (∏i:Q kd,(1-td i*s^2/ν^2))*
      ((∫u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
@@ -1845,58 +1680,9 @@ def H1:Prop:=
    Tendsto (λd:ℕ=>(((d:Y)/2-1)⁻¹)*∑ℓ:Q (L d),
      f (((d:Y)/2-1)^2/(j d ℓ)^2))
     atTop (𝓝 (∫t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2)))))
-def H2:Prop:=
- ∃(μ:Measure Y),IsFiniteMeasure μ∧
-  μ (Χ (0:Y) 1)=ϋ (1/2)∧
-  μ (Χ (0:Y) 1)ᶜ =0∧
-  (∀f:Y->Y,Ξ f->
-   ∫t in Χ (1/4:Y) 1,f t ∂μ=
-    ∫t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2))))∧
-  Υ (λt:Y=>(μ (Χ 0 t)).toReal) (Χ 0 (1/4))∧
-  (μ (Χ (0:Y) 0)).toReal=0∧
-  0<(μ (Χ (0:Y) (1/4))).toReal∧
-  (∀a b:Y,0<=a->a<=b->b<=1/4->
-   (b-a)/(2*V)<=(μ (Χ 0 b)).toReal-(μ (Χ 0 a)).toReal)∧
-  (∀y∈Χ (0:Y) (1/4),∀ε:Y,0<ε->
-   ∃M:Y,0<M∧
-    ∫t in Χ (0:Y) 1,Real.log (max |y-t| (Real.exp (-M))) ∂μ<=1-3*Real.log 2+ε)
+def H2:Prop:= ∃(μ:Measure Y),IsFiniteMeasure μ∧ μ (Χ (0:Y) 1)=ϋ (1/2)∧ μ (Χ (0:Y) 1)ᶜ =0∧ (∀f:Y->Y,Ξ f-> ∫t in Χ (1/4:Y) 1,f t ∂μ= ∫t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2))))∧ Υ (λt:Y=>(μ (Χ 0 t)).toReal) (Χ 0 (1/4))∧ (μ (Χ (0:Y) 0)).toReal=0∧ 0<(μ (Χ (0:Y) (1/4))).toReal∧ (∀a b:Y,0<=a->a<=b->b<=1/4-> (b-a)/(2*V)<=(μ (Χ 0 b)).toReal-(μ (Χ 0 a)).toReal)∧ (∀y∈Χ (0:Y) (1/4),∀ε:Y,0<ε-> ∃M:Y,0<M∧ ∫t in Χ (0:Y) 1,Real.log (max |y-t| (Real.exp (-M))) ∂μ<=1-3*Real.log 2+ε)
 lemma main:H1->H2->OMA.av.H1:=by
- intro Iw F2;dsimp only[OMA.av.H1];intro c hc;obtain⟨d₀,L,j,Kd,Aj⟩:=Iw;obtain⟨μ,Ix,F3,_,y8,wL,qU,wA,uT,Iy⟩:=
-  F2
- have:IsFiniteMeasure μ:=Ix;have qu:0<c:=hc.1;have Ke:c<2:=hc.2;have PE:Real.log c<Real.log 2:=Real.log_lt_log qu Ke;set ε:Y:=(Real.log 2-Real.log c)/12;have B6:0<ε:=by dsimp[ε];linarith
- have Bz:μ ({(1/4:Y)})=0:=by
-  by_contra e9;have ke:0<(μ ({(1/4:Y)})).toReal:=
-   ENNReal.toReal_pos e9 (wU μ _)
-  have vf:=wL (1/4) ⟨by norm_num,GO⟩;rw[aad]at vf;obtain⟨δ,sA,kQ⟩:=vf (μ ({(1/4:Y)})).toReal ke;let a:Y:=max 0 (1/4-δ/2);have CF:a<1/4:=max_lt (by norm_num) (by linarith);have Kf:a∈Χ (0:Y) (1/4):=⟨w_ _ _,CF.le⟩;have mB:dist a (1/4)<δ:=by rw[Real.dist_eq,abs_of_neg (by linarith)];have:1/4-δ/2<=a:=uD _ _;linarith
-  have iH:=kQ Kf mB;rw[Real.dist_eq]at iH;have fh:Disjoint (Χ (0:Y) a) {(1/4:Y)}:=
-   Set.disjoint_singleton_right.mpr λh=>YZ h.2 CF
-  have eD:Χ (0:Y) a∪{(1/4:Y)}⊆Χ (0:Y) (1/4):=
-   Set.union_subset (Set.Icc_subset_Icc_right CF.le) (Set.singleton_subset_iff.mpr ⟨by norm_num,GO⟩)
-  have hle:μ (Χ (0:Y) a)+μ {(1/4:Y)}<=μ (Χ (0:Y) (1/4)):=by rw[<- YD fh (measurableSet_singleton _)];exact Y1 eD
-  have PF:=ENNReal.toReal_mono (wU μ _) hle;rw[ENNReal.toReal_add (wU μ _) (wU μ _)]at PF;rw[XL (by linarith)]at iH;linarith
- have vg:∀g:Y->Y,Ξ g->
-   ∫t in Χ (0:Y) 1,g t ∂μ=
-    (∫t in Χ (0:Y) (1/4),g t ∂μ)+(∫t in Χ (1/4:Y) 1,g t ∂μ):=by
-  intro g hg
-  have bO:Χ (0:Y) 1=Χ (0:Y) (1/4)∪ϊ (1/4:Y) 1:=
-   (Set.Icc_union_Ioc_eq_Icc (by norm_num) (by norm_num)).symm
-  have fh:Disjoint (Χ (0:Y) (1/4)) (ϊ (1/4:Y) 1):=
-   Set.disjoint_left.mpr λx h1 h2=>YZ h1.2 h2.1
-  have Ak:(ϊ (1/4:Y) 1:Set Y)=ᵐ[μ] Χ (1/4:Y) 1:=by
-   rw[ae_eq_set];refine⟨qD (λx hx=> ?_) WK,qD (λx hx=> ?_) Bz⟩
-   ·simp only[Set.mem_sdiff,Set.mem_Ioc,Set.mem_Icc,Set.mem_empty_iff_false]at hx ⊢
-    exact hx.2 ⟨hx.1.1.le,hx.1.2⟩
-   ·simp only[Set.mem_sdiff,Set.mem_Icc,Set.mem_Ioc,Set.mem_singleton_iff]at hx ⊢
-    by_contra e9;exact hx.2 ⟨PX hx.1.1 (Zi e9),hx.1.2⟩
-  rw[bO,setIntegral_union fh yf
-   (hg.continuousOn.integrableOn_compact isCompact_Icc)
-   ((hg.continuousOn.integrableOn_compact isCompact_Icc).mono_set Set.Ioc_subset_Icc_self),
-   YP Ak]
- let M₀ :Y:=(μ (Χ (0:Y) (1/4))).toReal;let zZ:Y:=∫t in (1/4:Y)..1,(1:Y)*(Real.sqrt (1-t)/(2*V*t^((3:Y)/2)));have y9:M₀ +zZ=1/2:=by
-  have h1:=vg (λ_=>(1:Y)) k_;rw[Xp,Xp,c_,c_,x4,x4,
-   XE,XE,F3,UP (by norm_num),
-   y8 (λ_=>(1:Y)) k_]at h1
-  linarith
+ intro Iw F2;dsimp only[OMA.av.H1];intro c hc;obtain⟨d₀,L,j,Kd,Aj⟩:=Iw;obtain⟨μ,Ix,F3,_,y8,wL,qU,wA,uT,Iy⟩:= F2;have:IsFiniteMeasure μ:=Ix;have qu:0<c:=hc.1;have Ke:c<2:=hc.2;have PE:Real.log c<Real.log 2:=Real.log_lt_log qu Ke;set ε:Y:=(Real.log 2-Real.log c)/12;have B6:0<ε:=(by dsimp[ε];linarith);have Bz:μ ({(1/4:Y)})=0:=(by by_contra e9;have ke:0<(μ ({(1/4:Y)})).toReal:= ENNReal.toReal_pos e9 (wU μ _);have vf:=wL (1/4) ⟨by norm_num,GO⟩;rw[aad]at vf;obtain⟨δ,sA,kQ⟩:=vf (μ ({(1/4:Y)})).toReal ke;let a:Y:=max 0 (1/4-δ/2);have CF:a<1/4:=max_lt (by norm_num) (by linarith);have Kf:a∈Χ (0:Y) (1/4):=⟨w_ _ _,CF.le⟩;have mB:dist a (1/4)<δ:=(by rw[Real.dist_eq,abs_of_neg (by linarith)];have:1/4-δ/2<=a:=uD _ _;linarith);have iH:=kQ Kf mB;rw[Real.dist_eq]at iH;have fh:Disjoint (Χ (0:Y) a) {(1/4:Y)}:= Set.disjoint_singleton_right.mpr λh=>YZ h.2 CF;have eD:Χ (0:Y) a∪{(1/4:Y)}⊆Χ (0:Y) (1/4):= Set.union_subset (Set.Icc_subset_Icc_right CF.le) (Set.singleton_subset_iff.mpr ⟨by norm_num,GO⟩);have hle:μ (Χ (0:Y) a)+μ {(1/4:Y)}<=μ (Χ (0:Y) (1/4)):=(by rw[<- YD fh (measurableSet_singleton _)];exact Y1 eD);have PF:=ENNReal.toReal_mono (wU μ _) hle;rw[ENNReal.toReal_add (wU μ _) (wU μ _)]at PF;rw[XL (by linarith)]at iH;linarith);have vg:∀g:Y->Y,Ξ g-> ∫t in Χ (0:Y) 1,g t ∂μ= (∫t in Χ (0:Y) (1/4),g t ∂μ)+(∫t in Χ (1/4:Y) 1,g t ∂μ):=(by intro g hg;have bO:Χ (0:Y) 1=Χ (0:Y) (1/4)∪ϊ (1/4:Y) 1:= (Set.Icc_union_Ioc_eq_Icc (by norm_num) (by norm_num)).symm;have fh:Disjoint (Χ (0:Y) (1/4)) (ϊ (1/4:Y) 1):= Set.disjoint_left.mpr λx h1 h2=>YZ h1.2 h2.1;have Ak:(ϊ (1/4:Y) 1:Set Y)=ᵐ[μ] Χ (1/4:Y) 1:=(by rw[ae_eq_set];refine⟨qD (λx hx=> ?_) WK,qD (λx hx=> ?_) Bz⟩;(·simp only[Set.mem_sdiff,Set.mem_Ioc,Set.mem_Icc,Set.mem_empty_iff_false]at hx ⊢;exact hx.2 ⟨hx.1.1.le,hx.1.2⟩);·simp only[Set.mem_sdiff,Set.mem_Icc,Set.mem_Ioc,Set.mem_singleton_iff]at hx ⊢;by_contra e9;exact hx.2 ⟨PX hx.1.1 (Zi e9),hx.1.2⟩);rw[bO,setIntegral_union fh yf (hg.continuousOn.integrableOn_compact isCompact_Icc) ((hg.continuousOn.integrableOn_compact isCompact_Icc).mono_set Set.Ioc_subset_Icc_self), YP Ak]);let M₀ :Y:=(μ (Χ (0:Y) (1/4))).toReal;let zZ:Y:=∫t in (1/4:Y)..1,(1:Y)*(Real.sqrt (1-t)/(2*V*t^((3:Y)/2)));have y9:M₀ +zZ=1/2:=by have h1:=vg (λ_=>(1:Y)) k_;rw[Xp,Xp,c_,c_,x4,x4, XE,XE,F3,UP (by norm_num), y8 (λ_=>(1:Y)) k_]at h1;linarith
  have Ef:∀y∈Χ (0:Y) (1/4),
    ∃(M δ:Y),0<M∧0<δ∧
     (∫t in Χ (0:Y) 1,Real.log (max |y-t| (Real.exp (-M))) ∂μ<=1-3*Real.log 2+ε)∧
@@ -1918,69 +1704,13 @@ lemma main:H1->H2->OMA.av.H1:=by
   rw[Real.dist_eq]at iH
   dsimp[Φ]at iH
   linarith[VP (Real.log (max |y' -t| (Real.exp (-M)))-Real.log (max |y-t| (Real.exp (-M))))]
- choose PG CK Oz CL Eh xo using Ef;have Ei:Χ (0:Y) (1/4)⊆
-   ⋃(y:Χ (0:Y) (1/4)),Metric.ball y.1 (CK y.1 y.2):=by
-  intro y hy
-  exact Set.mem_iUnion.mpr ⟨⟨y,hy⟩,Metric.mem_ball_self (CL y hy)⟩
- obtain⟨CM,Ki⟩:=isCompact_Icc.elim_finite_subcover
-  (λy:Χ (0:Y) (1/4)=>Metric.ball y.1 (CK y.1 y.2))
-  (λ_=>Metric.isOpen_ball) Ei
+ choose PG CK Oz CL Eh xo using Ef;have Ei:Χ (0:Y) (1/4)⊆ ⋃(y:Χ (0:Y) (1/4)),Metric.ball y.1 (CK y.1 y.2):=(by intro y hy;exact Set.mem_iUnion.mpr ⟨⟨y,hy⟩,Metric.mem_ball_self (CL y hy)⟩);obtain⟨CM,Ki⟩:=isCompact_Icc.elim_finite_subcover (λy:Χ (0:Y) (1/4)=>Metric.ball y.1 (CK y.1 y.2)) (λ_=>Metric.isOpen_ball) Ei
  let e8:Χ (0:Y) (1/4)->Y->Y:=λp t=>
   Real.log (max |p.1-t| (Real.exp (-(PG p.1 p.2))))
  have ob:∀p:Χ (0:Y) (1/4),Ξ (e8 p):=λp=>
   aaN (((continuous_const.sub abo).abs).max k_) λt=>
    ne_of_gt (yl (Real.exp_pos _) (uD _ _))
- have ya:Tendsto (λd:ℕ=>(d:Y)/2-1) atTop atTop:=by
-  have h1:Tendsto (λd:ℕ=>(d:Y)/2) atTop atTop:=
-   Tendsto.atTop_div_const (by norm_num:(0:Y)<2) SU
-  exact h1.atTop_add EO
- have Ej:Tendsto (λd:ℕ=>(L d:Y)/((d:Y)/2-1)) atTop (𝓝 zZ):=by
-  have h1:=Aj (λ_=>(1:Y)) k_;refine h1.congr λd=> ?_
-  simp[Q_]
- have vh:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1))
-   atTop (𝓝 (1/2:Y)):=by
-  have Ms:Tendsto (λd:ℕ=>((d:Y)/2-1)⁻¹) atTop (𝓝 0):=
-   tendsto_inv_atTop_zero.comp ya
-  have HB:Tendsto (λd:ℕ=>(1/2:Y)-((d:Y)/2-1)⁻¹) atTop (𝓝 (1/2:Y)):=by simpa using tendsto_const_nhds.sub Ms
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' HB EO ?_ ?_
-  ·filter_upwards[yE 6]with d hd
-   have aJ:(0:Y)<(d:Y)/2-1:=by
-    have h6:(6:Y)<=(d:Y):=by exact_mod_cast hd
-    linarith
-   have bw:=Nat.lt_floor_add_one (((d:Y)/2-1)/2);rw[u_ aJ];have tu:(1/2-((d:Y)/2-1)⁻¹)*((d:Y)/2-1)=((d:Y)/2-1)/2-1:=by rw[sub_mul,inv_mul_cancel₀ aJ.ne'];ring
-   linarith
-  ·filter_upwards[yE 6]with d hd
-   have aJ:(0:Y)<(d:Y)/2-1:=by
-    have h6:(6:Y)<=(d:Y):=by exact_mod_cast hd
-    linarith
-   have hle:=X3 (by linarith:(0:Y)<=((d:Y)/2-1)/2);rw[kS aJ];linarith
- let eK:ℕ->ℕ:=λd=>Nat.floor (((d:Y)/2-1)/2)-L d
- have zb:∀ᶠ d:ℕ in atTop,L d<Nat.floor (((d:Y)/2-1)/2):=by
-  have cY:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)-
-    (L d:Y)/((d:Y)/2-1)) atTop (𝓝 M₀):=by
-   have:(1/2:Y)-zZ=M₀ :=by linarith[y9]
-   rw[<- this];exact vh.sub Ej
-  filter_upwards[cY.eventually (Ioi_mem_nhds wA),yE 6]with d fk uG
-  have aJ:(0:Y)<(d:Y)/2-1:=by
-   have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-   linarith
-  have FU:(L d:Y)<((Nat.floor (((d:Y)/2-1)/2):ℕ):Y):=by
-   rw[<- sub_pos]at fk ⊢;have:=mul_pos fk aJ;have tu:(((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)-
-     (L d:Y)/((d:Y)/2-1))*((d:Y)/2-1)=
-     ((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)-(L d:Y):=by
-    rw[sub_mul,P4 _ aJ.ne',P4 _ aJ.ne']
-   linarith
-  exact_mod_cast FU
- have Al:Tendsto (λd:ℕ=>((eK d+1:ℕ):Y)/((d:Y)/2-1)) atTop (𝓝 M₀):=by
-  have h1:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)-
-    (L d:Y)/((d:Y)/2-1)+((d:Y)/2-1)⁻¹) atTop (𝓝 (M₀ +0)):=by
-   have eD:(1/2:Y)-zZ=M₀ :=by linarith[y9]
-   exact(eD▸vh.sub Ej).add (tendsto_inv_atTop_zero.comp ya)
-  rw[R_]at h1;refine h1.congr' ?_;filter_upwards[zb,yE 6]with d bw uG
-  have aJ:(0:Y)<(d:Y)/2-1:=by
-   have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-   linarith
-  dsimp[eK];rw[QH,PV,Nat.cast_sub bw.le];field_simp[aJ.ne']
+ have ya:Tendsto (λd:ℕ=>(d:Y)/2-1) atTop atTop:=(by have h1:Tendsto (λd:ℕ=>(d:Y)/2) atTop atTop:= Tendsto.atTop_div_const (by norm_num:(0:Y)<2) SU;exact h1.atTop_add EO);have Ej:Tendsto (λd:ℕ=>(L d:Y)/((d:Y)/2-1)) atTop (𝓝 zZ):=(by have h1:=Aj (λ_=>(1:Y)) k_;refine h1.congr λd=> ?_;simp[Q_]);have vh:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)) atTop (𝓝 (1/2:Y)):=(by have Ms:Tendsto (λd:ℕ=>((d:Y)/2-1)⁻¹) atTop (𝓝 0):= tendsto_inv_atTop_zero.comp ya;have HB:Tendsto (λd:ℕ=>(1/2:Y)-((d:Y)/2-1)⁻¹) atTop (𝓝 (1/2:Y)):=(by simpa using tendsto_const_nhds.sub Ms);refine tendsto_of_tendsto_of_tendsto_of_le_of_le' HB EO ?_ ?_;(·filter_upwards[yE 6]with d hd;have aJ:(0:Y)<(d:Y)/2-1:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast hd);linarith);have bw:=Nat.lt_floor_add_one (((d:Y)/2-1)/2);rw[u_ aJ];have tu:(1/2-((d:Y)/2-1)⁻¹)*((d:Y)/2-1)=((d:Y)/2-1)/2-1:=(by rw[sub_mul,inv_mul_cancel₀ aJ.ne'];ring);linarith);·filter_upwards[yE 6]with d hd;have aJ:(0:Y)<(d:Y)/2-1:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast hd);linarith);have hle:=X3 (by linarith:(0:Y)<=((d:Y)/2-1)/2);rw[kS aJ];linarith);let eK:ℕ->ℕ:=λd=>Nat.floor (((d:Y)/2-1)/2)-L d;have zb:∀ᶠ d:ℕ in atTop,L d<Nat.floor (((d:Y)/2-1)/2):=(by have cY:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)- (L d:Y)/((d:Y)/2-1)) atTop (𝓝 M₀):=(by have:(1/2:Y)-zZ=M₀ :=(by linarith[y9]);rw[<- this];exact vh.sub Ej);filter_upwards[cY.eventually (Ioi_mem_nhds wA),yE 6]with d fk uG;have aJ:(0:Y)<(d:Y)/2-1:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);linarith);have FU:(L d:Y)<((Nat.floor (((d:Y)/2-1)/2):ℕ):Y):=(by rw[<- sub_pos]at fk ⊢;have:=mul_pos fk aJ;have tu:(((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)- (L d:Y)/((d:Y)/2-1))*((d:Y)/2-1)= ((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)-(L d:Y):=(by rw[sub_mul,P4 _ aJ.ne',P4 _ aJ.ne']);linarith);exact_mod_cast FU);have Al:Tendsto (λd:ℕ=>((eK d+1:ℕ):Y)/((d:Y)/2-1)) atTop (𝓝 M₀):=by have h1:Tendsto (λd:ℕ=>((Nat.floor (((d:Y)/2-1)/2):ℕ):Y)/((d:Y)/2-1)- (L d:Y)/((d:Y)/2-1)+((d:Y)/2-1)⁻¹) atTop (𝓝 (M₀ +0)):=(by have eD:(1/2:Y)-zZ=M₀ :=(by linarith[y9]);exact(eD▸vh.sub Ej).add (tendsto_inv_atTop_zero.comp ya));rw[R_]at h1;refine h1.congr' ?_;filter_upwards[zb,yE 6]with d bw uG;have aJ:(0:Y)<(d:Y)/2-1:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);linarith);dsimp[eK];rw[QH,PV,Nat.cast_sub bw.le];field_simp[aJ.ne']
  have Iz:∀p∈CM,∀ᶠ d:ℕ in atTop,
    let ν:Y:=(d:Y)/2-1
    (ν⁻¹*∑ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2)≤
@@ -2012,14 +1742,7 @@ lemma main:H1->H2->OMA.av.H1:=by
   have jx:0<M₀ :=wA
   have Am:0<ε/(4*M₀):=by positivity
   obtain⟨Kj,F6,F7⟩:=za (ε/(4*M₀)) Am
-  have Em:Tendsto (λd:ℕ=>((eK d+1:ℕ):Y)) atTop atTop:=by
-   have hmul:Tendsto (λd:ℕ=>(((eK d+1:ℕ):Y)/((d:Y)/2-1))*((d:Y)/2-1))
-     atTop atTop:=Tendsto.pos_mul_atTop jx Al ya
-   refine hmul.congr' ?_;filter_upwards[yE 6]with d uG
-   have aJ:(0:Y)<(d:Y)/2-1:=by
-    have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-    linarith
-   exact P4 _ aJ.ne'
+  have Em:Tendsto (λd:ℕ=>((eK d+1:ℕ):Y)) atTop atTop:=by have hmul:Tendsto (λd:ℕ=>(((eK d+1:ℕ):Y)/((d:Y)/2-1))*((d:Y)/2-1)) atTop atTop:=Tendsto.pos_mul_atTop jx Al ya;refine hmul.congr' ?_;filter_upwards[yE 6]with d uG;have aJ:(0:Y)<(d:Y)/2-1:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);linarith);exact P4 _ aJ.ne'
   have F8:∀ᶠ d:ℕ in atTop,
     2*V*M₀ /((eK d+1:ℕ):Y)<Kj∧
     nJ*(M₀ /((eK d+1:ℕ):Y))<=ε/4:=by
@@ -2038,13 +1761,9 @@ lemma main:H1->H2->OMA.av.H1:=by
    exact(eD.eventually (Xt (by positivity:(0:Y)<ε/4))).mono λ_ h=>h.le
   filter_upwards[h1,F8,En,yE 6]with d Sk ⟨Mt,Vi⟩ rg uG
   refine⟨Sk.le,λt oC CN=> ?_⟩
-  have aJ:(0:Y)<(d:Y)/2-1:=by
-   have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-   linarith
+  have aJ:(0:Y)<(d:Y)/2-1:=by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);linarith
   have WR:=CN (e8 p) nJ (ε/(4*M₀)) (ob p).continuousOn IA.le Am.le
-   El λx y hx hy uE=>by
-    have bw:dist x y<Kj:=by rw[Real.dist_eq];exact SC uE Mt
-    have OA:=F7 x hx y hy bw;rw[Real.dist_eq]at OA;exact OA.le
+   El λx y hx hy uE=>by have bw:dist x y<Kj:=(by rw[Real.dist_eq];exact SC uE Mt);have OA:=F7 x hx y hy bw;rw[Real.dist_eq]at OA;exact OA.le
   have PH:ε/(4*M₀)*M₀ =ε/4:=by field_simp[jx.ne']
   have Vs:M₀ /((eK d+1:ℕ):Y)*(∑i:Q (eK d),e8 p (t i))≤
     (∫x in Χ (0:Y) (1/4),e8 p x ∂μ)+ε/2:=by
@@ -2098,10 +1817,7 @@ lemma main:H1->H2->OMA.av.H1:=by
   Filter.eventually_all_finset CM |>.mpr Iz
  have IB:=iq (c:=c) (ε:=ε) qu (by dsimp[ε];linarith);filter_upwards[yE (max d₀ 6),zb,BA,IB]with
   d hd Sl PJ qY
- have Mu:d₀ <=d:=VL (w_ _ _) hd;have uG:6<=d:=VL (uD _ _) hd;let ν:Y:=(d:Y)/2-1;have B5:(2:Y)<=ν:=by
-  have h6:(6:Y)<=(d:Y):=by exact_mod_cast uG
-  dsimp[ν];linarith
- have aJ:0<ν:=by linarith
+ have Mu:d₀ <=d:=VL (w_ _ _) hd;have uG:6<=d:=VL (uD _ _) hd;let ν:Y:=(d:Y)/2-1;have B5:(2:Y)<=ν:=(by have h6:(6:Y)<=(d:Y):=(by exact_mod_cast uG);dsimp[ν];linarith);have aJ:0<ν:=by linarith
  obtain⟨uU,x8,Ai⟩:=Kd d Mu;obtain⟨t,oC,CN⟩:=jg μ wL qU wA uT (eK d);let m:ℕ:=Nat.floor (ν/2);have uS:L d+eK d=m:=Nat.add_sub_of_le Sl.le;have zY:(m:Y)<=ν/2:=X3 (by linarith);have CD:∀y∈Χ (0:Y) (1/4),
    |(∏ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*(∏i:Q (eK d),(y-t i))| ≤
    Real.exp ((1-3*Real.log 2+4*ε)*ν):=by
@@ -2153,9 +1869,7 @@ lemma main:H1->H2->OMA.av.H1:=by
      wk]at pC lu
     have hcast:(L d:Y)+(eK d:Y)=(m:Y):=by exact_mod_cast uS
     linarith[show(L d:Y)*ε+(eK d:Y)*ε=(m:Y)*ε by rw[<- aaP,hcast]]
-   have Sn:ν⁻¹*((m:Y)*ε)<=ε:=by
-    have h1:ν⁻¹*(m:Y)<=1/2:=by rw[inv_mul_le_iff₀ aJ];linarith
-    nlinarith
+   have Sn:ν⁻¹*((m:Y)*ε)<=ε:=by have h1:ν⁻¹*(m:Y)<=1/2:=(by rw[inv_mul_le_iff₀ aJ];linarith);nlinarith
    have OB:(∫t in Χ (1/4:Y) 1,e8 p t ∂μ)+
      (∫t in Χ (0:Y) (1/4),e8 p t ∂μ)<=1-3*Real.log 2+ε:=by
     linarith[vg (e8 p) (ob p),Eh p.1 p.2]
@@ -2185,79 +1899,8 @@ section
 namespace OMA.ek
 open Finset Matrix MvPolynomial MeasureTheory Filter Set
 open scoped Topology FourierTransform Real
-lemma position {n:ℕ}(W:Ε (Q (n+1)->ℤ))(h:∀w∈W,w≠0):
-  ∃(L:ℤ) (A:Ζ (Q (n+1)) (Q (n+1)) ℤ),0<L∧
-   (∀w,(A*ᵥ w) ⬝ᵥ (A*ᵥ w)=L^2*(w ⬝ᵥ w))∧
-   ∀w∈W,(A*ᵥ w) 0≠0:=by
- let form (w:Q (n+1)->ℤ):MvPolynomial (Q n) ℤ:=
-  ((∑i:Q n,X i^2)-1)*C (w 0)-
-   2*∑i:Q n,X i*C (w i.succ)
- have tw (w:Q (n+1)->ℤ)(u:Q n->ℤ):
-   eval u (form w)=((∑i,u i^2)-1)*w 0-2*∑i,u i*w i.succ:=by
-  simp[form]
- have IP (w:Q (n+1)->ℤ)(hn:w≠0):form w≠0:=by
-  intro h;have z (u:Q n->ℤ):=congrArg (eval u) h;apply hn;funext j;refine Fin.cases ?_ (λi=> ?_) j
-  ·have hz:=z 0
-   rw[tw]at hz;simpa using hz
-  ·have hz:=z (λj=>if j=i then 1 else 0)
-   simp[tw,ite_pow,zero_pow,ite_mul]at hz;simpa using hz
- have Ao (W:Ε (Q (n+1)->ℤ))(h:∀w∈W,w≠0):
-   ∃u:Q n->ℤ,∀w∈W,eval u (form w)≠0:=by
-  classical
-  by_contra! fail
-  have vanish:(∏w∈W,form w)=0:=by apply MvPolynomial.funext;intro u;obtain⟨w,hw,he⟩:=fail u;simpa using XQ hw he
-  exact(Finset.prod_ne_zero_iff.mpr (λw hw=>IP w (h w hw))) vanish
- let reflection (v:Q (n+1)->ℤ):Ζ (Q (n+1)) (Q (n+1)) ℤ:=
-  (v ⬝ᵥ v)•1-(2:ℤ)•vecMulVec v v
- have action (v w:Q (n+1)->ℤ):
-   reflection v*ᵥ w=(v ⬝ᵥ v)•w-(2*(v ⬝ᵥ w))•v:=by
-  dsimp only[reflection]
-  rw[sub_mulVec,smul_mulVec,smul_mulVec,one_mulVec,vecMulVec_mulVec]
-  ext i
-  simp[eG]
- have Ep (v w:Q (n+1)->ℤ):
-   (reflection v*ᵥ w) ⬝ᵥ (reflection v*ᵥ w)=(v ⬝ᵥ v)^2*(w ⬝ᵥ w):=by
-  simp only[action,sub_dotProduct,dotProduct_sub,XW,dotProduct_smul,
-   c_]
-  rw[dotProduct_comm w v]
-  ring
- obtain⟨u,hu⟩:=Ao W h
- let v:Q (n+1)->ℤ:=Fin.cons 1 u
- have dot (w):v ⬝ᵥ w=w 0+∑i,u i*w i.succ:=by simp[dotProduct,Xq,v]
- have self:v ⬝ᵥ v=1+∑i,u i^2:=by simp[dot,v,Qx]
- refine⟨_,reflection v, ?_,Ep v, ?_⟩
- ·rw[self]
-  positivity
- ·intro w hw
-  have he:=hu w hw;rw[tw]at he;rw[action];simp only[TB,y_,c_,self,dot];have hv:v 0=1:=rfl;rw[hv];intro eq;apply he;linarith
-lemma decay (g:Y->Y)(hg:Ξ g):
-  Tendsto (λt:Y=>∫u in (-1:Y)..1,Real.cos (2*V*t*u)*g u) atTop (𝓝 0):=by
- classical
- let S:=Ioc (-1:Y) 1
- let f:Y->ℂ:=S.indicator λu=>(g u:ℂ)
- have hm:MeasurableSet S:=yf
- have h:=(Real.tendsto_integral_exp_smul_cocompact f).mono_left atTop_le_cocompact
- have hr:=(Complex.continuous_re.tendsto 0).comp h
- change Tendsto _ atTop (𝓝 (0:Y))at hr
- convert hr using 1
- funext t
- change _=(∫u:Y,Real.fourierChar (-(u*t))•f u).re
- have eq:(λu:Y=>Real.fourierChar (-(u*t))•f u)=
-   S.indicator (λu=>(Complex.exp ((2*V*(-(u*t)):Y)*ό))*(g u:ℂ)):=by
-  funext u
-  by_cases hu:u∈S<;>simp[f,hu,Circle.smul_def,Real.fourierChar_apply]
- rw[eq,Zs hm,p_ (by norm_num)]
- let b (u:Y):=Complex.exp ((2*V*(-(u*t)):Y)*ό)*(g u:ℂ)
- have hb:Ξ b:=by dsimp[b];fun_prop
- have hi:IntegrableOn b S:=hb.integrableOn_Icc.mono_set Ioc_subset_Icc_self
- change _=(∫u in S,b u).re
- change _=RCLike.re (∫u in S,b u)
- rw[<- integral_re hi]
- apply aaR hm
- intro u _
- change _=(Complex.exp (↑(2*V*(-(u*t)))*ό)*(g u:ℂ)).re
- rw[Complex.mul_re,Complex.exp_re]
- simp[QD,j_,eG]
+lemma position {n:ℕ}(W:Ε (Q (n+1)->ℤ))(h:∀w∈W,w≠0): ∃(L:ℤ) (A:Ζ (Q (n+1)) (Q (n+1)) ℤ),0<L∧ (∀w,(A*ᵥ w) ⬝ᵥ (A*ᵥ w)=L^2*(w ⬝ᵥ w))∧ ∀w∈W,(A*ᵥ w) 0≠0:=by let form (w:Q (n+1)->ℤ):MvPolynomial (Q n) ℤ:= ((∑i:Q n,X i^2)-1)*C (w 0)- 2*∑i:Q n,X i*C (w i.succ);have tw (w:Q (n+1)->ℤ)(u:Q n->ℤ): eval u (form w)=((∑i,u i^2)-1)*w 0-2*∑i,u i*w i.succ:=(by simp[form]);have IP (w:Q (n+1)->ℤ)(hn:w≠0):form w≠0:=(by intro h;have z (u:Q n->ℤ):=congrArg (eval u) h;apply hn;funext j;refine Fin.cases ?_ (λi=> ?_) j;(·have hz:=z 0;rw[tw]at hz;simpa using hz);·have hz:=z (λj=>if j=i then 1 else 0);simp[tw,ite_pow,zero_pow,ite_mul]at hz;simpa using hz);have Ao (W:Ε (Q (n+1)->ℤ))(h:∀w∈W,w≠0): ∃u:Q n->ℤ,∀w∈W,eval u (form w)≠0:=(by classical by_contra! fail;have vanish:(∏w∈W,form w)=0:=(by apply MvPolynomial.funext;intro u;obtain⟨w,hw,he⟩:=fail u;simpa using XQ hw he);exact(Finset.prod_ne_zero_iff.mpr (λw hw=>IP w (h w hw))) vanish);let reflection (v:Q (n+1)->ℤ):Ζ (Q (n+1)) (Q (n+1)) ℤ:= (v ⬝ᵥ v)•1-(2:ℤ)•vecMulVec v v;have action (v w:Q (n+1)->ℤ): reflection v*ᵥ w=(v ⬝ᵥ v)•w-(2*(v ⬝ᵥ w))•v:=(by dsimp only[reflection];rw[sub_mulVec,smul_mulVec,smul_mulVec,one_mulVec,vecMulVec_mulVec];ext i;simp[eG]);have Ep (v w:Q (n+1)->ℤ): (reflection v*ᵥ w) ⬝ᵥ (reflection v*ᵥ w)=(v ⬝ᵥ v)^2*(w ⬝ᵥ w):=(by simp only[action,sub_dotProduct,dotProduct_sub,XW,dotProduct_smul, c_];rw[dotProduct_comm w v];ring);obtain⟨u,hu⟩:=Ao W h;let v:Q (n+1)->ℤ:=Fin.cons 1 u;have dot (w):v ⬝ᵥ w=w 0+∑i,u i*w i.succ:=(by simp[dotProduct,Xq,v]);have self:v ⬝ᵥ v=1+∑i,u i^2:=(by simp[dot,v,Qx]);refine⟨_,reflection v, ?_,Ep v, ?_⟩;(·rw[self];positivity);·intro w hw;have he:=hu w hw;rw[tw]at he;rw[action];simp only[TB,y_,c_,self,dot];have hv:v 0=1:=rfl;rw[hv];intro eq;apply he;linarith
+lemma decay (g:Y->Y)(hg:Ξ g): Tendsto (λt:Y=>∫u in (-1:Y)..1,Real.cos (2*V*t*u)*g u) atTop (𝓝 0):=by classical let S:=Ioc (-1:Y) 1;let f:Y->ℂ:=S.indicator λu=>(g u:ℂ);have hm:MeasurableSet S:=yf;have h:=(Real.tendsto_integral_exp_smul_cocompact f).mono_left atTop_le_cocompact;have hr:=(Complex.continuous_re.tendsto 0).comp h;change Tendsto _ atTop (𝓝 (0:Y))at hr;convert hr using 1;funext t;change _=(∫u:Y,Real.fourierChar (-(u*t))•f u).re;have eq:(λu:Y=>Real.fourierChar (-(u*t))•f u)= S.indicator (λu=>(Complex.exp ((2*V*(-(u*t)):Y)*ό))*(g u:ℂ)):=(by funext u;by_cases hu:u∈S<;>simp[f,hu,Circle.smul_def,Real.fourierChar_apply]);rw[eq,Zs hm,p_ (by norm_num)];let b (u:Y):=Complex.exp ((2*V*(-(u*t)):Y)*ό)*(g u:ℂ);have hb:Ξ b:=(by dsimp[b];fun_prop);have hi:IntegrableOn b S:=hb.integrableOn_Icc.mono_set Ioc_subset_Icc_self;change _=(∫u in S,b u).re;change _=RCLike.re (∫u in S,b u);rw[<- integral_re hi];apply aaR hm;intro u _;change _=(Complex.exp (↑(2*V*(-(u*t)))*ό)*(g u:ℂ)).re;rw[Complex.mul_re,Complex.exp_re];simp[QD,j_,eG]
 lemma Ap {I:Type*}[Fintype I][Nonempty I](bad:Ε I)
   (g:I->Y)(D M ε:Y)(hD:0<=D)(hM:0<=M)
   (small:2*D*M<ε)(kl:(bad.card:Y)<=D*Fintype.card I)
@@ -2316,13 +1959,7 @@ lemma yd {j:ℕ}(hj:0<j)(f:Q j->Y)(h:∀i, |f i| <=1):
   |∑i,f i| <=∑i, |f i| :=Je _ _
   _<=∑_i:Q j,(1:Y):=kq (λi _=>h i)
   _=_:=by simp
-lemma pD {α:Type*}(W:Ε α)(c k r:α->Y)(δ z:Y)
-  (close:∀i∈W, |k i-r i| <=δ)(pos:0<=z+∑i∈W,c i*r i):
-  -(δ*∑i∈W, |c i|)<=z+∑i∈W,c i*k i:=by
- have h (i)(hi:i∈W):-(δ*|c i|)<=c i*k i-c i*r i:=by have h1:=eu (close i hi) (nR (c i));rw[<- oe]at h1;have h2:=(abs_le.mp h1).1;linarith only[h2,Yg (c i) (k i) (r i),j_ δ |c i|]
- have hh:=kq h
- rw[aaz,<-ew,wD]at hh
- linarith
+lemma pD {α:Type*}(W:Ε α)(c k r:α->Y)(δ z:Y) (close:∀i∈W, |k i-r i| <=δ)(pos:0<=z+∑i∈W,c i*r i): -(δ*∑i∈W, |c i|)<=z+∑i∈W,c i*k i:=by have h (i)(hi:i∈W):-(δ*|c i|)<=c i*k i-c i*r i:=(by have h1:=eu (close i hi) (nR (c i));rw[<- oe]at h1;have h2:=(abs_le.mp h1).1;linarith only[h2,Yg (c i) (k i) (r i),j_ δ |c i|]);have hh:=kq h;rw[aaz,<-ew,wD]at hh;linarith
 lemma main:H1->H2->OMA.av.H3:=by
  classical
  let sq {d:ℕ}(w:(Q d->ℤ)):Y:=∑i,(w i:Y)^2;let zd {d:ℕ} (L:ℕ) (A:(Ζ (Q d) (Q d) ℤ)):=∀w:(Q d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w;let pull {d:ℕ} (A:(Ζ (Q d) (Q d) ℤ)) (θ:Q d->Y) (j:Q d):=∑i,(A i j:Y)*θ i;let phase {d:ℕ} (w:(Q d->ℤ)) (θ:Q d->Y):=
@@ -2635,12 +2272,8 @@ lemma cL:
   field_simp
  have nE {b:Y}(hb:0<b)(t:Y):
    Τ (λn=>‖coeff b n*t^n‖):=by
-  have hi:Tendsto (λn:ℕ=>1/(b+(n:Y))) atTop (𝓝 0):=by
-   simpa only[UC,Function.comp_def]using tendsto_inv_atTop_zero.comp
-    (tendsto_atTop_add_const_left atTop b SU)
-  have hq:Tendsto (λn:ℕ=>(1/(b+n)/(n+1))*t) atTop (𝓝 0):=by
-   simpa only[Qi,UC,A_,zero_mul]using
-    (hi.mul (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜:=Y))).mul_const t
+  have hi:Tendsto (λn:ℕ=>1/(b+(n:Y))) atTop (𝓝 0):=by simpa only[UC,Function.comp_def]using tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_left atTop b SU)
+  have hq:Tendsto (λn:ℕ=>(1/(b+n)/(n+1))*t) atTop (𝓝 0):=by simpa only[Qi,UC,A_,zero_mul]using (hi.mul (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜:=Y))).mul_const t
   apply summable_of_ratio_norm_eventually_le (r:=1/2) (by norm_num)
   have ze:Tendsto (λn:ℕ=>‖(1/(b+n)/(n+1))*t‖) atTop (𝓝 0):=by simpa using hq.norm
   filter_upwards[ze.eventually_lt_const (by norm_num:(0:Y)<1/2)]with n hn
@@ -2650,11 +2283,7 @@ lemma cL:
     ((1/(b+n)/(n+1))*t)*(coeff b n*t^n):=by ring
   rw[he,JI]
   exact ez hn.le (qv _)
- have Aq (ν:Y):oL ν 0=1:=by
-  dsimp only[oL];rw[tsum_eq_single 0]
-  ·simp
-  ·intro n hn
-   simp[zero_pow hn]
+ have Aq (ν:Y):oL ν 0=1:=by dsimp only[oL];rw[tsum_eq_single 0];(·simp);·intro n hn;simp[zero_pow hn]
  let entire (b t:Y):Y:=∑' n:ℕ,coeff b n*t^n
  have yg {b:Y}(hb:0<b)(n:ℕ):
    ((n:Y)+1)*coeff b (n+1)=1/b*coeff (b+1) n:=by
@@ -2677,15 +2306,8 @@ lemma cL:
   let g' :ℕ->Y->Y:=λn y=>1/b*coeff (b+1) n*y^n
   let u:ℕ->Y:=λn=>‖1/b‖*‖coeff (b+1) n*R^n‖
   have hu:Τ u:=(nE (by linarith:0<b+1) R).mul_left _
-  have hd:∀n y,y∈Set.Ioo (-R) R->Ρ (g n) (g' n y) y:=by
-   intro n y hy;have ht:Ρ (λz:Y=>coeff b (n+1)*z^(n+1))
-     (coeff b (n+1)*(((n+1:ℕ):Y)*y^n)) y:=by
-    simpa only[Pi.pow_apply,id_eq,aag,x4]using
-     ((hasDerivAt_id y).pow (n+1)).const_mul (coeff b (n+1))
-   convert ht using 1;dsimp[g'];simp only[QH,PV];rw[<- eG,j_ (coeff b (n+1)),yg hb]
-  have PO:∀n y,y∈Set.Ioo (-R) R->‖g' n y‖<=u n:=by
-   intro n y hy;have Sr:‖y‖<=R:=by rw[Real.norm_eq_abs];exact abs_le.mpr ⟨by linarith[hy.1],hy.2.le⟩
-   dsimp[g',u];simp only[oe,Zj,q_ hR];rw[<- eG];apply eu _ (e4 (nR _) (nR _));exact VJ (nR _) Sr n
+  have hd:∀n y,y∈Set.Ioo (-R) R->Ρ (g n) (g' n y) y:=by intro n y hy;have ht:Ρ (λz:Y=>coeff b (n+1)*z^(n+1)) (coeff b (n+1)*(((n+1:ℕ):Y)*y^n)) y:=(by simpa only[Pi.pow_apply,id_eq,aag,x4]using ((hasDerivAt_id y).pow (n+1)).const_mul (coeff b (n+1)));convert ht using 1;dsimp[g'];simp only[QH,PV];rw[<- eG,j_ (coeff b (n+1)),yg hb]
+  have PO:∀n y,y∈Set.Ioo (-R) R->‖g' n y‖<=u n:=by intro n y hy;have Sr:‖y‖<=R:=(by rw[Real.norm_eq_abs];exact abs_le.mpr ⟨by linarith[hy.1],hy.2.le⟩);dsimp[g',u];simp only[oe,Zj,q_ hR];rw[<- eG];apply eu _ (e4 (nR _) (nR _));exact VJ (nR _) Sr n
   have h0:(0:Y)∈Set.Ioo (-R) R:=⟨by linarith,hR⟩
   have ht:t∈Set.Ioo (-R) R:=by dsimp[R];constructor<;>linarith[VP t,neg_abs_le t]
   have Ko:Τ (λn=>g n 0):=by simp[g]
@@ -2785,8 +2407,7 @@ lemma bF (B:Y->Y->Y)
    push_cast
    constructor
    ·simpa only[aah]using ih.2
-   ·convert h2 using 2
-    ring
+   ·convert h2 using 2;ring
  obtain⟨n,hn⟩:=Wd (x^2)
  have hp:=ke (ν+n-1/2) x (by linarith[nD (α:=Y) n])
   (by nlinarith[nD (α:=Y) n])
@@ -2800,17 +2421,7 @@ lemma d0 (B:Y->Y->Y)
   (ν x:Y)(qK:1/2<=ν)(hbound:x^2<=(ν+1)*(ν+2)):
   0<B ν x:=by
  let good (n:ℕ):=0<B (ν+n) x∧B (ν+n+1) x<=2*B (ν+n) x
- have down (n:ℕ)(hg:good (n+1)):good n:=by
-  let t:=ν+n;have hn:0<=(n:Y):=nD _;have ht:0<t:=by dsimp[t];linarith
-  have yb:(ν+1)*(ν+2)<=(t+1)*(t+2):=
-   SE (by dsimp[t];linarith) (by dsimp[t];linarith)
-    (by linarith) (by linarith)
-  have hq:0<=x^2/(4*(t+1)*(t+2)):=by positivity
-  have iI:x^2/(4*(t+1)*(t+2))<=1/4:=by apply(kS (by positivity)).mpr;linarith only[hbound.trans yb,show 1/4*(4*(t+1)*(t+2))=(t+1)*(t+2) by ring]
-  have hg' :0<B (t+1) x∧B (t+2) x<=2*B (t+1) x:=by
-   dsimp[good]at hg;have Er:ν+((n+1:ℕ):Y)=t+1:=by dsimp[t];push_cast;ring
-   rw[Er,show t+1+1=t+2 by ring]at hg;exact hg
-  have lo:=eu hg'.2 hq;have hi:=ez iI (e4 (by norm_num:(0:Y)<=2) hg'.1.le);change 0<B t x∧B (t+1) x<=2*B t x;rw[hr t (by linarith) x];constructor<;>linarith only[hg'.1,lo,hi]
+ have down (n:ℕ)(hg:good (n+1)):good n:=by let t:=ν+n;have hn:0<=(n:Y):=nD _;have ht:0<t:=(by dsimp[t];linarith);have yb:(ν+1)*(ν+2)<=(t+1)*(t+2):= SE (by dsimp[t];linarith) (by dsimp[t];linarith) (by linarith) (by linarith);have hq:0<=x^2/(4*(t+1)*(t+2)):=(by positivity);have iI:x^2/(4*(t+1)*(t+2))<=1/4:=(by apply(kS (by positivity)).mpr;linarith only[hbound.trans yb,show 1/4*(4*(t+1)*(t+2))=(t+1)*(t+2) by ring]);have hg' :0<B (t+1) x∧B (t+2) x<=2*B (t+1) x:=(by dsimp[good]at hg;have Er:ν+((n+1:ℕ):Y)=t+1:=(by dsimp[t];push_cast;ring);rw[Er,show t+1+1=t+2 by ring]at hg;exact hg);have lo:=eu hg'.2 hq;have hi:=ez iI (e4 (by norm_num:(0:Y)<=2) hg'.1.le);change 0<B t x∧B (t+1) x<=2*B t x;rw[hr t (by linarith) x];constructor<;>linarith only[hg'.1,lo,hi]
  obtain⟨N,hN⟩:=Wd (x^2)
  have hn:0<=(N:Y):=nD _
  have h0:=uH (ν+N-1/2) x (by linarith) (by linarith)
@@ -2826,37 +2437,7 @@ end aj
 open Set Filter Finset
 open scoped Topology
 namespace aj
-lemma jy {f:Y->Y}{ν:Y}(qK:0<=ν)
-  (hc:Ξ f)(ke:∀x∈Icc 0 ν,0<f x)
-  (wM:∀x∈Ioc ν (2*ν),f x=0->∃v≠0,Ρ f v x):
-  ∃(n:ℕ) (j:Q n->Y),Ο j∧
-   (∀i,j i∈Ioc ν (2*ν))∧
-   (∀x∈Icc 0 (2*ν),f x=0↔∃i,j i=x)∧
-   ∀g:Y->Y,(∑i,g (j i))=∑ᶠ z:{x:Y//x∈Ioc ν (2*ν)∧f x=0},g z:=by
- classical
- let Z:={x:Y | x∈Ioc ν (2*ν)∧f x=0}
- have eq:Z=Icc 0 (2*ν)∩f ⁻¹' {0}:=by
-  ext x;change (_∧f x=0)↔_∧f x=0;constructor
-  ·rintro⟨⟨hx,hu⟩,hz⟩
-   exact⟨⟨qK.trans hx.le,hu⟩,hz⟩
-  ·rintro⟨⟨hx,hu⟩,hz⟩
-   refine⟨⟨?_,hu⟩,hz⟩;by_contra! h;exact(ke x ⟨hx,h⟩).ne' hz
- have compact:IsCompact Z:=eq▸isCompact_Icc.inter_right (isClosed_singleton.preimage hc)
- have discrete:IsDiscrete Z:=by
-  rw[isDiscrete_iff_nhdsNE];intro x hx;obtain⟨v,hv,hd⟩:=wM x hx.1 hx.2;rw[<- disjoint_iff];apply Filter.disjoint_principal_right.mpr;filter_upwards[hd.eventually_ne (c:=0) hv]with y hy
-  exact λhh=>hy hh.2
- let _:Fintype Z:=(compact.finite discrete).fintype
- let e:=(Ϛ Z).symm
- let j (i:Q (Fintype.card Z)):Y:=(e i).val
- refine⟨_,j,Subtype.val_injective.comp e.injective,λi=>(e i).property.1,?_,?_⟩
- ·intro x hx
-  constructor
-  ·intro h
-   have hZ:x∈Z:=eq▸⟨hx,h⟩;exact⟨e.symm ⟨x,hZ⟩,congrArg Subtype.val (e.apply_symm_apply ⟨x,hZ⟩)⟩
-  ·rintro⟨i,rfl⟩
-   exact(e i).property.2
- ·intro g
-  change (∑i,(λz:Z=>g z) (e i))=∑ᶠ z:Z,g z;rw[finsum_eq_sum_of_fintype];exact e.sum_comp (λz:Z=>g z)
+lemma jy {f:Y->Y}{ν:Y}(qK:0<=ν) (hc:Ξ f)(ke:∀x∈Icc 0 ν,0<f x) (wM:∀x∈Ioc ν (2*ν),f x=0->∃v≠0,Ρ f v x): ∃(n:ℕ) (j:Q n->Y),Ο j∧ (∀i,j i∈Ioc ν (2*ν))∧ (∀x∈Icc 0 (2*ν),f x=0↔∃i,j i=x)∧ ∀g:Y->Y,(∑i,g (j i))=∑ᶠ z:{x:Y//x∈Ioc ν (2*ν)∧f x=0},g z:=by classical let Z:={x:Y | x∈Ioc ν (2*ν)∧f x=0};have eq:Z=Icc 0 (2*ν)∩f ⁻¹' {0}:=(by ext x;change (_∧f x=0)↔_∧f x=0;constructor;(·rintro⟨⟨hx,hu⟩,hz⟩;exact⟨⟨qK.trans hx.le,hu⟩,hz⟩);·rintro⟨⟨hx,hu⟩,hz⟩;refine⟨⟨?_,hu⟩,hz⟩;by_contra! h;exact(ke x ⟨hx,h⟩).ne' hz);have compact:IsCompact Z:=eq▸isCompact_Icc.inter_right (isClosed_singleton.preimage hc);have discrete:IsDiscrete Z:=(by rw[isDiscrete_iff_nhdsNE];intro x hx;obtain⟨v,hv,hd⟩:=wM x hx.1 hx.2;rw[<- disjoint_iff];apply Filter.disjoint_principal_right.mpr;filter_upwards[hd.eventually_ne (c:=0) hv]with y hy;exact λhh=>hy hh.2);let _:Fintype Z:=(compact.finite discrete).fintype;let e:=(Ϛ Z).symm;let j (i:Q (Fintype.card Z)):Y:=(e i).val;refine⟨_,j,Subtype.val_injective.comp e.injective,λi=>(e i).property.1,?_,?_⟩;(·intro x hx;constructor;(·intro h;have hZ:x∈Z:=eq▸⟨hx,h⟩;exact⟨e.symm ⟨x,hZ⟩,congrArg Subtype.val (e.apply_symm_apply ⟨x,hZ⟩)⟩);·rintro⟨i,rfl⟩;exact(e i).property.2);·intro g;change (∑i,(λz:Z=>g z) (e i))=∑ᶠ z:Z,g z;rw[finsum_eq_sum_of_fintype];exact e.sum_comp (λz:Z=>g z)
 end aj
 open Set Filter Finset
 namespace aj
@@ -2882,22 +2463,9 @@ lemma vb (U:Y)(S:Ε Y)(f:Y->Y)
   let g (x:Y):Y:=-(dslope f r x)
   have decomp (x:Y):f x=(r-x)*g x:=by have e:=sub_smul_dslope f r x;simp only[c_,Kr,Ge]at e;dsimp only[g];linarith only[e,show(r-x)*-(dslope f r x)=(x-r)*dslope f r x by ring]
   have Ko:0<g 0:=by rw[decomp 0,Ge]at h0;exact Y3 h0 Kq.1.le
-  have Sw:Υ g (Icc 0 U):=by
-   intro y hy;apply ContinuousWithinAt.neg;by_cases h:y=r
-   ·subst y
-    exact(continuousAt_dslope_same.mpr OD.differentiableAt).continuousWithinAt
-   ·exact(continuousWithinAt_dslope_of_ne h).mpr (hf y hy)
-  have OE (y:Y)(hy:y∈Icc 0 U):g y=0↔y∈S:=by
-   by_cases h:y=r
-   ·subst y
-    simp only[g,dslope_same,OD.deriv,neg_eq_zero,Sv,hr]
-   ·have OG:f y=0↔y∈S:=by simpa[h]using hZ y hy
-    rw[decomp y,mul_eq_zero]at OG;simpa[sub_ne_zero.mpr (Zi h)]using OG
-  have MA (y:Y)(hy:y∈S):∃c≠0,Ρ g c y:=by
-   have PQ:y≠r:=by rintro rfl;exact hr hy
-   have OH:=hS y (mem_insert_of_mem hy);have gy:=(OE y ⟨OH.1.le,OH.2⟩).mpr hy;obtain⟨c,hc,dy⟩:=wM y (mem_insert_of_mem hy);have dg:DifferentiableAt Y g y:=
-    ((differentiableAt_dslope_of_ne PQ).mpr dy.differentiableAt).neg
-   refine⟨_,?_,dg.hasDerivAt⟩;intro h;have eq:=((XF y r).sub (hasDerivAt_id y)).mul dg.hasDerivAt;have df:=eq.congr_of_eventuallyEq (Mw decomp);exact hc (by simpa[gy,h]using dy.unique df)
+  have Sw:Υ g (Icc 0 U):=by intro y hy;apply ContinuousWithinAt.neg;by_cases h:y=r;(·subst y;exact(continuousAt_dslope_same.mpr OD.differentiableAt).continuousWithinAt);·exact(continuousWithinAt_dslope_of_ne h).mpr (hf y hy)
+  have OE (y:Y)(hy:y∈Icc 0 U):g y=0↔y∈S:=by by_cases h:y=r;(·subst y;simp only[g,dslope_same,OD.deriv,neg_eq_zero,Sv,hr]);·have OG:f y=0↔y∈S:=(by simpa[h]using hZ y hy);rw[decomp y,mul_eq_zero]at OG;simpa[sub_ne_zero.mpr (Zi h)]using OG
+  have MA (y:Y)(hy:y∈S):∃c≠0,Ρ g c y:=by have PQ:y≠r:=(by rintro rfl;exact hr hy);have OH:=hS y (mem_insert_of_mem hy);have gy:=(OE y ⟨OH.1.le,OH.2⟩).mpr hy;obtain⟨c,hc,dy⟩:=wM y (mem_insert_of_mem hy);have dg:DifferentiableAt Y g y:= ((differentiableAt_dslope_of_ne PQ).mpr dy.differentiableAt).neg;refine⟨_,?_,dg.hasDerivAt⟩;intro h;have eq:=((XF y r).sub (hasDerivAt_id y)).mul dg.hasDerivAt;have df:=eq.congr_of_eventuallyEq (Mw decomp);exact hc (by simpa[gy,h]using dy.unique df)
   have inner:=ih g Sw Ko (λy hy=>hS y (mem_insert_of_mem hy)) OE MA
   intro x hx
   rw[prod_insert hr,decomp x]
@@ -2984,38 +2552,15 @@ lemma CT (S:Ε Y)(a b h:Y)(hh:0<h)
   S.card<=⌊(b-a)/h⌋₊+1:=by
  classical
  let idx (x:Y):=⌊(x-a)/h⌋₊
- have k5 (x:Y)(hx:x∈S):idx x∈range (⌊(b-a)/h⌋₊+1):=by
-  apply Finset.mem_range.mpr;exact Nat.lt_succ_of_le (Nat.floor_mono (kI
-   (sub_le_sub_right (hS x hx).2 _) hh.le))
- have inc (x y:Y)(hx:x∈S)(hy:y∈S)(hl:x<y):idx x< idx y:=by
-  have J6:=I_ (sub_nonneg.mpr (hS x hx).1.le) hh.le;have Hy:=X3 J6;have hg:=Ah x hx y hy hl;have oM:(x-a)/h+1<=(y-a)/h:=by apply(u_ hh).mpr;rw[aaP,P4 _ hh.ne',A_];linarith
-  apply Nat.succ_le_iff.mp;apply(Nat.le_floor_iff (I_ (sub_nonneg.mpr (hS y hy).1.le) hh.le)).mpr;push_cast;dsimp[idx];linarith only[Hy,oM]
+ have k5 (x:Y)(hx:x∈S):idx x∈range (⌊(b-a)/h⌋₊+1):=by apply Finset.mem_range.mpr;exact Nat.lt_succ_of_le (Nat.floor_mono (kI (sub_le_sub_right (hS x hx).2 _) hh.le))
+ have inc (x y:Y)(hx:x∈S)(hy:y∈S)(hl:x<y):idx x< idx y:=by have J6:=I_ (sub_nonneg.mpr (hS x hx).1.le) hh.le;have Hy:=X3 J6;have hg:=Ah x hx y hy hl;have oM:(x-a)/h+1<=(y-a)/h:=(by apply(u_ hh).mpr;rw[aaP,P4 _ hh.ne',A_];linarith);apply Nat.succ_le_iff.mp;apply(Nat.le_floor_iff (I_ (sub_nonneg.mpr (hS y hy).1.le) hh.le)).mpr;push_cast;dsimp[idx];linarith only[Hy,oM]
  have inj:(S:Set Y).InjOn idx:=by
   intro x hx y hy he;rcases YE x y with h|h|h
   ·exact((inc x y hx hy h).ne he).elim
   ·exact h
   ·exact((inc y x hy hx h).ne he.symm).elim
  simpa only[card_range]using card_le_card_of_injOn idx k5 inj
-lemma CV (S:Ε Y)(a b h:Y)(hab:a<=b)(hh:0<h)
-  (hit:∀t:Y,a<=t->t+h<=b->∃z∈S,z∈Ioc t (t+h)):
-  ⌊(b-a)/h⌋₊ <=S.card:=by
- classical
- let m:=⌊(b-a)/h⌋₊
- have ml:(m:Y)*h<=b-a:=
-  (u_ hh).mp (X3 (I_ (sub_nonneg.mpr hab) hh.le))
- have point (i:Q m):∃z∈S,z∈Ioc (a+i.val*h) (a+i.val*h+h):=by
-  apply hit
-  ·nlinarith[e4 (nD (α:=Y) i.val) hh.le]
-  ·have hn:(i.val:Y)+1<=(m:Y):=by exact_mod_cast i.isLt
-   nlinarith[ez hn hh.le]
- choose z hS hz using point
- have strict (i j:Q m)(hij:i<j):z i<z j:=by
-  have hn:(i.val:Y)+1<=(j.val:Y):=by exact_mod_cast hij
-  nlinarith[(hz i).2,(hz j).1,ez hn hh.le]
- have inj:=StrictMono.injective (λi j hij=>strict i j hij)
- let f (i:Q m):S:=⟨z i,hS i⟩
- have hinj:Ο f:=λi j he=>inj (congrArg Subtype.val he)
- simpa only[g_,aao]using SI f hinj
+lemma CV (S:Ε Y)(a b h:Y)(hab:a<=b)(hh:0<h) (hit:∀t:Y,a<=t->t+h<=b->∃z∈S,z∈Ioc t (t+h)): ⌊(b-a)/h⌋₊ <=S.card:=by classical let m:=⌊(b-a)/h⌋₊;have ml:(m:Y)*h<=b-a:= (u_ hh).mp (X3 (I_ (sub_nonneg.mpr hab) hh.le));have point (i:Q m):∃z∈S,z∈Ioc (a+i.val*h) (a+i.val*h+h):=(by apply hit;(·nlinarith[e4 (nD (α:=Y) i.val) hh.le]);·have hn:(i.val:Y)+1<=(m:Y):=(by exact_mod_cast i.isLt);nlinarith[ez hn hh.le]);choose z hS hz using point;have strict (i j:Q m)(hij:i<j):z i<z j:=(by have hn:(i.val:Y)+1<=(j.val:Y):=(by exact_mod_cast hij);nlinarith[(hz i).2,(hz j).1,ez hn hh.le]);have inj:=StrictMono.injective (λi j hij=>strict i j hij);let f (i:Q m):S:=⟨z i,hS i⟩;have hinj:Ο f:=λi j he=>inj (congrArg Subtype.val he);simpa only[g_,aao]using SI f hinj
 end aF
 open Set Filter Real
 namespace aF
@@ -3026,10 +2571,7 @@ lemma g5 (y z q:Y->Y)(a b k:Y)(hk:0<k)(hab:a<b)
  by_contra hn
  have yc:Υ y (Icc a b):=λt ht=>(hy t ht).continuousAt.continuousWithinAt
  have zc:Υ z (Icc a b):=λt ht=>(hz t ht).continuousAt.continuousWithinAt
- have Kw (x:Y)(hx:x∈Icc a b):0<=y x:=by
-  by_contra! oz;obtain⟨t,ht,he⟩:=Zk hx.2
-   (yc.mono (Icc_subset_Icc_left hx.1)) (show 0∈Icc (y x) (y b) from⟨oz.le,CW.le⟩)
-  have SB:=PX ht.1 (λh=>oz.ne (h▸he));exact hn ⟨t,⟨SC hx.1 SB,ht.2⟩,he⟩
+ have Kw (x:Y)(hx:x∈Icc a b):0<=y x:=by by_contra! oz;obtain⟨t,ht,he⟩:=Zk hx.2 (yc.mono (Icc_subset_Icc_left hx.1)) (show 0∈Icc (y x) (y b) from⟨oz.le,CW.le⟩);have SB:=PX ht.1 (λh=>oz.ne (h▸he));exact hn ⟨t,⟨SC hx.1 SB,ht.2⟩,he⟩
  let s (t:Y):=Real.sin (k*(t-a))
  let c (t:Y):=Real.cos (k*(t-a))
  let W (t:Y):=z t*s t-y t*(k*c t)
@@ -3039,11 +2581,7 @@ lemma g5 (y z q:Y->Y)(a b k:Y)(hk:0<k)(hab:a<b)
   have dt:Ρ (λu:Y=>k*(u-a)) k t:=by simpa using((hasDerivAt_id t).sub_const a).const_mul k
   convert((hz t ht).mul dt.sin).sub ((hy t ht).mul (dt.cos.const_mul k))using 1
   all_goals first | rfl | (dsimp[s];ring)
- have mon:AntitoneOn W (Icc a b):=by
-  apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b) Wc
-   (λt ht=>(dW t (interior_subset ht)).hasDerivWithinAt)
-  intro t ht;rw[interior_Icc]at ht;have MC:=e4 hk.le (sub_nonneg.mpr ht.1.le);have Kx:k*(t-a)<=V:=xv▸eu (sub_le_sub_right ht.2.le _) hk.le;exact Xd (Xd
-   (sub_nonpos.mpr (hq t ht)) (Kw t ⟨ht.1.le,ht.2.le⟩)) (Real.sin_nonneg_of_nonneg_of_le_pi MC Kx)
+ have mon:AntitoneOn W (Icc a b):=by apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b) Wc (λt ht=>(dW t (interior_subset ht)).hasDerivWithinAt);intro t ht;rw[interior_Icc]at ht;have MC:=e4 hk.le (sub_nonneg.mpr ht.1.le);have Kx:k*(t-a)<=V:=xv▸eu (sub_le_sub_right ht.2.le _) hk.le;exact Xd (Xd (sub_nonpos.mpr (hq t ht)) (Kw t ⟨ht.1.le,ht.2.le⟩)) (Real.sin_nonneg_of_nonneg_of_le_pi MC Kx)
  have hh:=mon (left_mem_Icc.mpr hab.le) (right_mem_Icc.mpr hab.le) hab.le
  dsimp[W,s,c]at hh
  rw[X0,mul_zero,Real.sin_zero,Real.cos_zero,xv,Real.sin_pi,Real.cos_pi]at hh
@@ -3074,19 +2612,14 @@ lemma sH (y z q:Y->Y)(a b k:Y)(hk:0<k)(hab:a<b)
  let E (t:Y):=y t*z t+h t*(y t)^2
  let D (t:Y):=(z t+h t*y t)^2+(k^2-q t)*(y t)^2
  have dE (t:Y)(ht:t∈Icc a b):Ρ E (D t) t:=by
-  have mid:θ t∈Ioo (-(V/2)) (V/2):=by dsimp[θ];constructor<;>nlinarith[e4 hk.le (sub_nonneg.mpr ht.1),e4 hk.le (sub_nonneg.mpr ht.2)]
-  have hc:=(Real.cos_pos_of_mem_Ioo mid).ne';have SD:Ρ θ k t:=by simpa[θ]using((hasDerivAt_id t).sub_const ((a+b)/2)).const_mul k
+  have mid:θ t∈Ioo (-(V/2)) (V/2):=(by dsimp[θ];constructor<;>nlinarith[e4 hk.le (sub_nonneg.mpr ht.1),e4 hk.le (sub_nonneg.mpr ht.2)]);have hc:=(Real.cos_pos_of_mem_Ioo mid).ne';have SD:Ρ θ k t:=by simpa[θ]using((hasDerivAt_id t).sub_const ((a+b)/2)).const_mul k
   have dh:Ρ h (k^2+(h t)^2) t:=by
    convert(((Real.hasDerivAt_tan hc).comp t SD).const_mul k)using 1;all_goals first | rfl | skip
    have hh:1/(Real.cos (θ t))^2=1+(Real.tan (θ t))^2:=
     (Z_ (L3 2 hc)).mpr (Real.one_add_tan_sq_mul_cos_sq_eq_one hc).symm
    rw[hh];dsimp[h];ring
   convert((hy t ht).mul (hz t ht)).add (dh.mul ((hy t ht).pow 2))using 1;all_goals first | rfl | (dsimp[D];norm_num;ring)
- have mon:MonotoneOn E (Icc a b):=by
-  apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a b)
-   (λt ht=>(dE t ht).continuousAt.continuousWithinAt)
-   (λt ht=>(dE t (interior_subset ht)).hasDerivWithinAt)
-  intro t ht;rw[interior_Icc]at ht;exact Y4 (eF _) (e4 (sub_nonneg.mpr (hq t ht)) (eF _))
+ have mon:MonotoneOn E (Icc a b):=by apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc a b) (λt ht=>(dE t ht).continuousAt.continuousWithinAt) (λt ht=>(dE t (interior_subset ht)).hasDerivWithinAt);intro t ht;rw[interior_Icc]at ht;exact Y4 (eF _) (e4 (sub_nonneg.mpr (hq t ht)) (eF _))
  have al:a∈Icc a b:=left_mem_Icc.mpr hab.le
  have bl:b∈Icc a b:=right_mem_Icc.mpr hab.le
  have Ea:E a=0:=by simp[E,ha]
@@ -3100,27 +2633,7 @@ lemma sH (y z q:Y->Y)(a b k:Y)(hk:0<k)(hab:a<b)
 end aF
 open Set Finset
 namespace aF
-lemma tA (S:Ε Y)(y z q:Y->Y)(a b k K:Y)
-  (hk:0<k)(hK:0<K)(hab:a<=b)
-  (hy:∀t∈Icc a b,Ρ y (z t) t)
-  (hz:∀t∈Icc a b,Ρ z (-q t*y t) t)
-  (hq:∀t∈Ioo a b,k^2<=q t∧q t<=K^2)
-  (hS:∀t,t∈S↔t∈Ioc a b∧y t=0)
-  (hs:∀t∈S,z t≠0):
-  ⌊(b-a)/(V/k)⌋₊ <=S.card∧S.card<=⌊(b-a)/(V/K)⌋₊+1:=by
- have hl:=SV Real.pi_pos hk
- have hU:=SV Real.pi_pos hK
- constructor
- ·apply CV S a b (V/k) hab hl
-  intro t ht hb;let c:=t+V/k;have SF:t<c:=by dsimp[c];linarith
-  have OJ:=hb;have sub:Icc t c⊆Icc a b:=Icc_subset_Icc ht hb;have PW (u:Y) (hu:u∈Ioo t c):k^2<=q u:=
-   (hq u ⟨SC ht hu.1,yl hu.2 OJ⟩).1
-  obtain⟨x,hx,he⟩:=yh y z q t c k hk SF
-   (by dsimp[c];field_simp;ring) (λu hu=>hy u (sub hu)) (λu hu=>hz u (sub hu)) PW
-  exact⟨x,(hS x).mpr ⟨⟨SC ht hx.1,hx.2.trans OJ⟩,he⟩,hx⟩
- ·apply CT S a b (V/K) hU (λx hx=>((hS x).mp hx).1)
-  intro x hx v hv OL;obtain⟨w2,SG⟩:=(hS x).mp hx;obtain⟨HK,SH⟩:=(hS v).mp hv;have sub:=Icc_subset_Icc w2.1.le HK.2;apply(kS hK).mpr;rw[j_];exact sH y z q x v K hK OL (λu hu=>hy u (sub hu)) (λu hu=>hz u (sub hu))
-   (λu hu=>(hq u ⟨w2.1.trans hu.1,yl hu.2 HK.2⟩).2) SG SH (hs x hx)
+lemma tA (S:Ε Y)(y z q:Y->Y)(a b k K:Y) (hk:0<k)(hK:0<K)(hab:a<=b) (hy:∀t∈Icc a b,Ρ y (z t) t) (hz:∀t∈Icc a b,Ρ z (-q t*y t) t) (hq:∀t∈Ioo a b,k^2<=q t∧q t<=K^2) (hS:∀t,t∈S↔t∈Ioc a b∧y t=0) (hs:∀t∈S,z t≠0): ⌊(b-a)/(V/k)⌋₊ <=S.card∧S.card<=⌊(b-a)/(V/K)⌋₊+1:=by have hl:=SV Real.pi_pos hk;have hU:=SV Real.pi_pos hK;constructor;(·apply CV S a b (V/k) hab hl;intro t ht hb;let c:=t+V/k;have SF:t<c:=(by dsimp[c];linarith);have OJ:=hb;have sub:Icc t c⊆Icc a b:=Icc_subset_Icc ht hb;have PW (u:Y) (hu:u∈Ioo t c):k^2<=q u:= (hq u ⟨SC ht hu.1,yl hu.2 OJ⟩).1;obtain⟨x,hx,he⟩:=yh y z q t c k hk SF (by dsimp[c];field_simp;ring) (λu hu=>hy u (sub hu)) (λu hu=>hz u (sub hu)) PW;exact⟨x,(hS x).mpr ⟨⟨SC ht hx.1,hx.2.trans OJ⟩,he⟩,hx⟩);·apply CT S a b (V/K) hU (λx hx=>((hS x).mp hx).1);intro x hx v hv OL;obtain⟨w2,SG⟩:=(hS x).mp hx;obtain⟨HK,SH⟩:=(hS v).mp hv;have sub:=Icc_subset_Icc w2.1.le HK.2;apply(kS hK).mpr;rw[j_];exact sH y z q x v K hK OL (λu hu=>hy u (sub hu)) (λu hu=>hz u (sub hu)) (λu hu=>(hq u ⟨w2.1.trans hu.1,yl hu.2 HK.2⟩).2) SG SH (hs x hx)
 end aF
 open Set Finset Real
 namespace aF
@@ -3138,9 +2651,7 @@ lemma zt (ν a b:Y)(qK:1<=ν)(ha:1<=a)(hab:a<=b)(hb:b<=2)
  have CX:0<a:=by linarith
  have yj:0<b:=CX.trans_le hab
  have cp:0<=c:=by dsimp[c];nlinarith[e4 (by linarith:0<=ν-1) (by linarith:0<=ν+1)]
- have uW (t:Y)(ht:ν<=t):0<q t:=by
-  have MD:=uy.trans_le ht;have nZ:ν^2<=t^2:=by gcongr
-  dsimp[q];apply sub_pos.mpr;apply(ZI (W6 MD)).mpr;dsimp[c];linarith
+ have uW (t:Y)(ht:ν<=t):0<q t:=by have MD:=uy.trans_le ht;have nZ:ν^2<=t^2:=(by gcongr);dsimp[q];apply sub_pos.mpr;apply(ZI (W6 MD)).mpr;dsimp[c];linarith
  have qm {s t:Y}(hs:0<s)(WS:s<=t):q s<=q t:=by apply sub_le_sub_left;exact P7 cp (W6 hs) (by gcongr)
  have va:ν<=ν*a:=by nlinarith[e4 uy.le (by linarith:0<=a-1)]
  have ab:ν*a<=ν*b:=eu hab uy.le
@@ -3156,11 +2667,7 @@ lemma zt (ν a b:Y)(qK:1<=ν)(ha:1<=a)(hab:a<=b)(hb:b<=2)
  have nonneg (r:Y)(hr:1<=r):0<=1-1/r^2:=by apply sub_nonneg.mpr;apply(Rt (W6 (by linarith:0<r))).mpr;nlinarith[e4 (by linarith:0<=r-1) (by linarith:0<=r+1)]
  have HJ:1<=b:=ha.trans hab
  have L:Real.sqrt (1-1/a^2)<=k:=by apply Real.sqrt_le_sqrt;rw[OM a CX];exact le_add_of_nonneg_right (by positivity)
- have R:K<=Real.sqrt (1-1/b^2)+1/(2*ν):=by
-  have e:=Real.sq_sqrt (nonneg b HJ);have hh:1/(4*ν^2*b^2)<=1/(4*ν^2):=by apply X6 (by positivity);nlinarith[e4 (by positivity:0<=4*ν^2) (show 0<=b^2-1 by nlinarith[mul_self_le_mul_self (by norm_num:(0:Y)<=1) HJ])]
-  rw[OM b yj]at KK;have t:(1/(2*ν))^2=1/(4*ν^2):=by ring
-  apply(Zt Kp.le (by positivity)).mp;rw[add_sq,KK,e,t];linarith only[hh,e4 (Real.sqrt_nonneg (1-1/b^2)) (by positivity:0<=1/(2*ν)),
-   show 2*Real.sqrt (1-1/b^2)*(1/(2*ν))=2*(Real.sqrt (1-1/b^2)*(1/(2*ν))) by ring]
+ have R:K<=Real.sqrt (1-1/b^2)+1/(2*ν):=by have e:=Real.sq_sqrt (nonneg b HJ);have hh:1/(4*ν^2*b^2)<=1/(4*ν^2):=(by apply X6 (by positivity);nlinarith[e4 (by positivity:0<=4*ν^2) (show 0<=b^2-1 by nlinarith[mul_self_le_mul_self (by norm_num:(0:Y)<=1) HJ])]);rw[OM b yj]at KK;have t:(1/(2*ν))^2=1/(4*ν^2):=(by ring);apply(Zt Kp.le (by positivity)).mp;rw[add_sq,KK,e,t];linarith only[hh,e4 (Real.sqrt_nonneg (1-1/b^2)) (by positivity:0<=1/(2*ν)), show 2*Real.sqrt (1-1/b^2)*(1/(2*ν))=2*(Real.sqrt (1-1/b^2)*(1/(2*ν))) by ring]
  have fL:=Nat.lt_floor_add_one ((ν*b-ν*a)/(V/k))
  have fU:=X3 (I_ (sub_nonneg.mpr ab) (SV Real.pi_pos Kp).le)
  have bL:((⌊(ν*b-ν*a)/(V/k)⌋₊:ℕ):Y)<=S.card:=by exact_mod_cast bounds.1
@@ -3204,8 +2711,7 @@ lemma BD (B:Y->Y->Y)
  have hw (x:Y)(hx:0<x):Ρ w (w x*(m/x)) x:=by convert Real.hasDerivAt_rpow_const (p:=m) (Or.inl hx.ne')using 1;dsimp[w];rw[Real.rpow_sub hx,Real.rpow_one];ring
  let z (x:Y):=w x*(m/x*u x+v x)
  refine⟨z,?_,?_⟩
- ·intro x hx
-  convert(hw x hx).mul (hu x)using 1;all_goals first | rfl | (dsimp only[z];ring)
+ ·intro x hx;convert(hw x hx).mul (hu x)using 1;all_goals first | rfl | (dsimp only[z];ring)
  ·intro x hx
   have dm:Ρ (λt:Y=>m/t) (-m/x^2) x:=by convert(XF x m).div (hasDerivAt_id x) hx.ne' using 1;all_goals first | rfl | simp
   convert(hw x hx).mul (((dm.mul (hu x)).add (hv x hx)))using 1;all_goals first | rfl | skip
@@ -3215,25 +2721,7 @@ lemma BD (B:Y->Y->Y)
 end aF
 open Set Finset Real
 namespace aF
-lemma mF (B:Y->Y->Y)
-  (hd:∀ν,-1<ν->∀x,Ρ (B ν) (-x/(2*(ν+1))*B (ν+1) x) x)
-  (hr:∀ν,-1<ν->∀x,B ν x=B (ν+1) x-x^2/(4*(ν+1)*(ν+2))*B (ν+2) x)
-  (ν a b:Y)(qK:1<=ν)(ha:1<=a)(hab:a<=b)(hb:b<=2)
-  (S:Ε Y)(hS:∀t,t∈S↔t∈Ioc (ν*a) (ν*b)∧B ν t=0)
-  (hs:∀t∈S,∃c≠0,Ρ (B ν) c t):
-  (b-a)*(Real.sqrt (1-1/a^2)/V)-1/ν<=(S.card:Y)/ν∧
-  (S.card:Y)/ν<=(b-a)*(Real.sqrt (1-1/b^2)/V)+2/ν:=by
- let m:=ν+1/2
- let y (x:Y):=x^m*B ν x
- obtain⟨z,hy,hz⟩:=BD B hd hr ν (by linarith)
- have hA:0<ν*a:=mul_pos (by linarith) (by linarith)
- have vanish (t:Y)(ht:0<t):y t=0↔B ν t=0:=by simp[y,(Real.rpow_pos_of_pos ht m).ne']
- apply zt ν a b qK ha hab hb S y z (λt ht=>hy t (hA.trans_le ht.1))
-  (λt ht=>hz t (hA.trans_le ht.1))
- ·intro t
-  rw[hS];exact and_congr_right (λh=>(vanish t (hA.trans h.1)).symm)
- ·intro t k5
-  obtain⟨c,hn,hc⟩:=hs t k5;obtain⟨ht,he⟩:=(hS t).mp k5;have hp:=hA.trans ht.1;have d:=(Real.hasDerivAt_rpow_const (p:=m) (Or.inl hp.ne')).mul hc;have eq:=(hy t hp).unique d;rw[eq];simpa[he]using Yw (Real.rpow_pos_of_pos hp m).ne' hn
+lemma mF (B:Y->Y->Y) (hd:∀ν,-1<ν->∀x,Ρ (B ν) (-x/(2*(ν+1))*B (ν+1) x) x) (hr:∀ν,-1<ν->∀x,B ν x=B (ν+1) x-x^2/(4*(ν+1)*(ν+2))*B (ν+2) x) (ν a b:Y)(qK:1<=ν)(ha:1<=a)(hab:a<=b)(hb:b<=2) (S:Ε Y)(hS:∀t,t∈S↔t∈Ioc (ν*a) (ν*b)∧B ν t=0) (hs:∀t∈S,∃c≠0,Ρ (B ν) c t): (b-a)*(Real.sqrt (1-1/a^2)/V)-1/ν<=(S.card:Y)/ν∧ (S.card:Y)/ν<=(b-a)*(Real.sqrt (1-1/b^2)/V)+2/ν:=by let m:=ν+1/2;let y (x:Y):=x^m*B ν x;obtain⟨z,hy,hz⟩:=BD B hd hr ν (by linarith);have hA:0<ν*a:=mul_pos (by linarith) (by linarith);have vanish (t:Y)(ht:0<t):y t=0↔B ν t=0:=(by simp[y,(Real.rpow_pos_of_pos ht m).ne']);apply zt ν a b qK ha hab hb S y z (λt ht=>hy t (hA.trans_le ht.1)) (λt ht=>hz t (hA.trans_le ht.1));(·intro t;rw[hS];exact and_congr_right (λh=>(vanish t (hA.trans h.1)).symm));·intro t k5;obtain⟨c,hn,hc⟩:=hs t k5;obtain⟨ht,he⟩:=(hS t).mp k5;have hp:=hA.trans ht.1;have d:=(Real.hasDerivAt_rpow_const (p:=m) (Or.inl hp.ne')).mul hc;have eq:=(hy t hp).unique d;rw[eq];simpa[he]using Yw (Real.rpow_pos_of_pos hp m).ne' hn
 end aF
 open Set Finset MeasureTheory
 namespace aF
@@ -3254,12 +2742,7 @@ lemma CY (W:Ε Y)(a b v M e:Y)(g r:Y->Y)
  have hb:=Set.right_mem_Icc.mpr hab
  have upper:mass<=l*M+2/v:=up.trans (by gcongr;exact(VP _).trans (Cd b hb))
  have md: |mass-l*r a| <=l*e+2/v:=by apply abs_le.mpr;have P2:=e4 hl he;have SJ:=(abs_le.mp (HM b hb)).2;have hm:=eu SJ hl;change l*r a-1/v<= mass at low;change mass<=l*r b+2/v at up;have hd:1/v<=2/v:=kI (by norm_num) hv.le;constructor<;>nlinarith only[low,up,hm,P2,hd]
- have sample: |(∑x∈W,g x)/v-g a*mass| <=e*mass:=by
-  have hi:=(Je (s:=W) (f:=λx=>g x-g a)).trans
-   (kq (s:=W) (λx hx=>HL x (hW x hx)))
-  simp only[Xa,XC,wk]at hi;dsimp[mass];rw[show(∑x∈W,g x)/v-g a*(W.card/v)=((∑x∈W,g x)-W.card*g a)/v by ring,
-   VK,q_ hv]
-  exact(kI hi hv.le).trans_eq (by ring)
+ have sample: |(∑x∈W,g x)/v-g a*mass| <=e*mass:=by have hi:=(Je (s:=W) (f:=λx=>g x-g a)).trans (kq (s:=W) (λx hx=>HL x (hW x hx)));simp only[Xa,XC,wk]at hi;dsimp[mass];rw[show(∑x∈W,g x)/v-g a*(W.card/v)=((∑x∈W,g x)-W.card*g a)/v by ring, VK,q_ hv];exact(kI hi hv.le).trans_eq (by ring)
  have middle:=(oe (g a) (mass-l*r a)).le.trans (SE Cc md (nR _) OO)
  have Es (x:Y)(hx:x∈Icc a b): |g x*r x-g a*r a| <=2*M*e:=by
   have a1:=SE (HL x hx) (Cd x hx) (nR _) he;have a2:=SE Cc (HM x hx) (nR _) OO
@@ -3267,10 +2750,7 @@ lemma CY (W:Ε Y)(a b v M e:Y)(g r:Y->Y)
    _= |(g x-g a)*r x+g a*(r x-r a)| :=by congr 1;ring
    _<=_:=eac _ _
    _<=_:=by rw[oe,oe];linarith
- have vl: |(∫x in a..b,g x*r x)-l*(g a*r a)| <=l*(2*M*e):=by
-  have hi:IntervalIntegrable (λx=>g x*r x) volume a b:=(hg.mul hr).intervalIntegrable_of_Icc hab;rw[show l*(g a*r a)=∫_x in a..b,g a*r a by simp[l];ring,<- C_ hi wB];have oz:∀x∈Icc a b,-(2*M*e)<=g x*r x-g a*r a:=λx hx=>(abs_le.mp (Es x hx)).1
-  have ke:∀x∈Icc a b,g x*r x-g a*r a<=2*M*e:=λx hx=>(abs_le.mp (Es x hx)).2
-  have hj:=hi.sub (wB (c:=g a*r a));have h1:=vM hab wB hj oz;have h2:=vM hab hj wB ke;simp only[QJ,c_,mul_neg]at h1 h2;exact abs_le.mpr ⟨h1,h2⟩
+ have vl: |(∫x in a..b,g x*r x)-l*(g a*r a)| <=l*(2*M*e):=by have hi:IntervalIntegrable (λx=>g x*r x) volume a b:=(hg.mul hr).intervalIntegrable_of_Icc hab;rw[show l*(g a*r a)=∫_x in a..b,g a*r a by simp[l];ring,<- C_ hi wB];have oz:∀x∈Icc a b,-(2*M*e)<=g x*r x-g a*r a:=λx hx=>(abs_le.mp (Es x hx)).1;have ke:∀x∈Icc a b,g x*r x-g a*r a<=2*M*e:=λx hx=>(abs_le.mp (Es x hx)).2;have hj:=hi.sub (wB (c:=g a*r a));have h1:=vM hab wB hj oz;have h2:=vM hab hj wB ke;simp only[QJ,c_,mul_neg]at h1 h2;exact abs_le.mpr ⟨h1,h2⟩
  have hE:=eu upper he
  have Tg:2*e/v<=2*M/v:=by gcongr;linarith
  have As: |(∑x∈W,g x)/v-∫x in a..b,g x*r x| ≤
@@ -3344,8 +2824,7 @@ lemma CZ (S:Ε Y)(v M e:Y)(g r:Y->Y)
      rcases le_or_gt x (u i)with h|h
      ·exact Or.inl ⟨hs,h⟩
      ·exact Or.inr ⟨hs,h,hx⟩
-    ·rintro(⟨hs,h⟩|⟨hs,_,h⟩)
-     exact⟨hs,h.trans ab⟩;exact⟨hs,h⟩
+    ·rintro(⟨hs,h⟩|⟨hs,_,h⟩);exact⟨hs,h.trans ab⟩;exact⟨hs,h⟩
    have KA:Disjoint (P i) W:=Finset.disjoint_left.mpr (λ_ h₁ h₂ =>
     (Finset.mem_filter.mp h₂).2.1.not_ge (Finset.mem_filter.mp h₁).2)
    have i₁ :=(hg.mul hr).mono (Set.Icc_subset_Icc (le_refl _) Kz.2)
@@ -3501,20 +2980,10 @@ lemma iJ (f:Y->Y)(SW:Ξ f):
  have h2:φ 2=1/4:=by norm_num[φ]
  calc
   _=-(∫t in (1:Y)..2,(g∘φ) t *HN t):=by
-   rw[<- Ze];apply YV;intro t ht;have q2:=xw ht;have hs:Real.sqrt (1/t^2)=1/t:=by rw[Real.sqrt_div (by norm_num),Real.sqrt_one,Real.sqrt_sq q2.le]
-   have hr:(1/t^2)^(3/2:Y)=1/t^3:=by rw[Real.rpow_div_two_eq_sqrt 3 (by positivity),hs];norm_num[UC,inv_pow]
-   dsimp[g,φ,HN,Function.comp_def];rw[hr];field_simp[q2.ne',Real.pi_ne_zero]
+   rw[<- Ze];apply YV;intro t ht;have q2:=xw ht;have hs:Real.sqrt (1/t^2)=1/t:=(by rw[Real.sqrt_div (by norm_num),Real.sqrt_one,Real.sqrt_sq q2.le]);have hr:(1/t^2)^(3/2:Y)=1/t^3:=(by rw[Real.rpow_div_two_eq_sqrt 3 (by positivity),hs];norm_num[UC,inv_pow]);dsimp[g,φ,HN,Function.comp_def];rw[hr];field_simp[q2.ne',Real.pi_ne_zero]
   _=_:=by rw[sub,h1,h2,<-intervalIntegral.integral_symm]
 end aj
-lemma iK:H2:=by
- let B:=λ(ν x:Y)=>∑' n:ℕ,(-(x^2)/4)^n/
-  ((n.factorial:Y)*(ascPochhammer Y n).eval (ν+1))
- obtain⟨_,ke,uH⟩:=aj.dD;obtain⟨_,w9,hrec⟩:=aj.cL;intro f hf;rw[<- aj.iJ f hf];apply aF.sI B w9 hrec _ _ f hf
- ·intro ν hv x hx
-  apply aj.d0 B hrec uH ν x (by linarith);nlinarith[e4 (sub_nonneg.mpr hx.2) (Y4 hx.1 (by linarith:0<=ν))]
- ·intro ν hv x hx hz
-  exact aj.bF B w9 hrec ke ν x
-   (by linarith) (by linarith[hx.1]) hz
+lemma iK:H2:=by let B:=λ(ν x:Y)=>∑' n:ℕ,(-(x^2)/4)^n/ ((n.factorial:Y)*(ascPochhammer Y n).eval (ν+1));obtain⟨_,ke,uH⟩:=aj.dD;obtain⟨_,w9,hrec⟩:=aj.cL;intro f hf;rw[<- aj.iJ f hf];apply aF.sI B w9 hrec _ _ f hf;(·intro ν hv x hx;apply aj.d0 B hrec uH ν x (by linarith);nlinarith[e4 (sub_nonneg.mpr hx.2) (Y4 hx.1 (by linarith:0<=ν))]);·intro ν hv x hx hz;exact aj.bF B w9 hrec ke ν x (by linarith) (by linarith[hx.1]) hz
 end bS
 open Finset Polynomial
 namespace OMA.bX
@@ -3529,50 +2998,8 @@ lemma sZ (t:Y)(ht:0<t)(k:ℕ):
    Nat.cast_succ]
   rw[<- aah t,Real.Gamma_add_one (by positivity:t+(k:Y)≠0),<- h]
   ring
-lemma ro (t:Y)(ht:0<=t)(k:ℕ):
-  Ring.choose (t+k) k*((k.factorial:Y)*Real.Gamma (t+1))=Real.Gamma (t+k+1):=by
- have h:=Ring.factorial_nsmul_multichoose_eq_ascPochhammer (t+1) k
- rw[Polynomial.ascPochhammer_smeval_eq_eval,wk,Ring.multichoose_eq,
-  show t+1+k-1=t+k by ring]at h
- rw[<- eG,j_ (Ring.choose _ _) _,h,sZ _ (by linarith)]
- congr 1
- ring
-lemma convolution (m k:ℕ):
-  (∑p∈antidiagonal k,coef ((m:Y)/2) p.1*coef ((m:Y)/2) p.2)=
-  ((m+2*k).factorial:Y)/
-   ((k.factorial:Y)*(m+k).factorial*(Real.Gamma ((m:Y)/2+k+1))^2):=by
- let a:=(m:Y)/2
- have ha:0<=a:=by positivity
- have gp (i:ℕ):0<Real.Gamma (a+i+1):=Real.Gamma_pos_of_pos (by positivity)
- let G:=Real.Gamma (a+k+1)
- have hG:G≠0:=(gp k).ne'
- have vm (p:ℕ×ℕ)(hp:p∈antidiagonal k):
-   coef a p.1*coef a p.2=
-    Ring.choose (a+k) p.1*Ring.choose (a+k) p.2/G^2:=by
-  obtain⟨i,j⟩:=p
-  have ij:i+j=k:=by simpa using hp
-  have Er:a+j+i=a+k:=by rw[<- ij];push_cast;ring
-  have KF:a+i+j=a+k:=by rw[<- ij];push_cast;ring
-  have h1:=ro (a+j) (by positivity) i
-  have h2:=ro (a+i) (by positivity) j
-  rw[Er]at h1
-  rw[KF]at h2
-  change _=G at h1 h2
-  dsimp only[coef,Prod.fst,Prod.snd]
-  have F (n:ℕ):(n.factorial:Y)≠0:=by positivity
-  field_simp[hG,(gp i).ne',(gp j).ne',F]
-  have both:=congrArg₂ (λx y:Y=>x*y) h1 h2
-  nlinarith only[both]
- change (∑p∈antidiagonal k,coef a p.1*coef a p.2)=_/(_*G^2)
- rw[fT rfl vm,<- Zl,<- Ring.add_choose_eq k (Commute.all _ _)]
- have eq:a+k+(a+k)=((m+2*k:ℕ):Y):=by dsimp[a];push_cast;ring
- rw[eq,Ring.choose_natCast]
- have tq:=Nat.add_choose_mul_factorial_mul_factorial (m+k) k
- rw[show m+k+k=m+2*k by omega]at tq
- have fact:((m+2*k).choose k:Y)*((m+k).factorial:Y)*(k.factorial:Y)=
-   ((m+2*k).factorial:Y):=by exact_mod_cast tq
- field_simp[hG]
- nlinarith only[fact]
+lemma ro (t:Y)(ht:0<=t)(k:ℕ): Ring.choose (t+k) k*((k.factorial:Y)*Real.Gamma (t+1))=Real.Gamma (t+k+1):=by have h:=Ring.factorial_nsmul_multichoose_eq_ascPochhammer (t+1) k;rw[Polynomial.ascPochhammer_smeval_eq_eval,wk,Ring.multichoose_eq, show t+1+k-1=t+k by ring]at h;rw[<- eG,j_ (Ring.choose _ _) _,h,sZ _ (by linarith)];congr 1;ring
+lemma convolution (m k:ℕ): (∑p∈antidiagonal k,coef ((m:Y)/2) p.1*coef ((m:Y)/2) p.2)= ((m+2*k).factorial:Y)/ ((k.factorial:Y)*(m+k).factorial*(Real.Gamma ((m:Y)/2+k+1))^2):=by let a:=(m:Y)/2;have ha:0<=a:=(by positivity);have gp (i:ℕ):0<Real.Gamma (a+i+1):=Real.Gamma_pos_of_pos (by positivity);let G:=Real.Gamma (a+k+1);have hG:G≠0:=(gp k).ne';have vm (p:ℕ×ℕ)(hp:p∈antidiagonal k): coef a p.1*coef a p.2= Ring.choose (a+k) p.1*Ring.choose (a+k) p.2/G^2:=(by obtain⟨i,j⟩:=p;have ij:i+j=k:=(by simpa using hp);have Er:a+j+i=a+k:=(by rw[<- ij];push_cast;ring);have KF:a+i+j=a+k:=(by rw[<- ij];push_cast;ring);have h1:=ro (a+j) (by positivity) i;have h2:=ro (a+i) (by positivity) j;rw[Er]at h1;rw[KF]at h2;change _=G at h1 h2;dsimp only[coef,Prod.fst,Prod.snd];have F (n:ℕ):(n.factorial:Y)≠0:=(by positivity);field_simp[hG,(gp i).ne',(gp j).ne',F];have both:=congrArg₂ (λx y:Y=>x*y) h1 h2;nlinarith only[both]);change (∑p∈antidiagonal k,coef a p.1*coef a p.2)=_/(_*G^2);rw[fT rfl vm,<- Zl,<- Ring.add_choose_eq k (Commute.all _ _)];have eq:a+k+(a+k)=((m+2*k:ℕ):Y):=(by dsimp[a];push_cast;ring);rw[eq,Ring.choose_natCast];have tq:=Nat.add_choose_mul_factorial_mul_factorial (m+k) k;rw[show m+k+k=m+2*k by omega]at tq;have fact:((m+2*k).choose k:Y)*((m+k).factorial:Y)*(k.factorial:Y)= ((m+2*k).factorial:Y):=(by exact_mod_cast tq);field_simp[hG];nlinarith only[fact]
 end OMA.bX
 open Finset Polynomial
 namespace OMA.bX
@@ -3597,78 +3024,19 @@ lemma wa (a z:Y)(ha:0<=a):
   (|z|^n/n.factorial)/Real.Gamma (a+n+1) by ring]
  exact P7 (by positivity) gl (ge n)
 def qw (a c:Y):Y:=c^a*∑' k:ℕ,coef a k*(-(c^2))^k
-lemma zu (a x:Y)(ha:0<=a):
-  qw a (x/2)=(x/2)^a/Real.Gamma (a+1)*
-   ∑' k:ℕ,(-(x^2)/4)^k/((k.factorial:Y)*(ascPochhammer Y k).eval (a+1)):=by
- unfold qw
- rw[Xe,Tm,<-tsum_div_const]
- congr 1
- apply Jx
- intro k
- have h:=sZ (a+1) (by positivity) k
- rw[show a+1+k=a+k+1 by ring]at h
- simp only[coef,<- h]
- rw[show-(x^2)/4=-((x/2)^2) by ring]
- ring
-lemma zv (m:ℕ)(c:Y)(hc:0<=c):
-  (qw ((m:Y)/2) c)^2=∑' k:ℕ,
-   ((-1:Y)^k*c^(m+2*k))*((m+2*k).factorial:Y)/
-    ((k.factorial:Y)*(m+k).factorial*(Real.Gamma ((m:Y)/2+k+1))^2):=by
- let a:=(m:Y)/2
- have ha:0<=a:=by positivity
- have pw:(c^a)^2=c^m:=by
-  rw[<- Real.rpow_natCast (c^a) 2,<- Real.rpow_mul hc,show a*(2:ℕ)=(m:Y) by dsimp[a];ring,
-   Real.rpow_natCast]
- unfold qw
- change (c^a*∑' k:ℕ,coef a k*(-(c^2))^k)^2=_
- rw[wV,pw,Qx,tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm
-  (wa a _ ha) (wa a _ ha),<- Nq]
- apply Jx
- intro k
- have fact (p:ℕ×ℕ)(hp:p∈antidiagonal k):
-   coef a p.1*(-(c^2))^p.1*(coef a p.2*(-(c^2))^p.2)=
-   (coef a p.1*coef a p.2)*(-(c^2))^k:=by
-  have h:p.1+p.2=k:=by simpa using hp
-  rw[<- h,RJ]
-  ring
- rw[fT rfl fact,<- nA,convolution,
-  show-(c^2)=(-1)*c^2 by ring,wV,<- WL,RJ]
- ring
+lemma zu (a x:Y)(ha:0<=a): qw a (x/2)=(x/2)^a/Real.Gamma (a+1)* ∑' k:ℕ,(-(x^2)/4)^k/((k.factorial:Y)*(ascPochhammer Y k).eval (a+1)):=by unfold qw;rw[Xe,Tm,<-tsum_div_const];congr 1;apply Jx;intro k;have h:=sZ (a+1) (by positivity) k;rw[show a+1+k=a+k+1 by ring]at h;simp only[coef,<- h];rw[show-(x^2)/4=-((x/2)^2) by ring];ring
+lemma zv (m:ℕ)(c:Y)(hc:0<=c): (qw ((m:Y)/2) c)^2=∑' k:ℕ, ((-1:Y)^k*c^(m+2*k))*((m+2*k).factorial:Y)/ ((k.factorial:Y)*(m+k).factorial*(Real.Gamma ((m:Y)/2+k+1))^2):=by let a:=(m:Y)/2;have ha:0<=a:=(by positivity);have pw:(c^a)^2=c^m:=(by rw[<- Real.rpow_natCast (c^a) 2,<- Real.rpow_mul hc,show a*(2:ℕ)=(m:Y) by dsimp[a];ring, Real.rpow_natCast]);unfold qw;change (c^a*∑' k:ℕ,coef a k*(-(c^2))^k)^2=_;rw[wV,pw,Qx,tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm (wa a _ ha) (wa a _ ha),<- Nq];apply Jx;intro k;have fact (p:ℕ×ℕ)(hp:p∈antidiagonal k): coef a p.1*(-(c^2))^p.1*(coef a p.2*(-(c^2))^p.2)= (coef a p.1*coef a p.2)*(-(c^2))^k:=(by have h:p.1+p.2=k:=(by simpa using hp);rw[<- h,RJ];ring);rw[fT rfl fact,<- nA,convolution, show-(c^2)=(-1)*c^2 by ring,wV,<- WL,RJ];ring
 end OMA.bX
 namespace OMA.bf
 open Complex MeasureTheory
 open scoped Real
-def phase (k:ℤ)(t:Y):ℂ:=
- exp (I*k*t)
-def expCoeff (z:Y)(n:ℕ):ℂ:=
- (z:ℂ)^n/(n.factorial:ℂ)
-lemma zf (k l:ℤ)(t:Y):
-  phase k t *phase l t=phase (k+l) t:=by
- simp only[phase,<-exp_add,aas]
- congr 1
- ring
-lemma Ev (k:ℤ)(t:Y)(j:ℕ):
-  phase k t^j=phase (j*k) t:=by
- simp only[phase,<-exp_nat_mul,J_,Dg]
- congr 1
- ring
+def phase (k:ℤ)(t:Y):ℂ:= exp (I*k*t)
+def expCoeff (z:Y)(n:ℕ):ℂ:= (z:ℂ)^n/(n.factorial:ℂ)
+lemma zf (k l:ℤ)(t:Y): phase k t *phase l t=phase (k+l) t:=by simp only[phase,<-exp_add,aas];congr 1;ring
+lemma Ev (k:ℤ)(t:Y)(j:ℕ): phase k t^j=phase (j*k) t:=by simp only[phase,<-exp_nat_mul,J_,Dg];congr 1;ring
 lemma vn (k:ℤ)(t:Y):‖phase k t‖=1:=by rw[phase,show I*k*t=(((k:Y)*t:Y):ℂ)*I by push_cast;ring];exact norm_exp_ofReal_mul_I _
-lemma rr (c:Y)(k:ℤ)(t:Y):
-  HasSum (λj:ℕ=>expCoeff c j*phase (j*k) t) (exp ((c:ℂ)*phase k t)):=by
- rw[Complex.exp_eq_exp_ℂ]
- apply(NormedSpace.expSeries_div_hasSum_exp ((c:ℂ)*phase k t)).congr_fun
- intro j
- rw[<- Ev,wV]
- simp[expCoeff,Qi]
- ring
-lemma ym (k:ℤ):
-  ∫t in (0:Y)..2*V,phase k t=if k=0 then (2*V:ℂ) else 0:=by
- unfold phase
- split_ifs with hk
- ·simp[hk]
- ·have hc:=Yw I_ne_zero (Int.cast_ne_zero.mpr hk)
-  rw[integral_exp_mul_complex hc];have h1:exp (I*k*(2*V))=1:=by rw[<- exp_int_mul_two_pi_mul_I k];ring_nf
-  simp[h1]
+lemma rr (c:Y)(k:ℤ)(t:Y): HasSum (λj:ℕ=>expCoeff c j*phase (j*k) t) (exp ((c:ℂ)*phase k t)):=by rw[Complex.exp_eq_exp_ℂ];apply(NormedSpace.expSeries_div_hasSum_exp ((c:ℂ)*phase k t)).congr_fun;intro j;rw[<- Ev,wV];simp[expCoeff,Qi];ring
+lemma ym (k:ℤ): ∫t in (0:Y)..2*V,phase k t=if k=0 then (2*V:ℂ) else 0:=by unfold phase;split_ifs with hk;(·simp[hk]);·have hc:=Yw I_ne_zero (Int.cast_ne_zero.mpr hk);rw[integral_exp_mul_complex hc];have h1:exp (I*k*(2*V))=1:=(by rw[<- exp_int_mul_two_pi_mul_I k];ring_nf);simp[h1]
 set_option maxHeartbeats 900000 in
 lemma zw (c:Y)(n:ℕ)(t:Y):
   HasSum (λik:ℕ×ℕ=>(expCoeff c ik.1*expCoeff (-c) ik.2)*
@@ -3709,11 +3077,8 @@ lemma wq (c:Y)(n:ℕ):
  have hI:HasSum (λik=>∫t in (0:Y)..2*V,T ik t)
    (∫t in (0:Y)..2*V,f t):=by
   apply De (λik _=>‖W ik‖)
-  ·intro ik
-   exact(show Ξ (T ik) by dsimp[T,phase];fun_prop).aestronglyMeasurable
-  ·intro ik
-   filter_upwards with t ht
-   simp[T,vn]
+  ·intro ik;exact(show Ξ (T ik) by dsimp[T,phase];fun_prop).aestronglyMeasurable
+  ·intro ik;filter_upwards with t ht;simp[T,vn]
   ·exact Filter.Eventually.of_forall λ_ _=>hw
   ·exact wB
   ·exact Filter.Eventually.of_forall λt _=>zw c n t
@@ -3736,10 +3101,7 @@ lemma jh (c:Y)(n:ℕ):
  let s:Y:=∑' k:ℕ,(-1:Y)^k*c^(n+2*k)/((k.factorial:Y)*(k+n).factorial)
  let f:Y->ℂ:=λt=>
   (exp ((c:ℂ)*phase 1 t)*exp ((-c:Y)*phase (-1) t))*phase (-(n:ℤ)) t
- have hs:(s:ℂ)*(2*V)=∫t in (0:Y)..2*V,f t:=by
-  rw[<- (wq c n).tsum_eq,aaV];congr 1;dsimp[s];rw[Complex.ofReal_tsum];apply Jx;intro k;push_cast;simp only[expCoeff,ofReal_neg];rw[show(-(c:ℂ))=(-1)*c by ring,wV,RJ,RJ,
-   show 2*k=k+k by omega,RJ]
-  ring
+ have hs:(s:ℂ)*(2*V)=∫t in (0:Y)..2*V,f t:=by rw[<- (wq c n).tsum_eq,aaV];congr 1;dsimp[s];rw[Complex.ofReal_tsum];apply Jx;intro k;push_cast;simp only[expCoeff,ofReal_neg];rw[show(-(c:ℂ))=(-1)*c by ring,wV,RJ,RJ, show 2*k=k+k by omega,RJ];ring
  have bound:=Wn
   (a:=0) (b:=2*V) (C:=1) (f:=f) (λt _=>le_of_eq (C2 c n t))
  rw[<- hs,JI,<-Complex.ofReal_ofNat (n:=2),<-Complex.ofReal_mul,
@@ -3807,8 +3169,7 @@ lemma pL (m:ℕ)(x:Y):
  have hi:HasSum (λk:ℕ=>∫t in (0:Y)..Real.pi/2,F k t)
    (∫t in (0:Y)..Real.pi/2,∑' k:ℕ,F k t):=by
   apply De (λk _=>b k)
-  ·intro k
-   exact(show Ξ (F k) by dsimp[F];fun_prop).aestronglyMeasurable
+  ·intro k;exact(show Ξ (F k) by dsimp[F];fun_prop).aestronglyMeasurable
   ·exact λk=>Filter.Eventually.of_forall λt _=>dom k t
   ·exact Filter.Eventually.of_forall λ_ _=>sb
   ·exact wB
@@ -3819,18 +3180,7 @@ lemma pL (m:ℕ)(x:Y):
 end OMA.bf
 open Finset Polynomial MeasureTheory
 namespace OMA.bX
-lemma jM (m:ℕ)(x:Y)(hx:0<x):
-  (qw ((m:Y)/2) (x/2))^2=
-   (2/V)*∫t in (0:Y)..Real.pi/2,
-    ∑' k:ℕ,(-1:Y)^k*(x*Real.cos t)^(m+2*k)/
-     ((k.factorial:Y)*(m+k).factorial):=by
- rw[zv m _ (by positivity),<- OMA.bf.pL]
- apply Jx
- intro k
- rw[OMA.bf.C4]
- have h:((m+2*k:ℕ):Y)/2+1=(m:Y)/2+k+1:=by push_cast;ring
- rw[h,WJ]
- ring
+lemma jM (m:ℕ)(x:Y)(hx:0<x): (qw ((m:Y)/2) (x/2))^2= (2/V)*∫t in (0:Y)..Real.pi/2, ∑' k:ℕ,(-1:Y)^k*(x*Real.cos t)^(m+2*k)/ ((k.factorial:Y)*(m+k).factorial):=by rw[zv m _ (by positivity),<- OMA.bf.pL];apply Jx;intro k;rw[OMA.bf.C4];have h:((m+2*k:ℕ):Y)/2+1=(m:Y)/2+k+1:=(by push_cast;ring);rw[h,WJ];ring
 lemma vq (m:ℕ)(x:Y)(hx:0<x):
   |∑' k:ℕ,(-(x^2)/4)^k/((k.factorial:Y)*(ascPochhammer Y k).eval ((m:Y)/2+1))|
    <=Real.Gamma ((m:Y)/2+1)*(2/x)^((m:Y)/2):=by
@@ -3838,9 +3188,7 @@ lemma vq (m:ℕ)(x:Y)(hx:0<x):
  let F (t:Y):=∑' k:ℕ,(-1:Y)^k*(x*Real.cos t)^(m+2*k)/
   ((k.factorial:Y)*(m+k).factorial)
  have hf (t:Y): |F t| <=1:=by simpa only[F,Nat.add_comm m]using OMA.bf.jh (x*Real.cos t) m
- have hint: |∫t in (0:Y)..Real.pi/2,F t| <=1*|V/2-0| :=by
-  simpa only[Real.norm_eq_abs]using Wn
-   (a:=0) (b:=V/2) (C:=1) (f:=F) (λt _=>by simpa only[Real.norm_eq_abs]using hf t)
+ have hint: |∫t in (0:Y)..Real.pi/2,F t| <=1*|V/2-0| :=by simpa only[Real.norm_eq_abs]using Wn (a:=0) (b:=V/2) (C:=1) (f:=F) (λt _=>by simpa only[Real.norm_eq_abs]using hf t)
  have hb:(qw a (x/2))^2<=1:=by
   rw[jM m x hx];change 2/V*(∫t in (0:Y)..Real.pi/2,F t)<=1;rw[Ge,q_ (by positivity:0<V/2),A_]at hint
   calc
@@ -3867,228 +3215,34 @@ section
 namespace dI
 open Filter MeasureTheory Real Set Topology
 open scoped BigOperators Classical ENNReal
-def w (a:Y):Y:=
- 1/(4*a^((3:Y)/2))
-def nI (t:Y):Y:=
- Real.sqrt (1-t)/(2*V*t^((3:Y)/2))
-def kz:Measure Y:=
- (volume.restrict (Χ (1/4:Y) 1)).withDensity (λa=>ϋ (w a))
-def aG:Measure Y:=
- (volume.restrict (Χ (0:Y) V)).withDensity (λ_=>ϋ (1/V))
-def Φ (p:Y×Y):Y:=
- (p.1/2)*(1-Real.cos p.2)
-def μ:Measure Y:=
- (kz.prod aG).map Φ
+def w (a:Y):Y:= 1/(4*a^((3:Y)/2))
+def nI (t:Y):Y:= Real.sqrt (1-t)/(2*V*t^((3:Y)/2))
+def kz:Measure Y:= (volume.restrict (Χ (1/4:Y) 1)).withDensity (λa=>ϋ (w a))
+def aG:Measure Y:= (volume.restrict (Χ (0:Y) V)).withDensity (λ_=>ϋ (1/V))
+def Φ (p:Y×Y):Y:= (p.1/2)*(1-Real.cos p.2)
+def μ:Measure Y:= (kz.prod aG).map Φ
 lemma w_nonneg {a:Y}(ha:0<=a):0<=w a:=by dsimp[w];positivity
 lemma q3:Measurable w:=by unfold w;exact measurable_const.div (measurable_const.mul (measurable_id.pow_const _))
-lemma kZ:Υ w (Χ (1/4:Y) 1):=by
- unfold w;refine continuousOn_const.div (continuousOn_const.mul ?_) λa ha=> ?_
- ·exact Yn Vb λa ha=>Or.inl (by linarith[ha.1])
- ·have KH:0<a:=by linarith[ha.1]
-  positivity
-lemma d1:(1/4:Y)^(-(1/2:Y))=2:=by
- rw[Real.rpow_neg (by norm_num),<-Real.sqrt_eq_rpow];have nZ:Real.sqrt (1/4:Y)=1/2:=by rw[Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)];norm_num
- rw[nZ];norm_num
-lemma vr:∫a in (1/4:Y)..1,w a=1/2:=by
- let F:Y->Y:=λa=>-(1/2)*a^(-(1/2:Y))
- have iL:∀a∈Set.uIcc (1/4:Y) 1,Ρ F (w a) a:=by
-  intro a ha;rw[Set.uIcc_of_le (by norm_num:(1/4:Y)<=1)]at ha;have aw:0<a:=by linarith[ha.1]
-  have h1:Ρ (λx:Y=>x^(-(1/2:Y)))
-    ((-(1/2:Y))*a^(-(1/2:Y)-1)) a:=
-   Real.hasDerivAt_rpow_const (Or.inl aw.ne')
-  have h2:Ρ F (-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))) a:=
-   h1.const_mul (-(1/2))
-  convert h2 using 1;dsimp[w];rw[show(-(1/2:Y)-1:Y)=-((3:Y)/2) by norm_num,Real.rpow_neg aw.le];ring
- have hint:IntervalIntegrable w volume (1/4:Y) 1:=
-  kZ.intervalIntegrable_of_Icc (by norm_num)
- rw[L_ iL hint];dsimp[F];rw[Real.one_rpow,d1];norm_num
-lemma gC:
-  ∫a in (1/4:Y)..1,Real.log (a/4)*w a=1-3*Real.log 2:=by
- let F:Y->Y:=λa=>-(1/2)*a^(-(1/2:Y))*(Real.log (a/4)+2)
- have iL:∀a∈Set.uIcc (1/4:Y) 1,
-   Ρ F (Real.log (a/4)*w a) a:=by
-  intro a ha
-  rw[Set.uIcc_of_le (by norm_num:(1/4:Y)<=1)]at ha
-  have aw:0<a:=by linarith[ha.1]
-  have h1:Ρ (λx:Y=>-(1/2)*x^(-(1/2:Y))) (w a) a:=by
-   have hr:Ρ (λx:Y=>-(1/2)*x^(-(1/2:Y)))
-     (-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))) a:=
-    (Real.hasDerivAt_rpow_const (p:=-(1/2:Y)) (Or.inl aw.ne')).const_mul (-(1/2))
-   have heq:-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))=w a:=by dsimp[w];rw[show(-(1/2:Y)-1:Y)=-((3:Y)/2) by norm_num,Real.rpow_neg aw.le];ring
-   rwa[heq]at hr
-  have h2:Ρ (λx:Y=>Real.log (x/4)+2) (a⁻¹) a:=by
-   have hdiv:Ρ (λx:Y=>x/4) (1/4) a:=by simpa using(hasDerivAt_id a).div_const 4
-   have iF:Ρ (λx:Y=>Real.log (x/4)+2) ((1/4)/(a/4)) a:=
-    (hdiv.log (by positivity)).add_const (2:Y)
-   have heq:(1/4:Y)/(a/4)=a⁻¹:=by field_simp[aw.ne']
-   rwa[heq]at iF
-  have oG:=h1.mul h2
-  have hpow:a^(-(1/2:Y))*a⁻¹=(a^((3:Y)/2))⁻¹:=by rw[<- Real.rpow_neg_one a,<-Real.rpow_add aw,<-Real.rpow_neg aw.le];congr 1;norm_num
-  have heq:w a*(Real.log (a/4)+2)+-(1/2)*a^(-(1/2:Y))*a⁻¹=
-    Real.log (a/4)*w a:=by
-   dsimp[w]
-   rw[eG (-(1/2:Y)),hpow]
-   ring
-  rwa[heq]at oG
- have nF:Υ (λa=>Real.log (a/4)*w a) (Χ (1/4:Y) 1):=by refine ContinuousOn.mul ?_ kZ;exact ContinuousOn.log (continuousOn_id.div_const 4) λa ha=>by linarith[ha.1]
- rw[L_ iL (nF.intervalIntegrable_of_Icc (by norm_num))]
- dsimp[F]
- rw[Real.one_rpow,d1]
- have Nk:Real.log ((1:Y)/4)=-(2*Real.log 2):=by
-  rw[Real.log_div (by norm_num) (by norm_num),Real.log_one,X4,
-   show(4:Y)=(2:Y)^(2:ℕ) by norm_num,Real.log_pow]
-  push_cast;ring
- have MG:Real.log ((1/4:Y)/4)=-(4*Real.log 2):=by
-  rw[show((1/4:Y)/4)=1/(2:Y)^(4:ℕ) by norm_num,
-   Real.log_div (by norm_num) (by positivity),Real.log_one,X4,Real.log_pow]
-  push_cast;ring
- rw[Nk,MG]
- ring
+lemma kZ:Υ w (Χ (1/4:Y) 1):=by unfold w;refine continuousOn_const.div (continuousOn_const.mul ?_) λa ha=> ?_;(·exact Yn Vb λa ha=>Or.inl (by linarith[ha.1]));·have KH:0<a:=(by linarith[ha.1]);positivity
+lemma d1:(1/4:Y)^(-(1/2:Y))=2:=by rw[Real.rpow_neg (by norm_num),<-Real.sqrt_eq_rpow];have nZ:Real.sqrt (1/4:Y)=1/2:=(by rw[Real.sqrt_eq_iff_eq_sq (by norm_num) (by norm_num)];norm_num);rw[nZ];norm_num
+lemma vr:∫a in (1/4:Y)..1,w a=1/2:=by let F:Y->Y:=λa=>-(1/2)*a^(-(1/2:Y));have iL:∀a∈Set.uIcc (1/4:Y) 1,Ρ F (w a) a:=(by intro a ha;rw[Set.uIcc_of_le (by norm_num:(1/4:Y)<=1)]at ha;have aw:0<a:=(by linarith[ha.1]);have h1:Ρ (λx:Y=>x^(-(1/2:Y))) ((-(1/2:Y))*a^(-(1/2:Y)-1)) a:= Real.hasDerivAt_rpow_const (Or.inl aw.ne');have h2:Ρ F (-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))) a:= h1.const_mul (-(1/2));convert h2 using 1;dsimp[w];rw[show(-(1/2:Y)-1:Y)=-((3:Y)/2) by norm_num,Real.rpow_neg aw.le];ring);have hint:IntervalIntegrable w volume (1/4:Y) 1:= kZ.intervalIntegrable_of_Icc (by norm_num);rw[L_ iL hint];dsimp[F];rw[Real.one_rpow,d1];norm_num
+lemma gC: ∫a in (1/4:Y)..1,Real.log (a/4)*w a=1-3*Real.log 2:=by let F:Y->Y:=λa=>-(1/2)*a^(-(1/2:Y))*(Real.log (a/4)+2);have iL:∀a∈Set.uIcc (1/4:Y) 1, Ρ F (Real.log (a/4)*w a) a:=(by intro a ha;rw[Set.uIcc_of_le (by norm_num:(1/4:Y)<=1)]at ha;have aw:0<a:=(by linarith[ha.1]);have h1:Ρ (λx:Y=>-(1/2)*x^(-(1/2:Y))) (w a) a:=(by have hr:Ρ (λx:Y=>-(1/2)*x^(-(1/2:Y))) (-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))) a:= (Real.hasDerivAt_rpow_const (p:=-(1/2:Y)) (Or.inl aw.ne')).const_mul (-(1/2));have heq:-(1/2)*((-(1/2:Y))*a^(-(1/2:Y)-1))=w a:=(by dsimp[w];rw[show(-(1/2:Y)-1:Y)=-((3:Y)/2) by norm_num,Real.rpow_neg aw.le];ring);rwa[heq]at hr);have h2:Ρ (λx:Y=>Real.log (x/4)+2) (a⁻¹) a:=(by have hdiv:Ρ (λx:Y=>x/4) (1/4) a:=(by simpa using(hasDerivAt_id a).div_const 4);have iF:Ρ (λx:Y=>Real.log (x/4)+2) ((1/4)/(a/4)) a:= (hdiv.log (by positivity)).add_const (2:Y);have heq:(1/4:Y)/(a/4)=a⁻¹:=(by field_simp[aw.ne']);rwa[heq]at iF);have oG:=h1.mul h2;have hpow:a^(-(1/2:Y))*a⁻¹=(a^((3:Y)/2))⁻¹:=(by rw[<- Real.rpow_neg_one a,<-Real.rpow_add aw,<-Real.rpow_neg aw.le];congr 1;norm_num);have heq:w a*(Real.log (a/4)+2)+-(1/2)*a^(-(1/2:Y))*a⁻¹= Real.log (a/4)*w a:=(by dsimp[w];rw[eG (-(1/2:Y)),hpow];ring);rwa[heq]at oG);have nF:Υ (λa=>Real.log (a/4)*w a) (Χ (1/4:Y) 1):=(by refine ContinuousOn.mul ?_ kZ;exact ContinuousOn.log (continuousOn_id.div_const 4) λa ha=>by linarith[ha.1]);rw[L_ iL (nF.intervalIntegrable_of_Icc (by norm_num))];dsimp[F];rw[Real.one_rpow,d1];have Nk:Real.log ((1:Y)/4)=-(2*Real.log 2):=(by rw[Real.log_div (by norm_num) (by norm_num),Real.log_one,X4, show(4:Y)=(2:Y)^(2:ℕ) by norm_num,Real.log_pow];push_cast;ring);have MG:Real.log ((1/4:Y)/4)=-(4*Real.log 2):=(by rw[show((1/4:Y)/4)=1/(2:Y)^(4:ℕ) by norm_num, Real.log_div (by norm_num) (by positivity),Real.log_one,X4,Real.log_pow];push_cast;ring);rw[Nk,MG];ring
 lemma aS:Ξ Φ:=by unfold Φ;exact(continuous_fst.div_const 2).mul (continuous_const.sub (Real.continuous_cos.comp PY))
-lemma tB:kz Set.univ=ϋ (1/2):=by
- rw[kz,BV _ V0,Xx];have dq:0≤ᵐ[volume.restrict (Χ (1/4:Y) 1)] w:=by
-  filter_upwards[Xf G_]with a ha
-  exact w_nonneg (by linarith[ha.1])
- have hint:IntegrableOn w (Χ (1/4:Y) 1) volume:=
-  kZ.integrableOn_compact isCompact_Icc
- rw[<- Gb hint dq,
-  MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num),
-  vr]
-lemma rt:aG Set.univ=1:=by
- rw[aG,BV _ V0,Xx,
-  setLIntegral_const,Real.volume_Icc,Ge,<-UQ (by positivity)]
- have uC:=Real.pi_ne_zero;rw[show(1/V)*V=1 by field_simp[uC],ENNReal.ofReal_one]
-instance Bu:IsFiniteMeasure kz:=
- ⟨by rw[tB];exact K_⟩
-instance xZ:IsProbabilityMeasure aG:=
- ⟨rt⟩
-instance BG:IsFiniteMeasure μ:=by
- refine⟨?_⟩;rw[μ,Wi aS.measurable V0,Set.preimage_univ,
-  <-Set.univ_prod_univ,Wj,tB,rt,x4]
- exact K_
-lemma bk:kz (Χ (1/4:Y) 1)ᶜ =0:=by
- rw[kz,BV _ measurableSet_Icc.compl,
-  u6 measurableSet_Icc.compl,Set.compl_inter_self,
-  Yy,Yz]
-lemma bC:aG (Χ (0:Y) V)ᶜ =0:=by
- rw[aG,BV _ measurableSet_Icc.compl,
-  u6 measurableSet_Icc.compl,Set.compl_inter_self,
-  Yy,Yz]
-lemma iM:μ (Χ (0:Y) 1)ᶜ =0:=by
- rw[μ,Wi aS.measurable measurableSet_Icc.compl];have eD:Φ ⁻¹' (Χ (0:Y) 1)ᶜ ⊆
-   ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)∪(Set.univ×ˢ (Χ (0:Y) V)ᶜ):=by
-  rintro⟨a,θ⟩ k5
-  by_contra hnot
-  simp only[Set.mem_union,Set.mem_prod,Set.mem_compl_iff,Set.mem_univ,and_true,Ws,
-   not_or,not_not]at hnot
-  rcases hnot with⟨ha,VW⟩
-  have Vj:=Real.neg_one_le_cos θ
-  have Vk:=Real.cos_le_one θ
-  have Gg:0<=Φ (a,θ):=by dsimp[Φ];nlinarith[ha.1]
-  have Gh:Φ (a,θ)<=1:=by dsimp[Φ];nlinarith[ha.1,ha.2]
-  exact k5 ⟨Gg,Gh⟩
- have h1:(kz.prod aG) ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)=0:=by rw[Wj,bk,zero_mul]
- have h2:(kz.prod aG) (Set.univ×ˢ (Χ (0:Y) V)ᶜ)=0:=by rw[Wj,bC,mul_zero]
- exact qD eD (Zu h1 h2)
-lemma vt:μ (Χ (0:Y) 1)=ϋ (1/2):=by
- have MH:μ Set.univ=ϋ (1/2):=by
-  rw[μ,Wi aS.measurable V0,Set.preimage_univ,
-   <-Set.univ_prod_univ,Wj,tB,rt,x4]
- have tk:=measure_add_measure_compl (μ:=μ) (s:=Χ (0:Y) 1) G_;rw[iM,R_,MH]at tk;exact tk
-lemma jz (g:Y->Y):
-  ∫a,g a ∂kz=∫a in (1/4:Y)..1,g a*w a:=by
- rw[kz,Up
-  (q3.ennreal_ofReal) (nw _ λ_=>K_),
-  MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num)]
- refine H_ ?_
- filter_upwards with a ha
- rw[Set.uIoc_of_le (by norm_num:(1/4:Y)<=1)]at ha
- rw[UP (w_nonneg (by linarith[ha.1])),c_,j_]
-lemma tC (h:Y->Y):
-  ∫θ,h θ ∂aG=(1/V)*∫θ in (0:Y)..Real.pi,h θ:=by
- rw[aG,Up
-  M_ (nw _ λ_=>K_),
-  MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ Real.pi_pos.le,
-  UP (by positivity)]
- simp only[c_,i_]
-lemma s0 {u v:Y}(h0:0<=u)(uC:v<=V):
-  aG (Χ u v)=ϋ ((v-u)/V):=by
- rw[aG,BV _ G_,
-  u6 G_,
-  Set.inter_eq_left.mpr (Set.Icc_subset_Icc h0 uC),
-  setLIntegral_const,Real.volume_Icc,<-UQ (by positivity)]
- congr 1
- ring
-lemma mG {u θ:Y}(hu:u∈Χ (-1:Y) 1)
-  (kH:θ∈Χ (0:Y) V):
-  u<=Real.cos θ↔θ<=Real.arccos u:=by
- constructor
- ·intro h
-  have h1:=Real.arccos_le_arccos h;rwa[Real.arccos_cos kH.1 kH.2]at h1
- ·intro h
-  have h1:=Real.strictAntiOn_cos.antitoneOn
-   kH ⟨Real.arccos_nonneg u,Real.arccos_le_pi u⟩ h
-  rwa[Real.cos_arccos hu.1 hu.2]at h1
-lemma mH {u θ:Y}(hu:u∈Χ (-1:Y) 1)
-  (kH:θ∈Χ (0:Y) V):
-  Real.cos θ<=u↔Real.arccos u<=θ:=by
- constructor
- ·intro h
-  have h1:=Real.arccos_le_arccos h;rwa[Real.arccos_cos kH.1 kH.2]at h1
- ·intro h
-  have h1:=Real.strictAntiOn_cos.antitoneOn
-   ⟨Real.arccos_nonneg u,Real.arccos_le_pi u⟩ kH h
-  rwa[Real.cos_arccos hu.1 hu.2]at h1
-lemma dP {t:Y}(ht:t∈Χ (0:Y) (1/4)):
-  (μ (Χ (0:Y) t)).toReal=
-   ∫a in (1/4:Y)..1,(Real.arccos (1-2*t/a)/V)*w a:=by
- have tD:μ (Χ (0:Y) t)=
-   ∫⁻ a,aG (Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t)) ∂kz:=by
-  rw[μ,Wi aS.measurable G_,
-   X7 (measurableSet_Icc.preimage aS.measurable)]
- have rz:∀ᵐ a ∂kz,
-   aG (Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t))=
-    ϋ (Real.arccos (1-2*t/a)/V):=by
-  have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
-  filter_upwards[cZ]with a ha
-  have aw:0<a:=by linarith[ha.1]
-  have hu:1-2*t/a∈Χ (-1:Y) 1:=by
-   have L8:0<=2*t/a:=I_ (by linarith[ht.1]) aw.le;have RO:2*t/a<=2:=by rw[kS aw];linarith[ht.2,ha.1]
-   exact⟨by linarith,by linarith⟩
-  have yo:(Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t))=ᵐ[aG]
-    Χ (0:Y) (Real.arccos (1-2*t/a)):=by
-   have vu:∀ᵐ θ ∂aG,θ∈Χ (0:Y) V:=by rw[Vv];exact bC
-   filter_upwards[vu]with θ kH
-   apply propext
-   change (0<=(a/2)*(1-Real.cos θ)∧(a/2)*(1-Real.cos θ)<=t)↔
-    (0<=θ∧θ<=Real.arccos (1-2*t/a))
-   have h0:0<=(a/2)*(1-Real.cos θ):=by nlinarith[Real.cos_le_one θ,aw]
-   have hle:(a/2)*(1-Real.cos θ)<=t↔1-2*t/a<=Real.cos θ:=by
-    have:(a/2)*(1-Real.cos θ)<=t↔1-Real.cos θ<=2*t/a:=by rw[u_ aw];constructor<;>intro h<;>linarith
-    rw[this];constructor<;>intro h<;>linarith
-   rw[hle,mG hu kH]
-   exact⟨λh=>⟨kH.1,h.2⟩,λh=>⟨h0,h.2⟩⟩
-  rw[measure_congr yo,s0 GO (Real.arccos_le_pi _),
-   Ge]
- have nF:Υ (λa=>(Real.arccos (1-2*t/a)/V)*w a)
-   (Χ (1/4:Y) 1):=by
-  refine ContinuousOn.mul ?_ kZ
-  refine Xn ?_ V
-  exact Real.continuous_arccos.comp_continuousOn
-   (continuousOn_const.sub (continuousOn_const.div Vb λa ha=>by linarith[ha.1]))
- have hint:Integrable (λa=>Real.arccos (1-2*t/a)/V) kz:=by
-  rw[kz,Xo (q3.ennreal_ofReal.aemeasurable)
-   (nw _ λ_=>K_)]
-  have heq:(λa=>(ϋ (w a)).toReal•(Real.arccos (1-2*t/a)/V))=ᵐ[volume.restrict (Χ (1/4:Y) 1)]
-    (λa=>(Real.arccos (1-2*t/a)/V)*w a):=by
-   filter_upwards[Xf G_]with a ha
-   rw[UP (w_nonneg (by linarith[ha.1])),c_,j_]
-  exact(nF.integrableOn_compact isCompact_Icc).congr heq.symm
- have dq:0≤ᵐ[kz] λa=>Real.arccos (1-2*t/a)/V:=
-  nw _ λa=>I_ (Real.arccos_nonneg _) Real.pi_pos.le
- rw[tD,V1 rz,
-  <-Gb hint dq,
-  UP (YR dq),jz]
+lemma tB:kz Set.univ=ϋ (1/2):=by rw[kz,BV _ V0,Xx];have dq:0≤ᵐ[volume.restrict (Χ (1/4:Y) 1)] w:=(by filter_upwards[Xf G_]with a ha;exact w_nonneg (by linarith[ha.1]));have hint:IntegrableOn w (Χ (1/4:Y) 1) volume:= kZ.integrableOn_compact isCompact_Icc;rw[<- Gb hint dq, MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num), vr]
+lemma rt:aG Set.univ=1:=by rw[aG,BV _ V0,Xx, setLIntegral_const,Real.volume_Icc,Ge,<-UQ (by positivity)];have uC:=Real.pi_ne_zero;rw[show(1/V)*V=1 by field_simp[uC],ENNReal.ofReal_one]
+instance Bu:IsFiniteMeasure kz:= ⟨by rw[tB];exact K_⟩
+instance xZ:IsProbabilityMeasure aG:= ⟨rt⟩
+instance BG:IsFiniteMeasure μ:=by refine⟨?_⟩;rw[μ,Wi aS.measurable V0,Set.preimage_univ, <-Set.univ_prod_univ,Wj,tB,rt,x4];exact K_
+lemma bk:kz (Χ (1/4:Y) 1)ᶜ =0:=by rw[kz,BV _ measurableSet_Icc.compl, u6 measurableSet_Icc.compl,Set.compl_inter_self, Yy,Yz]
+lemma bC:aG (Χ (0:Y) V)ᶜ =0:=by rw[aG,BV _ measurableSet_Icc.compl, u6 measurableSet_Icc.compl,Set.compl_inter_self, Yy,Yz]
+lemma iM:μ (Χ (0:Y) 1)ᶜ =0:=by rw[μ,Wi aS.measurable measurableSet_Icc.compl];have eD:Φ ⁻¹' (Χ (0:Y) 1)ᶜ ⊆ ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)∪(Set.univ×ˢ (Χ (0:Y) V)ᶜ):=(by rintro⟨a,θ⟩ k5;by_contra hnot;simp only[Set.mem_union,Set.mem_prod,Set.mem_compl_iff,Set.mem_univ,and_true,Ws, not_or,not_not]at hnot;rcases hnot with⟨ha,VW⟩;have Vj:=Real.neg_one_le_cos θ;have Vk:=Real.cos_le_one θ;have Gg:0<=Φ (a,θ):=(by dsimp[Φ];nlinarith[ha.1]);have Gh:Φ (a,θ)<=1:=(by dsimp[Φ];nlinarith[ha.1,ha.2]);exact k5 ⟨Gg,Gh⟩);have h1:(kz.prod aG) ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)=0:=(by rw[Wj,bk,zero_mul]);have h2:(kz.prod aG) (Set.univ×ˢ (Χ (0:Y) V)ᶜ)=0:=(by rw[Wj,bC,mul_zero]);exact qD eD (Zu h1 h2)
+lemma vt:μ (Χ (0:Y) 1)=ϋ (1/2):=by have MH:μ Set.univ=ϋ (1/2):=(by rw[μ,Wi aS.measurable V0,Set.preimage_univ, <-Set.univ_prod_univ,Wj,tB,rt,x4]);have tk:=measure_add_measure_compl (μ:=μ) (s:=Χ (0:Y) 1) G_;rw[iM,R_,MH]at tk;exact tk
+lemma jz (g:Y->Y): ∫a,g a ∂kz=∫a in (1/4:Y)..1,g a*w a:=by rw[kz,Up (q3.ennreal_ofReal) (nw _ λ_=>K_), MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num)];refine H_ ?_;filter_upwards with a ha;rw[Set.uIoc_of_le (by norm_num:(1/4:Y)<=1)]at ha;rw[UP (w_nonneg (by linarith[ha.1])),c_,j_]
+lemma tC (h:Y->Y): ∫θ,h θ ∂aG=(1/V)*∫θ in (0:Y)..Real.pi,h θ:=by rw[aG,Up M_ (nw _ λ_=>K_), MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ Real.pi_pos.le, UP (by positivity)];simp only[c_,i_]
+lemma s0 {u v:Y}(h0:0<=u)(uC:v<=V): aG (Χ u v)=ϋ ((v-u)/V):=by rw[aG,BV _ G_, u6 G_, Set.inter_eq_left.mpr (Set.Icc_subset_Icc h0 uC), setLIntegral_const,Real.volume_Icc,<-UQ (by positivity)];congr 1;ring
+lemma mG {u θ:Y}(hu:u∈Χ (-1:Y) 1) (kH:θ∈Χ (0:Y) V): u<=Real.cos θ↔θ<=Real.arccos u:=by constructor;(·intro h;have h1:=Real.arccos_le_arccos h;rwa[Real.arccos_cos kH.1 kH.2]at h1);·intro h;have h1:=Real.strictAntiOn_cos.antitoneOn kH ⟨Real.arccos_nonneg u,Real.arccos_le_pi u⟩ h;rwa[Real.cos_arccos hu.1 hu.2]at h1
+lemma mH {u θ:Y}(hu:u∈Χ (-1:Y) 1) (kH:θ∈Χ (0:Y) V): Real.cos θ<=u↔Real.arccos u<=θ:=by constructor;(·intro h;have h1:=Real.arccos_le_arccos h;rwa[Real.arccos_cos kH.1 kH.2]at h1);·intro h;have h1:=Real.strictAntiOn_cos.antitoneOn ⟨Real.arccos_nonneg u,Real.arccos_le_pi u⟩ kH h;rwa[Real.cos_arccos hu.1 hu.2]at h1
+lemma dP {t:Y}(ht:t∈Χ (0:Y) (1/4)): (μ (Χ (0:Y) t)).toReal= ∫a in (1/4:Y)..1,(Real.arccos (1-2*t/a)/V)*w a:=by have tD:μ (Χ (0:Y) t)= ∫⁻ a,aG (Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t)) ∂kz:=(by rw[μ,Wi aS.measurable G_, X7 (measurableSet_Icc.preimage aS.measurable)]);have rz:∀ᵐ a ∂kz, aG (Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t))= ϋ (Real.arccos (1-2*t/a)/V):=(by have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=(by rw[Vv];exact bk);filter_upwards[cZ]with a ha;have aw:0<a:=(by linarith[ha.1]);have hu:1-2*t/a∈Χ (-1:Y) 1:=(by have L8:0<=2*t/a:=I_ (by linarith[ht.1]) aw.le;have RO:2*t/a<=2:=(by rw[kS aw];linarith[ht.2,ha.1]);exact⟨by linarith,by linarith⟩);have yo:(Prod.mk a ⁻¹' (Φ ⁻¹' Χ (0:Y) t))=ᵐ[aG] Χ (0:Y) (Real.arccos (1-2*t/a)):=(by have vu:∀ᵐ θ ∂aG,θ∈Χ (0:Y) V:=(by rw[Vv];exact bC);filter_upwards[vu]with θ kH;apply propext;change (0<=(a/2)*(1-Real.cos θ)∧(a/2)*(1-Real.cos θ)<=t)↔ (0<=θ∧θ<=Real.arccos (1-2*t/a));have h0:0<=(a/2)*(1-Real.cos θ):=(by nlinarith[Real.cos_le_one θ,aw]);have hle:(a/2)*(1-Real.cos θ)<=t↔1-2*t/a<=Real.cos θ:=(by have:(a/2)*(1-Real.cos θ)<=t↔1-Real.cos θ<=2*t/a:=(by rw[u_ aw];constructor<;>intro h<;>linarith);rw[this];constructor<;>intro h<;>linarith);rw[hle,mG hu kH];exact⟨λh=>⟨kH.1,h.2⟩,λh=>⟨h0,h.2⟩⟩);rw[measure_congr yo,s0 GO (Real.arccos_le_pi _), Ge]);have nF:Υ (λa=>(Real.arccos (1-2*t/a)/V)*w a) (Χ (1/4:Y) 1):=(by refine ContinuousOn.mul ?_ kZ;refine Xn ?_ V;exact Real.continuous_arccos.comp_continuousOn (continuousOn_const.sub (continuousOn_const.div Vb λa ha=>by linarith[ha.1])));have hint:Integrable (λa=>Real.arccos (1-2*t/a)/V) kz:=(by rw[kz,Xo (q3.ennreal_ofReal.aemeasurable) (nw _ λ_=>K_)];have heq:(λa=>(ϋ (w a)).toReal•(Real.arccos (1-2*t/a)/V))=ᵐ[volume.restrict (Χ (1/4:Y) 1)] (λa=>(Real.arccos (1-2*t/a)/V)*w a):=(by filter_upwards[Xf G_]with a ha;rw[UP (w_nonneg (by linarith[ha.1])),c_,j_]);exact(nF.integrableOn_compact isCompact_Icc).congr heq.symm);have dq:0≤ᵐ[kz] λa=>Real.arccos (1-2*t/a)/V:= nw _ λa=>I_ (Real.arccos_nonneg _) Real.pi_pos.le;rw[tD,V1 rz, <-Gb hint dq, UP (YR dq),jz]
 lemma iN:(μ (Χ (0:Y) 0)).toReal=0:=by rw[dP ⟨GO,by norm_num⟩];simp[Real.arccos_one]
 lemma rA {t₁ t₂ :Y}(h0:0<=t₁)(oM:t₁ <=t₂)(h2:t₂ <=1/4):
   (t₂ -t₁)/(2*V)<=(μ (Χ (0:Y) t₂)).toReal-(μ (Χ (0:Y) t₁)).toReal:=by
@@ -4110,12 +3264,8 @@ lemma rA {t₁ t₂ :Y}(h0:0<=t₁)(oM:t₁ <=t₂)(h2:t₂ <=1/4):
   have aw:0<a:=by linarith[ha.1]
   set u₁ :=1-2*t₁ /a
   set u₂ :=1-2*t₂ /a
-  have HO:u₁ ∈Χ (-1:Y) 1:=by
-   have:0<=2*t₁ /a:=I_ (by linarith) aw.le;have:2*t₁ /a<=2:=by rw[kS aw];linarith[ha.1]
-   exact⟨by dsimp[u₁];linarith,by dsimp[u₁];linarith⟩
-  have HP:u₂ ∈Χ (-1:Y) 1:=by
-   have:0<=2*t₂ /a:=I_ (by linarith) aw.le;have:2*t₂ /a<=2:=by rw[kS aw];linarith[ha.1]
-   exact⟨by dsimp[u₂];linarith,by dsimp[u₂];linarith⟩
+  have HO:u₁ ∈Χ (-1:Y) 1:=by have:0<=2*t₁ /a:=I_ (by linarith) aw.le;have:2*t₁ /a<=2:=(by rw[kS aw];linarith[ha.1]);exact⟨by dsimp[u₁];linarith,by dsimp[u₁];linarith⟩
+  have HP:u₂ ∈Χ (-1:Y) 1:=by have:0<=2*t₂ /a:=I_ (by linarith) aw.le;have:2*t₂ /a<=2:=(by rw[kS aw];linarith[ha.1]);exact⟨by dsimp[u₂];linarith,by dsimp[u₂];linarith⟩
   have MJ:u₂ <=u₁ :=by dsimp[u₁,u₂];have:2*t₁ /a<=2*t₂ /a:=kI (by linarith) aw.le;linarith
   have RP:Real.arccos u₁ <=Real.arccos u₂ :=Real.arccos_le_arccos MJ
   have Qj:u₁ -u₂ <=Real.arccos u₂ -Real.arccos u₁ :=by
@@ -4125,9 +3275,7 @@ lemma rA {t₁ t₂ :Y}(h0:0<=t₁)(oM:t₁ <=t₂)(h2:t₂ <=1/4):
    rw[Real.cos_arccos HO.1 HO.2,Real.cos_arccos HP.1 HP.2,
     qZ (by linarith),XL (by linarith)]at uX
    linarith
-  have cY:2*(t₂ -t₁)<=u₁ -u₂ :=by
-   have heq:u₁ -u₂ =(2*(t₂ -t₁))/a:=by dsimp[u₁,u₂];ring
-   rw[heq,u_ aw];nlinarith[ha.2]
+  have cY:2*(t₂ -t₁)<=u₁ -u₂ :=by have heq:u₁ -u₂ =(2*(t₂ -t₁))/a:=(by dsimp[u₁,u₂];ring);rw[heq,u_ aw];nlinarith[ha.2]
   have nS:2*(t₂ -t₁)/V≤
     Real.arccos u₂ /V-Real.arccos u₁ /V:=by
    rw[<- sub_div]
@@ -4141,13 +3289,9 @@ lemma rA {t₁ t₂ :Y}(h0:0<=t₁)(oM:t₁ <=t₂)(h2:t₂ <=1/4):
   Ew
  simp only[aaq,TB]at hmono
  rw[i_,vr]at hmono
- have hbound:(t₂ -t₁)/(2*V)<=(2*(t₂ -t₁)/V)*(1/2):=by
-  have qX:0<=t₂ -t₁ :=by linarith
-  have uC:0<V:=Real.pi_pos;rw[show(2*(t₂ -t₁)/V)*(1/2)=(t₂ -t₁)/V by ring];rw[W8 (by positivity) uC];nlinarith
+ have hbound:(t₂ -t₁)/(2*V)<=(2*(t₂ -t₁)/V)*(1/2):=by have qX:0<=t₂ -t₁ :=(by linarith);have uC:0<V:=Real.pi_pos;rw[show(2*(t₂ -t₁)/V)*(1/2)=(t₂ -t₁)/V by ring];rw[W8 (by positivity) uC];nlinarith
  exact VL hbound hmono
-lemma ji:0<(μ (Χ (0:Y) (1/4))).toReal:=by
- have h:=rA (t₁ :=0) (t₂ :=1/4) GO (by norm_num) GO;rw[iN,Ge,Ge]at h;have ke:(0:Y)<(1/4:Y)/(2*V):=by positivity
- linarith
+lemma ji:0<(μ (Χ (0:Y) (1/4))).toReal:=by have h:=rA (t₁ :=0) (t₂ :=1/4) GO (by norm_num) GO;rw[iN,Ge,Ge]at h;have ke:(0:Y)<(1/4:Y)/(2*V):=(by positivity);linarith
 lemma pM:
   Υ (λt:Y=>(μ (Χ (0:Y) t)).toReal) (Χ (0:Y) (1/4)):=by
  have Ex:Υ
@@ -4184,31 +3328,11 @@ lemma pM:
        (Real.arccos (1-2*yq/a)/V)*w a| :=
       intervalIntegral.abs_integral_le_integral_abs (by norm_num)
    _<=∫_a in (1/4:Y)..1,(ε/2):=by
-      refine vM (by norm_num)
-       (((wN t).sub (wN yq)).abs.intervalIntegrable_of_Icc (by norm_num))
-       (continuousOn_const.intervalIntegrable_of_Icc (by norm_num)) λa ha=> ?_
-      have vm:dist (t,a) (yq,a)<δ:=by rw[Prod.dist_eq,dist_self,aaA Va];exact mB
-      have bw:=kQ (t,a) ⟨ht,ha⟩ (yq,a) ⟨ML,ha⟩ vm;rw[Real.dist_eq]at bw;exact bw.le
+      refine vM (by norm_num) (((wN t).sub (wN yq)).abs.intervalIntegrable_of_Icc (by norm_num)) (continuousOn_const.intervalIntegrable_of_Icc (by norm_num)) λa ha=> ?_;have vm:dist (t,a) (yq,a)<δ:=(by rw[Prod.dist_eq,dist_self,aaA Va];exact mB);have bw:=kQ (t,a) ⟨ht,ha⟩ (yq,a) ⟨ML,ha⟩ vm;rw[Real.dist_eq]at bw;exact bw.le
    _=(3/4)*(ε/2):=by rw[QJ];norm_num
    _<ε:=by linarith
  exact Ex.congr λt ht=>dP ht
-lemma cA {s:ℕ->Set Y}(hmono:Monotone s)
-  (hs:∀n,MeasurableSet (s n)){f:Y->ℝ≥0∞}(hf:Measurable f):
-  Tendsto (λn=>∫⁻ x in s n,f x ∂volume) atTop (𝓝 (∫⁻ x in ⋃n,s n,f x ∂volume)):=by
- have h1:(∫⁻ x in ⋃n,s n,f x ∂volume)=⨆ n,∫⁻ x in s n,f x ∂volume:=by
-  rw[<- S8 (MeasurableSet.iUnion hs)];have heq:(⋃n,s n).indicator f=λx=>⨆ n,(s n).indicator f x:=by
-   ext x;by_cases hx:x∈⋃n,s n
-   ·rw[Set.indicator_of_mem hx]
-    obtain⟨k,hk⟩:=Set.mem_iUnion.mp hx;apply VQ
-    ·exact le_iSup_of_le k (by rw[Set.indicator_of_mem hk])
-    ·exact iSup_le λn=>Set.indicator_le_self (s n) f x
-   ·rw[Set.indicator_of_notMem hx]
-    symm;exact iSup_eq_bot.mpr λn=>by rw[Set.indicator_of_notMem (λhn=>hx (Set.mem_iUnion.mpr ⟨n,hn⟩))];rfl
-  rw[heq,lintegral_iSup (λn=>hf.indicator (hs n))
-   (λm n jA x=>Set.indicator_le_indicator_of_subset (hmono jA) (λ_=>zero_le) x)]
-  congr 1;ext n;exact S8 (hs n) f
- rw[h1]
- exact tendsto_atTop_iSup λm n jA=>lintegral_mono_set (hmono jA)
+lemma cA {s:ℕ->Set Y}(hmono:Monotone s) (hs:∀n,MeasurableSet (s n)){f:Y->ℝ≥0∞}(hf:Measurable f): Tendsto (λn=>∫⁻ x in s n,f x ∂volume) atTop (𝓝 (∫⁻ x in ⋃n,s n,f x ∂volume)):=by have h1:(∫⁻ x in ⋃n,s n,f x ∂volume)=⨆ n,∫⁻ x in s n,f x ∂volume:=(by rw[<- S8 (MeasurableSet.iUnion hs)];have heq:(⋃n,s n).indicator f=λx=>⨆ n,(s n).indicator f x:=(by ext x;by_cases hx:x∈⋃n,s n;(·rw[Set.indicator_of_mem hx];obtain⟨k,hk⟩:=Set.mem_iUnion.mp hx;apply VQ;(·exact le_iSup_of_le k (by rw[Set.indicator_of_mem hk]));·exact iSup_le λn=>Set.indicator_le_self (s n) f x);·rw[Set.indicator_of_notMem hx];symm;exact iSup_eq_bot.mpr λn=>by rw[Set.indicator_of_notMem (λhn=>hx (Set.mem_iUnion.mpr ⟨n,hn⟩))];rfl);rw[heq,lintegral_iSup (λn=>hf.indicator (hs n)) (λm n jA x=>Set.indicator_le_indicator_of_subset (hmono jA) (λ_=>zero_le) x)];congr 1;ext n;exact S8 (hs n) f);rw[h1];exact tendsto_atTop_iSup λm n jA=>lintegral_mono_set (hmono jA)
 lemma jj {x a:Y}(hx:0<x)(w2:x<a):
   ∫⁻ t in Set.Ioo x a,ϋ (1/Real.sqrt (t *(a-t)))=
    ϋ (V-Real.arccos (1-2*x/a)):=by
@@ -4303,24 +3427,11 @@ lemma iu {t:Y}(q2:0<t)(WU:t<1):
   ∫⁻ a in ϊ t 1,ϋ (1/(a^((3:Y)/2)*Real.sqrt (a-t)))=
    ϋ (2*Real.sqrt (1-t)/t):=by
  let c:ℕ->Y:=λn=>t+(1-t)/((n:Y)+2)
- have IY:Antitone c:=by
-  intro m n jA;dsimp[c];have hle:(1-t)/((n:Y)+2)<=(1-t)/((m:Y)+2):=
-   P7 (by linarith) (by positivity)
-    (by exact_mod_cast(by omega:m+2<=n+2))
-  linarith
+ have IY:Antitone c:=by intro m n jA;dsimp[c];have hle:(1-t)/((n:Y)+2)<=(1-t)/((m:Y)+2):= P7 (by linarith) (by positivity) (by exact_mod_cast(by omega:m+2<=n+2));linarith
  have uY:∀n,t<c n:=by intro n;dsimp[c];have:0<(1-t)/((n:Y)+2):=SV (by linarith) (by positivity);linarith
- have C7:∀n,c n<1:=by
-  intro n;dsimp[c];have bw:(1-t)/((n:Y)+2)<1-t:=by rw[TF (by positivity)];nlinarith
-  linarith
- have vv:Tendsto c atTop (𝓝 t):=by
-  have h0:Tendsto (λn:ℕ=>(1-t)/((n:Y)+2)) atTop (𝓝 0):=
-   tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add EO)
-  simpa[c]using tendsto_const_nhds.add h0
- have bO:(⋃n:ℕ,ϊ (c n) 1)=ϊ t 1:=by
-  ext a;simp only[Set.mem_iUnion,Set.mem_Ioc];constructor
-  ·rintro⟨n,h1,h2⟩;exact⟨SM (uY n) h1,h2⟩
-  ·rintro⟨h1,h2⟩
-   have Aw:=vv.eventually (Xt h1);obtain⟨n,hn⟩:=Aw.exists;exact⟨n,hn,h2⟩
+ have C7:∀n,c n<1:=by intro n;dsimp[c];have bw:(1-t)/((n:Y)+2)<1-t:=(by rw[TF (by positivity)];nlinarith);linarith
+ have vv:Tendsto c atTop (𝓝 t):=by have h0:Tendsto (λn:ℕ=>(1-t)/((n:Y)+2)) atTop (𝓝 0):= tendsto_const_nhds.div_atTop (tendsto_natCast_atTop_atTop.atTop_add EO);simpa[c]using tendsto_const_nhds.add h0
+ have bO:(⋃n:ℕ,ϊ (c n) 1)=ϊ t 1:=by ext a;simp only[Set.mem_iUnion,Set.mem_Ioc];constructor;(·rintro⟨n,h1,h2⟩;exact⟨SM (uY n) h1,h2⟩);·rintro⟨h1,h2⟩;have Aw:=vv.eventually (Xt h1);obtain⟨n,hn⟩:=Aw.exists;exact⟨n,hn,h2⟩
  have nS:∀n:ℕ,
    ∫⁻ a in ϊ (c n) 1,ϋ (1/(a^((3:Y)/2)*Real.sqrt (a-t)))=
     ϋ (2*Real.sqrt (1-t)/t-2*Real.sqrt (1-t/c n)/t):=by
@@ -4333,21 +3444,14 @@ lemma iu {t:Y}(q2:0<t)(WU:t<1):
    have aw:0<a:=yl (SM q2 (uY n)) ha.1
    have yu:0<a-t:=by linarith[uY n,ha.1]
    have Gj:0<1-t/a:=by rw[sub_pos,ZI aw];linarith
-   have hdiv:Ρ (λs=>1-t/s) (t/a^2) a:=by
-    have hinv:Ρ (λs=>s⁻¹) (-(a^2)⁻¹) a:=hasDerivAt_inv aw.ne';have eD:Ρ (λs=>1-t *s⁻¹) (-(t *-(a^2)⁻¹)) a:=
-     (hinv.const_mul t).const_sub 1
-    have tF:(λs=>1-t *s⁻¹)=(λs=>1-t/s):=by ext s;rw[Qi]
-    have hval:-(t *-(a^2)⁻¹)=t/a^2:=by ring
-    rwa[tF,hval]at eD
+   have hdiv:Ρ (λs=>1-t/s) (t/a^2) a:=by have hinv:Ρ (λs=>s⁻¹) (-(a^2)⁻¹) a:=hasDerivAt_inv aw.ne';have eD:Ρ (λs=>1-t *s⁻¹) (-(t *-(a^2)⁻¹)) a:= (hinv.const_mul t).const_sub 1;have tF:(λs=>1-t *s⁻¹)=(λs=>1-t/s):=(by ext s;rw[Qi]);have hval:-(t *-(a^2)⁻¹)=t/a^2:=(by ring);rwa[tF,hval]at eD
    have MM:=hdiv.sqrt Gj.ne'
    have MN:=(MM.const_mul 2).div_const t
    have hval:2*(t/a^2/(2*Real.sqrt (1-t/a)))/t=
      1/(a^((3:Y)/2)*Real.sqrt (a-t)):=by
     have nZ:1-t/a=(a-t)/a:=by field_simp[aw.ne']
     rw[nZ,Real.sqrt_div yu.le]
-    have hpow:a^((3:Y)/2)=a*Real.sqrt a:=by
-     rw[show((3:Y)/2)=1+1/2 by norm_num,Real.rpow_add aw,Real.rpow_one,
-      Real.sqrt_eq_rpow]
+    have hpow:a^((3:Y)/2)=a*Real.sqrt a:=by rw[show((3:Y)/2)=1+1/2 by norm_num,Real.rpow_add aw,Real.rpow_one, Real.sqrt_eq_rpow]
     rw[hpow]
     have SY:Real.sqrt a≠0:=(Real.sqrt_pos.mpr aw).ne'
     have Ql:Real.sqrt (a-t)≠0:=(Real.sqrt_pos.mpr yu).ne'
@@ -4361,9 +3465,7 @@ lemma iu {t:Y}(q2:0<t)(WU:t<1):
    ·exact Yn Vb λa ha=>
      Or.inl (yl (SM q2 (uY n)) ha.1).ne'
    ·exact Real.continuous_sqrt.comp_continuousOn (continuousOn_id.sub continuousOn_const)
-   ·have aw:0<a:=yl (SM q2 (uY n)) ha.1
-    have yu:0<a-t:=by linarith[uY n,ha.1]
-    positivity
+   ·have aw:0<a:=yl (SM q2 (uY n)) ha.1;have yu:0<a-t:=(by linarith[uY n,ha.1]);positivity
   have hint:IntegrableOn (λa=>1/(a^((3:Y)/2)*Real.sqrt (a-t)))
     (ϊ (c n) 1) volume:=
    (nF.integrableOn_compact isCompact_Icc).mono_set Set.Ioc_subset_Icc_self
@@ -4394,25 +3496,14 @@ lemma iu {t:Y}(q2:0<t)(WU:t<1):
    (λn:ℕ=>ϋ (2*Real.sqrt (1-t)/t-2*Real.sqrt (1-t/c n)/t))
    atTop (𝓝 (ϋ (2*Real.sqrt (1-t)/t))):=by
   refine ENNReal.continuous_ofReal.continuousAt.tendsto.comp ?_
-  have h1:Tendsto (λn:ℕ=>1-t/c n) atTop (𝓝 (0:Y)):=by
-   have hdiv:Tendsto (λn:ℕ=>t/c n) atTop (𝓝 (t/t)):=
-    tendsto_const_nhds.div vv q2.ne'
-   rw[eaa q2.ne']at hdiv;simpa using EO (x:=(1:Y)).sub hdiv
+  have h1:Tendsto (λn:ℕ=>1-t/c n) atTop (𝓝 (0:Y)):=by have hdiv:Tendsto (λn:ℕ=>t/c n) atTop (𝓝 (t/t)):= tendsto_const_nhds.div vv q2.ne';rw[eaa q2.ne']at hdiv;simpa using EO (x:=(1:Y)).sub hdiv
   have h2:Tendsto (λn:ℕ=>2*Real.sqrt (1-t/c n)/t) atTop (𝓝 0):=by have nZ:=Real.continuous_sqrt.continuousAt.tendsto.comp h1;rw[Real.sqrt_zero]at nZ;simpa using(nZ.const_mul 2).div_const t
   simpa using tendsto_const_nhds.sub h2
  simp_rw[nS]at iO
  exact tendsto_nhds_unique iO tE
-def aX:Measure Y:=
- (volume.restrict (Χ (1/4:Y) 1)).withDensity (λt=>ϋ (nI t))
-lemma rC:Measurable nI:=by
- unfold nI;exact(Real.continuous_sqrt.measurable.comp (measurable_const.sub Zz)).div
-  (measurable_const.mul (measurable_id.pow_const _))
-lemma mI:Υ nI (Χ (1/4:Y) 1):=by
- unfold nI;refine ContinuousOn.div ?_ (continuousOn_const.mul ?_) λt ht=> ?_
- ·exact Real.continuous_sqrt.comp_continuousOn (continuousOn_const.sub Vb)
- ·exact Yn Vb λt ht=>Or.inl (by linarith[ht.1])
- ·have cM:0<t:=by linarith[ht.1]
-  positivity
+def aX:Measure Y:= (volume.restrict (Χ (1/4:Y) 1)).withDensity (λt=>ϋ (nI t))
+lemma rC:Measurable nI:=by unfold nI;exact(Real.continuous_sqrt.measurable.comp (measurable_const.sub Zz)).div (measurable_const.mul (measurable_id.pow_const _))
+lemma mI:Υ nI (Χ (1/4:Y) 1):=by unfold nI;refine ContinuousOn.div ?_ (continuousOn_const.mul ?_) λt ht=> ?_;(·exact Real.continuous_sqrt.comp_continuousOn (continuousOn_const.sub Vb));(·exact Yn Vb λt ht=>Or.inl (by linarith[ht.1]));·have cM:0<t:=(by linarith[ht.1]);positivity
 lemma rD {x:Y}(hx:x∈Χ (1/4:Y) 1):
   μ (Χ x 1)=aX (Χ x 1):=by
  have gA:0<x:=by linarith[hx.1]
@@ -4588,10 +3679,7 @@ lemma nx {x:Y}(hx:x∈Χ (1/4:Y) 1):
  rw[μ,Wi aS.measurable (measurableSet_singleton x),
   X7 ((measurableSet_singleton x).preimage aS.measurable)]
  have hzero:∀ᵐ a ∂kz,aG (Prod.mk a ⁻¹' (Φ ⁻¹' {x}))=0:=by
-  have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
-  filter_upwards[cZ]with a ha
-  have aw:0<a:=by linarith[ha.1]
-  by_cases w2:x<=a
+  have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=(by rw[Vv];exact bk);filter_upwards[cZ]with a ha;have aw:0<a:=(by linarith[ha.1]);by_cases w2:x<=a
   ·have hu:1-2*x/a∈Χ (-1:Y) 1:=by
     have h1:0<=2*x/a:=by positivity
     have h2:2*x/a<=2:=by rw[kS aw];linarith
@@ -4600,23 +3688,15 @@ lemma nx {x:Y}(hx:x∈Χ (1/4:Y) 1):
      {Real.arccos (1-2*x/a)}:=by
     rintro θ ⟨Cf,kH⟩
     simp only[Set.mem_preimage,Set.mem_singleton_iff,Φ]at Cf ⊢
-    have uX:Real.cos θ=1-2*x/a:=by
-     have:a*(1-Real.cos θ)=2*x:=by linarith
-     field_simp[aw.ne'];linarith
+    have uX:Real.cos θ=1-2*x/a:=by have:a*(1-Real.cos θ)=2*x:=(by linarith);field_simp[aw.ne'];linarith
     rw[<- uX,Real.arccos_cos kH.1 kH.2]
-   have C8:aG {Real.arccos (1-2*x/a)}=0:=by
-    rw[aG,BV _ (measurableSet_singleton _),
-     u6 (measurableSet_singleton _)]
-    exact P_ _ _ (qD Set.inter_subset_left Real.volume_singleton)
+   have C8:aG {Real.arccos (1-2*x/a)}=0:=by rw[aG,BV _ (measurableSet_singleton _), u6 (measurableSet_singleton _)];exact P_ _ _ (qD Set.inter_subset_left Real.volume_singleton)
    have Ay:aG (Prod.mk a ⁻¹' (Φ ⁻¹' {x}))<=aG {Real.arccos (1-2*x/a)}:=by
     calc
        aG (Prod.mk a ⁻¹' (Φ ⁻¹' {x}))
       <=aG (((Prod.mk a ⁻¹' (Φ ⁻¹' {x}))∩Χ (0:Y) V)∪
          (Χ (0:Y) V)ᶜ):=
-        Y1 (λθ kH=>by
-         by_cases h:θ∈Χ (0:Y) V
-         ·exact Or.inl ⟨kH,h⟩
-         ·exact Or.inr h)
+        Y1 (λθ kH=>by by_cases h:θ∈Χ (0:Y) V;(·exact Or.inl ⟨kH,h⟩);·exact Or.inr h)
      _<=aG ((Prod.mk a ⁻¹' (Φ ⁻¹' {x}))∩Χ (0:Y) V)+
          aG (Χ (0:Y) V)ᶜ :=measure_union_le _ _
      _<=aG {Real.arccos (1-2*x/a)}+0:=by rw[bC];exact Y0 (Y1 eD) GO
@@ -4716,20 +3796,7 @@ lemma mJ:μ.restrict (Χ (1/4:Y) 1)=aX:=by
    ·rw[s5 μ (nx Az) (nx lA),
      s5 aX (uZ a Az) (uZ b lA),KM]
  exact Measure.ext_of_Ioc (μ.restrict (Χ (1/4:Y) 1)) aX I5
-lemma sJ (f:Y->Y)(SW:Ξ f):
-  ∫t in Χ (1/4:Y) 1,f t ∂μ=
-   ∫t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2))):=by
- rw[mJ,aX,
-  Up rC.ennreal_ofReal
-   (nw _ λ_=>K_),
-  MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num)]
- refine H_ ?_
- filter_upwards with t ht
- rw[Set.uIoc_of_le (by norm_num:(1/4:Y)<=1)]at ht
- have cM:0<t:=by linarith[ht.1]
- have qX:0<=nI t:=by dsimp[nI];positivity
- rw[UP qX,c_,j_]
- rfl
+lemma sJ (f:Y->Y)(SW:Ξ f): ∫t in Χ (1/4:Y) 1,f t ∂μ= ∫t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2))):=by rw[mJ,aX, Up rC.ennreal_ofReal (nw _ λ_=>K_), MeasureTheory.integral_Icc_eq_integral_Ioc,<-p_ (by norm_num)];refine H_ ?_;filter_upwards with t ht;rw[Set.uIoc_of_le (by norm_num:(1/4:Y)<=1)]at ht;have cM:0<t:=(by linarith[ht.1]);have qX:0<=nI t:=(by dsimp[nI];positivity);rw[UP qX,c_,j_];rfl
 lemma e3:
   IntervalIntegrable (λu=>Real.log (Real.sin u)) volume 0 (V/2):=by
  rw[Xg (by positivity)]
@@ -4755,64 +3822,13 @@ lemma e3:
    have h2:Real.log (u^(-(1/2:Y)))<=u^(-(1/2:Y)):=
     VL (Real.log_le_sub_one_of_pos (by positivity)) (by linarith)
    linarith
-  ·have Qp:=Real.log_nonneg (eag S0)
-   have qX:0<=2*u^(-(1/2:Y)):=by positivity
-   linarith
+  ·have Qp:=Real.log_nonneg (eag S0);have qX:0<=2*u^(-(1/2:Y)):=(by positivity);linarith
  rw[Real.norm_eq_abs,XL Gp]
  linarith[neg_abs_le (Real.log (2/V))]
-lemma iQ:
-  ∫u in (0:Y)..(V/2),Real.log (Real.sin u)=-(V/2)*Real.log 2:=by
- set I:=∫u in (0:Y)..(V/2),Real.log (Real.sin u)
- have uX:∫u in (0:Y)..(V/2),Real.log (Real.cos u)=I:=by
-  have eD:=VB (λu=>Real.log (Real.sin u)) (V/2)
-   (a:=0) (b:=V/2)
-  simp only[Ge,X0,Real.sin_pi_div_two_sub]at eD;exact eD
- have mL:IntervalIntegrable (λu=>Real.log (Real.cos u)) volume 0 (V/2):=by have h:=(e3.comp_sub_left (V/2)).symm;simpa only[Ge,X0,Real.sin_pi_div_two_sub]using h
- have tk:2*I=∫u in (0:Y)..(V/2),(Real.log (Real.sin u)+Real.log (Real.cos u)):=by rw[VE e3 mL,uX];ring
- have RR:∫u in (0:Y)..(V/2),(Real.log (Real.sin u)+Real.log (Real.cos u))=
-   (∫u in (0:Y)..(V/2),Real.log (Real.sin (2*u)))-(V/2)*Real.log 2:=by
-  have cZ:∀ᵐ u ∂volume,u∈Set.uIoc (0:Y) (V/2)->
-    Real.log (Real.sin u)+Real.log (Real.cos u)=Real.log (Real.sin (2*u))-Real.log 2:=by
-   have e9:∀ᵐ u ∂volume,u≠V/2:=by rw[Vv];simp
-   filter_upwards[e9]with u Qr hu
-   rw[Set.uIoc_of_le (by positivity)]at hu
-   have z1:=PX hu.2 Qr
-   have hs:=Real.sin_pos_of_pos_of_lt_pi hu.1 (by linarith[Real.pi_pos])
-   have hc:=Real.cos_pos_of_mem_Ioo ⟨by linarith[Real.pi_pos,hu.1],z1⟩
-   rw[<- Real.log_mul hs.ne' hc.ne',
-    show Real.sin u*Real.cos u=Real.sin (2*u)/2 by rw[Real.sin_two_mul];ring,
-    Real.log_div (by rw[Real.sin_two_mul];positivity) (by norm_num)]
-  rw[H_ cZ]
-  have C9:IntervalIntegrable (λu=>Real.log (Real.sin (2*u))) volume 0 (V/2):=by
-   have heq:(λu=>Real.log (Real.sin (2*u)))=ᵐ[volume.restrict (Set.uIoc 0 (V/2))]
-     (λu=>(Real.log (Real.sin u)+Real.log (Real.cos u))+Real.log 2):=by
-    change ∀ᵐ u ∂volume.restrict (Set.uIoc 0 (V/2)),_
-    rw[MeasureTheory.ae_restrict_iff' X9]
-    filter_upwards[cZ]with u hu k5
-    linarith[hu k5]
-   exact((e3.add mL).add wB).congr_ae heq.symm
-  rw[C_ C9 wB,QJ,
-   Ge,c_]
- have uC:∫v in (0:Y)..Real.pi,Real.log (Real.sin v)=2*I:=by
-  have Gq:∫v in (V/2)..Real.pi,Real.log (Real.sin v)=I:=by
-   have eD:=VB (λv=>Real.log (Real.sin v)) V
-    (a:=V/2) (b:=V)
-   simp only[X0,show V-V/2=V/2 by ring,Real.sin_pi_sub]at eD;exact eD
-  have mM:IntervalIntegrable (λv=>Real.log (Real.sin v)) volume (V/2) V:=by have h:=(e3.comp_sub_left V).symm;simpa only[Ge,show V-V/2=V/2 by ring,Real.sin_pi_sub]using h
-  rw[<- z_ e3 mM,Gq];ring
- have hcomp:∫u in (0:Y)..(V/2),Real.log (Real.sin (2*u))=I:=by
-  have h:=VC (λv=>Real.log (Real.sin v))
-   (a:=0) (b:=V/2) (c:=2) (by norm_num)
-  simp only[mul_zero,show 2*(V/2)=V by ring,c_]at h;rw[h,uC];ring
- linarith
+lemma iQ: ∫u in (0:Y)..(V/2),Real.log (Real.sin u)=-(V/2)*Real.log 2:=by set I:=∫u in (0:Y)..(V/2),Real.log (Real.sin u);have uX:∫u in (0:Y)..(V/2),Real.log (Real.cos u)=I:=(by have eD:=VB (λu=>Real.log (Real.sin u)) (V/2) (a:=0) (b:=V/2);simp only[Ge,X0,Real.sin_pi_div_two_sub]at eD;exact eD);have mL:IntervalIntegrable (λu=>Real.log (Real.cos u)) volume 0 (V/2):=(by have h:=(e3.comp_sub_left (V/2)).symm;simpa only[Ge,X0,Real.sin_pi_div_two_sub]using h);have tk:2*I=∫u in (0:Y)..(V/2),(Real.log (Real.sin u)+Real.log (Real.cos u)):=(by rw[VE e3 mL,uX];ring);have RR:∫u in (0:Y)..(V/2),(Real.log (Real.sin u)+Real.log (Real.cos u))= (∫u in (0:Y)..(V/2),Real.log (Real.sin (2*u)))-(V/2)*Real.log 2:=(by have cZ:∀ᵐ u ∂volume,u∈Set.uIoc (0:Y) (V/2)-> Real.log (Real.sin u)+Real.log (Real.cos u)=Real.log (Real.sin (2*u))-Real.log 2:=(by have e9:∀ᵐ u ∂volume,u≠V/2:=(by rw[Vv];simp);filter_upwards[e9]with u Qr hu;rw[Set.uIoc_of_le (by positivity)]at hu;have z1:=PX hu.2 Qr;have hs:=Real.sin_pos_of_pos_of_lt_pi hu.1 (by linarith[Real.pi_pos]);have hc:=Real.cos_pos_of_mem_Ioo ⟨by linarith[Real.pi_pos,hu.1],z1⟩;rw[<- Real.log_mul hs.ne' hc.ne', show Real.sin u*Real.cos u=Real.sin (2*u)/2 by rw[Real.sin_two_mul];ring, Real.log_div (by rw[Real.sin_two_mul];positivity) (by norm_num)]);rw[H_ cZ];have C9:IntervalIntegrable (λu=>Real.log (Real.sin (2*u))) volume 0 (V/2):=(by have heq:(λu=>Real.log (Real.sin (2*u)))=ᵐ[volume.restrict (Set.uIoc 0 (V/2))] (λu=>(Real.log (Real.sin u)+Real.log (Real.cos u))+Real.log 2):=(by change ∀ᵐ u ∂volume.restrict (Set.uIoc 0 (V/2)),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards[cZ]with u hu k5;linarith[hu k5]);exact((e3.add mL).add wB).congr_ae heq.symm);rw[C_ C9 wB,QJ, Ge,c_]);have uC:∫v in (0:Y)..Real.pi,Real.log (Real.sin v)=2*I:=(by have Gq:∫v in (V/2)..Real.pi,Real.log (Real.sin v)=I:=(by have eD:=VB (λv=>Real.log (Real.sin v)) V (a:=V/2) (b:=V);simp only[X0,show V-V/2=V/2 by ring,Real.sin_pi_sub]at eD;exact eD);have mM:IntervalIntegrable (λv=>Real.log (Real.sin v)) volume (V/2) V:=(by have h:=(e3.comp_sub_left V).symm;simpa only[Ge,show V-V/2=V/2 by ring,Real.sin_pi_sub]using h);rw[<- z_ e3 mM,Gq];ring);have hcomp:∫u in (0:Y)..(V/2),Real.log (Real.sin (2*u))=I:=(by have h:=VC (λv=>Real.log (Real.sin v)) (a:=0) (b:=V/2) (c:=2) (by norm_num);simp only[mul_zero,show 2*(V/2)=V by ring,c_]at h;rw[h,uC];ring);linarith
 lemma nk (a b:Y):
   IntervalIntegrable (λu=>Real.log |Real.sin u|) volume a b:=by
- have Qs:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume 0 V:=by
-  have h1:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume 0 (V/2):=by
-   refine e3.congr_ae ?_;change ∀ᵐ u ∂volume.restrict (Set.uIoc 0 (V/2)),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards with u hu
-   rw[Set.uIoc_of_le (by positivity)]at hu;rw[qZ (Real.sin_nonneg_of_nonneg_of_le_pi hu.1.le (by linarith[hu.2,Real.pi_pos]))]
-  have h2:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume (V/2) V:=by have h:=(h1.comp_sub_left V).symm;simpa only[Ge,show V-V/2=V/2 by ring,Real.sin_pi_sub]using h
-  exact h1.trans h2
+ have Qs:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume 0 V:=by have h1:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume 0 (V/2):=(by refine e3.congr_ae ?_;change ∀ᵐ u ∂volume.restrict (Set.uIoc 0 (V/2)),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards with u hu;rw[Set.uIoc_of_le (by positivity)]at hu;rw[qZ (Real.sin_nonneg_of_nonneg_of_le_pi hu.1.le (by linarith[hu.2,Real.pi_pos]))]);have h2:IntervalIntegrable (λu=>Real.log |Real.sin u|) volume (V/2) V:=(by have h:=(h1.comp_sub_left V).symm;simpa only[Ge,show V-V/2=V/2 by ring,Real.sin_pi_sub]using h);exact h1.trans h2
  have uz:Function.Periodic (λu=>Real.log |Real.sin u|) V:=by intro u;simp[Real.sin_add_pi]
  have KN:∀k:ℤ,IntervalIntegrable (λu=>Real.log |Real.sin u|) volume
    ((k:Y)*V) (((k+1:ℤ):Y)*V):=by
@@ -4840,10 +3856,7 @@ lemma nk (a b:Y):
    exact(ih (by omega)).trans nS
  let m:ℤ:=⌊min a b/V⌋
  let n:ℤ:=⌈max a b/V⌉
- have jA:m<=n:=by
-  have hm:(m:Y)<= min a b/V:=Int.floor_le _;have hn:max a b/V<=(n:Y):=Int.le_ceil _;have hle:min a b/V<= max a b/V:=
-   kI (min_le_max) Real.pi_pos.le
-  exact_mod_cast(hm.trans (hle.trans hn))
+ have jA:m<=n:=by have hm:(m:Y)<= min a b/V:=Int.floor_le _;have hn:max a b/V<=(n:Y):=Int.le_ceil _;have hle:min a b/V<= max a b/V:= kI (min_le_max) Real.pi_pos.le;exact_mod_cast(hm.trans (hle.trans hn))
  have zY:(m:Y)*V<= min a b:=
   (u_ Real.pi_pos).mp (Int.floor_le _)
  have HS:max a b<=(n:Y)*V:=
@@ -4851,10 +3864,8 @@ lemma nk (a b:Y):
  have EC:(m:Y)*V<=(n:Y)*V:=
   ez (by exact_mod_cast jA) Real.pi_pos.le
  refine(hbound m n jA).mono_set (Set.uIcc_subset_uIcc ?_ ?_)
- ·rw[Set.uIcc_of_le EC]
-  exact⟨VL zY (XN _ _),VL (w_ _ _) HS⟩
- ·rw[Set.uIcc_of_le EC]
-  exact⟨VL zY (Wu _ _),VL (uD _ _) HS⟩
+ ·rw[Set.uIcc_of_le EC];exact⟨VL zY (XN _ _),VL (w_ _ _) HS⟩
+ ·rw[Set.uIcc_of_le EC];exact⟨VL zY (Wu _ _),VL (uD _ _) HS⟩
 lemma jk:
   ∫u in (0:Y)..Real.pi,Real.log |Real.sin u| =-V*Real.log 2:=by
  have cZ:∀ᵐ u ∂volume,u∈Set.uIoc (0:Y) V->
@@ -4897,24 +3908,10 @@ lemma fX (φ:Y):
  have cZ:∀ᵐ θ ∂volume,θ∈Set.uIoc (0:Y) V->
    Real.log |Real.cos φ-Real.cos θ| =
     Real.log 2+Real.log |Real.sin ((θ+φ)/2)| +Real.log |Real.sin ((θ-φ)/2)| :=by
-  have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=by
-   have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=by
-    have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-    exact(Set.countable_range _).mono eD
-   have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=by
-    have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-    exact(Set.countable_range _).mono eD
-   exact(xB.union vx).measure_zero volume
-  have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=by
-   rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}=
-     {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=by
-    ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]
-   rw[tG];exact jL
+  have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=by have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);exact(xB.union vx).measure_zero volume
+  have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=by rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}= {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=(by ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]);rw[tG];exact jL
   filter_upwards[e9]with θ ⟨pC,lu⟩ _
-  have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=by
-   have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=by rw[<- Real.sin_neg];congr 1;ring
-   have vy:(φ+θ)/2=(θ+φ)/2:=by ring
-   rw[h,vy,ki];ring
+  have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=by have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=(by rw[<- Real.sin_neg];congr 1;ring);have vy:(φ+θ)/2=(θ+φ)/2:=(by ring);rw[h,vy,ki];ring
   rw[sB,oe,oe,q_ (by norm_num:(0:Y)<2),
    Real.log_mul (by positivity) (abs_ne_zero.mpr lu),
    Real.log_mul (by norm_num) (abs_ne_zero.mpr pC)]
@@ -4963,56 +3960,19 @@ lemma d2 {y a:Y}(hy:y∈Χ (0:Y) (1/4))
   (ha:a∈Χ (1/4:Y) 1):
   ∫θ,Real.log |y-Φ (a,θ)| ∂aG=Real.log (a/4):=by
  have aw:0<a:=by linarith[ha.1]
- have hu:1-2*y/a∈Χ (-1:Y) 1:=by
-  have h1:0<=2*y/a:=I_ (by linarith[hy.1]) aw.le;have h2:2*y/a<=2:=by rw[kS aw];linarith[hy.2,ha.1]
-  exact⟨by linarith,by linarith⟩
+ have hu:1-2*y/a∈Χ (-1:Y) 1:=by have h1:0<=2*y/a:=I_ (by linarith[hy.1]) aw.le;have h2:2*y/a<=2:=(by rw[kS aw];linarith[hy.2,ha.1]);exact⟨by linarith,by linarith⟩
  set φ:=Real.arccos (1-2*y/a)
  have Da:y=(a/2)*(1-Real.cos φ):=by rw[Real.cos_arccos hu.1 hu.2];field_simp[aw.ne'];ring
  have yv:∀θ,y-Φ (a,θ)=(a/2)*(Real.cos θ-Real.cos φ):=by intro θ;dsimp[Φ];rw[Da];ring
  rw[tC]
  have cZ:∀ᵐ θ ∂volume,θ∈Set.uIoc (0:Y) V->
    Real.log |y-Φ (a,θ)| =Real.log (a/2)+Real.log |Real.cos φ-Real.cos θ| :=by
-  have jL:(volume {θ:Y | Real.cos φ-Real.cos θ=0})=0:=by
-   have Qt:({θ:Y | Real.cos φ-Real.cos θ=0}).Countable:=by
-    have eD:{θ:Y | Real.cos φ-Real.cos θ=0}⊆
-      (Set.range (λk:ℤ=>φ+2*(k:Y)*V))∪
-      (Set.range (λk:ℤ=>-φ+2*(k:Y)*V)):=by
-     intro θ kH
-     rw[Set.mem_ofPred_eq,Zp]at kH
-     have h:=Real.cos_eq_cos_iff.mp kH
-     rcases h with⟨k,hk | hk⟩
-     ·exact Or.inl ⟨k,by linarith⟩
-     ·exact Or.inr ⟨k,by linarith⟩
-    exact((Set.countable_range _).union (Set.countable_range _)).mono eD
-   exact Qt.measure_zero volume
-  have e9:∀ᵐ θ ∂volume,Real.cos φ-Real.cos θ≠0:=by
-   rw[Vv];have tG:{θ:Y | ¬Real.cos φ-Real.cos θ≠0}={θ:Y | Real.cos φ-Real.cos θ=0}:=by ext θ;simp
-   rw[tG];exact jL
+  have jL:(volume {θ:Y | Real.cos φ-Real.cos θ=0})=0:=by have Qt:({θ:Y | Real.cos φ-Real.cos θ=0}).Countable:=(by have eD:{θ:Y | Real.cos φ-Real.cos θ=0}⊆ (Set.range (λk:ℤ=>φ+2*(k:Y)*V))∪ (Set.range (λk:ℤ=>-φ+2*(k:Y)*V)):=(by intro θ kH;rw[Set.mem_ofPred_eq,Zp]at kH;have h:=Real.cos_eq_cos_iff.mp kH;rcases h with⟨k,hk | hk⟩;(·exact Or.inl ⟨k,by linarith⟩);·exact Or.inr ⟨k,by linarith⟩);exact((Set.countable_range _).union (Set.countable_range _)).mono eD);exact Qt.measure_zero volume
+  have e9:∀ᵐ θ ∂volume,Real.cos φ-Real.cos θ≠0:=by rw[Vv];have tG:{θ:Y | ¬Real.cos φ-Real.cos θ≠0}={θ:Y | Real.cos φ-Real.cos θ=0}:=(by ext θ;simp);rw[tG];exact jL
   filter_upwards[e9]with θ e9 _
   rw[yv θ,oe,q_ (by positivity:0<a/2),aap,
    Real.log_mul (by positivity) (abs_ne_zero.mpr e9)]
- have mL:IntervalIntegrable (λθ=>Real.log |Real.cos φ-Real.cos θ|) volume 0 V:=by
-  obtain⟨h1,h2⟩:=bh φ;have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=by
-   have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=by
-    have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-    exact(Set.countable_range _).mono eD
-   have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=by
-    have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-    exact(Set.countable_range _).mono eD
-   exact(xB.union vx).measure_zero volume
-  have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=by
-   rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}=
-     {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=by
-    ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]
-   rw[tG];exact jL
-  refine(((wB (c:=Real.log 2)).add h1).add h2).congr_ae ?_;change ∀ᵐ θ ∂volume.restrict (Set.uIoc 0 V),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards[e9]with θ ⟨pC,lu⟩ _
-  have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=by
-   have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=by rw[<- Real.sin_neg];congr 1;ring
-   have vy:(φ+θ)/2=(θ+φ)/2:=by ring
-   rw[h,vy,ki];ring
-  rw[sB,oe,oe,q_ (by norm_num:(0:Y)<2),
-   Real.log_mul (by positivity) (abs_ne_zero.mpr lu),
-   Real.log_mul (by norm_num) (abs_ne_zero.mpr pC)]
+ have mL:IntervalIntegrable (λθ=>Real.log |Real.cos φ-Real.cos θ|) volume 0 V:=by obtain⟨h1,h2⟩:=bh φ;have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=(by have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);exact(xB.union vx).measure_zero volume);have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=(by rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}= {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=(by ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]);rw[tG];exact jL);refine(((wB (c:=Real.log 2)).add h1).add h2).congr_ae ?_;change ∀ᵐ θ ∂volume.restrict (Set.uIoc 0 V),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards[e9]with θ ⟨pC,lu⟩ _;have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=(by have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=(by rw[<- Real.sin_neg];congr 1;ring);have vy:(φ+θ)/2=(θ+φ)/2:=(by ring);rw[h,vy,ki];ring);rw[sB,oe,oe,q_ (by norm_num:(0:Y)<2), Real.log_mul (by positivity) (abs_ne_zero.mpr lu), Real.log_mul (by norm_num) (abs_ne_zero.mpr pC)]
  rw[H_ cZ,
   VE wB mL,
   QJ,Ge,c_,fX φ]
@@ -5030,8 +3990,7 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
  let cG:Y×Y->Y:=λp=>Real.log |y-Φ p|
  have vz:∀ᵐ p ∂(kz.prod aG), |y-Φ p| <=1:=by
   have cZ:∀ᵐ p ∂(kz.prod aG),p.1∈Χ (1/4:Y) 1∧p.2∈Χ (0:Y) V:=by
-   have h1:(kz.prod aG) ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)=0:=by rw[Wj,bk,zero_mul]
-   have h2:(kz.prod aG) (Set.univ×ˢ (Χ (0:Y) V)ᶜ)=0:=by rw[Wj,bC,mul_zero]
+   have h1:(kz.prod aG) ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)=0:=(by rw[Wj,bk,zero_mul]);have h2:(kz.prod aG) (Set.univ×ˢ (Χ (0:Y) V)ᶜ)=0:=by rw[Wj,bC,mul_zero]
    rw[Vv];have eD:{p:Y×Y | ¬(p.1∈Χ (1/4:Y) 1∧p.2∈Χ (0:Y) V)}⊆
      ((Χ (1/4:Y) 1)ᶜ ×ˢ Set.univ)∪(Set.univ×ˢ (Χ (0:Y) V)ᶜ):=by
     rintro⟨a,θ⟩ h;simp only[Set.mem_ofPred_eq,Yi]at h
@@ -5039,38 +3998,18 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
     ·exact Or.inl ⟨ha,trivial⟩
     ·exact Or.inr ⟨trivial,kH⟩
    exact qD eD (Zu h1 h2)
-  filter_upwards[cZ]with⟨a,θ⟩ ⟨ha,_⟩
-  have Gg:0<=Φ (a,θ):=by dsimp[Φ];nlinarith[Real.cos_le_one θ,ha.1]
-  have Gh:Φ (a,θ)<=1:=by dsimp[Φ];nlinarith[Real.neg_one_le_cos θ,ha.1,ha.2]
-  rw[abs_le];constructor<;>linarith[hy.1,hy.2]
+  filter_upwards[cZ]with⟨a,θ⟩ ⟨ha,_⟩;have Gg:0<=Φ (a,θ):=(by dsimp[Φ];nlinarith[Real.cos_le_one θ,ha.1]);have Gh:Φ (a,θ)<=1:=(by dsimp[Φ];nlinarith[Real.neg_one_le_cos θ,ha.1,ha.2]);rw[abs_le];constructor<;>linarith[hy.1,hy.2]
  have ED:∀ᵐ p ∂(kz.prod aG),y-Φ p≠0:=by
   rw[Vv];have eD:{p:Y×Y | ¬(y-Φ p≠0)}⊆Φ ⁻¹' {y}:=by intro p hp;simp only[Set.mem_ofPred_eq,not_not,Zp]at hp;exact hp.symm
   have Db:(kz.prod aG) (Φ ⁻¹' {y})=0:=by
    rw[X7 ((measurableSet_singleton y).preimage aS.measurable)];have rz:∀ᵐ a ∂kz,aG (Prod.mk a ⁻¹' (Φ ⁻¹' {y}))=0:=by
-    have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
-    filter_upwards[cZ]with a ha
-    have aw:0<a:=by linarith[ha.1]
-    have MR:(Prod.mk a ⁻¹' (Φ ⁻¹' {y}))∩Χ (0:Y) V⊆
-      {Real.arccos (1-2*y/a)}:=by
-     rintro θ ⟨Cf,kH⟩
-     simp only[Set.mem_preimage,Set.mem_singleton_iff,Φ]at Cf ⊢
-     have uX:Real.cos θ=1-2*y/a:=by
-      have:a*(1-Real.cos θ)=2*y:=by linarith
-      field_simp[aw.ne'];linarith
-     rw[<- uX,Real.arccos_cos kH.1 kH.2]
-    have C8:aG {Real.arccos (1-2*y/a)}=0:=by
-     rw[aG,BV _ (measurableSet_singleton _),
-      u6 (measurableSet_singleton _)]
-     exact P_ _ _ (qD Set.inter_subset_left Real.volume_singleton)
+    have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=(by rw[Vv];exact bk);filter_upwards[cZ]with a ha;have aw:0<a:=(by linarith[ha.1]);have MR:(Prod.mk a ⁻¹' (Φ ⁻¹' {y}))∩Χ (0:Y) V⊆ {Real.arccos (1-2*y/a)}:=(by rintro θ ⟨Cf,kH⟩;simp only[Set.mem_preimage,Set.mem_singleton_iff,Φ]at Cf ⊢;have uX:Real.cos θ=1-2*y/a:=(by have:a*(1-Real.cos θ)=2*y:=(by linarith);field_simp[aw.ne'];linarith);rw[<- uX,Real.arccos_cos kH.1 kH.2]);have C8:aG {Real.arccos (1-2*y/a)}=0:=by rw[aG,BV _ (measurableSet_singleton _), u6 (measurableSet_singleton _)];exact P_ _ _ (qD Set.inter_subset_left Real.volume_singleton)
     have Ay:aG (Prod.mk a ⁻¹' (Φ ⁻¹' {y}))<=aG {Real.arccos (1-2*y/a)}:=by
      calc
         aG (Prod.mk a ⁻¹' (Φ ⁻¹' {y}))
        <=aG (((Prod.mk a ⁻¹' (Φ ⁻¹' {y}))∩Χ (0:Y) V)∪
           (Χ (0:Y) V)ᶜ):=
-         Y1 (λθ kH=>by
-          by_cases h:θ∈Χ (0:Y) V
-          ·exact Or.inl ⟨kH,h⟩
-          ·exact Or.inr h)
+         Y1 (λθ kH=>by by_cases h:θ∈Χ (0:Y) V;(·exact Or.inl ⟨kH,h⟩);·exact Or.inr h)
       _<=aG ((Prod.mk a ⁻¹' (Φ ⁻¹' {y}))∩Χ (0:Y) V)+
           aG (Χ (0:Y) V)ᶜ :=measure_union_le _ _
       _<=aG {Real.arccos (1-2*y/a)}+0:=by rw[bC];exact Y0 (Y1 MR) GO
@@ -5081,53 +4020,17 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
  have vA:Measurable cG:=
   Real.measurable_log.comp (continuous_abs.measurable.comp (measurable_const.sub aS.measurable))
  have zg:Integrable cG (kz.prod aG):=by
-  have I8:∀ᵐ p ∂(kz.prod aG),cG p≤0:=by
-   filter_upwards[vz]with p hp
-   exact Real.log_nonpos (nR _) hp
+  have I8:∀ᵐ p ∂(kz.prod aG),cG p≤0:=by filter_upwards[vz]with p hp;exact Real.log_nonpos (nR _) hp
   have I9:∫⁻ p,ϋ (-cG p) ∂(kz.prod aG)<⊤:=by
-   rw[lintegral_prod (λp=>ϋ (-cG p))
-    (ENNReal.measurable_ofReal.comp vA.neg).aemeasurable]
+   rw[lintegral_prod (λp=>ϋ (-cG p)) (ENNReal.measurable_ofReal.comp vA.neg).aemeasurable]
    have rE:∀ᵐ a ∂kz,
      (∫⁻ θ,ϋ (-cG (a,θ)) ∂aG)=ϋ (-Real.log (a/4)):=by
     have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
     filter_upwards[cZ]with a ha
     have aw:0<a:=by linarith[ha.1]
-    have hu:1-2*y/a∈Χ (-1:Y) 1:=by
-     have h1:0<=2*y/a:=I_ (by linarith[hy.1]) aw.le;have h2:2*y/a<=2:=by rw[kS aw];linarith[hy.2,ha.1]
-     exact⟨by linarith,by linarith⟩
+    have hu:1-2*y/a∈Χ (-1:Y) 1:=by have h1:0<=2*y/a:=I_ (by linarith[hy.1]) aw.le;have h2:2*y/a<=2:=(by rw[kS aw];linarith[hy.2,ha.1]);exact⟨by linarith,by linarith⟩
     set φ:=Real.arccos (1-2*y/a)
-    have Dc:Integrable (λθ=>-cG (a,θ)) aG:=by
-     rw[aG,Xo measurable_const.aemeasurable
-      (nw _ λ_=>K_)]
-     obtain⟨h1,h2⟩:=bh φ;have KP:IntervalIntegrable (λθ=>Real.log |y-Φ (a,θ)|) volume 0 V:=by
-      have Da:y=(a/2)*(1-Real.cos φ):=by rw[Real.cos_arccos hu.1 hu.2];field_simp[aw.ne'];ring
-      have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=by
-       have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=by
-         have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-         exact(Set.countable_range _).mono eD
-       have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=by
-         have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩
-         exact(Set.countable_range _).mono eD
-       exact(xB.union vx).measure_zero volume
-      have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=by
-       rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}=
-          {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=by
-         ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]
-       rw[tG];exact jL
-      refine(((wB (c:=Real.log (a/2)+Real.log 2)).add h1).add h2).congr_ae ?_;change ∀ᵐ θ ∂volume.restrict (Set.uIoc 0 V),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards[e9]with θ ⟨pC,lu⟩ _
-      have yv:y-Φ (a,θ)=(a/2)*(Real.cos θ-Real.cos φ):=by dsimp[Φ];rw[Da];ring
-      have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=by
-       have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=by rw[<- Real.sin_neg];congr 1;ring
-       have vy:(φ+θ)/2=(θ+φ)/2:=by ring
-       rw[h,vy,ki];ring
-      have Gs:Real.cos φ-Real.cos θ≠0:=by rw[sB];exact Yw (Yw (by norm_num) pC) lu
-      rw[yv,oe,q_ (by positivity:0<a/2),aap,
-       Real.log_mul (by positivity) (abs_ne_zero.mpr Gs),
-       sB,oe,oe,q_ (by norm_num:(0:Y)<2),
-       Real.log_mul (by positivity) (abs_ne_zero.mpr lu),
-       Real.log_mul (by norm_num) (abs_ne_zero.mpr pC)]
-      ring
-     rw[intervalIntegrable_iff_integrableOn_Icc_of_le Real.pi_pos.le]at KP;have MS:=KP.neg.const_mul (ϋ (1/V)).toReal;simpa only[c_,cG,Pi.neg_apply]using MS
+    have Dc:Integrable (λθ=>-cG (a,θ)) aG:=by rw[aG,Xo measurable_const.aemeasurable (nw _ λ_=>K_)];obtain⟨h1,h2⟩:=bh φ;have KP:IntervalIntegrable (λθ=>Real.log |y-Φ (a,θ)|) volume 0 V:=(by have Da:y=(a/2)*(1-Real.cos φ):=(by rw[Real.cos_arccos hu.1 hu.2];field_simp[aw.ne'];ring);have jL:(volume {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0})=0:=(by have xB:({θ:Y | Real.sin ((θ+φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ+φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V-φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);have vx:({θ:Y | Real.sin ((θ-φ)/2)=0}).Countable:=(by have eD:{θ:Y | Real.sin ((θ-φ)/2)=0}⊆Set.range (λk:ℤ=>2*(k:Y)*V+φ):=(by intro θ kH;rw[Set.mem_ofPred_eq,Real.sin_eq_zero_iff]at kH;obtain⟨k,hk⟩:=kH;exact⟨k,by linarith⟩);exact(Set.countable_range _).mono eD);exact(xB.union vx).measure_zero volume);have e9:∀ᵐ θ ∂volume,Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0:=(by rw[Vv];have tG:{θ:Y | ¬(Real.sin ((θ+φ)/2)≠0∧Real.sin ((θ-φ)/2)≠0)}= {θ:Y | Real.sin ((θ+φ)/2)=0∨Real.sin ((θ-φ)/2)=0}:=(by ext θ;simp only[Set.mem_ofPred_eq,Yi,not_not]);rw[tG];exact jL);refine(((wB (c:=Real.log (a/2)+Real.log 2)).add h1).add h2).congr_ae ?_;change ∀ᵐ θ ∂volume.restrict (Set.uIoc 0 V),_;rw[MeasureTheory.ae_restrict_iff' X9];filter_upwards[e9]with θ ⟨pC,lu⟩ _;have yv:y-Φ (a,θ)=(a/2)*(Real.cos θ-Real.cos φ):=(by dsimp[Φ];rw[Da];ring);have sB:Real.cos φ-Real.cos θ=2*Real.sin ((θ+φ)/2)*Real.sin ((θ-φ)/2):=(by have h:=Real.cos_sub_cos φ θ;have ki:Real.sin ((φ-θ)/2)=-Real.sin ((θ-φ)/2):=(by rw[<- Real.sin_neg];congr 1;ring);have vy:(φ+θ)/2=(θ+φ)/2:=(by ring);rw[h,vy,ki];ring);have Gs:Real.cos φ-Real.cos θ≠0:=(by rw[sB];exact Yw (Yw (by norm_num) pC) lu);rw[yv,oe,q_ (by positivity:0<a/2),aap, Real.log_mul (by positivity) (abs_ne_zero.mpr Gs), sB,oe,oe,q_ (by norm_num:(0:Y)<2), Real.log_mul (by positivity) (abs_ne_zero.mpr lu), Real.log_mul (by norm_num) (abs_ne_zero.mpr pC)];ring);rw[intervalIntegrable_iff_integrableOn_Icc_of_le Real.pi_pos.le]at KP;have MS:=KP.neg.const_mul (ϋ (1/V)).toReal;simpa only[c_,cG,Pi.neg_apply]using MS
     have EE:0≤ᵐ[aG] λθ=>-cG (a,θ):=by
      have vu:∀ᵐ θ ∂aG,θ∈Χ (0:Y) V:=by rw[Vv];exact bC
      filter_upwards[vu]with θ _
@@ -5137,30 +4040,16 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
      exact neg_nonneg.mpr (Real.log_nonpos (nR _) ra)
     rw[<- Gb Dc EE,integral_neg,
      d2 hy ha]
-   rw[V1 rE];have EG:∀ᵐ a ∂kz,ϋ (-Real.log (a/4))<=ϋ (Real.log 16):=by
-    have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
-    filter_upwards[cZ]with a ha
-    apply ENNReal.ofReal_le_ofReal;have h1:(1/16:Y)<=a/4:=by linarith[ha.1]
-    have iF:=Real.log_le_log (by norm_num:(0:Y)<1/16) h1;rw[Real.log_div (by norm_num) (by norm_num),Real.log_one,X4]at iF;linarith
+   rw[V1 rE];have EG:∀ᵐ a ∂kz,ϋ (-Real.log (a/4))<=ϋ (Real.log 16):=by have cZ:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=(by rw[Vv];exact bk);filter_upwards[cZ]with a ha;apply ENNReal.ofReal_le_ofReal;have h1:(1/16:Y)<=a/4:=(by linarith[ha.1]);have iF:=Real.log_le_log (by norm_num:(0:Y)<1/16) h1;rw[Real.log_div (by norm_num) (by norm_num),Real.log_one,X4]at iF;linarith
    calc ∫⁻ a,ϋ (-Real.log (a/4)) ∂kz
      <=∫⁻ _a,ϋ (Real.log 16) ∂kz:=lintegral_mono_ae EG
     _=ϋ (Real.log 16)*kz Set.univ:=lintegral_const _
     _<⊤:=ENNReal.mul_lt_top K_ (measure_lt_top kz _)
-  refine⟨vA.aestronglyMeasurable, ?_⟩;show ∫⁻ p,‖cG p‖ₑ ∂(kz.prod aG)<⊤;have Ak:∀ᵐ p ∂(kz.prod aG),‖cG p‖ₑ =ϋ (-cG p):=by
-   filter_upwards[I8]with p hp
-   rw[<- ofReal_norm,Real.norm_eq_abs,XL hp]
-  rw[V1 Ak];exact I9
- have Gt:∫p,cG p ∂(kz.prod aG)=1-3*Real.log 2:=by
-  rw[integral_prod cG zg];have cZ:∀ᵐ a ∂kz,(∫θ,cG (a,θ) ∂aG)=Real.log (a/4):=by
-   have Ax:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=by rw[Vv];exact bk
-   filter_upwards[Ax]with a ha
-   exact d2 hy ha
-  rw[s_ cZ,jz,gC]
+  refine⟨vA.aestronglyMeasurable, ?_⟩;show ∫⁻ p,‖cG p‖ₑ ∂(kz.prod aG)<⊤;have Ak:∀ᵐ p ∂(kz.prod aG),‖cG p‖ₑ =ϋ (-cG p):=(by filter_upwards[I8]with p hp;rw[<- ofReal_norm,Real.norm_eq_abs,XL hp]);rw[V1 Ak];exact I9
+ have Gt:∫p,cG p ∂(kz.prod aG)=1-3*Real.log 2:=by rw[integral_prod cG zg];have cZ:∀ᵐ a ∂kz,(∫θ,cG (a,θ) ∂aG)=Real.log (a/4):=(by have Ax:∀ᵐ a ∂kz,a∈Χ (1/4:Y) 1:=(by rw[Vv];exact bk);filter_upwards[Ax]with a ha;exact d2 hy ha);rw[s_ cZ,jz,gC]
  have Gu:Tendsto (λn:ℕ=>∫p,g n p ∂(kz.prod aG)) atTop (𝓝 (1-3*Real.log 2)):=by
   rw[<- Gt];refine tendsto_integral_of_dominated_convergence (bound:=λp=>‖cG p‖) ?_ ?_ ?_ ?_
-  ·intro n
-   refine(Real.measurable_log.comp ?_).aestronglyMeasurable;exact(continuous_abs.measurable.comp (measurable_const.sub aS.measurable)).max
-    M_
+  ·intro n;refine(Real.measurable_log.comp ?_).aestronglyMeasurable;exact(continuous_abs.measurable.comp (measurable_const.sub aS.measurable)).max M_
   ·exact zg.norm
   ·intro n
    filter_upwards[vz,ED]with p sY yw
@@ -5172,10 +4061,7 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
    have EH:g n p≤0:=Real.log_nonpos (yl iR Ch).le Gw;have Vl:cG p<=g n p:=Real.log_le_log iR Ch;have BI:cG p≤0:=Real.log_nonpos iR.le sY;rw[Real.norm_eq_abs,Real.norm_eq_abs,XL EH,XL BI];linarith
   ·filter_upwards[ED]with p yw
    have iR:0< |y-Φ p| :=abs_pos.mpr yw
-   have MT:Tendsto (λn:ℕ=>Real.exp (-((n:Y)+1))) atTop (𝓝 0):=by
-    have oz:Tendsto (λn:ℕ=>-((n:Y)+1)) atTop atBot:=
-     tendsto_neg_atTop_atBot.comp (tendsto_natCast_atTop_atTop.atTop_add EO)
-    exact Real.tendsto_exp_atBot.comp oz
+   have MT:Tendsto (λn:ℕ=>Real.exp (-((n:Y)+1))) atTop (𝓝 0):=by have oz:Tendsto (λn:ℕ=>-((n:Y)+1)) atTop atBot:= tendsto_neg_atTop_atBot.comp (tendsto_natCast_atTop_atTop.atTop_add EO);exact Real.tendsto_exp_atBot.comp oz
    have Aw:∀ᶠ n:ℕ in atTop,Real.exp (-((n:Y)+1))<= |y-Φ p| :=
     MT.eventually (Iic_mem_nhds iR)
    refine tendsto_const_nhds.congr' ?_;filter_upwards[Aw]with n hn
@@ -5185,78 +4071,29 @@ lemma pN {y:Y}(hy:y∈Χ (0:Y) (1/4))
  refine⟨(n:Y)+1,by positivity, ?_⟩
  have Gx:∫t in Χ (0:Y) 1,Real.log (max |y-t| (Real.exp (-((n:Y)+1)))) ∂μ=
    ∫p,g n p ∂(kz.prod aG):=by
-  have Ja:(Χ (0:Y) 1:Set Y)=ᵐ[μ] Set.univ:=by
-   rw[ae_eq_set];exact⟨qD (λ_ h=>h.2 trivial) WK,
-    qD (λ_ h=>h.2) iM⟩
+  have Ja:(Χ (0:Y) 1:Set Y)=ᵐ[μ] Set.univ:=by rw[ae_eq_set];exact⟨qD (λ_ h=>h.2 trivial) WK, qD (λ_ h=>h.2) iM⟩
   rw[YP Ja,Xx,μ]
-  have Jb:Ξ (λt:Y=>Real.log (max |y-t| (Real.exp (-((n:Y)+1))))):=by
-   refine aaN ?_ λt=>(yl (Real.exp_pos _) (uD _ _)).ne'
-   exact(continuous_abs.comp (continuous_const.sub abo)).max k_
+  have Jb:Ξ (λt:Y=>Real.log (max |y-t| (Real.exp (-((n:Y)+1))))):=by refine aaN ?_ λt=>(yl (Real.exp_pos _) (uD _ _)).ne';exact(continuous_abs.comp (continuous_const.sub abo)).max k_
   exact Y6 aS.measurable.aemeasurable Jb.aestronglyMeasurable
  rw[Gx]
  exact hn.le
 end dI
 open Filter MeasureTheory Real Set Topology dI
 open scoped BigOperators Classical ENNReal
-lemma dn.Jc:OMA.eJ.H2:=
- ⟨μ,inferInstance,vt,iM,sJ,pM,
-  iN,ji,λ_ _ h0 oM h2=>rA h0 oM h2,
-  λ_ hy _ hε=>pN hy hε⟩
+lemma dn.Jc:OMA.eJ.H2:= ⟨μ,inferInstance,vt,iM,sJ,pM, iN,ji,λ_ _ h0 oM h2=>rA h0 oM h2, λ_ hy _ hε=>pN hy hε⟩
 end
 section
 section
 section
 open Finset
 namespace ag
-def eA (d:ℕ)(t:Y):Y:=
- (∫u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/
- (∫u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
+def eA (d:ℕ)(t:Y):Y:= (∫u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/ (∫u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
 end ag
 open MeasureTheory Finset Polynomial
 open scoped InnerProductSpace
 namespace aY
-lemma zx (k:ℕ):
-  ((2*(k+1)).choose 2:Y)=(k+1:Y)*(2*k+1):=by
- have h:(2*(k+1)).choose 2=(k+1)*(2*k+1):=by
-  rw[Y7,show 2*(k+1)-1=2*k+1 by omega];have h' :2*(k+1)*(2*k+1)=(k+1)*(2*k+1)*2:=by ring
-  rw[h',Nat.mul_div_cancel];decide
- exact_mod_cast h
-lemma AF {Ω:Type*}[Ϗ Ω](μ:Measure Ω)
-  (a b:Ω->Y)(k:ℕ)
-  (hi:∀u v:ℕ,Integrable (λx=>b x^u*a x^v) μ)
-  (rad:∀t:Y,(∫x,(a x+t*b x)^(2*(k+1)) ∂μ)=
-   (1+t^2)^(k+1)*∫x,a x^(2*(k+1)) ∂μ):
-  (2*k+1:Y)*(∫x,a x^(2*k)*b x^2 ∂μ)=∫x,a x^(2*(k+1)) ∂μ:=by
- let m:=2*(k+1)
- let A:=∫x,a x^m ∂μ
- let I (i:ℕ):=∫x,b x^i*a x^(m-i) ∂μ
- let P:Y[X]:=∑i∈range (m+1),C ((m.choose i:Y)*I i)*X^i
- let aa2:Y[X]:=∑i∈range (k+2),C (((k+1).choose i:Y)*A)*X^(2*i)
- have heval (t:Y):P.eval t=∫x,(a x+t*b x)^m ∂μ:=by
-  have tF:(λx=>(a x+t*b x)^m)=λx=>∑i∈range (m+1),
-    (((m.choose i:Y)*t^i)*(b x^i*a x^(m-i))):=by
-   funext x
-   rw[add_comm (a x),add_pow]
-   apply fT rfl
-   intro i _
-   rw[wV]
-   ring
-  rw[tF,U2 _ (λi _=>(hi i _).const_mul _)];simp only[P,aaX,eval_mul,eval_C,eval_pow,eval_X,xu];apply fT rfl;intro i _;dsimp[I];ring
- have hq (t:Y):aa2.eval t=(1+t^2)^(k+1)*A:=by rw[add_comm 1,add_pow,Wr];simp only[aa2,aaX,eval_mul,eval_C,eval_pow,eval_X,one_pow,x4];apply fT rfl;intro i _;rw[WL];ring
- have he:=Polynomial.funext λt=>(heval t).trans ((rad t).trans (hq t).symm)
- have hc:=congrArg (λp:Y[X]=>p.coeff 2) he
- simp only[P,aa2,Z7,coeff_C_mul,coeff_X_pow,mul_ite,x4,mul_zero]at hc
- have q0:(∑i∈range (m+1),if 2=i then (m.choose i:Y)*I i else 0)=
-   (m.choose 2:Y)*I 2:=by simp[m]
- have S2:(∑i∈range (k+2),if 2=2*i then ((k+1).choose i:Y)*A else 0)=
-   (k+1:Y)*A:=by
-  simp only[show ∀i:ℕ,(2=2*i)↔i=1 by intro i;omega]
-  simp
- rw[q0,S2]at hc
- dsimp[m,I,A]at hc ⊢
- rw[zx,show 2*(k+1)-2=2*k by omega]at hc
- rw[show(λx=>b x^2*a x^(2*k))=λx=>a x^(2*k)*b x^2 by funext x;ring]at hc
- nlinarith[show 0<(k:Y)+1 by positivity]
+lemma zx (k:ℕ): ((2*(k+1)).choose 2:Y)=(k+1:Y)*(2*k+1):=by have h:(2*(k+1)).choose 2=(k+1)*(2*k+1):=(by rw[Y7,show 2*(k+1)-1=2*k+1 by omega];have h' :2*(k+1)*(2*k+1)=(k+1)*(2*k+1)*2:=(by ring);rw[h',Nat.mul_div_cancel];decide);exact_mod_cast h
+lemma AF {Ω:Type*}[Ϗ Ω](μ:Measure Ω) (a b:Ω->Y)(k:ℕ) (hi:∀u v:ℕ,Integrable (λx=>b x^u*a x^v) μ) (rad:∀t:Y,(∫x,(a x+t*b x)^(2*(k+1)) ∂μ)= (1+t^2)^(k+1)*∫x,a x^(2*(k+1)) ∂μ): (2*k+1:Y)*(∫x,a x^(2*k)*b x^2 ∂μ)=∫x,a x^(2*(k+1)) ∂μ:=by let m:=2*(k+1);let A:=∫x,a x^m ∂μ;let I (i:ℕ):=∫x,b x^i*a x^(m-i) ∂μ;let P:Y[X]:=∑i∈range (m+1),C ((m.choose i:Y)*I i)*X^i;let aa2:Y[X]:=∑i∈range (k+2),C (((k+1).choose i:Y)*A)*X^(2*i);have heval (t:Y):P.eval t=∫x,(a x+t*b x)^m ∂μ:=(by have tF:(λx=>(a x+t*b x)^m)=λx=>∑i∈range (m+1), (((m.choose i:Y)*t^i)*(b x^i*a x^(m-i))):=(by funext x;rw[add_comm (a x),add_pow];apply fT rfl;intro i _;rw[wV];ring);rw[tF,U2 _ (λi _=>(hi i _).const_mul _)];simp only[P,aaX,eval_mul,eval_C,eval_pow,eval_X,xu];apply fT rfl;intro i _;dsimp[I];ring);have hq (t:Y):aa2.eval t=(1+t^2)^(k+1)*A:=(by rw[add_comm 1,add_pow,Wr];simp only[aa2,aaX,eval_mul,eval_C,eval_pow,eval_X,one_pow,x4];apply fT rfl;intro i _;rw[WL];ring);have he:=Polynomial.funext λt=>(heval t).trans ((rad t).trans (hq t).symm);have hc:=congrArg (λp:Y[X]=>p.coeff 2) he;simp only[P,aa2,Z7,coeff_C_mul,coeff_X_pow,mul_ite,x4,mul_zero]at hc;have q0:(∑i∈range (m+1),if 2=i then (m.choose i:Y)*I i else 0)= (m.choose 2:Y)*I 2:=(by simp[m]);have S2:(∑i∈range (k+2),if 2=2*i then ((k+1).choose i:Y)*A else 0)= (k+1:Y)*A:=(by simp only[show ∀i:ℕ,(2=2*i)↔i=1 by intro i;omega];simp);rw[q0,S2]at hc;dsimp[m,I,A]at hc ⊢;rw[zx,show 2*(k+1)-2=2*k by omega]at hc;rw[show(λx=>b x^2*a x^(2*k))=λx=>a x^(2*k)*b x^2 by funext x;ring]at hc;nlinarith[show 0<(k:Y)+1 by positivity]
 lemma iS {d:ℕ}(j:Q d)
   (μ:Measure (ο Y (Q d)))[IsFiniteMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1)
@@ -5275,22 +4112,14 @@ lemma iS {d:ℕ}(j:Q d)
   exact ZM (eah (nR _) (xC hx _))
    (by positivity) (eah (nR _) (xC hx _))
  have hL (i:Q d)(hij:i≠j):(2*k+1:Y)*L i=M:=by
-  apply AF μ (λx:(ο Y (Q d))=>x j) (λx:(ο Y (Q d))=>x i) k (qL i j);intro t;let v:(ο Y (Q d)):=ϔ j 1+t•ϔ i 1;let w:(ο Y (Q d)):=‖v‖•ϔ j 1;have he:‖v‖=‖w‖:=by simp[w,norm_smul,ϔ,YH]
-  let g:=(Y ∙ (v-w))ᗮ.reflection;have hg:g v=w:=X_ he;have hv (x:(ο Y (Q d))):inner Y v x=x j+t*x i:=by simp[v,inner_add_left,Y8,Ww]
-  have hw (x:(ο Y (Q d))):inner Y w x=‖v‖*x j:=by simp[w,Y8,Ww]
-  have bB:‖v‖^2=1+t^2:=by rw[<- Wf,hv];simp[v,ϔ,PiLp.add_apply,PiLp.smul_apply,hij,hij.symm];ring
-  have tD:=(hinv g).integral_comp g.toHomeomorph.measurableEmbedding
-   (λx:(ο Y (Q d))=>(inner Y w x)^(2*(k+1)))
-  simp only[<- hg,g.inner_map_map]at tD
+  apply AF μ (λx:(ο Y (Q d))=>x j) (λx:(ο Y (Q d))=>x i) k (qL i j);intro t;let v:(ο Y (Q d)):=ϔ j 1+t•ϔ i 1;let w:(ο Y (Q d)):=‖v‖•ϔ j 1;have he:‖v‖=‖w‖:=(by simp[w,norm_smul,ϔ,YH]);let g:=(Y ∙ (v-w))ᗮ.reflection;have hg:g v=w:=X_ he;have hv (x:(ο Y (Q d))):inner Y v x=x j+t*x i:=(by simp[v,inner_add_left,Y8,Ww]);have hw (x:(ο Y (Q d))):inner Y w x=‖v‖*x j:=(by simp[w,Y8,Ww]);have bB:‖v‖^2=1+t^2:=(by rw[<- Wf,hv];simp[v,ϔ,PiLp.add_apply,PiLp.smul_apply,hij,hij.symm];ring);have tD:=(hinv g).integral_comp g.toHomeomorph.measurableEmbedding (λx:(ο Y (Q d))=>(inner Y w x)^(2*(k+1)));simp only[<- hg,g.inner_map_map]at tD
   calc
     (∫x,(x j+t*x i)^(2*(k+1)) ∂μ)=
      ∫x,(inner Y v x)^(2*(k+1)) ∂μ:=by simp_rw[hv]
     _=∫x,(inner Y w x)^(2*(k+1)) ∂μ:=by simpa only[hg]using tD
     _=(1+t^2)^(k+1)*∫x,(x j)^(2*(k+1)) ∂μ:=by simp_rw[hw,wV];rw[xu,WL ‖v‖,bB]
  have MV:L j=M:=by dsimp[L,M];simp_rw[<- RJ,show 2*k+2=2*(k+1) by omega]
- have hsum:∑i,L i=∫x,(x j)^(2*k) ∂μ:=by
-  dsimp[L];rw[<- U2 _ (λi _=>qL j i (2*k) 2)];apply s_;filter_upwards[n0]with x hx
-  rw[<- N5,<-fW,hx];ring
+ have hsum:∑i,L i=∫x,(x j)^(2*k) ∂μ:=by dsimp[L];rw[<- U2 _ (λi _=>qL j i (2*k) 2)];apply s_;filter_upwards[n0]with x hx;rw[<- N5,<-fW,hx];ring
  have Nn:(∑i∈(univ.erase j),(2*k+1:Y)*L i)=(d-1:ℕ)*M:=by
   calc
     _=∑_i∈(univ.erase j),M:=by apply fT rfl;exact λi hi=>hL i (mem_erase.mp hi).1
@@ -5333,8 +4162,7 @@ lemma lB {d:ℕ}(j:Q d)
  have hB:HasSum B (Real.cosh |t|):=Real.hasSum_cosh |t|
  have hsum:HasSum (λn=>∫x,F n x ∂μ) (∫x,Real.cos (t*x j) ∂μ):=by
   apply MeasureTheory.hasSum_integral_of_dominated_convergence (λn _=>B n)
-  ·intro n
-   dsimp[F];fun_prop
+  ·intro n;dsimp[F];fun_prop
   ·intro n
    filter_upwards[n0]with x hx
    have oi: |x j| <=1:=by simpa[Real.norm_eq_abs,hx]using Zv x j
@@ -5342,8 +4170,7 @@ lemma lB {d:ℕ}(j:Q d)
     qZ (nD (α:=Y) _)]
    gcongr;exact P6 (nR _) oi
   ·exact Mw (λ_=>hB.summable)
-  ·simp only[hB.tsum_eq]
-   exact o_ _
+  ·simp only[hB.tsum_eq];exact o_ _
   ·exact Mw (λx=>Real.hasSum_cos (t*x j))
  convert hsum using 1
  funext n
@@ -5537,9 +4364,7 @@ lemma jQ {ι:Type*}[Countable ι]{d:ℕ}(hd:3<=d)
  have bound i x:‖f i x‖<= |a i| :=by rw[Real.norm_eq_abs,oe];simpa only[x4]using eu (Real.abs_cos_le_one _) (nR (a i))
  have AG (i:ι):Integrable (f i) μ:=
   (o_ (|a i|)).mono' (by unfold f;fun_prop) (nw _ (bound i))
- have AH:Τ (λi=>∫x,‖f i x‖ ∂μ):=by
-  apply ha.of_nonneg_of_le (λi=>V8 (λ_=>qv _));intro i;simpa using
-   VD (AG i).norm (o_ (|a i|)) (bound i)
+ have AH:Τ (λi=>∫x,‖f i x‖ ∂μ):=by apply ha.of_nonneg_of_le (λi=>V8 (λ_=>qv _));intro i;simpa using VD (AG i).norm (o_ (|a i|)) (bound i)
  have evaluation (i:ι):(∫x,f i x ∂μ)=
    a i*eA d (‖(toLp 2 (v i):ο Y (Q d))‖/(2*V)):=by
   let y:ο Y (Q d):=toLp 2 (v i)
@@ -5568,15 +4393,12 @@ lemma jS {ι:Type*}(o:ι)(w H:ι->Y)(δ B:Y)
  apply(u_ (by linarith:0<1+B)).mpr
  rcases kQ.eq_or_lt with rfl|kQ
  ·simp[hB.le]
- ·have he:=ez hs hB.le
-  by_contra! hh;nlinarith[mul_pos kQ (sub_pos.mpr hh)]
+ ·have he:=ez hs hB.le;by_contra! hh;nlinarith[mul_pos kQ (sub_pos.mpr hh)]
 end ag
 open Finset Filter
 open scoped Topology
 namespace eE
-lemma gR {κ:Type*}(a f:κ->Y)(ha:Τ (λk=> |a k|))
-  (hf:∀k, |f k| <=1):Τ (λk=>a k*f k):=
- ha.of_norm_bounded (λk=>by rw[Real.norm_eq_abs,oe];exact(eu (hf k) (nR _)).trans_eq (x4 _))
+lemma gR {κ:Type*}(a f:κ->Y)(ha:Τ (λk=> |a k|)) (hf:∀k, |f k| <=1):Τ (λk=>a k*f k):= ha.of_norm_bounded (λk=>by rw[Real.norm_eq_abs,oe];exact(eu (hf k) (nR _)).trans_eq (x4 _))
 lemma jm {κ:Type*}(a b φ:κ->Y)
   (ha:Τ (λk=> |a k|))(hb:Τ (λk=> |a k*b k|))
   (hc:Τ (λk=> |a k*(b k)^2|))
@@ -5588,20 +4410,14 @@ lemma jm {κ:Type*}(a b φ:κ->Y)
  have angle (k:κ)(t:Y):Ρ (λt=>φ k+t*b k) (b k) t:=by simpa using((hasDerivAt_id t).mul_const (b k)).const_add (φ k)
  have hg (k:κ)(t:Y):Ρ (g k) (f k t) t:=by convert((angle k t).cos.const_mul (a k))using 1<;>first | rfl | ring
  have hf (k:κ)(t:Y):Ρ (f k) (d k t) t:=by convert((angle k t).sin.const_mul (-(a k*b k)))using 1<;>first | rfl | ring
- have Ci (k:κ)(t:Y):‖f k t‖<= |a k*b k| :=by
-  simp only[f,Real.norm_eq_abs,oe,aaS];simpa only[x4]using eu
-   (Real.abs_sin_le_one (φ k+t*b k)) (e4 (nR (a k)) (nR (b k)))
- have Jd (k:κ)(t:Y):‖d k t‖<= |a k*(b k)^2| :=by
-  simp only[d,Real.norm_eq_abs,oe,aaS];simpa only[x4]using eu
-   (Real.abs_cos_le_one (φ k+t*b k)) (e4 (nR (a k)) (nR ((b k)^2)))
+ have Ci (k:κ)(t:Y):‖f k t‖<= |a k*b k| :=by simp only[f,Real.norm_eq_abs,oe,aaS];simpa only[x4]using eu (Real.abs_sin_le_one (φ k+t*b k)) (e4 (nR (a k)) (nR (b k)))
+ have Jd (k:κ)(t:Y):‖d k t‖<= |a k*(b k)^2| :=by simp only[d,Real.norm_eq_abs,oe,aaS];simpa only[x4]using eu (Real.abs_cos_le_one (φ k+t*b k)) (e4 (nR (a k)) (nR ((b k)^2)))
  have S3:Τ (λk=>g k 0):=gR a _ ha (λ_=>Real.abs_cos_le_one _)
  have pC:Τ (λk=>f k 0):=hb.of_norm_bounded (λk=>Ci k 0)
  have first (t:Y):=hasDerivAt_tsum hb hg Ci S3 t
  have second:=hasDerivAt_tsum hc hf Jd pC 0
  change (λt=>∑' k,g k t)=ᶠ[𝓝 0] 0 at h
- have EI:(λt=>∑' k,f k t)=ᶠ[𝓝 0] 0:=by
-  filter_upwards[h.deriv]with t ht
-  simpa only[(first t).deriv,deriv_zero,VA]using ht
+ have EI:(λt=>∑' k,f k t)=ᶠ[𝓝 0] 0:=by filter_upwards[h.deriv]with t ht;simpa only[(first t).deriv,deriv_zero,VA]using ht
  have Cj:=EI.deriv_eq
  rw[second.deriv,deriv_zero]at Cj
  simpa[d,neg_mul,tsum_neg]using Cj
@@ -5615,15 +4431,7 @@ lemma mN {ι κ:Type*}[Fintype ι]
  classical
  intro x hx
  let φ (k:κ):=∑i,v k i*x i
- have coord (j:ι):(∑' k,a k*(v k j)^2*Real.cos (φ k))=0:=by
-  let line (t:Y)(i:ι):=x i+if i=j then t else 0
-  have hl:Ξ line:=by apply W7;intro i;by_cases e:i=j<;>simp[line,e]<;>fun_prop
-  have hzero:line 0=x:=by ext;simp[line]
-  have Np:∀ᶠ t in 𝓝 (0:Y),line t∈U:=
-   hl.continuousAt.eventually_mem (hU.mem_nhds (hzero▸hx))
-  apply jm a (λk=>v k j) φ ha (hb j) (hc j);filter_upwards[Np]with t ht
-  have dot (k:κ):(∑i,v k i*line t i)=φ k+t*v k j:=by simp[line,V7,f_,mul_ite,φ,j_ t]
-  simpa only[dot,VA]using h (line t) ht
+ have coord (j:ι):(∑' k,a k*(v k j)^2*Real.cos (φ k))=0:=by (let line (t:Y)(i:ι):=x i+if i=j then t else 0);have hl:Ξ line:=(by apply W7;intro i;by_cases e:i=j<;>simp[line,e]<;>fun_prop);have hzero:line 0=x:=(by ext;simp[line]);have Np:∀ᶠ t in 𝓝 (0:Y),line t∈U:= hl.continuousAt.eventually_mem (hU.mem_nhds (hzero▸hx));apply jm a (λk=>v k j) φ ha (hb j) (hc j);filter_upwards[Np]with t ht;have dot (k:κ):(∑i,v k i*line t i)=φ k+t*v k j:=(by simp[line,V7,f_,mul_ite,φ,j_ t]);simpa only[dot,VA]using h (line t) ht
  have hs (j:ι):Τ (λk=>a k*(v k j)^2*Real.cos (φ k)):=
   gR _ _ (hc j) (λ_=>Real.abs_cos_le_one _)
  calc
@@ -5693,33 +4501,7 @@ end eE
 open Finset WithLp MeasureTheory
 namespace ag
 lemma omega_zero {d:ℕ}(hd:3<=d):eA d 0=1:=by let j:Q d:=⟨0,by omega⟩;obtain⟨μ,vB,hS,hI⟩:=ft j;let:IsProbabilityMeasure μ:=vB;have e:=aY.a4 j hd μ hS hI 0 0;simpa[eA]using e.symm
-lemma yx {ι:Type*}[Countable ι](o:ι){d:ℕ}(hd:3<=d)
-  (w:ι->Y)(v:ι->Q d->Y)(δ B:Y)(P:Polynomial Y)
-  (kQ:0<=δ)(hB:0<B)(hP:P.eval 0=1)
-  (hc:∀s:Y,0<= s->-B<=P.eval (s^2)*eA d (s/(2*V)))
-  (wp:∀k,0<=w k)(wo:w o=δ^2)(vo:v o=0)
-  (wm:∑' k,w k<=δ)
-  (wO:∀m:ℕ,Τ (λk=> |w k| *(1+∑i,(v k i)^2)^m))
-  (U:Set (Q d->Y))(hU:IsOpen U)(sphere:∀x,(∑i,(x i)^2)=1->x∈U)
-  (vanish:∀x∈U,(∑' k,w k*Real.cos (∑i,v k i*x i))=0):
-  δ<=B/(1+B):=by
- let R (k:ι):=∑i,(v k i)^2
- let s (k:ι):=‖(toLp 2 (v k):ο Y (Q d))‖
- have ss (k:ι):(s k)^2=R k:=fW _
- let H (k:ι):=P.eval (R k)*eA d (s k/(2*V))
- have sw:Τ w:=by simpa[qZ,wp]using wO 0
- have lr (k:ι):0<=R k:=XH λ_ _=>eF _
- have a:=eE.pO w R lr wO P
- have az (x:ο Y (Q d))(hx:‖x‖=1):
-   (∑' k,(w k*P.eval (R k))*Real.cos (∑i,v k i*x i))=0:=by
-  have S4:(∑i,(x i)^2)=1:=by rw[<- fW,hx];norm_num
-  exact eE.lC w v U hU wO vanish P x.ofLp (sphere x.ofLp S4)
- obtain⟨sum,zero⟩:=jQ hd _ v a az
- have lo (k:ι):-B<=H k:=by simpa only[H,ss k]using hc (s k) (qv _)
- have ho:H o=1:=by simp[H,R,s,vo,hP,omega_zero hd]
- apply jS o w H δ B kQ hB wp wo sw wm ho lo
- ·simpa only[H,s,eG]using sum
- ·simpa only[H,s,eG]using zero
+lemma yx {ι:Type*}[Countable ι](o:ι){d:ℕ}(hd:3<=d) (w:ι->Y)(v:ι->Q d->Y)(δ B:Y)(P:Polynomial Y) (kQ:0<=δ)(hB:0<B)(hP:P.eval 0=1) (hc:∀s:Y,0<= s->-B<=P.eval (s^2)*eA d (s/(2*V))) (wp:∀k,0<=w k)(wo:w o=δ^2)(vo:v o=0) (wm:∑' k,w k<=δ) (wO:∀m:ℕ,Τ (λk=> |w k| *(1+∑i,(v k i)^2)^m)) (U:Set (Q d->Y))(hU:IsOpen U)(sphere:∀x,(∑i,(x i)^2)=1->x∈U) (vanish:∀x∈U,(∑' k,w k*Real.cos (∑i,v k i*x i))=0): δ<=B/(1+B):=by let R (k:ι):=∑i,(v k i)^2;let s (k:ι):=‖(toLp 2 (v k):ο Y (Q d))‖;have ss (k:ι):(s k)^2=R k:=fW _;let H (k:ι):=P.eval (R k)*eA d (s k/(2*V));have sw:Τ w:=(by simpa[qZ,wp]using wO 0);have lr (k:ι):0<=R k:=XH λ_ _=>eF _;have a:=eE.pO w R lr wO P;have az (x:ο Y (Q d))(hx:‖x‖=1): (∑' k,(w k*P.eval (R k))*Real.cos (∑i,v k i*x i))=0:=(by have S4:(∑i,(x i)^2)=1:=(by rw[<- fW,hx];norm_num);exact eE.lC w v U hU wO vanish P x.ofLp (sphere x.ofLp S4));obtain⟨sum,zero⟩:=jQ hd _ v a az;have lo (k:ι):-B<=H k:=(by simpa only[H,ss k]using hc (s k) (qv _));have ho:H o=1:=(by simp[H,R,s,vo,hP,omega_zero hd]);apply jS o w H δ B kQ hB wp wo sw wm ho lo;(·simpa only[H,s,eG]using sum);·simpa only[H,s,eG]using zero
 end ag
 open Set MeasureTheory Function
 open scoped Topology ContDiff Manifold
@@ -5741,8 +4523,7 @@ lemma jn {T E:Type*}[ϖ T][ϖ E]
  exact⟨aaT∩V',hV.inter S9,subset_inter EJ Qv,U,hU,KR,λk hk l hl x hx=>
   S7 (show((k,l),x)∈W×ˢ U from⟨vm (show(k,l)∈aaT×ˢ V' from⟨hk.1,hl.2⟩),hx⟩)⟩
 abbrev kE (d:ℕ):=Q d->ς
-def kr {d:ℕ}(L:Y)(x:Q d->Y):kE d:=
- λi=>((x i/L:Y):ς)
+def kr {d:ℕ}(L:Y)(x:Q d->Y):kE d:= λi=>((x i/L:Y):ς)
 lemma vC {d:ℕ}(K aaT:Set (kE d))(hK:IsCompact K)
   (hV:IsOpen aaT)(EJ:K⊆aaT):
   ∃g:kE d->Y,Ξ g∧
@@ -5761,10 +4542,8 @@ lemma vC {d:ℕ}(K aaT:Set (kE d))(hK:IsCompact K)
  have sm:ContDiff Y ∞ F:=hF.contDiff
  refine⟨F∘emb,sm.continuous.comp ec,?_,λz=>Tj ⟨_,rfl⟩,
   λz hz=>(Tl _).mp ⟨_,hz,rfl⟩,?_⟩
- ·apply sm.comp
-  apply contDiff_pi.mpr;intro i;change ContDiff Y ∞ (λx:Q d->Y=>(AddCircle.toCircle ((x i:Y):ς):ℂ));simp only[AddCircle.toCircle_apply_mk,Circle.coe_exp];apply(Complex.contDiff_exp (𝕜:=Y)).comp;exact(Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply Y Y i))).mul contDiff_const
- ·intro z hz
-  by_contra AI;have ht:emb z∈W:=Tk▸(show emb z∈support F from hz);exact ht ⟨z,AI,rfl⟩
+ ·apply sm.comp;apply contDiff_pi.mpr;intro i;change ContDiff Y ∞ (λx:Q d->Y=>(AddCircle.toCircle ((x i:Y):ς):ℂ));simp only[AddCircle.toCircle_apply_mk,Circle.coe_exp];apply(Complex.contDiff_exp (𝕜:=Y)).comp;exact(Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply Y Y i))).mul contDiff_const
+ ·intro z hz;by_contra AI;have ht:emb z∈W:=Tk▸(show emb z∈support F from hz);exact ht ⟨z,AI,rfl⟩
 lemma vD {d:ℕ}(L:Y)(K:Set (kE d))(hK:IsCompact K)
   (avoid:∀k∈K,∀l∈K,∀x:Q d->Y,(∑i,(x i)^2)=1->k+kr L x≠l):
   ∃(g:kE d->Y) (U:Set (Q d->Y)),Ξ g∧
@@ -5774,12 +4553,7 @@ lemma vD {d:ℕ}(L:Y)(K:Set (kE d))(hK:IsCompact K)
    ∀x∈U,∀z,g z*g (z+kr L x)=0:=by
  let D:Set (Q d->Y):={x | (∑i,(x i)^2)=1}
  let E:=ο Y (Q d)
- have hD:IsCompact D:=by
-  convert(ZO (0:E) 1).image (Wo 2 _)using 1;ext x;simp only[D,mem_ofPred_eq,mem_image,Metric.mem_sphere,Xi];constructor
-  ·intro hx
-   have h:=fW (WithLp.toLp 2 x);exact⟨_,by nlinarith only[h,hx,qv (WithLp.toLp 2 x)],rfl⟩
-  ·rintro⟨y,hy,rfl⟩
-   rw[<- fW,hy];norm_num
+ have hD:IsCompact D:=by convert(ZO (0:E) 1).image (Wo 2 _)using 1;ext x;simp only[D,mem_ofPred_eq,mem_image,Metric.mem_sphere,Xi];constructor;(·intro hx;have h:=fW (WithLp.toLp 2 x);exact⟨_,by nlinarith only[h,hx,qv (WithLp.toLp 2 x)],rfl⟩);·rintro⟨y,hy,rfl⟩;rw[<- fW,hy];norm_num
  have pc:Ξ (kr (d:=d) L):=W7 (λi=>
   (AddCircle.continuous_mk' (1:Y)).comp ((VN i:Ξ (λx:Q d->Y=>x i)).div_const L))
  obtain⟨aaT,hV,EJ,U,hU,KR,h⟩:=jn K D _ pc hK hD avoid
@@ -5792,16 +4566,8 @@ end ag
 open MeasureTheory Finset Complex UnitAddTorus
 open scoped ComplexConjugate Real
 namespace eE
-lemma fu {ι:Type*}[Fintype ι]:(volume:Measure (Μ ι))=
-  Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς)):=by
- change Measure.pi _=Measure.pi _
- congr 1
- funext i
- rw[AddCircle.volume_eq_smul_haarAddCircle]
- simp
-lemma rG {ι:Type*}[Fintype ι]
-  (n:ι->ℤ)(x y:Μ ι):mFourier n (x+y)=mFourier n x*mFourier n y:=by
- simp[mFourier,AddCircle.toCircle_add,Qw]
+lemma fu {ι:Type*}[Fintype ι]:(volume:Measure (Μ ι))= Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς)):=by change Measure.pi _=Measure.pi _;congr 1;funext i;rw[AddCircle.volume_eq_smul_haarAddCircle];simp
+lemma rG {ι:Type*}[Fintype ι] (n:ι->ℤ)(x y:Μ ι):mFourier n (x+y)=mFourier n x*mFourier n y:=by simp[mFourier,AddCircle.toCircle_add,Qw]
 lemma cm {ι:Type*}[Fintype ι](g:Μ ι->ℂ)
   (x:Μ ι)(n:ι->ℤ):
   mFourierCoeff (λt=>g (t+x)) n=mFourier n x*mFourierCoeff g n:=by
@@ -5817,150 +4583,24 @@ lemma cm {ι:Type*}[Fintype ι](g:Μ ι->ℂ)
  change (mFourier n) x*(∫t,(mFourier (-n)) (t+x)*g (t+x) ∂μ)=
   (mFourier n) x*(∫t,(mFourier (-n)) t*g t ∂μ)
  exact congrArg _ (integral_add_right_eq_self (μ:=μ) (λt=>mFourier (-n) t *g t) x)
-lemma o2 {ι:Type*}[Fintype ι](g:C(Μ ι,ℂ))
-  (x:Μ ι):
-  HasSum (λn=>((‖mFourierCoeff g n‖^2:Y):ℂ)*mFourier n x)
-   (∫t,conj (g t)*g (t+x)):=by
- rw[fu]
- let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς))
- let G:C(Μ ι,ℂ):=⟨λt=>g (t+x),g.continuous.comp (continuous_id.add k_)⟩
- have h:=ZJ (g.toLp 2 μ ℂ) (G.toLp 2 μ ℂ)
- have hm:(∫t,conj ((g.toLp 2 μ ℂ) t)*(G.toLp 2 μ ℂ) t ∂μ)=
-   ∫t,conj (g t)*g (t+x) ∂μ:=by
-  apply s_
-  filter_upwards[g.coeFn_toLp (p:=2) (𝕜:=ℂ) μ,G.coeFn_toLp (p:=2) (𝕜:=ℂ) μ]
-   with t hg hG
-  rw[hg,hG]
-  rfl
- change HasSum _ (∫t,conj (g t)*g (t+x) ∂μ)
- rw[<- hm]
- apply h.congr_fun
- intro n
- have co (f:C(Μ ι,ℂ)):
-   mFourierCoeff (f.toLp 2 μ ℂ) n=mFourierCoeff f n:=mFourierCoeff_toLp f n
- rw[co g,co G]
- symm
- change conj (mFourierCoeff g n)*mFourierCoeff (λt=>g (t+x)) n=_
- rw[cm]
- rw[show conj (mFourierCoeff g n)*(mFourier n x*mFourierCoeff g n)=
-  (conj (mFourierCoeff g n)*mFourierCoeff g n)*mFourier n x by ring]
- rw[Complex.conj_mul',Complex.ofReal_pow]
-lemma cH {ι:Type*}[Fintype ι](n:ι->ℤ)(x:ι->Y):
-  mFourier n (λi=>(x i:ς))=Complex.exp ((↑(∑i,2*π*(n i:Y)*x i):ℂ)*ό):=by
- simp only[UnitAddTorus.mFourier,ContinuousMap.coe_mk,Ys,Complex.ofReal_one,div_one]
- rw[<- Complex.exp_sum,Complex.ofReal_sum,nA]
- congr 1
- apply b_ rfl
- intro i _
- push_cast
- ring
-lemma cN {ι:Type*}[Fintype ι](g:C(Μ ι,Y))
-  (L:Y)(x:ι->Y):
-  HasSum (λn=>‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2*
-   Real.cos (∑i,(2*π*(n i:Y)/L)*x i))
-   (∫t,g t *g (t+λi=>((x i/L:Y):ς))):=by
- let G:C(Μ ι,ℂ):=⟨λt=>(g t:ℂ),Complex.continuous_ofReal.comp g.continuous⟩
- let u:Μ ι:=λi=>((x i/L:Y):ς)
- have h:=RCLike.hasSum_re ℂ (o2 G u)
- have hm:(∫t,conj (G t)*G (t+u))=(↑(∫t,g t*g (t+u)):ℂ):=by rw[<- Yo];apply s_;exact nw _ (λt=>by simp[G])
- change HasSum (λn=>((↑(‖mFourierCoeff G n‖^2:Y):ℂ)*mFourier n u).re)
-   (∫t,conj (G t)*G (t+u)).re at h
- rw[hm,Complex.ofReal_re]at h
- apply h.congr_fun
- intro n
- change ‖mFourierCoeff G n‖^2*_=_
- simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,Ge]
- rw[show mFourier n u=_ from cH n (λi=>x i/L),Complex.exp_ofReal_mul_I_re]
- congr 2
- apply b_ rfl
- intro i _
- ring
+lemma o2 {ι:Type*}[Fintype ι](g:C(Μ ι,ℂ)) (x:Μ ι): HasSum (λn=>((‖mFourierCoeff g n‖^2:Y):ℂ)*mFourier n x) (∫t,conj (g t)*g (t+x)):=by rw[fu];let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς));let G:C(Μ ι,ℂ):=⟨λt=>g (t+x),g.continuous.comp (continuous_id.add k_)⟩;have h:=ZJ (g.toLp 2 μ ℂ) (G.toLp 2 μ ℂ);have hm:(∫t,conj ((g.toLp 2 μ ℂ) t)*(G.toLp 2 μ ℂ) t ∂μ)= ∫t,conj (g t)*g (t+x) ∂μ:=(by apply s_;filter_upwards[g.coeFn_toLp (p:=2) (𝕜:=ℂ) μ,G.coeFn_toLp (p:=2) (𝕜:=ℂ) μ] with t hg hG;rw[hg,hG];rfl);change HasSum _ (∫t,conj (g t)*g (t+x) ∂μ);rw[<- hm];apply h.congr_fun;intro n;have co (f:C(Μ ι,ℂ)): mFourierCoeff (f.toLp 2 μ ℂ) n=mFourierCoeff f n:=mFourierCoeff_toLp f n;rw[co g,co G];symm;change conj (mFourierCoeff g n)*mFourierCoeff (λt=>g (t+x)) n=_;rw[cm];rw[show conj (mFourierCoeff g n)*(mFourier n x*mFourierCoeff g n)= (conj (mFourierCoeff g n)*mFourierCoeff g n)*mFourier n x by ring];rw[Complex.conj_mul',Complex.ofReal_pow]
+lemma cH {ι:Type*}[Fintype ι](n:ι->ℤ)(x:ι->Y): mFourier n (λi=>(x i:ς))=Complex.exp ((↑(∑i,2*π*(n i:Y)*x i):ℂ)*ό):=by simp only[UnitAddTorus.mFourier,ContinuousMap.coe_mk,Ys,Complex.ofReal_one,div_one];rw[<- Complex.exp_sum,Complex.ofReal_sum,nA];congr 1;apply b_ rfl;intro i _;push_cast;ring
+lemma cN {ι:Type*}[Fintype ι](g:C(Μ ι,Y)) (L:Y)(x:ι->Y): HasSum (λn=>‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2* Real.cos (∑i,(2*π*(n i:Y)/L)*x i)) (∫t,g t *g (t+λi=>((x i/L:Y):ς))):=by let G:C(Μ ι,ℂ):=⟨λt=>(g t:ℂ),Complex.continuous_ofReal.comp g.continuous⟩;let u:Μ ι:=λi=>((x i/L:Y):ς);have h:=RCLike.hasSum_re ℂ (o2 G u);have hm:(∫t,conj (G t)*G (t+u))=(↑(∫t,g t*g (t+u)):ℂ):=(by rw[<- Yo];apply s_;exact nw _ (λt=>by simp[G]));change HasSum (λn=>((↑(‖mFourierCoeff G n‖^2:Y):ℂ)*mFourier n u).re) (∫t,conj (G t)*G (t+u)).re at h;rw[hm,Complex.ofReal_re]at h;apply h.congr_fun;intro n;change ‖mFourierCoeff G n‖^2*_=_;simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,Ge];rw[show mFourier n u=_ from cH n (λi=>x i/L),Complex.exp_ofReal_mul_I_re];congr 2;apply b_ rfl;intro i _;ring
 end eE
 open Filter
 open scoped Topology ContDiff
 namespace eE
-lemma jT {ι:Type*}[Fintype ι](g:Μ ι->ℂ)
-  (smooth:ContDiff Y ∞ (λy:ι->Y=>g (λi=>(y i:ς))))(w:ι->Y):
-  ∃G:C(Μ ι,ℂ),
-   ContDiff Y ∞ (λy:ι->Y=>G (λi=>(y i:ς)))∧
-   ∀(x:Μ ι) (t:Y),
-    Ρ (λs:Y=>g (x+λi=>((s*w i:Y):ς)))
-     (G (x+λi=>((t*w i:Y):ς))) t:=by
- let km (y:ι->Y):Μ ι:=λi=>(y i:ς)
- let f:=g∘km
- let G (x:Μ ι):=deriv (λs:Y=>g (x+km (s•w))) 0
- have HT:IsOpenQuotientMap km:=
-  IsOpenQuotientMap.piMap (λ_:ι=>QuotientAddGroup.isOpenQuotientMap_mk)
- have add (y z:ι->Y):km (y+z)=km y+km z:=by rfl
- have diff (y:ι->Y)(t:Y):Ρ (λs:Y=>g (km y+km (s•w)))
-   (fderiv Y f (y+t•w) w) t:=by
-  have inner:Ρ (λs:Y=>y+s•w) w t:=by simpa only[one_smul]using((hasDerivAt_id' t).smul_const w).const_add y
-  exact((smooth.differentiable (by simp)).differentiableAt.hasFDerivAt.comp_hasDerivAt t inner)
- have eval (y:ι->Y):G (km y)=fderiv Y f y w:=by simpa only[G,zero_smul,R_]using(diff y 0).deriv
- have OU:ContDiff Y ∞ (G∘km):=by
-  have hh:ContDiff Y ∞ (λy=>fderiv Y f y w):=
-   (smooth.fderiv_right (by simp)).clm_apply contDiff_const
-  simpa only[Function.comp_def,eval]using hh
- have nF:=HT.continuous_comp_iff.mp OU.continuous
- refine⟨⟨G,nF⟩,OU,?_⟩
- intro x t
- obtain⟨y,rfl⟩:=HT.surjective x
- change Ρ (λs:Y=>g (km y+km (s•w))) (G (km y+km (t•w))) t
- rw[<- add,eval]
- exact diff y t
+lemma jT {ι:Type*}[Fintype ι](g:Μ ι->ℂ) (smooth:ContDiff Y ∞ (λy:ι->Y=>g (λi=>(y i:ς))))(w:ι->Y): ∃G:C(Μ ι,ℂ), ContDiff Y ∞ (λy:ι->Y=>G (λi=>(y i:ς)))∧ ∀(x:Μ ι) (t:Y), Ρ (λs:Y=>g (x+λi=>((s*w i:Y):ς))) (G (x+λi=>((t*w i:Y):ς))) t:=by let km (y:ι->Y):Μ ι:=λi=>(y i:ς);let f:=g∘km;let G (x:Μ ι):=deriv (λs:Y=>g (x+km (s•w))) 0;have HT:IsOpenQuotientMap km:= IsOpenQuotientMap.piMap (λ_:ι=>QuotientAddGroup.isOpenQuotientMap_mk);have add (y z:ι->Y):km (y+z)=km y+km z:=(by rfl);have diff (y:ι->Y)(t:Y):Ρ (λs:Y=>g (km y+km (s•w))) (fderiv Y f (y+t•w) w) t:=(by have inner:Ρ (λs:Y=>y+s•w) w t:=(by simpa only[one_smul]using((hasDerivAt_id' t).smul_const w).const_add y);exact((smooth.differentiable (by simp)).differentiableAt.hasFDerivAt.comp_hasDerivAt t inner));have eval (y:ι->Y):G (km y)=fderiv Y f y w:=(by simpa only[G,zero_smul,R_]using(diff y 0).deriv);have OU:ContDiff Y ∞ (G∘km):=(by have hh:ContDiff Y ∞ (λy=>fderiv Y f y w):= (smooth.fderiv_right (by simp)).clm_apply contDiff_const;simpa only[Function.comp_def,eval]using hh);have nF:=HT.continuous_comp_iff.mp OU.continuous;refine⟨⟨G,nF⟩,OU,?_⟩;intro x t;obtain⟨y,rfl⟩:=HT.surjective x;change Ρ (λs:Y=>g (km y+km (s•w))) (G (km y+km (t•w))) t;rw[<- add,eval];exact diff y t
 end eE
 open Finset MeasureTheory UnitAddTorus Complex
 open scoped Topology ContDiff Real
 namespace eE
-lemma lD {ι:Type*}[Fintype ι](g G:C(Μ ι,ℂ))
-  (w:ι->Y)(hG:∀(x:Μ ι) (t:Y),
-   Ρ (λs:Y=>g (x+λi=>((s*w i:Y):ς)))
-    (G (x+λi=>((t*w i:Y):ς))) t)(n:ι->ℤ):
-  mFourierCoeff G n=(↑(∑i,2*π*(n i:Y)*w i):ℂ)*ό*mFourierCoeff g n:=by
- let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς))
- let u (s:Y):Μ ι:=λi=>((s*w i:Y):ς)
- let f (s:Y)(x:Μ ι):=mFourier (-n) x*g (x+u s)
- let d (s:Y)(x:Μ ι):=mFourier (-n) x*G (x+u s)
- have HU (s:Y):Ξ (f s):=
-  (mFourier (-n)).continuous.mul (g.continuous.comp (continuous_id.add k_))
- have MX (s:Y):Ξ (d s):=
-  (mFourier (-n)).continuous.mul (G.continuous.comp (continuous_id.add k_))
- have KS (s:Y)(x:Μ ι):‖d s x‖<=‖G‖:=by
-  have unit:‖mFourier (-n) x‖=1:=by simp[mFourier,JR]
-  simpa only[d,JI,unit,A_]using G.norm_coe_le_norm (x+u s)
- have df:=(hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ:=μ)
-  (F:=f) (F':=d) (x₀:=(0:Y)) (s:=Set.univ) (bound:=λ_=>‖G‖) Filter.univ_mem
-  (Filter.Eventually.of_forall λs=>(HU s).aestronglyMeasurable)
-  ((HU 0).integrable_of_hasCompactSupport (kC _))
-  (MX 0).aestronglyMeasurable (nw _ (λx s _=>KS s x))
-  (o_ _) (nw _ (λx s _=>(hG x s).const_mul _))).2
- let b:Y:=∑i,2*π*(n i:Y)*w i
- have shift (s:Y):(∫x,f s x ∂μ)=
-   Complex.exp ((s:ℂ)*((b:ℂ)*ό))*mFourierCoeff g n:=by
-  change mFourierCoeff (λx=>g (x+u s)) n=_
-  rw[cm,cH n (λi=>s*w i)]
-  congr 2
-  have e:(∑i,2*π*(n i:Y)*(s*w i))=s*b:=by rw[show s*b=∑i,s*(2*π*(n i:Y)*w i) by simp only[b,ew]];apply b_ rfl;intro i _;ring
-  rw[e,Complex.ofReal_mul,eG]
- have du:u 0=0:=by ext i;simp[u]
- have Tn:(∫x,d 0 x ∂μ)=mFourierCoeff G n:=by simp only[d,du,R_,mFourierCoeff,c_];rfl
- rw[Tn]at df
- simp_rw[shift]at df
- have ex:Ρ (λs:Y=>Complex.exp ((s:ℂ)*((b:ℂ)*ό))*mFourierCoeff g n)
-   ((b:ℂ)*ό*mFourierCoeff g n) 0:=by
-  have MY:Ρ (λs:Y=>(s:ℂ)) 1 (0:Y):=by simpa only[Complex.ofRealCLM_apply,Complex.ofReal_one]using! (Complex.ofRealCLM.hasDerivAt (x:=(0:Y)))
-  simpa using((MY.mul_const ((b:ℂ)*ό)).cexp.mul_const (mFourierCoeff g n))
- exact df.unique ex
+lemma lD {ι:Type*}[Fintype ι](g G:C(Μ ι,ℂ)) (w:ι->Y)(hG:∀(x:Μ ι) (t:Y), Ρ (λs:Y=>g (x+λi=>((s*w i:Y):ς))) (G (x+λi=>((t*w i:Y):ς))) t)(n:ι->ℤ): mFourierCoeff G n=(↑(∑i,2*π*(n i:Y)*w i):ℂ)*ό*mFourierCoeff g n:=by let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς));let u (s:Y):Μ ι:=λi=>((s*w i:Y):ς);let f (s:Y)(x:Μ ι):=mFourier (-n) x*g (x+u s);let d (s:Y)(x:Μ ι):=mFourier (-n) x*G (x+u s);have HU (s:Y):Ξ (f s):= (mFourier (-n)).continuous.mul (g.continuous.comp (continuous_id.add k_));have MX (s:Y):Ξ (d s):= (mFourier (-n)).continuous.mul (G.continuous.comp (continuous_id.add k_));have KS (s:Y)(x:Μ ι):‖d s x‖<=‖G‖:=(by have unit:‖mFourier (-n) x‖=1:=(by simp[mFourier,JR]);simpa only[d,JI,unit,A_]using G.norm_coe_le_norm (x+u s));have df:=(hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ:=μ) (F:=f) (F':=d) (x₀:=(0:Y)) (s:=Set.univ) (bound:=λ_=>‖G‖) Filter.univ_mem (Filter.Eventually.of_forall λs=>(HU s).aestronglyMeasurable) ((HU 0).integrable_of_hasCompactSupport (kC _)) (MX 0).aestronglyMeasurable (nw _ (λx s _=>KS s x)) (o_ _) (nw _ (λx s _=>(hG x s).const_mul _))).2;let b:Y:=∑i,2*π*(n i:Y)*w i;have shift (s:Y):(∫x,f s x ∂μ)= Complex.exp ((s:ℂ)*((b:ℂ)*ό))*mFourierCoeff g n:=(by change mFourierCoeff (λx=>g (x+u s)) n=_;rw[cm,cH n (λi=>s*w i)];congr 2;have e:(∑i,2*π*(n i:Y)*(s*w i))=s*b:=(by rw[show s*b=∑i,s*(2*π*(n i:Y)*w i) by simp only[b,ew]];apply b_ rfl;intro i _;ring);rw[e,Complex.ofReal_mul,eG]);have du:u 0=0:=(by ext i;simp[u]);have Tn:(∫x,d 0 x ∂μ)=mFourierCoeff G n:=(by simp only[d,du,R_,mFourierCoeff,c_];rfl);rw[Tn]at df;simp_rw[shift]at df;have ex:Ρ (λs:Y=>Complex.exp ((s:ℂ)*((b:ℂ)*ό))*mFourierCoeff g n) ((b:ℂ)*ό*mFourierCoeff g n) 0:=(by have MY:Ρ (λs:Y=>(s:ℂ)) 1 (0:Y):=(by simpa only[Complex.ofRealCLM_apply,Complex.ofReal_one]using! (Complex.ofRealCLM.hasDerivAt (x:=(0:Y))));simpa using((MY.mul_const ((b:ℂ)*ό)).cexp.mul_const (mFourierCoeff g n)));exact df.unique ex
 end eE
 open MeasureTheory Finset UnitAddTorus
 open scoped ContDiff Real
 namespace eE
-lemma jo {ι:Type*}[Fintype ι](g:C(Μ ι,ℂ)):
-  Τ (λn=>‖mFourierCoeff g n‖^2):=by
- let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς))
- apply(hasSum_sq_mFourierCoeff (g.toLp 2 μ ℂ)).summable.congr
- intro n
- exact congrArg (λz:ℂ=>‖z‖^2) (mFourierCoeff_toLp g n)
+lemma jo {ι:Type*}[Fintype ι](g:C(Μ ι,ℂ)): Τ (λn=>‖mFourierCoeff g n‖^2):=by let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς));apply(hasSum_sq_mFourierCoeff (g.toLp 2 μ ℂ)).summable.congr;intro n;exact congrArg (λz:ℂ=>‖z‖^2) (mFourierCoeff_toLp g n)
 lemma wt {ι:Type*}[Fintype ι](L:Y)(g:C(Μ ι,ℂ))
   (smooth:ContDiff Y ∞ (λy:ι->Y=>g (λi=>(y i:ς))))(m:ℕ):
   Τ (λn=>‖mFourierCoeff g n‖^2*(1+∑i,(2*π*(n i:Y)/L)^2)^m):=by
@@ -5972,12 +4612,7 @@ lemma wt {ι:Type*}[Fintype ι](L:Y)(g:C(Μ ι,ℂ))
   have weight (j:ι)(n:ι->ℤ):
     ‖mFourierCoeff (G j) n‖^2=‖mFourierCoeff g n‖^2*(2*π*(n j:Y)/L)^2:=by
    have hh:=lD g (G j) (Pi.single j (1/L)) (der j) n
-   have e:(∑i,2*π*(n i:Y)*((Pi.single j (1/L):ι->Y) i))=2*π*(n j:Y)/L:=by
-    rw[r_ j]
-    ·simp[Qi]
-    ·intro i _ h
-     simp[Pi.single_eq_of_ne h]
-    ·simp
+   have e:(∑i,2*π*(n i:Y)*((Pi.single j (1/L):ι->Y) i))=2*π*(n j:Y)/L:=by rw[r_ j];(·simp[Qi]);(·intro i _ h;simp[Pi.single_eq_of_ne h]);·simp
    rw[e]at hh
    rw[hh]
    simp only[JI,Complex.norm_real,Complex.norm_I,Real.norm_eq_abs,x4,wV,aaM]
@@ -5996,17 +4631,7 @@ lemma wt {ι:Type*}[Fintype ι](L:Y)(g:C(Μ ι,ℂ))
   rw[<- nA,<- ew]
   change ‖mFourierCoeff g n‖^2*(1+R n)^m+‖mFourierCoeff g n‖^2*R n*(1+R n)^m=_
   ring
-lemma BJ {ι:Type*}[Fintype ι](L:Y)(g:C(Μ ι,Y))
-  (smooth:ContDiff Y ∞ (λy:ι->Y=>g (λi=>(y i:ς))))(m:ℕ):
-  Τ (λn=> |‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2| *
-   (1+∑i,(2*π*(n i:Y)/L)^2)^m):=by
- let G:C(Μ ι,ℂ):=⟨λt=>(g t:ℂ),Complex.continuous_ofReal.comp g.continuous⟩
- have h:ContDiff Y ∞ (λy:ι->Y=>G (λi=>(y i:ς))):=
-  Complex.ofRealCLM.contDiff.comp smooth
- apply(wt L G h m).congr
- intro n
- rw[qZ (eF (‖mFourierCoeff (λt=>(g t:ℂ)) n‖))]
- rfl
+lemma BJ {ι:Type*}[Fintype ι](L:Y)(g:C(Μ ι,Y)) (smooth:ContDiff Y ∞ (λy:ι->Y=>g (λi=>(y i:ς))))(m:ℕ): Τ (λn=> |‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2| * (1+∑i,(2*π*(n i:Y)/L)^2)^m):=by let G:C(Μ ι,ℂ):=⟨λt=>(g t:ℂ),Complex.continuous_ofReal.comp g.continuous⟩;have h:ContDiff Y ∞ (λy:ι->Y=>G (λi=>(y i:ς))):= Complex.ofRealCLM.contDiff.comp smooth;apply(wt L G h m).congr;intro n;rw[qZ (eF (‖mFourierCoeff (λt=>(g t:ℂ)) n‖))];rfl
 end eE
 open MeasureTheory UnitAddTorus
 open scoped Real ContDiff
@@ -6025,24 +4650,16 @@ lemma jU {d:ℕ}(hd:3<=d)(L B:Y)(P:Polynomial Y)
  let δ:Y:=∫t,g t
  have gpos (t):=(KT t).1
  have gI:Integrable g:=gc.integrable_of_hasCompactSupport (kC _)
- have mass:volume.real K<=δ:=by
-  rw[<- integral_indicator_one hK.measurableSet];apply VD ((o_ (1:Y)).indicator hK.measurableSet) gI;intro t;by_cases ht:t∈K
-  ·simp[ht,gK t ht]
-  ·simp[ht,gpos]
+ have mass:volume.real K<=δ:=by rw[<- integral_indicator_one hK.measurableSet];apply VD ((o_ (1:Y)).indicator hK.measurableSet) gI;intro t;by_cases ht:t∈K;(·simp[ht,gK t ht]);·simp[ht,gpos]
  apply mass.trans
  apply yx (0:Q d->ℤ) hd w v δ B P (V8 gpos) hB hP hc
   (λn=>eF _) _ _ _ (eE.BJ L G gs) U hU sphere
- ·intro x hx
-  have h:=(eE.cN G L x).tsum_eq;have z:(∫t,g t *g (t+kr L x))=0:=by simp_rw[off x hx];simp
-  exact h.trans z
+ ·intro x hx;have h:=(eE.cN G L x).tsum_eq;have z:(∫t,g t *g (t+kr L x))=0:=(by simp_rw[off x hx];simp);exact h.trans z
  ·have coeff:mFourierCoeff (λt=>(g t:ℂ)) (0:Q d->ℤ)=(δ:ℂ):=by
    simp only[mFourierCoeff,neg_zero,mFourier_zero,Z0,one_smul];change (∫t,(g t:ℂ) ∂Measure.pi (λ_:Q d=>(AddCircle.haarAddCircle:Measure ς)))=_;rw[<- eE.fu,Yo]
   change ‖mFourierCoeff (λt=>(g t:ℂ)) (0:Q d->ℤ)‖^2=δ^2;rw[coeff,Complex.norm_real,Real.norm_eq_abs,aaM]
- ·ext i
-  simp[v]
- ·have h:=(eE.cN G L 0).tsum_eq
-  have z:(∑' n,w n)=∫t,g t*g t:=by simpa[w,G,show(λ_:Q d=>(0:ς))=0 from rfl]using h
-  rw[z];apply VD ((gc.mul gc).integrable_of_hasCompactSupport (kC _)) gI;exact λt=>P6 (KT t).1 (KT t).2
+ ·ext i;simp[v]
+ ·have h:=(eE.cN G L 0).tsum_eq;have z:(∑' n,w n)=∫t,g t*g t:=(by simpa[w,G,show(λ_:Q d=>(0:ς))=0 from rfl]using h);rw[z];apply VD ((gc.mul gc).integrable_of_hasCompactSupport (kC _)) gI;exact λt=>P6 (KT t).1 (KT t).2
 end ag
 open MeasureTheory
 namespace ag
@@ -6052,89 +4669,16 @@ section
 open Filter Set MeasureTheory
 open scoped Topology FourierTransform Real
 namespace ag
-lemma wu (g:Y->Y)(hg:Ξ g):
-  Tendsto (λt:Y=>∫u in (-1:Y)..1,Real.cos (2*V*t*u)*g u) atTop (𝓝 0):=by
- classical
- let S:=Ioc (-1:Y) 1
- let f:Y->ℂ:=S.indicator λu=>(g u:ℂ)
- have hm:MeasurableSet S:=yf
- have h:=(Real.tendsto_integral_exp_smul_cocompact f).mono_left atTop_le_cocompact
- have hr:=(Complex.continuous_re.tendsto 0).comp h
- change Tendsto _ atTop (𝓝 (0:Y))at hr
- convert hr using 1
- funext t
- change _=(∫u:Y,Real.fourierChar (-(u*t))•f u).re
- have eq:(λu:Y=>Real.fourierChar (-(u*t))•f u)=
-   S.indicator (λu=>(Complex.exp ((2*V*(-(u*t)):Y)*ό))*(g u:ℂ)):=by
-  funext u
-  by_cases hu:u∈S<;>simp[f,hu,Circle.smul_def,Real.fourierChar_apply]
- rw[eq,Zs hm,p_ (by norm_num)]
- let b (u:Y):=Complex.exp ((2*V*(-(u*t)):Y)*ό)*(g u:ℂ)
- have hb:Ξ b:=by dsimp[b];fun_prop
- have hi:IntegrableOn b S:=hb.integrableOn_Icc.mono_set Ioc_subset_Icc_self
- change _=(∫u in S,b u).re
- change _=RCLike.re (∫u in S,b u)
- rw[<- integral_re hi]
- apply aaR hm
- intro u _
- change _=(Complex.exp (↑(2*V*(-(u*t)))*ό)*(g u:ℂ)).re
- rw[Complex.mul_re,Complex.exp_re]
- simp[QD,j_,eG]
-lemma fP {d:ℕ}(hd:3<=d):
-  Ξ (eA d)∧(∀t:Y, |eA d t| <=1)∧
-   Tendsto (eA d) atTop (𝓝 0):=by
- let a:Y:=((d:Y)-3)/2
- have ha:0<=a:=by
-  dsimp[a];have h:(3:Y)<=(d:Y):=by exact_mod_cast hd
-  linarith
- let g (u:Y):=(1-u^2)^a
- have cg:Ξ g:=
-  (Real.continuous_rpow_const ha).comp (by fun_prop:Ξ (λu:Y=>1-u^2))
- let D:=∫u in (-1:Y)..1,g u
- have pd:0<D:=by
-  apply B_ (cg.intervalIntegrable _ _)
-  ·intro u hu
-   apply Real.rpow_pos_of_pos;nlinarith[mul_pos (sub_pos.mpr hu.2) (show 0<u+1 by linarith[hu.1])]
-  ·norm_num
- let F (t u:Y):=Real.cos (2*π*t*u)*g u
- have Tq (t:Y):eA d t=(∫u in (-1:Y)..1,F t u)/D:=rfl
- refine⟨?_,?_,?_⟩
- ·change Ξ (λt=>(∫u in (-1:Y)..1,F t u)/D)
-  apply Continuous.div_const;apply SK;change Ξ (λz:Y×Y=>Real.cos (2*π*z.1*z.2)*g z.2);fun_prop
- ·intro t
-  rw[Tq t,VK,q_ pd,Rt pd,<-Real.norm_eq_abs];apply intervalIntegral.norm_integral_le_of_norm_le (by norm_num)
-   (nw _ λu hu=> ?_) (cg.intervalIntegrable _ _)
-  have wg:0<=g u:=Real.rpow_nonneg
-   (by nlinarith[e4 (sub_nonneg.mpr hu.2) (show 0<=u+1 by linarith[hu.1])]) _
-  simp only[F,Real.norm_eq_abs,oe,qZ wg];exact Xv wg (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩)
- ·change Tendsto (λt:Y=>(∫u in (-1:Y)..1,Real.cos (2*π*t*u)*g u)/D) atTop (𝓝 0)
-  simpa only[zero_div]using(wu g cg).div_const D
+lemma wu (g:Y->Y)(hg:Ξ g): Tendsto (λt:Y=>∫u in (-1:Y)..1,Real.cos (2*V*t*u)*g u) atTop (𝓝 0):=by classical let S:=Ioc (-1:Y) 1;let f:Y->ℂ:=S.indicator λu=>(g u:ℂ);have hm:MeasurableSet S:=yf;have h:=(Real.tendsto_integral_exp_smul_cocompact f).mono_left atTop_le_cocompact;have hr:=(Complex.continuous_re.tendsto 0).comp h;change Tendsto _ atTop (𝓝 (0:Y))at hr;convert hr using 1;funext t;change _=(∫u:Y,Real.fourierChar (-(u*t))•f u).re;have eq:(λu:Y=>Real.fourierChar (-(u*t))•f u)= S.indicator (λu=>(Complex.exp ((2*V*(-(u*t)):Y)*ό))*(g u:ℂ)):=(by funext u;by_cases hu:u∈S<;>simp[f,hu,Circle.smul_def,Real.fourierChar_apply]);rw[eq,Zs hm,p_ (by norm_num)];let b (u:Y):=Complex.exp ((2*V*(-(u*t)):Y)*ό)*(g u:ℂ);have hb:Ξ b:=(by dsimp[b];fun_prop);have hi:IntegrableOn b S:=hb.integrableOn_Icc.mono_set Ioc_subset_Icc_self;change _=(∫u in S,b u).re;change _=RCLike.re (∫u in S,b u);rw[<- integral_re hi];apply aaR hm;intro u _;change _=(Complex.exp (↑(2*V*(-(u*t)))*ό)*(g u:ℂ)).re;rw[Complex.mul_re,Complex.exp_re];simp[QD,j_,eG]
+lemma fP {d:ℕ}(hd:3<=d): Ξ (eA d)∧(∀t:Y, |eA d t| <=1)∧ Tendsto (eA d) atTop (𝓝 0):=by let a:Y:=((d:Y)-3)/2;have ha:0<=a:=(by dsimp[a];have h:(3:Y)<=(d:Y):=(by exact_mod_cast hd);linarith);let g (u:Y):=(1-u^2)^a;have cg:Ξ g:= (Real.continuous_rpow_const ha).comp (by fun_prop:Ξ (λu:Y=>1-u^2));let D:=∫u in (-1:Y)..1,g u;have pd:0<D:=(by apply B_ (cg.intervalIntegrable _ _);(·intro u hu;apply Real.rpow_pos_of_pos;nlinarith[mul_pos (sub_pos.mpr hu.2) (show 0<u+1 by linarith[hu.1])]);·norm_num);let F (t u:Y):=Real.cos (2*π*t*u)*g u;have Tq (t:Y):eA d t=(∫u in (-1:Y)..1,F t u)/D:=rfl;refine⟨?_,?_,?_⟩;(·change Ξ (λt=>(∫u in (-1:Y)..1,F t u)/D);apply Continuous.div_const;apply SK;change Ξ (λz:Y×Y=>Real.cos (2*π*z.1*z.2)*g z.2);fun_prop);(·intro t;rw[Tq t,VK,q_ pd,Rt pd,<-Real.norm_eq_abs];apply intervalIntegral.norm_integral_le_of_norm_le (by norm_num) (nw _ λu hu=> ?_) (cg.intervalIntegrable _ _);have wg:0<=g u:=Real.rpow_nonneg (by nlinarith[e4 (sub_nonneg.mpr hu.2) (show 0<=u+1 by linarith[hu.1])]) _;simp only[F,Real.norm_eq_abs,oe,qZ wg];exact Xv wg (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩));·change Tendsto (λt:Y=>(∫u in (-1:Y)..1,Real.cos (2*π*t*u)*g u)/D) atTop (𝓝 0);simpa only[zero_div]using(wu g cg).div_const D
 end ag
 end
 section
 open Finset
 namespace ag
-def nC {d:ℕ}(u v:Q d->ℚ):Y:=
- Real.sqrt (∑i,((v i:Y)-(u i:Y))^2)
-def lE (d:ℕ)(Ω:Y->Y)(b:Y):Prop:=
- ∃(ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℚ))
-  (Z:Q ℓ->(Q d->ℚ)->(Q d->ℚ)->Y) (z a:Y),
-  z<b∧
-  (∀q (S:Ε (Q d->ℚ)),S⊆U q->0<=∑u∈S,∑v∈S,Z q u v)∧
-  1<=z+a-∑q,∑u∈U q,∑v∈U q,Z q u v∧
-  ∀t:Y,0<=t->
-   0<=z-(∑q,∑u∈U q,Z q u u)+a*Ω t-
-    ∑q,∑u∈U q,∑v∈(U q).erase u,Z q u v*Ω (nC u v*t)
-def lF (d:ℕ)(Ω:Y->Y)(b:Y):Prop:=
- ∃(m ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℤ))
-  (Z:Q ℓ->(Q d->ℤ)->(Q d->ℤ)->Y) (z a:Y),
-  0< m∧z<b∧
-  (∀q (S:Ε (Q d->ℤ)),S⊆U q->0<=∑u∈S,∑v∈S,Z q u v)∧
-  1<=z+a-∑q,∑u∈U q,∑v∈U q,Z q u v∧
-  ∀t:Y,0<=t->
-   0<=z-(∑q,∑u∈U q,Z q u u)+a*Ω (m*t)-
-    ∑q,∑u∈U q,∑v∈(U q).erase u,
-     Z q u v*Ω (Real.sqrt (∑i,((v i-u i:ℤ):Y)^2)*t)
+def nC {d:ℕ}(u v:Q d->ℚ):Y:= Real.sqrt (∑i,((v i:Y)-(u i:Y))^2)
+def lE (d:ℕ)(Ω:Y->Y)(b:Y):Prop:= ∃(ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℚ)) (Z:Q ℓ->(Q d->ℚ)->(Q d->ℚ)->Y) (z a:Y), z<b∧ (∀q (S:Ε (Q d->ℚ)),S⊆U q->0<=∑u∈S,∑v∈S,Z q u v)∧ 1<=z+a-∑q,∑u∈U q,∑v∈U q,Z q u v∧ ∀t:Y,0<=t-> 0<=z-(∑q,∑u∈U q,Z q u u)+a*Ω t- ∑q,∑u∈U q,∑v∈(U q).erase u,Z q u v*Ω (nC u v*t)
+def lF (d:ℕ)(Ω:Y->Y)(b:Y):Prop:= ∃(m ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℤ)) (Z:Q ℓ->(Q d->ℤ)->(Q d->ℤ)->Y) (z a:Y), 0< m∧z<b∧ (∀q (S:Ε (Q d->ℤ)),S⊆U q->0<=∑u∈S,∑v∈S,Z q u v)∧ 1<=z+a-∑q,∑u∈U q,∑v∈U q,Z q u v∧ ∀t:Y,0<=t-> 0<=z-(∑q,∑u∈U q,Z q u u)+a*Ω (m*t)- ∑q,∑u∈U q,∑v∈(U q).erase u, Z q u v*Ω (Real.sqrt (∑i,((v i-u i:ℤ):Y)^2)*t)
 lemma dr {ι:Type*}[Fintype ι](r:ι->ℚ):
   ∃D:ℕ,0<D∧∃v:ι->ℤ,∀i,(v i:ℚ)=D*r i:=by
  classical
@@ -6152,60 +4696,9 @@ lemma dr {ι:Type*}[Fintype ι](r:ι->ℚ):
  calc
   _=(D:ℚ)*(((r i).num:ℚ)/(r i).den):=by field_simp;linear_combination (r i).num*eQ
   _=_:=congrArg (λx:ℚ=>D*x) AJ
-lemma AK {d ℓ:ℕ}(U:Q ℓ->Ε (Q d->ℚ)):
-  ∃(m:ℕ) (F:(Q d->ℚ)->(Q d->ℤ)),0< m∧
-   ∀q u,u∈U q->∀i,(F u i:ℚ)=m*u i:=by
- classical
- let W:=univ.biUnion U
- obtain⟨m,hm,v,hv⟩:=dr (λj:W×Q d=>j.1.val j.2)
- refine⟨m,λu i=>if h:u∈W then v (⟨u,h⟩,i) else 0,hm,?_⟩
- intro q u hu i
- have hW:u∈W:=mem_biUnion.mpr ⟨q,mem_univ _,hu⟩
- simpa[hW]using hv (⟨u,hW⟩,i)
-lemma mO {α β:Type*}[ϑ α][ϑ β]
-  (A:Ε α)(F:α->β)(inj:Set.InjOn F A){x:α}(hx:x∈A):
-  (A.image F).erase (F x)=(A.erase x).image F:=by
- ext y
- simp only[mem_erase,mem_image]
- constructor
- ·rintro⟨hy,z,hz,rfl⟩
-  exact⟨z,⟨λeq=>hy (congrArg F eq),hz⟩,rfl⟩
- ·rintro⟨z,⟨e9,hz⟩,rfl⟩
-  exact⟨λh=>e9 (inj hz hx h),z,hz,rfl⟩
-lemma Df {d:ℕ}{Ω:Y->Y}{b:Y}
-  (h:lE d Ω b):lF d Ω b:=by
- classical
- obtain⟨ℓ,U,Z,z,a,hb,ke,bB,z7⟩:=h
- obtain⟨m,F,hm,hF⟩:=AK U
- let G (v:Q d->ℤ)(i:Q d):ℚ:=(v i:ℚ)/m
- have Ts:(m:ℚ)≠0:=by exact_mod_cast hm.ne'
- have gf q u (hu:u∈U q):G (F u)=u:=by funext i;simp[G,hF q u hu i,Ts]
- have inj q:Set.InjOn F (U q):=by intro u hu v hv h;simpa only[gf q u hu,gf q v hv]using congrArg G h
- have fg q v (hv:v∈(U q).image F):F (G v)=v:=by obtain⟨u,hu,rfl⟩:=mem_image.mp hv;rw[gf q u hu]
- have distance q u (hu:u∈U q) v (hv:v∈U q):
-   Real.sqrt (∑i,(((F v i-F u i):ℤ):Y)^2)=(m:Y)*nC u v:=by
-  have eq (i:Q d):
-    (((F v i-F u i):ℤ):Y)=(m:Y)*((v i:Y)-(u i:Y)):=by
-   have h1:(F v i:Y)=(m:Y)*(v i:Y):=by exact_mod_cast hF q v hv i
-   have h2:(F u i:Y)=(m:Y)*(u i:Y):=by exact_mod_cast hF q u hu i
-   rw[Int.cast_sub,h1,h2,Yg]
-  simp only[eq,wV,<- N5,nC,Real.sqrt_mul (eF (m:Y)),Real.sqrt_sq (nD m)]
- refine⟨m,ℓ,λq=>(U q).image F,λq u v=>Z q (G u) (G v),z,a,hm,hb,?_,?_,?_⟩
- ·intro q S hS
-  have eD:S.image G⊆U q:=by intro u hu;obtain⟨v,hv,rfl⟩:=mem_image.mp hu;obtain⟨u,hu,h⟩:=mem_image.mp (hS hv);simpa only[<- h,gf q u hu]using hu
-  have I:Set.InjOn G S:=by intro x hx y hy e;simpa only[fg q x (hS hx),fg q y (hS hy)]using congrArg F e
-  have hp:=ke q (S.image G) eD;simpa only[YS I]using hp
- ·simp only[YS (inj _)]
-  convert bB using 1;congr 1;apply fT rfl;intro q _;apply fT rfl;intro u hu;exact fT rfl λv hv=>by rw[gf q u hu,gf q v hv]
- ·intro t ht
-  have hz:=z7 (m*t) (e4 (nD m) ht);rw[show(∑q,∑u∈(U q).image F,Z q (G u) (G u))=
-     ∑q,∑u∈U q,Z q u u by
-   apply fT rfl;intro q _
-   rw[YS (inj q)]
-   exact fT rfl λu hu=>by rw[gf q u hu]]
-  convert hz using 1;congr 1;apply fT rfl;intro q _;rw[YS (inj q)];apply fT rfl;intro u hu;dsimp only;rw[gf q u hu,mO _ _ (inj q) hu,
-   YS (show Set.InjOn F ((U q).erase u) from(inj q).mono (erase_subset _ _))]
-  exact fT rfl λv hv=>by have OV:=mem_of_mem_erase hv;rw[gf q v OV,distance q u hu v OV];ring_nf
+lemma AK {d ℓ:ℕ}(U:Q ℓ->Ε (Q d->ℚ)): ∃(m:ℕ) (F:(Q d->ℚ)->(Q d->ℤ)),0< m∧ ∀q u,u∈U q->∀i,(F u i:ℚ)=m*u i:=by classical let W:=univ.biUnion U;obtain⟨m,hm,v,hv⟩:=dr (λj:W×Q d=>j.1.val j.2);refine⟨m,λu i=>if h:u∈W then v (⟨u,h⟩,i) else 0,hm,?_⟩;intro q u hu i;have hW:u∈W:=mem_biUnion.mpr ⟨q,mem_univ _,hu⟩;simpa[hW]using hv (⟨u,hW⟩,i)
+lemma mO {α β:Type*}[ϑ α][ϑ β] (A:Ε α)(F:α->β)(inj:Set.InjOn F A){x:α}(hx:x∈A): (A.image F).erase (F x)=(A.erase x).image F:=by ext y;simp only[mem_erase,mem_image];constructor;(·rintro⟨hy,z,hz,rfl⟩;exact⟨z,⟨λeq=>hy (congrArg F eq),hz⟩,rfl⟩);·rintro⟨z,⟨e9,hz⟩,rfl⟩;exact⟨λh=>e9 (inj hz hx h),z,hz,rfl⟩
+lemma Df {d:ℕ}{Ω:Y->Y}{b:Y} (h:lE d Ω b):lF d Ω b:=by classical obtain⟨ℓ,U,Z,z,a,hb,ke,bB,z7⟩:=h;obtain⟨m,F,hm,hF⟩:=AK U;let G (v:Q d->ℤ)(i:Q d):ℚ:=(v i:ℚ)/m;have Ts:(m:ℚ)≠0:=(by exact_mod_cast hm.ne');have gf q u (hu:u∈U q):G (F u)=u:=(by funext i;simp[G,hF q u hu i,Ts]);have inj q:Set.InjOn F (U q):=(by intro u hu v hv h;simpa only[gf q u hu,gf q v hv]using congrArg G h);have fg q v (hv:v∈(U q).image F):F (G v)=v:=(by obtain⟨u,hu,rfl⟩:=mem_image.mp hv;rw[gf q u hu]);have distance q u (hu:u∈U q) v (hv:v∈U q): Real.sqrt (∑i,(((F v i-F u i):ℤ):Y)^2)=(m:Y)*nC u v:=(by have eq (i:Q d): (((F v i-F u i):ℤ):Y)=(m:Y)*((v i:Y)-(u i:Y)):=(by have h1:(F v i:Y)=(m:Y)*(v i:Y):=(by exact_mod_cast hF q v hv i);have h2:(F u i:Y)=(m:Y)*(u i:Y):=(by exact_mod_cast hF q u hu i);rw[Int.cast_sub,h1,h2,Yg]);simp only[eq,wV,<- N5,nC,Real.sqrt_mul (eF (m:Y)),Real.sqrt_sq (nD m)]);refine⟨m,ℓ,λq=>(U q).image F,λq u v=>Z q (G u) (G v),z,a,hm,hb,?_,?_,?_⟩;(·intro q S hS;have eD:S.image G⊆U q:=(by intro u hu;obtain⟨v,hv,rfl⟩:=mem_image.mp hu;obtain⟨u,hu,h⟩:=mem_image.mp (hS hv);simpa only[<- h,gf q u hu]using hu);have I:Set.InjOn G S:=(by intro x hx y hy e;simpa only[fg q x (hS hx),fg q y (hS hy)]using congrArg F e);have hp:=ke q (S.image G) eD;simpa only[YS I]using hp);(·simp only[YS (inj _)];convert bB using 1;congr 1;apply fT rfl;intro q _;apply fT rfl;intro u hu;exact fT rfl λv hv=>by rw[gf q u hu,gf q v hv]);·intro t ht;have hz:=z7 (m*t) (e4 (nD m) ht);rw[show(∑q,∑u∈(U q).image F,Z q (G u) (G u))= ∑q,∑u∈U q,Z q u u by apply fT rfl;intro q _;rw[YS (inj q)];exact fT rfl λu hu=>by rw[gf q u hu]];convert hz using 1;congr 1;apply fT rfl;intro q _;rw[YS (inj q)];apply fT rfl;intro u hu;dsimp only;rw[gf q u hu,mO _ _ (inj q) hu, YS (show Set.InjOn F ((U q).erase u) from(inj q).mono (erase_subset _ _))];exact fT rfl λv hv=>by have OV:=mem_of_mem_erase hv;rw[gf q v OV,distance q u hu v OV];ring_nf
 end ag
 end
 section
@@ -6266,11 +4759,8 @@ section
 open MeasureTheory Filter Set Finset
 open scoped Topology NNReal OnePoint
 namespace ag
-abbrev Test (d:ℕ):=Σ U:Ε (Q d->ℚ),
- {Z:(Q d->ℚ)->(Q d->ℚ)->Y//
-  ∀S:Ε (Q d->ℚ),S⊆U->0<=∑u∈S,∑v∈S,Z u v}
-def mark:C(eI,Y):=
- ⟨Sum.elim (λ_=>0) (λ_=>1),continuous_const.sumElim k_⟩
+abbrev Test (d:ℕ):=Σ U:Ε (Q d->ℚ), {Z:(Q d->ℚ)->(Q d->ℚ)->Y// ∀S:Ε (Q d->ℚ),S⊆U->0<=∑u∈S,∑v∈S,Z u v}
+def mark:C(eI,Y):= ⟨Sum.elim (λ_=>0) (λ_=>1),continuous_const.sumElim k_⟩
 def e7 (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
   (hf:Tendsto Ω atTop (𝓝 0))(r:Y)(hr:0<=r):C(eI,Y):=by
  let f:C(ℝ≥0,Y):=⟨λt=>Ω (r*(t:Y)),by fun_prop⟩
@@ -6281,59 +4771,16 @@ def e7 (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
   ·simpa[f,d,hp.ne',Function.comp_def]using hf.comp ((NNReal.tendsto_coe_atTop.mpr abb).const_mul_atTop hp)
  let F:= OnePoint.continuousMapMk f d ht
  exact⟨Sum.elim F (λ_=>1),F.continuous.sumElim k_⟩
-def fw {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
-  (hf:Tendsto Ω atTop (𝓝 0))(T:Test d):C(eI,Y):=
- ∑u∈T.1,∑v∈T.1,T.2.val u v•e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _)
-lemma jV {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
-  (hf:Tendsto Ω atTop (𝓝 0))(b ε:Y)(he:0<ε)
-  (primal:∀μ:Measure eI,IsFiniteMeasure μ->
-   (∫x,e7 Ω hc ho hf 1 (by norm_num) x ∂μ)=0->
-   (∀T:Test d,0<=∫x,fw Ω hc ho hf T x ∂μ)->
-   (∫x,mark x ∂μ)<=b*μ.real univ):lE d Ω (b+ε):=by
- classical
- let k:=e7 Ω hc ho hf
- let T:=fw (d:=d) Ω hc ho hf
- obtain⟨a,c,hc',all⟩:=jq (k 1 (by norm_num)) mark T b primal (ε/2) (by positivity)
- let E:=Ϛ ↥c.support
- let t (q:Q (Fintype.card ↥c.support)):=(E.symm q).val
- let Z (q:Q (Fintype.card ↥c.support))(u v:Q d->ℚ):=c (t q)*(t q).2.val u v
- have coord (x:eI):(∑T' ∈c.support,c T'*T T' x)=
-   ∑q:Q (Fintype.card ↥c.support),∑u∈(t q).1,∑v∈(t q).1,
-    Z q u v*k (nC u v) (Real.sqrt_nonneg _) x:=by
-  rw[<- sum_attach]
-  change (∑i:↥c.support,c i.val*T i.val x)=_
-  rw[<- E.symm.sum_comp (λi:↥c.support=>c i.val*T i.val x)]
-  apply fT rfl
-  intro q _
-  simp[T,t,Z,k,fw,VH,ew,eG]
- refine⟨_,λq=>(t q).1,Z,b+ε/2,a,by linarith,?_,?_,?_⟩
- ·intro q S hS
-  have h:=e4 (hc' (t q)) ((t q).2.property S hS);simpa[Z,N5]using h
- ·have eq:=all (Sum.inr ())
-  rw[coord]at eq;simpa[mark,k,e7]using eq
- ·intro τ p8
-  let x:eI:=Sum.inl (OnePoint.some (⟨τ,p8⟩:ℝ≥0));have h:=all x;rw[coord]at h;change 0<=b+ε/2+a*Ω (1*τ)-
-   ∑q,∑u∈(t q).1,∑v∈(t q).1,Z q u v*Ω (nC u v*τ)at h
-  rw[A_]at h;have split (q):(∑u∈(t q).1,∑v∈(t q).1,Z q u v*Ω (nC u v*τ))=
-    (∑u∈(t q).1,Z q u u)+
-    ∑u∈(t q).1,∑v∈(t q).1.erase u,Z q u v*Ω (nC u v*τ):=by
-   rw[<- Tr]
-   apply fT rfl
-   intro u hu
-   have e:=(t q).1.add_sum_erase (λv=>Z q u v*Ω (nC u v*τ)) hu
-   simpa[nC,ho]using e.symm
-  simp_rw[split]at h;rw[Tr]at h;linarith
+def fw {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))(T:Test d):C(eI,Y):= ∑u∈T.1,∑v∈T.1,T.2.val u v•e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _)
+lemma jV {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))(b ε:Y)(he:0<ε) (primal:∀μ:Measure eI,IsFiniteMeasure μ-> (∫x,e7 Ω hc ho hf 1 (by norm_num) x ∂μ)=0-> (∀T:Test d,0<=∫x,fw Ω hc ho hf T x ∂μ)-> (∫x,mark x ∂μ)<=b*μ.real univ):lE d Ω (b+ε):=by classical let k:=e7 Ω hc ho hf;let T:=fw (d:=d) Ω hc ho hf;obtain⟨a,c,hc',all⟩:=jq (k 1 (by norm_num)) mark T b primal (ε/2) (by positivity);let E:=Ϛ ↥c.support;let t (q:Q (Fintype.card ↥c.support)):=(E.symm q).val;let Z (q:Q (Fintype.card ↥c.support))(u v:Q d->ℚ):=c (t q)*(t q).2.val u v;have coord (x:eI):(∑T' ∈c.support,c T'*T T' x)= ∑q:Q (Fintype.card ↥c.support),∑u∈(t q).1,∑v∈(t q).1, Z q u v*k (nC u v) (Real.sqrt_nonneg _) x:=(by rw[<- sum_attach];change (∑i:↥c.support,c i.val*T i.val x)=_;rw[<- E.symm.sum_comp (λi:↥c.support=>c i.val*T i.val x)];apply fT rfl;intro q _;simp[T,t,Z,k,fw,VH,ew,eG]);refine⟨_,λq=>(t q).1,Z,b+ε/2,a,by linarith,?_,?_,?_⟩;(·intro q S hS;have h:=e4 (hc' (t q)) ((t q).2.property S hS);simpa[Z,N5]using h);(·have eq:=all (Sum.inr ());rw[coord]at eq;simpa[mark,k,e7]using eq);·intro τ p8;let x:eI:=Sum.inl (OnePoint.some (⟨τ,p8⟩:ℝ≥0));have h:=all x;rw[coord]at h;change 0<=b+ε/2+a*Ω (1*τ)- ∑q,∑u∈(t q).1,∑v∈(t q).1,Z q u v*Ω (nC u v*τ)at h;rw[A_]at h;have split (q):(∑u∈(t q).1,∑v∈(t q).1,Z q u v*Ω (nC u v*τ))= (∑u∈(t q).1,Z q u u)+ ∑u∈(t q).1,∑v∈(t q).1.erase u,Z q u v*Ω (nC u v*τ):=(by rw[<- Tr];apply fT rfl;intro u hu;have e:=(t q).1.add_sum_erase (λv=>Z q u v*Ω (nC u v*τ)) hu;simpa[nC,ho]using e.symm);simp_rw[split]at h;rw[Tr]at h;linarith
 end ag
 end
 section
 open MeasureTheory Filter Set
 open scoped Topology NNReal OnePoint Classical
 namespace ag
-def aO (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
-  (hf:Tendsto Ω atTop (𝓝 0))(r:Y)(s:eI):Y:=
- if s=Sum.inl (∞:OnePoint ℝ≥0) then 0 else e7 Ω hc ho hf |r| (nR _) s
-def kX (s:eI):Y:=
- if s=Sum.inr ()∨s=Sum.inl (OnePoint.some (0:ℝ≥0)) then 1 else 0
+def aO (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))(r:Y)(s:eI):Y:= if s=Sum.inl (∞:OnePoint ℝ≥0) then 0 else e7 Ω hc ho hf |r| (nR _) s
+def kX (s:eI):Y:= if s=Sum.inr ()∨s=Sum.inl (OnePoint.some (0:ℝ≥0)) then 1 else 0
 lemma AO (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
   (hf:Tendsto Ω atTop (𝓝 0))(hb:∀t, |Ω t|<=1)(μ:Measure eI)[IsFiniteMeasure μ]:
   let F:=λr:Y=>∫s,aO Ω hc ho hf r s ∂μ
@@ -6366,9 +4813,7 @@ lemma AO (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
    | coe t=>
     rcases (show 0<=t from bot_le).eq_or_lt with e|hp
     ·subst t;simp[k,aO,e7,OnePoint.continuousMapMk,kX,ho]
-    ·have zh:0<(t:Y):=by exact_mod_cast hp
-     simpa[k,aO,e7,OnePoint.continuousMapMk,Function.comp_def,kX,hp.ne',Function.comp_def]using
-      hf.comp (Filter.tendsto_abs_atTop_atTop.atTop_mul_const zh)
+    ·have zh:0<(t:Y):=(by exact_mod_cast hp);simpa[k,aO,e7,OnePoint.continuousMapMk,Function.comp_def,kX,hp.ne',Function.comp_def]using hf.comp (Filter.tendsto_abs_atTop_atTop.atTop_mul_const zh)
   ·simp[k,aO,e7,OnePoint.continuousMapMk,kX]
  have HV:=mark.continuous.integrable_of_hasCompactSupport (μ:=μ) (kC _)
  have Tt:Measurable kX:=Measurable.ite
@@ -6391,10 +4836,7 @@ lemma AO (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)
   VD HV zM (λs=>(aux s).2.2),V8 (λs=>(aux s).1),?_,?_,
   VD HV (M 0) (λs=>(aux s).2.1),?_⟩
  ·simpa using VD (M 0) (o_ (1:Y)) (λs=>(VP _).trans (bound 0 s))
- ·apply s_
-  apply nw;intro s;by_cases h:s=I
-  ·subst s;simp[I,aO,e7,OnePoint.continuousMapMk]
-  ·simp[aO,show s≠Sum.inl (∞:OnePoint ℝ≥0) from h]
+ ·apply s_;apply nw;intro s;by_cases h:s=I;(·subst s;simp[I,aO,e7,OnePoint.continuousMapMk]);·simp[aO,show s≠Sum.inl (∞:OnePoint ℝ≥0) from h]
  ·intro r
   apply(Xs).trans;apply VD (M r).abs (M 0);intro s;rcases s with s|s
   ·induction s using OnePoint.rec with
@@ -6411,24 +4853,14 @@ def rep (z:ς):Y:=(AddCircle.equivIco 1 0 z).val
 def gate (L t:Y):=min 1 (max 0 (L*min t (1-t)-1))
 def dv (L t:Y):=t *min 1 (max 0 (L*min t (1-t)))
 def mask {d:ℕ}(L:Y)(z:Q d->ς):=∏j,gate L (rep (z j))
-def point {d:ℕ}(L:Y)(z:Q d->ς):ο Y (Q d):=
- toLp 2 λj=>L*dv L (rep (z j))
+def point {d:ℕ}(L:Y)(z:Q d->ς):ο Y (Q d):= toLp 2 λj=>L*dv L (rep (z j))
 lemma rep_mem (z:ς):rep z∈Ico (0:Y) 1:=by simpa[rep]using(AddCircle.equivIco 1 0 z).property
 lemma u3 (z:ς):(rep z:ς)=z:=AddCircle.coe_equivIco
-lemma xD (L:Y):Ξ (λz:ς=>gate L (rep z)):=by
- apply AddCircle.liftIco_zero_continuous (p:=1) (f:=gate L)
- ·simp[gate]
- ·unfold gate;fun_prop
-lemma xc (L:Y):Ξ (λz:ς=>dv L (rep z)):=by
- apply AddCircle.liftIco_zero_continuous (p:=1) (f:=dv L)
- ·simp[dv]
- ·unfold dv;fun_prop
+lemma xD (L:Y):Ξ (λz:ς=>gate L (rep z)):=by apply AddCircle.liftIco_zero_continuous (p:=1) (f:=gate L);(·simp[gate]);·unfold gate;fun_prop
+lemma xc (L:Y):Ξ (λz:ς=>dv L (rep z)):=by apply AddCircle.liftIco_zero_continuous (p:=1) (f:=dv L);(·simp[dv]);·unfold dv;fun_prop
 lemma ui (d:ℕ)(L:Y):Ξ (mask (d:=d) L):=by unfold mask;exact aaZ _ (λi _=>(xD L).comp (VN i))
 lemma q4 (d:ℕ)(L:Y):Ξ (point (d:=d) L):=by apply(Eu 2 _).comp;exact W7 λi=>continuous_const.mul ((xc L).comp (VN i))
-lemma oD {d:ℕ}(L:Y)(x:Q d->ς):
-  0<= mask L x∧mask L x<=1:=by
- have h (i:Q d):0<=gate L (rep (x i)):=le_min Zr (w_ _ _)
- exact⟨prod_nonneg λi _=>h i,Finset.prod_le_one (λi _=>h i) (λ_ _=>XN _ _)⟩
+lemma oD {d:ℕ}(L:Y)(x:Q d->ς): 0<= mask L x∧mask L x<=1:=by have h (i:Q d):0<=gate L (rep (x i)):=le_min Zr (w_ _ _);exact⟨prod_nonneg λi _=>h i,Finset.prod_le_one (λi _=>h i) (λ_ _=>XN _ _)⟩
 lemma zi {L t:Y}(hL:0<L)(hg:gate L t≠0):
   1/L<t∧t<1-1/L∧dv L t=t:=by
  have pB:0<gate L t:=PX (le_min Zr (w_ _ _)) hg.symm
@@ -6459,28 +4891,10 @@ open scoped Topology Classical
 namespace eH
 lemma lG:NullSingletonClass (volume:Measure ς):=by constructor;intro x;simpa using(AddCircle.volume_closedBall (T:=1) (x:=x) 0)
 lemma rH:IsProbabilityMeasure (volume:Measure ς):=by rw[AddCircle.volume_eq_smul_haarAddCircle];simpa using(inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
-lemma fx {d:ℕ}(z:Q d->ς)(hz:∀j,z j≠0):
-  ∀ᶠ L:Y in atTop,mask L z=1∧∀j,dv L (rep (z j))=rep (z j):=by
- have hi (j:Q d):0< min (rep (z j)) (1-rep (z j)):=by
-  have h0:rep (z j)≠0:=λh=>hz j (by rw[<- u3 (z j),h];rfl)
-  exact lt_min ((rep_mem _).1.lt_of_ne h0.symm) (sub_pos.mpr (rep_mem _).2)
- have KV (j:Q d):∀ᶠ L:Y in atTop,2<=L*min (rep (z j)) (1-rep (z j)):=
-  (tendsto_id.atTop_mul_const (hi j)).eventually_ge_atTop _
- filter_upwards[Filter.eventually_all.mpr KV]with L hL
- constructor
- ·apply Finset.prod_eq_one
-  intro j _;change min _ _=_;apply XO;exact(show(1:Y)<=L*min (rep (z j)) (1-rep (z j))-1 by linarith[hL j]).trans (uD _ _)
- ·intro j
-  have hh:1<= max 0 (L*min (rep (z j)) (1-rep (z j))):=
-   (show(1:Y)<=L*min (rep (z j)) (1-rep (z j)) by linarith[hL j]).trans (uD _ _)
-  simp[dv,XO hh]
+lemma fx {d:ℕ}(z:Q d->ς)(hz:∀j,z j≠0): ∀ᶠ L:Y in atTop,mask L z=1∧∀j,dv L (rep (z j))=rep (z j):=by have hi (j:Q d):0< min (rep (z j)) (1-rep (z j)):=(by have h0:rep (z j)≠0:=λh=>hz j (by rw[<- u3 (z j),h];rfl);exact lt_min ((rep_mem _).1.lt_of_ne h0.symm) (sub_pos.mpr (rep_mem _).2));have KV (j:Q d):∀ᶠ L:Y in atTop,2<=L*min (rep (z j)) (1-rep (z j)):= (tendsto_id.atTop_mul_const (hi j)).eventually_ge_atTop _;filter_upwards[Filter.eventually_all.mpr KV]with L hL;constructor;(·apply Finset.prod_eq_one;intro j _;change min _ _=_;apply XO;exact(show(1:Y)<=L*min (rep (z j)) (1-rep (z j))-1 by linarith[hL j]).trans (uD _ _));·intro j;have hh:1<= max 0 (L*min (rep (z j)) (1-rep (z j))):= (show(1:Y)<=L*min (rep (z j)) (1-rep (z j)) by linarith[hL j]).trans (uD _ _);simp[dv,XO hh]
 lemma yA (d:ℕ):∀ᵐ z:Q d->ς ∂volume,∀j,z j≠0:=by let:NullSingletonClass (volume:Measure ς):=lG;apply(Filter.eventually_all).mpr;intro j;change ∀ᵐ z ∂Measure.pi (λ_:Q d=>(volume:Measure ς)),z j≠0;apply compl_mem_ae_iff.mpr;exact Measure.pi_hyperplane _ j 0
-def aL {d:ℕ}(F:Y->Y)(L:Y)(x y:Q d->ς):=
- mask L x*mask L y *F (dist (point L x) (point L y))
-lemma oA (d:ℕ)(F:Y->Y)(hF:Ξ F)(L:Y):
-  Ξ (λp:(Q d->ς)×(Q d->ς)=>aL F L p.1 p.2):=
- ((ui d L).comp U7 |>.mul ((ui d L).comp PY)).mul
-  (hF.comp (((q4 d L).comp U7).dist ((q4 d L).comp PY)))
+def aL {d:ℕ}(F:Y->Y)(L:Y)(x y:Q d->ς):= mask L x*mask L y *F (dist (point L x) (point L y))
+lemma oA (d:ℕ)(F:Y->Y)(hF:Ξ F)(L:Y): Ξ (λp:(Q d->ς)×(Q d->ς)=>aL F L p.1 p.2):= ((ui d L).comp U7 |>.mul ((ui d L).comp PY)).mul (hF.comp (((q4 d L).comp U7).dist ((q4 d L).comp PY)))
 lemma zA {d:ℕ}[Nonempty (Q d)](F:Y->Y)(c:Y)
   (hF:Ξ F)(MZ:F 0=1)(Tz:∀s,0<= s-> |F s| <=1)(qW:Tendsto F atTop (𝓝 c)):
   Tendsto (λL:Y=>∫z:Q d->ς,aL F L z z) atTop (𝓝 1)∧
@@ -6488,32 +4902,18 @@ lemma zA {d:ℕ}[Nonempty (Q d)](F:Y->Y)(c:Y)
  let:IsProbabilityMeasure (volume:Measure ς):=rH
  let:NullSingletonClass (volume:Measure ς):=lG
  let T:=Q d->ς
- have bound (L:Y)(x y:T):‖aL F L x y‖<=1:=by
-  simp only[aL,Real.norm_eq_abs,oe,qZ (oD _ _).1];exact ZM (ZM (oD _ _).2 (oD _ _).1 (oD _ _).2)
-   (nR _) (Tz _ Va)
+ have bound (L:Y)(x y:T):‖aL F L x y‖<=1:=by simp only[aL,Real.norm_eq_abs,oe,qZ (oD _ _).1];exact ZM (ZM (oD _ _).2 (oD _ _).1 (oD _ _).2) (nR _) (Tz _ Va)
  constructor
  ·have h:Tendsto (λL:Y=>∫z:T,aL F L z z) atTop (𝓝 (∫_:T,(1:Y))):=by
    apply KQ (λ_=>(1:Y))
    ·exact .of_forall λL=>((oA d F hF L).comp (continuous_id.prodMk abo)).aestronglyMeasurable
    ·exact .of_forall λL=>nw _ λz=>bound L z z
    ·exact o_ _
-   ·filter_upwards[yA d]with z hz
-    apply tendsto_const_nhds.congr';filter_upwards[fx z hz]with L hL
-    simp[aL,hL.1,MZ]
+   ·filter_upwards[yA d]with z hz;apply tendsto_const_nhds.congr';filter_upwards[fx z hz]with L hL;simp[aL,hL.1,MZ]
   simpa[T]using h
  ·have e9:∀ᵐ z:T×T ∂(volume:Measure (T×T)),z.1≠z.2:=by
    apply(ZK (Vy Zm aaW).compl).mpr;exact nw _ λx=>(Measure.ae_ne volume x).mono λ_ h=>h.symm
-  have h:Tendsto (λL:Y=>∫z:T×T,aL F L z.1 z.2) atTop (𝓝 (∫_:T×T,c)):=by
-   apply KQ (λ_=>(1:Y))
-   ·exact .of_forall λL=>(oA d F hF L).aestronglyMeasurable
-   ·exact .of_forall λL=>nw _ λz=>bound L z.1 z.2
-   ·exact o_ _
-   ·have OX:∀ᵐ z:T×T ∂volume,∀j,z.1 j≠0:=Measure.quasiMeasurePreserving_fst.tendsto_ae (yA d)
-    have OY:∀ᵐ z:T×T ∂volume,∀j,z.2 j≠0:=Measure.quasiMeasurePreserving_snd.tendsto_ae (yA d);filter_upwards[e9,OX,OY]with z e9 hx hy
-    let v (x:T):ο Y (Q d):=toLp 2 (λj=>rep (x j));have hd:0<dist (v z.1) (v z.2):=dist_pos.mpr (λheq=>e9 (by funext j;have h:=congrArg (λx:ο Y (Q d)=>x j) heq;exact(u3 _).symm.trans ((congrArg (λx:Y=>(x:ς)) h).trans (u3 _))))
-    apply(qW.comp (tendsto_id.atTop_mul_const hd)).congr';filter_upwards[fx z.1 hx,fx z.2 hy,yE (0:Y)]with L hl hr hL
-    have AQ (x:T)(h:∀j,dv L (rep (x j))=rep (x j)):point L x=L•v x:=by ext j;exact congrArg (λr:Y=>L*r) (h j)
-    simp[aL,hl.1,hr.1,AQ _ hl.2,AQ _ hr.2,dist_smul₀,Real.norm_eq_abs,qZ hL]
+  have h:Tendsto (λL:Y=>∫z:T×T,aL F L z.1 z.2) atTop (𝓝 (∫_:T×T,c)):=by apply KQ (λ_=>(1:Y));(·exact .of_forall λL=>(oA d F hF L).aestronglyMeasurable);(·exact .of_forall λL=>nw _ λz=>bound L z.1 z.2);(·exact o_ _);·have OX:∀ᵐ z:T×T ∂volume,∀j,z.1 j≠0:=Measure.quasiMeasurePreserving_fst.tendsto_ae (yA d);have OY:∀ᵐ z:T×T ∂volume,∀j,z.2 j≠0:=Measure.quasiMeasurePreserving_snd.tendsto_ae (yA d);filter_upwards[e9,OX,OY]with z e9 hx hy;let v (x:T):ο Y (Q d):=toLp 2 (λj=>rep (x j));have hd:0<dist (v z.1) (v z.2):=dist_pos.mpr (λheq=>e9 (by funext j;have h:=congrArg (λx:ο Y (Q d)=>x j) heq;exact(u3 _).symm.trans ((congrArg (λx:Y=>(x:ς)) h).trans (u3 _))));apply(qW.comp (tendsto_id.atTop_mul_const hd)).congr';filter_upwards[fx z.1 hx,fx z.2 hy,yE (0:Y)]with L hl hr hL;have AQ (x:T)(h:∀j,dv L (rep (x j))=rep (x j)):point L x=L•v x:=(by ext j;exact congrArg (λr:Y=>L*r) (h j));simp[aL,hl.1,hr.1,AQ _ hl.2,AQ _ hr.2,dist_smul₀,Real.norm_eq_abs,qZ hL]
   simpa[T]using h
 end eH
 end
@@ -6521,70 +4921,15 @@ section
 open Filter Set Finset MeasureTheory
 open scoped Topology Classical
 namespace eH
-lemma wT {d k:ℕ}(L:Y)(F:Y->Y)
-  (ke:∀p:Q k->ο Y (Q d),∀B:Q k->Q k->Y,
-   (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)->
-    0<=∑i,∑j,B i j*F (dist (p i) (p j)))
-  (p:Q k->(Q d->ς))(B:Q k->Q k->Y)
-  (hB:∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j):
-  0<=∑i,∑j,B i j*aL F L (p i) (p j):=by
- let c (i:Q k):=mask L (p i)
- let Z (i j:Q k):=B i j*c i*c j
- have hZ (v:Q k->Y)(hv:∀i,0<=v i):0<=∑i,∑j,Z i j*v i*v j:=by convert hB (λi=>c i*v i) (λi=>e4 ((oD _ _).1) (hv i))using 1;apply fT rfl;intro i _;apply fT rfl;intro j _;dsimp only[Z];ring
- simpa only[aL,Z,c,eG]using ke (λi=>point L (p i)) Z hZ
-lemma rI {d:ℕ}[Nonempty (Q d)](F:Y->Y)(c:Y)
-  (hF:Ξ F)(h₀ :F 0=1)(h₁ :F 1=0)(hb:∀t,0<=t-> |F t| <=1)
-  (qW:Tendsto F atTop (𝓝 c))
-  (ke:∀k:ℕ,∀x:Q k->ο Y (Q d),∀B:Q k->Q k->Y,
-   (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)->
-   0<=∑i,∑j,B i j*F (dist (x i) (x j)))(ε:Y)(he:0<ε):
-  ∃(L:Y) (A:C((Q d->ς)×(Q d->ς),Y)),
-   2<L∧(∀x y,A (x,y)=A (y,x))∧
-   (∀k:ℕ,∀x:Q k->(Q d->ς),∀B:Q k->Q k->Y,
-    (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)->
-    0<=∑i,∑j,B i j*A (x i,x j))∧
-   (∀(z:Q d->ς) (v:Q d->Y),(∑i,(v i)^2)=1->
-    A (z,z+λj=>((v j/L:Y):ς))=0)∧
-   (∫z:Q d->ς,A (z,z))=1∧c-ε<∫z,A z:=by
- let T:=Q d->ς
- let tr (L:Y):=∫z:T,aL F L z z
- let mass (L:Y):=∫z:T×T,aL F L z.1 z.2
- obtain⟨ht,hm⟩:=zA (d:=d) F c hF h₀ hb qW
- have Ac:Tendsto (λL:Y=>mass L/tr L) atTop (𝓝 c):=by change Tendsto (mass/tr) atTop (𝓝 c);have Ca:Tendsto mass atTop (𝓝 c):=hm;have rJ:Tendsto tr atTop (𝓝 1):=ht;exact(div_one c)▸Ca.div rJ one_ne_zero
- obtain⟨L,QC,hp,cF⟩:=((eventually_gt_atTop (2:Y)).and
-  ((ht.eventually (lt_mem_nhds Wp)).and (Ac.eventually (lt_mem_nhds (sub_lt_self c he))))).exists
- let A:C(T×T,Y):=⟨λp=>aL F L p.1 p.2/tr L,(oA d F hF L).div_const _⟩
- refine⟨L,A,QC,?_,?_,?_,?_,?_⟩
- ·intro x y
-  simp[A,aL,abS,j_]
- ·intro k x B hB
-  have h:=I_ (wT L F (ke k) x B hB) hp.le;simpa[A,<- Tm,Tp]using h
- ·intro z v hv
-  change mask L z*mask L (z+λj=>((v j/L:Y):ς))*
-   F (dist (point L z) (point L (z+λj=>((v j/L:Y):ς))))/tr L=0
-  by_cases h:mask L z=0
-  ·simp[h]
-  by_cases h' :mask L (z+λj=>((v j/L:Y):ς))=0
-  ·simp[h']
-  rw[EK L (by linarith) z v hv h h',h₁];simp
- ·change (∫z:T,aL F L z z/tr L)=1
-  rw[integral_div];exact eaa hp.ne'
- ·change c-ε<∫z:T×T,aL F L z.1 z.2/tr L
-  rw[integral_div];exact cF
+lemma wT {d k:ℕ}(L:Y)(F:Y->Y) (ke:∀p:Q k->ο Y (Q d),∀B:Q k->Q k->Y, (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)-> 0<=∑i,∑j,B i j*F (dist (p i) (p j))) (p:Q k->(Q d->ς))(B:Q k->Q k->Y) (hB:∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j): 0<=∑i,∑j,B i j*aL F L (p i) (p j):=by let c (i:Q k):=mask L (p i);let Z (i j:Q k):=B i j*c i*c j;have hZ (v:Q k->Y)(hv:∀i,0<=v i):0<=∑i,∑j,Z i j*v i*v j:=(by convert hB (λi=>c i*v i) (λi=>e4 ((oD _ _).1) (hv i))using 1;apply fT rfl;intro i _;apply fT rfl;intro j _;dsimp only[Z];ring);simpa only[aL,Z,c,eG]using ke (λi=>point L (p i)) Z hZ
+lemma rI {d:ℕ}[Nonempty (Q d)](F:Y->Y)(c:Y) (hF:Ξ F)(h₀ :F 0=1)(h₁ :F 1=0)(hb:∀t,0<=t-> |F t| <=1) (qW:Tendsto F atTop (𝓝 c)) (ke:∀k:ℕ,∀x:Q k->ο Y (Q d),∀B:Q k->Q k->Y, (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)-> 0<=∑i,∑j,B i j*F (dist (x i) (x j)))(ε:Y)(he:0<ε): ∃(L:Y) (A:C((Q d->ς)×(Q d->ς),Y)), 2<L∧(∀x y,A (x,y)=A (y,x))∧ (∀k:ℕ,∀x:Q k->(Q d->ς),∀B:Q k->Q k->Y, (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)-> 0<=∑i,∑j,B i j*A (x i,x j))∧ (∀(z:Q d->ς) (v:Q d->Y),(∑i,(v i)^2)=1-> A (z,z+λj=>((v j/L:Y):ς))=0)∧ (∫z:Q d->ς,A (z,z))=1∧c-ε<∫z,A z:=by let T:=Q d->ς;let tr (L:Y):=∫z:T,aL F L z z;let mass (L:Y):=∫z:T×T,aL F L z.1 z.2;obtain⟨ht,hm⟩:=zA (d:=d) F c hF h₀ hb qW;have Ac:Tendsto (λL:Y=>mass L/tr L) atTop (𝓝 c):=(by change Tendsto (mass/tr) atTop (𝓝 c);have Ca:Tendsto mass atTop (𝓝 c):=hm;have rJ:Tendsto tr atTop (𝓝 1):=ht;exact(div_one c)▸Ca.div rJ one_ne_zero);obtain⟨L,QC,hp,cF⟩:=((eventually_gt_atTop (2:Y)).and ((ht.eventually (lt_mem_nhds Wp)).and (Ac.eventually (lt_mem_nhds (sub_lt_self c he))))).exists;let A:C(T×T,Y):=⟨λp=>aL F L p.1 p.2/tr L,(oA d F hF L).div_const _⟩;refine⟨L,A,QC,?_,?_,?_,?_,?_⟩;(·intro x y;simp[A,aL,abS,j_]);(·intro k x B hB;have h:=I_ (wT L F (ke k) x B hB) hp.le;simpa[A,<- Tm,Tp]using h);(·intro z v hv;change mask L z*mask L (z+λj=>((v j/L:Y):ς))* F (dist (point L z) (point L (z+λj=>((v j/L:Y):ς))))/tr L=0;by_cases h:mask L z=0;(·simp[h]);by_cases h' :mask L (z+λj=>((v j/L:Y):ς))=0;(·simp[h']);rw[EK L (by linarith) z v hv h h',h₁];simp);(·change (∫z:T,aL F L z z/tr L)=1;rw[integral_div];exact eaa hp.ne');·change c-ε<∫z:T×T,aL F L z.1 z.2/tr L;rw[integral_div];exact cF
 end eH
 end
 section
 open MeasureTheory Filter Finset Set
 open scoped Topology
 namespace ag
-def dU (d:ℕ)(b:Y):Prop:=
- ∀(L:Y) (A:C((kE d)×(kE d),Y)),2<L->
-  (∀x y,A (x,y)=A (y,x))->
-  (∀k:ℕ,∀x:Q k->kE d,∀B:Q k->Q k->Y,
-   (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)->
-   0<=∑i,∑j,B i j*A (x i,x j))->
-  (∀z:kE d,∀v:Q d->Y,(∑i,(v i)^2)=1->A (z,z+kr L v)=0)->
-  (∫z:kE d,A (z,z))=1->(∫z,A z)<=b
+def dU (d:ℕ)(b:Y):Prop:= ∀(L:Y) (A:C((kE d)×(kE d),Y)),2<L-> (∀x y,A (x,y)=A (y,x))-> (∀k:ℕ,∀x:Q k->kE d,∀B:Q k->Q k->Y, (∀v:Q k->Y,(∀i,0<=v i)->0<=∑i,∑j,B i j*v i*v j)-> 0<=∑i,∑j,B i j*A (x i,x j))-> (∀z:kE d,∀v:Q d->Y,(∑i,(v i)^2)=1->A (z,z+kr L v)=0)-> (∫z:kE d,A (z,z))=1->(∫z,A z)<=b
 lemma jW {d:ℕ}[Nonempty (Q d)]
   (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hf:Tendsto Ω atTop (𝓝 0))
   (hb:∀t, |Ω t|<=1)(b:Y)(yj:0<=b)(M0:dU d b)
@@ -6600,18 +4945,12 @@ lemma jW {d:ℕ}[Nonempty (Q d)]
  change 0<=F 0 at h0
  change (∫s,mark s ∂μ)<=F 0 at m0
  rcases h0.eq_or_lt with h|hp
- ·rw[<- h]at m0
-  exact m0.trans (e4 yj Zy)
+ ·rw[<- h]at m0;exact m0.trans (e4 yj Zy)
  have Jf (k:ℕ)(x:Q k->ο Y (Q d))(Z:Q k->Q k->Y)
    (hZ:∀u:Q k->Y,(∀i,0<=u i)->0<=∑i,∑j,Z i j*u i*u j):
    0<=∑i,∑j,Z i j*(F (dist (x i) (x j))/F 0):=by
   simpa only[<- Tm,<- Zl,F]using I_ (pos k x Z hZ) hp.le
- have bc:c/F 0<=b:=by
-  by_contra! pB;obtain⟨L,A,hL,QE,CX,edge,tr,am⟩:=eH.rI (d:=d)
-   (λr=>F r/F 0) (c/F 0) (cont.div_const _) (eaa hp.ne')
-   (by rw[show F 1=0 from e1.trans unit,zero_div]) (λt _=>by rw[VK,q_ hp,Rt hp];exact range t)
-   (lim.div_const _) Jf ((c/F 0-b)/2) (by linarith)
-  have ha:=M0 L A hL QE CX edge tr;linarith
+ have bc:c/F 0<=b:=by by_contra! pB;obtain⟨L,A,hL,QE,CX,edge,tr,am⟩:=eH.rI (d:=d) (λr=>F r/F 0) (c/F 0) (cont.div_const _) (eaa hp.ne') (by rw[show F 1=0 from e1.trans unit,zero_div]) (λt _=>by rw[VK,q_ hp,Rt hp];exact range t) (lim.div_const _) Jf ((c/F 0-b)/2) (by linarith);have ha:=M0 L A hL QE CX edge tr;linarith
  exact mc.trans (((kS hp).mp bc).trans (eu bound yj))
 end ag
 end
@@ -6635,13 +4974,7 @@ lemma pP {A aaG:Type*}[Fintype A]
     (s.image (λi=>q i (k i)))
    refine⟨Function.update k a (n+m),λi=> ?_,?_⟩
    ·by_cases h:i=a<;>simp[Function.update,h,large]
-   ·rw[Finset.coe_insert]
-    have eq (i)(hi:i∈s):Function.update k a (n+m) i=k i:=
-     YT (λ(e:i=a)=>ha (e▸hi)) _ _
-    apply(Set.injOn_insert (show a∉(↑s:Set A) from ha)).mpr;constructor
-    ·exact sep.congr (λi hi=>congrArg _ (eq i hi).symm)
-    ·rintro⟨i,hi,h⟩
-     apply QF;apply Finset.mem_image.mpr;refine⟨i,hi,?_⟩;simpa[eq i hi,g]using h
+   ·rw[Finset.coe_insert];have eq (i)(hi:i∈s):Function.update k a (n+m) i=k i:= YT (λ(e:i=a)=>ha (e▸hi)) _ _;apply(Set.injOn_insert (show a∉(↑s:Set A) from ha)).mpr;constructor;(·exact sep.congr (λi hi=>congrArg _ (eq i hi).symm));·rintro⟨i,hi,h⟩;apply QF;apply Finset.mem_image.mpr;refine⟨i,hi,?_⟩;simpa[eq i hi,g]using h
  obtain⟨k,b,h⟩:=aux univ
  exact⟨k,b,λi j=>h (by simp) (by simp)⟩
 lemma dV {d:ℕ}(hd:0<d){A:Type*}[Fintype A]
@@ -6687,9 +5020,7 @@ lemma lH {d:ℕ}(hd:0<d)
   have L:=abp (KW.add_const (c*∑a:I×Q N,Z a.1 a.1))
    (.of_forall λn=>tests N (q n) (inj n))
   simpa[H,T,kM,<- ew,Qx,eG]using L
- have bound (n:ℕ):0<=H+c*T/((n:Y)+1):=by
-  have hn:0<(n:Y)+1:=by positivity
-  have h:=EL (n+1);push_cast at h;apply nonneg_of_mul_nonneg_right (a:=((n:Y)+1)^2) _ (W6 hn);field_simp;nlinarith only[h]
+ have bound (n:ℕ):0<=H+c*T/((n:Y)+1):=by have hn:0<(n:Y)+1:=(by positivity);have h:=EL (n+1);push_cast at h;apply nonneg_of_mul_nonneg_right (a:=((n:Y)+1)^2) _ (W6 hn);field_simp;nlinarith only[h]
  have seq:Tendsto (λn:ℕ=>(n:Y)+1) atTop atTop:=
   tendsto_natCast_atTop_atTop.atTop_add EO
  have L:=abp (tendsto_const_nhds.add (tendsto_const_nhds.div_atTop seq))
@@ -6716,8 +5047,7 @@ lemma qE {E:Type*}[PseudoMetricSpace E]
    | coe t=>
     simp only[Sum.inl.injEq,aa0,if_false,Real.norm_eq_abs]
     exact hb (dist p.1 p.2*(t:Y))
-  ·change ‖if (Sum.inr b:eI)=Sum.inl (∞:OnePoint ℝ≥0) then 0 else (1:Y)‖<=1
-   simp
+  ·(change ‖if (Sum.inr b:eI)=Sum.inl (∞:OnePoint ℝ≥0) then 0 else (1:Y)‖<=1);simp
  ·exact o_ _
  ·apply nw
   intro q;change Ξ (λp:E×E=>if q=(Sum.inl (∞:OnePoint ℝ≥0):eI) then 0 else f p q);rcases q with s|b
@@ -6728,63 +5058,12 @@ lemma qE {E:Type*}[PseudoMetricSpace E]
     simp only[Sum.inl.injEq,aa0,if_false]
     exact hc.comp (continuous_dist.mul k_)
   ·simpa[f,e7]using(k_:Ξ (λ_:E×E=>(1:Y)))
-lemma mP {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hf:Tendsto Ω atTop (𝓝 0))
-  (μ:Measure eI)[IsFiniteMeasure μ](x y:ο Y (Q d)):
-  (∫s,e7 Ω hc ho hf (dist x y) Va s ∂μ)=
-  (∫s,if s=(Sum.inl (∞:OnePoint ℝ≥0):eI) then 0
-   else e7 Ω hc ho hf (dist x y) Va s ∂μ)+
-  (if x=y then μ.real {Sum.inl (∞:OnePoint ℝ≥0)} else 0):=by
- let e:eI:=Sum.inl (∞:OnePoint ℝ≥0)
- let f:=e7 Ω hc ho hf (dist x y) Va
- have mf:Integrable f μ:=f.continuous.integrable_of_hasCompactSupport (kC _)
- have he:f e=if x=y then 1 else 0:=by change (if dist x y=0 then (1:Y) else 0)=_;simp only[dist_eq_zero]
- have H:=integral_add_compl (μ:=μ) (s:={e}) (measurableSet_singleton e) mf
- have hi:(∫s in ({e}:Set eI)ᶜ,f s ∂μ)=
-   ∫s,if s=e then 0 else f s ∂μ:=by
-  rw[<- Zs (measurableSet_singleton e).compl]
-  simp[Set.indicator_apply]
- change (∫s,f s ∂μ)=(∫s,if s=e then 0 else f s ∂μ)+(if x=y then μ.real {e} else 0)
- rw[<- H,hi,integral_singleton,he]
- by_cases h:x=y<;>simp[h,c_,e,add_comm]
+lemma mP {d:ℕ}(Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hf:Tendsto Ω atTop (𝓝 0)) (μ:Measure eI)[IsFiniteMeasure μ](x y:ο Y (Q d)): (∫s,e7 Ω hc ho hf (dist x y) Va s ∂μ)= (∫s,if s=(Sum.inl (∞:OnePoint ℝ≥0):eI) then 0 else e7 Ω hc ho hf (dist x y) Va s ∂μ)+ (if x=y then μ.real {Sum.inl (∞:OnePoint ℝ≥0)} else 0):=by let e:eI:=Sum.inl (∞:OnePoint ℝ≥0);let f:=e7 Ω hc ho hf (dist x y) Va;have mf:Integrable f μ:=f.continuous.integrable_of_hasCompactSupport (kC _);(have he:f e=if x=y then 1 else 0:=by change (if dist x y=0 then (1:Y) else 0)=_;simp only[dist_eq_zero]);have H:=integral_add_compl (μ:=μ) (s:={e}) (measurableSet_singleton e) mf;(have hi:(∫s in ({e}:Set eI)ᶜ,f s ∂μ)= ∫s,if s=e then 0 else f s ∂μ:=by rw[<- Zs (measurableSet_singleton e).compl];simp[Set.indicator_apply]);change (∫s,f s ∂μ)=(∫s,if s=e then 0 else f s ∂μ)+(if x=y then μ.real {e} else 0);rw[<- H,hi,integral_singleton,he];by_cases h:x=y<;>simp[h,c_,e,add_comm]
 end ag
 open Set Filter MeasureTheory Finset WithLp
 open scoped Topology OnePoint NNReal Classical
 namespace ag
-lemma zB {d N:ℕ}{I:Type*}[Fintype I][Nonempty (I×Q N)]
-  (Z:I->I->Y)(hZ:∀f:I->Y,(∀i,0<=f i)->0<=∑i,∑j,Z i j*f i*f j)
-  (y:I×Q N->Q d->ℚ)(inj:Ο y)
-  (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hf:Tendsto Ω atTop (𝓝 0))
-  (μ:Measure eI)[IsFiniteMeasure μ]
-  (ht:∀T:Test d,0<=∫s,fw Ω hc ho hf T s ∂μ):
-  0<=∑a:I×Q N,∑b:I×Q N,Z a.1 b.1*
-   ∫s,e7 Ω hc ho hf (nC (y a) (y b)) (Real.sqrt_nonneg _) s ∂μ:=by
- let emb:(I×Q N) ↪ (Q d->ℚ):=⟨y,inj⟩
- let U:=univ.map emb
- let W (u v:Q d->ℚ):=Z (Function.invFun y u).1 (Function.invFun y v).1
- have inv (a:I×Q N):Function.invFun y (y a)=a:=(Function.leftInverse_invFun inj) a
- have TA (g:(Q d->ℚ)->Y)(hg:∀u∈U,0<=g u):
-   0<=∑u∈U,∑v∈U,W u v*g u*g v:=by
-  let f (i:I):=∑k:Q N,g (y (i,k))
-  have pos:=hZ f (λi=>XH (λk _=>hg _ (mem_map.mpr ⟨(i,k),mem_univ _,rfl⟩)))
-  simp only[U,sum_map,W,emb,XD,inv,kM]
-  convert pos using 1
-  apply fT rfl
-  intro i _
-  rw[aau]
-  apply fT rfl
-  intro j _
-  simp only[f,Wr,N5]
-  exact aau
- have sub (S:Ε (Q d->ℚ))(sU:S⊆U):0<=∑u∈S,∑v∈S,W u v:=by have h:=TA (λu=>if u∈S then 1 else 0) (λ_ _=>by split<;>norm_num);simpa[mul_ite,Finset.sum_ite_irrel,Finset.inter_eq_right.mpr sU]using h
- have pos:=ht ⟨U,W,sub⟩
- let f (u v:Q d->ℚ):=e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _)
- have li (u v):Integrable (λs=>W u v*f u v s) μ:=
-  ((f u v).continuous.integrable_of_hasCompactSupport (kC _)).const_mul _
- change 0<=∫s,(∑u∈U,∑v∈U,W u v•f u v:C(eI,Y)) s ∂μ at pos
- simp only[VH,ZQ,c_]at pos
- rw[U2 _ (λu _=>integrable_finsetSum _ (λv _=>li u v))]at pos
- simp_rw[U2 U (λv _=>li _ v),xu]at pos
- simpa only[U,sum_map,emb,XD,W,inv,f]using pos
+lemma zB {d N:ℕ}{I:Type*}[Fintype I][Nonempty (I×Q N)] (Z:I->I->Y)(hZ:∀f:I->Y,(∀i,0<=f i)->0<=∑i,∑j,Z i j*f i*f j) (y:I×Q N->Q d->ℚ)(inj:Ο y) (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hf:Tendsto Ω atTop (𝓝 0)) (μ:Measure eI)[IsFiniteMeasure μ] (ht:∀T:Test d,0<=∫s,fw Ω hc ho hf T s ∂μ): 0<=∑a:I×Q N,∑b:I×Q N,Z a.1 b.1* ∫s,e7 Ω hc ho hf (nC (y a) (y b)) (Real.sqrt_nonneg _) s ∂μ:=by let emb:(I×Q N) ↪ (Q d->ℚ):=⟨y,inj⟩;let U:=univ.map emb;let W (u v:Q d->ℚ):=Z (Function.invFun y u).1 (Function.invFun y v).1;have inv (a:I×Q N):Function.invFun y (y a)=a:=(Function.leftInverse_invFun inj) a;have TA (g:(Q d->ℚ)->Y)(hg:∀u∈U,0<=g u): 0<=∑u∈U,∑v∈U,W u v*g u*g v:=(by let f (i:I):=∑k:Q N,g (y (i,k));have pos:=hZ f (λi=>XH (λk _=>hg _ (mem_map.mpr ⟨(i,k),mem_univ _,rfl⟩)));simp only[U,sum_map,W,emb,XD,inv,kM];convert pos using 1;apply fT rfl;intro i _;rw[aau];apply fT rfl;intro j _;simp only[f,Wr,N5];exact aau);have sub (S:Ε (Q d->ℚ))(sU:S⊆U):0<=∑u∈S,∑v∈S,W u v:=(by have h:=TA (λu=>if u∈S then 1 else 0) (λ_ _=>by split<;>norm_num);simpa[mul_ite,Finset.sum_ite_irrel,Finset.inter_eq_right.mpr sU]using h);have pos:=ht ⟨U,W,sub⟩;let f (u v:Q d->ℚ):=e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _);have li (u v):Integrable (λs=>W u v*f u v s) μ:= ((f u v).continuous.integrable_of_hasCompactSupport (kC _)).const_mul _;change 0<=∫s,(∑u∈U,∑v∈U,W u v•f u v:C(eI,Y)) s ∂μ at pos;simp only[VH,ZQ,c_]at pos;rw[U2 _ (λu _=>integrable_finsetSum _ (λv _=>li u v))]at pos;simp_rw[U2 U (λv _=>li _ v),xu]at pos;simpa only[U,sum_map,emb,XD,W,inv,f]using pos
 lemma gS {d:ℕ}(hd:0<d)
   (Ω:Y->Y)(hc:Ξ Ω)(ho:Ω 0=1)(hb:∀t, |Ω t| <=1)
   (hf:Tendsto Ω atTop (𝓝 0))(μ:Measure eI)[IsFiniteMeasure μ]
@@ -6818,10 +5097,7 @@ end
 section
 open MeasureTheory Finset
 namespace ag
-def jB (d:ℕ):Prop:=
- ∀(b:Y),(∀(L:Y),2<L->∀K:Set (kE d),IsCompact K->
-  (∀k∈K,∀l∈K,∀x:Q d->Y,(∑i,(x i)^2)=1->k+kr L x≠l)->
-  volume.real K<=b)->dU d b
+def jB (d:ℕ):Prop:= ∀(b:Y),(∀(L:Y),2<L->∀K:Set (kE d),IsCompact K-> (∀k∈K,∀l∈K,∀x:Q d->Y,(∑i,(x i)^2)=1->k+kr L x≠l)-> volume.real K<=b)->dU d b
 lemma rK (compact:∀d:ℕ,5<=d->jB d):
   OMA.av.H2:=by
  intro d hd
@@ -6869,8 +5145,7 @@ lemma yB {I:Type*}[Fintype I](K:I->I->Y)
    calc
     _=Λ (∑z:I×I,M z•Pi.single z (1:Y)):=by congr 1;ext u;simp[YJ,Pi.single_apply]
     _=_:=by simp[map_sum,map_smul,kM,B,j_]
-  have cop (v:I->Y)(hv:∀i,0<=v i):0<=∑i,∑j,B i j*v i*v j:=by let w:aaT:=⟨v,hv⟩;have m:rank w∈C:=⟨Finsupp.single w 1,by intro j;by_cases e:w=j<;>simp[e],by simp[A]⟩;simpa only[repr,rank,w,eG]using pos _ m
-  have hn:=hK B cop;rw[repr]at hz;linarith
+  have cop (v:I->Y)(hv:∀i,0<=v i):0<=∑i,∑j,B i j*v i*v j:=(by let w:aaT:=⟨v,hv⟩;have m:rank w∈C:=⟨Finsupp.single w 1,by intro j;by_cases e:w=j<;>simp[e],by simp[A]⟩;simpa only[repr,rank,w,eG]using pos _ m);have hn:=hK B cop;rw[repr]at hz;linarith
  obtain⟨M,⟨c,hc,rfl⟩,hm⟩:=Metric.mem_closure_iff.mp hh ε he
  let E:=Ϛ ↥c.support
  let v (j:Q (Fintype.card ↥c.support)):=(E.symm j).val
@@ -6878,37 +5153,14 @@ lemma yB {I:Type*}[Fintype I](K:I->I->Y)
  intro i j
  have e:=(dist_le_pi_dist (λz:I×I=>K z.1 z.2) (A c) (i,j)).trans_lt hm
  rw[Real.dist_eq]at e
- have value:(∑j',c (v j')*(v j').val i*(v j').val j)=A c (i,j):=by
-  rw[show A c (i,j)=∑w∈c.support,c w*w.val i*w.val j by simp[A,rank,YW,Finsupp.sum,YJ,eG]]
-  rw[<- Finset.sum_attach c.support];exact E.symm.sum_comp (λw:↥c.support=>c w.val*w.val.val i*w.val.val j)
+ have value:(∑j',c (v j')*(v j').val i*(v j').val j)=A c (i,j):=by rw[show A c (i,j)=∑w∈c.support,c w*w.val i*w.val j by simp[A,rank,YW,Finsupp.sum,YJ,eG]];rw[<- Finset.sum_attach c.support];exact E.symm.sum_comp (λw:↥c.support=>c w.val*w.val.val i*w.val.val j)
  rw[value]
  exact e
 end oj
 open Finset Set
 open scoped Topology
 namespace oj
-lemma zC {X:Type*}[MetricSpace X][ϒ X](δ:Y)(hd:0<δ):
-  ∃(n:ℕ) (p:Q n->X) (w:Q n->C(X,Y)),(∀i x,0<=w i x)∧
-   (∀x,∑i,w i x=1)∧∀i x,w i x≠0->dist (p i) x<δ:=by
- classical
- obtain⟨s,_,hs,cover⟩:=finite_cover_balls_of_compact (isCompact_univ (X:=X)) hd
- let:Fintype s:=hs.fintype
- let E:=Ϛ s
- let p (i:Q (Fintype.card s)):=(E.symm i).val
- let a (i:Q (Fintype.card s))(x:X):=max 0 (δ-dist (p i) x)
- let t (x:X):=∑i,a i x
- have ac i:Ξ (a i):=by unfold a;fun_prop
- have tc:Ξ t:=Y_ _ (λi _=>ac i)
- have pos x:0<t x:=by
-  obtain⟨y,hy,Eg⟩:∃y∈s,x∈Metric.ball y δ:=by simpa using cover (mem_univ x)
-  have h:0<a (E ⟨y,hy⟩) x:=by simpa[a,p,sub_pos,abS]using Eg
-  exact sum_pos' (λi _=>w_ _ _) ⟨_,oI _,h⟩
- let w (i:Q (Fintype.card s)):C(X,Y):=⟨λx=>a i x/t x,(ac i).div tc (λx=>(pos x).ne')⟩
- refine⟨_,p,w,λi x=>I_ (w_ _ _) (pos x).le,?_,?_⟩
- ·intro x
-  change (∑i,a i x/t x)=1;rw[<- Zl,show(∑i,a i x)=t x from rfl,eaa (pos x).ne']
- ·intro i x h
-  by_contra! hh;exact h (by change a i x/t x=0;simp[a,aaA (sub_nonpos.mpr hh)])
+lemma zC {X:Type*}[MetricSpace X][ϒ X](δ:Y)(hd:0<δ): ∃(n:ℕ) (p:Q n->X) (w:Q n->C(X,Y)),(∀i x,0<=w i x)∧ (∀x,∑i,w i x=1)∧∀i x,w i x≠0->dist (p i) x<δ:=by classical obtain⟨s,_,hs,cover⟩:=finite_cover_balls_of_compact (isCompact_univ (X:=X)) hd;let:Fintype s:=hs.fintype;let E:=Ϛ s;let p (i:Q (Fintype.card s)):=(E.symm i).val;let a (i:Q (Fintype.card s))(x:X):=max 0 (δ-dist (p i) x);let t (x:X):=∑i,a i x;have ac i:Ξ (a i):=(by unfold a;fun_prop);have tc:Ξ t:=Y_ _ (λi _=>ac i);have pos x:0<t x:=(by obtain⟨y,hy,Eg⟩:∃y∈s,x∈Metric.ball y δ:=(by simpa using cover (mem_univ x));have h:0<a (E ⟨y,hy⟩) x:=(by simpa[a,p,sub_pos,abS]using Eg);exact sum_pos' (λi _=>w_ _ _) ⟨_,oI _,h⟩);let w (i:Q (Fintype.card s)):C(X,Y):=⟨λx=>a i x/t x,(ac i).div tc (λx=>(pos x).ne')⟩;refine⟨_,p,w,λi x=>I_ (w_ _ _) (pos x).le,?_,?_⟩;(·intro x;change (∑i,a i x/t x)=1;rw[<- Zl,show(∑i,a i x)=t x from rfl,eaa (pos x).ne']);·intro i x h;by_contra! hh;exact h (by change a i x/t x=0;simp[a,aaA (sub_nonpos.mpr hh)])
 lemma mQ {X:Type*}[MetricSpace X][ϒ X](K:C(X×X,Y))
   (cop:∀n:ℕ,∀p:Q n->X,∀Z:Q n->Q n->Y,
    (∀w:Q n->Y,(∀i,0<=w i)->0<=∑i,∑j,Z i j*w i*w j)->
@@ -6970,20 +5222,8 @@ lemma yC {X:Type*}[MetricSpace X][ϒ X]
  have ep:0<e:=SV hη (by linarith)
  have small:e*(∑i,c i)<=η:=by have h:e*(1+∑i,c i)=η:=P4 _ (by linarith);linarith
  let m:=∑i,c i*(q i+e)
- have KX:(∫x,S x x ∂μ)=∑i,c i*q i:=by
-  simp only[S,eG,<- sq];rw[U2]
-  ·simp only[q,xu]
-  ·intro i _
-   apply U8 _ (kC _);fun_prop
- have tr: |1-∑i,c i*q i| <=η:=by
-  rw[<- trace,<- KX,<- aan]
-  ·apply abs_integral_le_integral_abs.trans
-   simpa using Z2 (μ:=μ) (nw μ λx=>nR (K (x,x)-S x x)) (o_ η)
-    (nw _ λx=>approx x x)
-  ·apply U8 _ (kC _)
-   fun_prop
-  ·apply U8 _ (kC _)
-   unfold S;fun_prop
+ have KX:(∫x,S x x ∂μ)=∑i,c i*q i:=by simp only[S,eG,<- sq];rw[U2];(·simp only[q,xu]);·intro i _;apply U8 _ (kC _);fun_prop
+ have tr: |1-∑i,c i*q i| <=η:=by rw[<- trace,<- KX,<- aan];(·apply abs_integral_le_integral_abs.trans;simpa using Z2 (μ:=μ) (nw μ λx=>nR (K (x,x)-S x x)) (o_ η) (nw _ λx=>approx x x));(·apply U8 _ (kC _);fun_prop);·apply U8 _ (kC _);unfold S;fun_prop
  have WX:m=(∑i,c i*q i)+e*(∑i,c i):=by simp[m,V7,Tr,j_ e,Wr]
  have ml:1/2<= m:=by have h:=abT tr;have h' :=e4 ep.le cc;linarith
  have mp:0< m:=by linarith
@@ -6996,8 +5236,7 @@ lemma yC {X:Type*}[MetricSpace X][ϒ X]
  refine⟨n,w,f,λi=>I_ (e4 (cp i) (by linarith[uW i])) mp.le,
   by change (∑i,c i*(q i+e)/m)=1;rw[<- Zl,show(∑i,c i*(q i+e))=m from rfl,eaa mp.ne'],
   λi x=>e4 (inv_nonneg.mpr (tp i).le) (gp i x),?_,?_⟩
- ·intro i
-  change (∫x,((t i)⁻¹*g i x)^2 ∂μ)<=1;simp_rw[wV];rw[xu,inv_pow,ts,<- Q_];exact(Rt (by linarith[uW i])).mpr (by change q i<=q i+e;linarith)
+ ·intro i;change (∫x,((t i)⁻¹*g i x)^2 ∂μ)<=1;simp_rw[wV];rw[xu,inv_pow,ts,<- Q_];exact(Rt (by linarith[uW i])).mpr (by change q i<=q i+e;linarith)
  ·intro x y
   have ev:(∑i,w i*f i x*f i y)=S x y/m:=by rw[show S x y/m=∑i,(c i*g i x*g i y)/m from(Zl univ (λi=>c i*g i x*g i y) m)];apply fT rfl;intro i _;change c i*(q i+e)/m*((t i)⁻¹*g i x)*((t i)⁻¹*g i y)=_;rw[<- ts];field_simp[(tp i).ne',mp.ne']
   rw[ev,sub_div' mp.ne',VK,q_ mp];apply(kS mp).mpr;have ident:K (x,y)*m-S x y=(m-1)*K (x,y)+(K (x,y)-S x y):=by ring
@@ -7008,71 +5247,14 @@ end oj
 open MeasureTheory Finset
 open scoped Topology
 namespace oj
-lemma jC {X:Type*}[MetricSpace X][ϒ X]
-  [Ϗ X][ϗ X][Ϙ X]
-  (ν:Measure (X×X))[IsProbabilityMeasure ν](K:C(X×X,Y)){n:ℕ}
-  (c:Q n->Y)(f:Q n->C(X,Y))(ε:Y)
-  (h:∀x y,|K (x,y)-∑j,c j*f j x*f j y|<=ε):
-  |(∫z,K z ∂ν)-∑j,c j*∫z,f j z.1*f j z.2 ∂ν|<=ε:=by
- let G (j:Q n)(z:X×X):=c j*(f j z.1*f j z.2)
- have gi j:Integrable (G j) ν:=
-  (show Ξ (G j) by unfold G;fun_prop).integrable_of_hasCompactSupport (kC _)
- have gI:∀j,(∫z,G j z ∂ν)=c j*∫z,f j z.1*f j z.2 ∂ν:=λ_=>xu _ _
- simp_rw[<- gI]
- rw[<- U2 _ (λj _=>gi j),<- aan
-  (K.continuous.integrable_of_hasCompactSupport (kC _))
-  (integrable_finsetSum _ (λj _=>gi j))]
- apply abs_integral_le_integral_abs.trans
- simpa using Z2 (μ:=ν) (nw ν λz=>nR (K z-∑j,G j z))
-  (o_ ε) (nw ν (λz=>by simpa[G,eG]using h z.1 z.2))
-lemma gT {X:Type*}[MetricSpace X][ϒ X]
-  [Ϗ X][ϗ X][Ϙ X]
-  (μ:Measure X)[IsProbabilityMeasure μ](ν:Measure (X×X))[IsProbabilityMeasure ν]
-  (K:C(X×X,Y))(trace:(∫x,K (x,x) ∂μ)=1)(edge:∀ᵐ z ∂ν,K z=0)
-  (cop:∀n:ℕ,∀p:Q n->X,∀Z:Q n->Q n->Y,
-   (∀w:Q n->Y,(∀i,0<=w i)->0<=∑i,∑j,Z i j*w i*w j)->
-   0<=∑i,∑j,Z i j*K (p i,p j))(ε:Y)(he:0<ε):
-  ∃(n:ℕ) (c:Q n->Y) (f:Q n->C(X,Y)),
-   (∀i,0<=c i)∧(∑i,c i)=1∧(∀i x,0<=f i x)∧(∀i,(∫x,(f i x)^2 ∂μ)<=1)∧
-   (∫z,K z ∂μ.prod μ)-ε<=∑i,c i*(∫x,f i x ∂μ)^2∧
-   ∑i,c i*(∫z,f i z.1*f i z.2 ∂ν)<=ε:=by
- obtain⟨n,c,f,cp,cs,fp,fq,uniform⟩:=yC μ K trace cop ε he
- have h0:=jC (μ.prod μ) K c f ε uniform
- have hE:=jC ν K c f ε uniform
- simp_rw[integral_prod_mul,<- sq]at h0
- rw[aaB edge,X4,aaS]at hE
- exact⟨n,c,f,cp,cs,fp,fq,by linarith[abT h0],abT hE⟩
+lemma jC {X:Type*}[MetricSpace X][ϒ X] [Ϗ X][ϗ X][Ϙ X] (ν:Measure (X×X))[IsProbabilityMeasure ν](K:C(X×X,Y)){n:ℕ} (c:Q n->Y)(f:Q n->C(X,Y))(ε:Y) (h:∀x y,|K (x,y)-∑j,c j*f j x*f j y|<=ε): |(∫z,K z ∂ν)-∑j,c j*∫z,f j z.1*f j z.2 ∂ν|<=ε:=by let G (j:Q n)(z:X×X):=c j*(f j z.1*f j z.2);have gi j:Integrable (G j) ν:= (show Ξ (G j) by unfold G;fun_prop).integrable_of_hasCompactSupport (kC _);have gI:∀j,(∫z,G j z ∂ν)=c j*∫z,f j z.1*f j z.2 ∂ν:=λ_=>xu _ _;simp_rw[<- gI];rw[<- U2 _ (λj _=>gi j),<- aan (K.continuous.integrable_of_hasCompactSupport (kC _)) (integrable_finsetSum _ (λj _=>gi j))];apply abs_integral_le_integral_abs.trans;simpa using Z2 (μ:=ν) (nw ν λz=>nR (K z-∑j,G j z)) (o_ ε) (nw ν (λz=>by simpa[G,eG]using h z.1 z.2))
+lemma gT {X:Type*}[MetricSpace X][ϒ X] [Ϗ X][ϗ X][Ϙ X] (μ:Measure X)[IsProbabilityMeasure μ](ν:Measure (X×X))[IsProbabilityMeasure ν] (K:C(X×X,Y))(trace:(∫x,K (x,x) ∂μ)=1)(edge:∀ᵐ z ∂ν,K z=0) (cop:∀n:ℕ,∀p:Q n->X,∀Z:Q n->Q n->Y, (∀w:Q n->Y,(∀i,0<=w i)->0<=∑i,∑j,Z i j*w i*w j)-> 0<=∑i,∑j,Z i j*K (p i,p j))(ε:Y)(he:0<ε): ∃(n:ℕ) (c:Q n->Y) (f:Q n->C(X,Y)), (∀i,0<=c i)∧(∑i,c i)=1∧(∀i x,0<=f i x)∧(∀i,(∫x,(f i x)^2 ∂μ)<=1)∧ (∫z,K z ∂μ.prod μ)-ε<=∑i,c i*(∫x,f i x ∂μ)^2∧ ∑i,c i*(∫z,f i z.1*f i z.2 ∂ν)<=ε:=by obtain⟨n,c,f,cp,cs,fp,fq,uniform⟩:=yC μ K trace cop ε he;have h0:=jC (μ.prod μ) K c f ε uniform;have hE:=jC ν K c f ε uniform;simp_rw[integral_prod_mul,<- sq]at h0;rw[aaB edge,X4,aaS]at hE;exact⟨n,c,f,cp,cs,fp,fq,by linarith[abT h0],abT hE⟩
 end oj
 end
 section
 open MeasureTheory Set WithLp
 namespace ag
-lemma AT {d:ℕ}(L:Y)(μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ]
-  (hs:∀ᵐ x ∂μ,‖x‖=1)(K:C(kE d×kE d,Y))
-  (edge:∀z:kE d,∀v:Q d->Y,(∑i,(v i)^2)=1->K (z,z+kr L v)=0):
-  ∃ν:Measure (kE d×kE d),IsProbabilityMeasure ν∧
-   (∀ᵐ z ∂ν,K z=0)∧∀f:C(kE d,Y),
-   (∫z,f z.1*f z.2 ∂ν)=∫x,∫z,f z*f (z+kr L x.ofLp) ∂volume ∂μ:=by
- let T:=kE d
- let E:=ο Y (Q d)
- let shift (x:E):=kr L x.ofLp
- have sc:Ξ shift:=by
-  apply W7;intro i;exact(AddCircle.continuous_mk' (1:Y)).comp (((VN i:Ξ (λx:Q d->Y=>x i)).comp
-   (Wo 2 _)).div_const L)
- let D (p:E×T):=(p.2,p.2+shift p.1)
- have dc:Ξ D:=continuous_snd.prodMk (continuous_snd.add (sc.comp U7))
- let rL:Measure T:=volume
- have:IsProbabilityMeasure (volume:Measure ς):=by rw[AddCircle.volume_eq_smul_haarAddCircle];simpa using(inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
- let:IsProbabilityMeasure rL:=inferInstanceAs (IsProbabilityMeasure (volume:Measure (Q d->ς)))
- let ν:=(μ.prod rL).map D
- refine⟨ν,P5 dc.aemeasurable,?_,?_⟩
- ·apply(eae dc.aemeasurable (Vy K.continuous.measurable M_)).mpr
-  apply(ZK (Vy (K.continuous.comp dc).measurable M_)).mpr;filter_upwards[hs]with x hx
-  apply nw;intro z;apply edge z x.ofLp;rw[<- fW,hx];norm_num
- ·intro f
-  have cf:Ξ (λz:T×T=>f z.1*f z.2):=
-   (f.continuous.comp U7).mul (f.continuous.comp PY)
-  rw[Y6 dc.aemeasurable cf.aestronglyMeasurable];apply integral_prod;refine(o_ (‖f‖*‖f‖)).mono' ((cf.comp dc).aestronglyMeasurable) (nw _ λx=> ?_);rw[Real.norm_eq_abs,oe];exact SE (f.norm_coe_le_norm _) (f.norm_coe_le_norm _) (nR _) (qv _)
+lemma AT {d:ℕ}(L:Y)(μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ] (hs:∀ᵐ x ∂μ,‖x‖=1)(K:C(kE d×kE d,Y)) (edge:∀z:kE d,∀v:Q d->Y,(∑i,(v i)^2)=1->K (z,z+kr L v)=0): ∃ν:Measure (kE d×kE d),IsProbabilityMeasure ν∧ (∀ᵐ z ∂ν,K z=0)∧∀f:C(kE d,Y), (∫z,f z.1*f z.2 ∂ν)=∫x,∫z,f z*f (z+kr L x.ofLp) ∂volume ∂μ:=by let T:=kE d;let E:=ο Y (Q d);let shift (x:E):=kr L x.ofLp;have sc:Ξ shift:=(by apply W7;intro i;exact(AddCircle.continuous_mk' (1:Y)).comp (((VN i:Ξ (λx:Q d->Y=>x i)).comp (Wo 2 _)).div_const L));let D (p:E×T):=(p.2,p.2+shift p.1);have dc:Ξ D:=continuous_snd.prodMk (continuous_snd.add (sc.comp U7));let rL:Measure T:=volume;have:IsProbabilityMeasure (volume:Measure ς):=(by rw[AddCircle.volume_eq_smul_haarAddCircle];simpa using(inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς)));let:IsProbabilityMeasure rL:=inferInstanceAs (IsProbabilityMeasure (volume:Measure (Q d->ς)));let ν:=(μ.prod rL).map D;refine⟨ν,P5 dc.aemeasurable,?_,?_⟩;(·apply(eae dc.aemeasurable (Vy K.continuous.measurable M_)).mpr;apply(ZK (Vy (K.continuous.comp dc).measurable M_)).mpr;filter_upwards[hs]with x hx;apply nw;intro z;apply edge z x.ofLp;rw[<- fW,hx];norm_num);·intro f;have cf:Ξ (λz:T×T=>f z.1*f z.2):= (f.continuous.comp U7).mul (f.continuous.comp PY);rw[Y6 dc.aemeasurable cf.aestronglyMeasurable];apply integral_prod;refine(o_ (‖f‖*‖f‖)).mono' ((cf.comp dc).aestronglyMeasurable) (nw _ λx=> ?_);rw[Real.norm_eq_abs,oe];exact SE (f.norm_coe_le_norm _) (f.norm_coe_le_norm _) (nR _) (qv _)
 end ag
 end
 section
@@ -7081,49 +5263,16 @@ open Set Metric MeasureTheory
 open scoped Topology InnerProductSpace ENNReal
 namespace eH
 abbrev uJ {X:Type*}[Ϗ X](μ:Measure X):=Lp Y 2 μ
-def kv {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]:Set (WeakDual Y (uJ μ)):=
- (WeakDual.toStrongDual ⁻¹' closedBall (0:StrongDual Y (uJ μ)) 1)∩
-  {u | ∀(s:Set X) (hs:MeasurableSet s),0<=u (indicatorConstLp 2 hs (wU μ s) (1:Y))}
-lemma u4 {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]:
-  IsCompact (kv μ):=by
- apply(WeakDual.isCompact_closedBall (0:StrongDual Y (uJ μ)) 1).inter_right
- simp only[ofPred_forall]
- exact isClosed_iInter λs=>isClosed_iInter λhs=>isClosed_le k_ (ZR _)
-def kn {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
- (b:kv μ):uJ μ:=(InnerProductSpace.toDual Y (uJ μ)).symm b.val.toStrongDual
-lemma nX {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
-  (b:kv μ):‖kn b‖<=1:=by
- rw[kn,Zo]
- simpa only[mem_preimage,mem_closedBall,Xi]using b.property.1
-lemma g6 {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
-  (b:kv μ)(g:uJ μ):inner Y (kn b) g=b.val g:=
- InnerProductSpace.toDual_symm_apply
-lemma oc {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
-  (b:kv μ):∀ᵐ x ∂μ,0<=kn b x:=by
- apply ae_nonneg_of_forall_setIntegral_nonneg ((Lp.memLp (kn b)).integrable (by norm_num))
- intro s hs _
- rw[<- VG hs (wU μ s),aay,g6]
- exact b.property.2 s hs
-lemma ck {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]
-  (g:uJ μ):Ξ (λb:kv μ=>inner Y (kn b) g):=by
- simp_rw[g6]
- exact(ZR g).comp (continuous_subtype_val:Ξ ((↑):kv μ->WeakDual Y (uJ μ)))
-lemma o9 {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]:
-  Ξ (λb:kv μ=>∫x,kn b x ∂μ):=by
- have h:=ck μ (indicatorConstLp 2 V0 (wU μ univ) (1:Y))
- apply h.congr
- intro b
- rw[aay,VG,setIntegral_univ]
-def qx {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
-  (f:uJ μ)(hn:‖f‖<=1)(hp:∀ᵐ x ∂μ,0<=f x):kv μ:=by
- refine⟨StrongDual.toWeakDual (InnerProductSpace.toDual Y (uJ μ) f),?_,?_⟩
- ·change dist ((InnerProductSpace.toDual Y (uJ μ)) f) 0<=1
-  simpa only[Xi,Zo]using hn
- ·intro s hs
-  change 0<= inner Y f (indicatorConstLp 2 hs (wU μ s) 1);rw[aay,VG];exact YR (ae_restrict_of_ae hp)
-lemma bR {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ]
-  (f:uJ μ)(hn:‖f‖<=1)(hp:∀ᵐ x ∂μ,0<=f x):kn (qx f hn hp)=f:=
- (InnerProductSpace.toDual Y (uJ μ)).symm_apply_apply f
+def kv {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]:Set (WeakDual Y (uJ μ)):= (WeakDual.toStrongDual ⁻¹' closedBall (0:StrongDual Y (uJ μ)) 1)∩ {u | ∀(s:Set X) (hs:MeasurableSet s),0<=u (indicatorConstLp 2 hs (wU μ s) (1:Y))}
+lemma u4 {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]: IsCompact (kv μ):=by apply(WeakDual.isCompact_closedBall (0:StrongDual Y (uJ μ)) 1).inter_right;simp only[ofPred_forall];exact isClosed_iInter λs=>isClosed_iInter λhs=>isClosed_le k_ (ZR _)
+def kn {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (b:kv μ):uJ μ:=(InnerProductSpace.toDual Y (uJ μ)).symm b.val.toStrongDual
+lemma nX {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (b:kv μ):‖kn b‖<=1:=by rw[kn,Zo];simpa only[mem_preimage,mem_closedBall,Xi]using b.property.1
+lemma g6 {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (b:kv μ)(g:uJ μ):inner Y (kn b) g=b.val g:= InnerProductSpace.toDual_symm_apply
+lemma oc {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (b:kv μ):∀ᵐ x ∂μ,0<=kn b x:=by apply ae_nonneg_of_forall_setIntegral_nonneg ((Lp.memLp (kn b)).integrable (by norm_num));intro s hs _;rw[<- VG hs (wU μ s),aay,g6];exact b.property.2 s hs
+lemma ck {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ] (g:uJ μ):Ξ (λb:kv μ=>inner Y (kn b) g):=by simp_rw[g6];exact(ZR g).comp (continuous_subtype_val:Ξ ((↑):kv μ->WeakDual Y (uJ μ)))
+lemma o9 {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]: Ξ (λb:kv μ=>∫x,kn b x ∂μ):=by have h:=ck μ (indicatorConstLp 2 V0 (wU μ univ) (1:Y));apply h.congr;intro b;rw[aay,VG,setIntegral_univ]
+def qx {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (f:uJ μ)(hn:‖f‖<=1)(hp:∀ᵐ x ∂μ,0<=f x):kv μ:=by refine⟨StrongDual.toWeakDual (InnerProductSpace.toDual Y (uJ μ) f),?_,?_⟩;(·change dist ((InnerProductSpace.toDual Y (uJ μ)) f) 0<=1;simpa only[Xi,Zo]using hn);·intro s hs;change 0<= inner Y f (indicatorConstLp 2 hs (wU μ s) 1);rw[aay,VG];exact YR (ae_restrict_of_ae hp)
+lemma bR {X:Type*}[Ϗ X]{μ:Measure X}[IsFiniteMeasure μ] (f:uJ μ)(hn:‖f‖<=1)(hp:∀ᵐ x ∂μ,0<=f x):kn (qx f hn hp)=f:= (InnerProductSpace.toDual Y (uJ μ)).symm_apply_apply f
 end eH
 end
 section
@@ -7143,10 +5292,7 @@ lemma yD {B:Type*}[ϖ B][ϒ B]
  let N (n:ℕ):={x:B | m+(n:Y)*aa2 x<=h x}
  have Ck (n:ℕ):IsClosed (N n):=isClosed_le (continuous_const.add (continuous_const.mul hQ)) hh
  have e9 (n:ℕ):(N n).Nonempty:=by
-  let g:=λb=>h b-(n:Y)*aa2 b
-  obtain⟨b,_,Gz⟩:=isCompact_univ.exists_isMaxOn (s:=(@univ B)) univ_nonempty
-   (f:=g) (hh.sub (continuous_const.mul hQ)).continuousOn
-  refine⟨b,?_⟩;change m+(n:Y)*aa2 b<=h b;by_contra! bw;have Ah:0< m-g b:=by dsimp[g];linarith
+  let g:=λb=>h b-(n:Y)*aa2 b;obtain⟨b,_,Gz⟩:=isCompact_univ.exists_isMaxOn (s:=(@univ B)) univ_nonempty (f:=g) (hh.sub (continuous_const.mul hQ)).continuousOn;refine⟨b,?_⟩;change m+(n:Y)*aa2 b<=h b;by_contra! bw;have Ah:0< m-g b:=by dsimp[g];linarith
   let η:=(m-g b)/(2*((n:Y)+1));have he:0<η:=SV Ah (by positivity);obtain⟨k,x,c,hc,hs,hm,hq⟩:=approx η he;have hsum:(∑i,c i*h (x i))-(n:Y)*(∑i,c i*aa2 (x i))<=g b:=by
    calc
     _=∑i,c i*g (x i):=by simp[g,Yg,wD,ew,QD]
@@ -7167,145 +5313,32 @@ section
 open Filter Set Metric MeasureTheory
 open scoped Topology ENNReal
 namespace eH
-def cV {d:ℕ}(S:Set (Q d->ς)):=
- {x | Tendsto (λr:Y=>volume.real (S∩closedBall x r)/volume.real (closedBall x r))
-  (𝓝[>] 0) (𝓝 1)}
-lemma yF {d:ℕ}(S:Set (Q d->ς)):
-  ∀ᵐ x ∂volume.restrict S,x∈cV S:=by
- filter_upwards[IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div volume S 1]with x hx
- have h:=hx (λ_:Y=>x) id abb (by
-  filter_upwards[self_mem_nhdsWithin]with r hr
-  exact mem_closedBall_self (by simpa using(show 0<=r from le_of_lt hr)))
- have hr:=(ENNReal.tendsto_toReal ENNReal.one_ne_top).comp h
- simpa[cV,Measure.real,Function.comp_def,ENNReal.toReal_div]using hr
-lemma tH {d:ℕ}(S:Set (Q d->ς))(hS:MeasurableSet S)
-  (v:Q d->ς)(Di:volume (S∩(λz=>z+v) ⁻¹' S)=0)
-  (x:Q d->ς)(hx:x∈cV S):x+v∉cV S:=by
- intro hy
- let P:=(λz=>z+v) ⁻¹' S
- have hP:MeasurableSet P:=hS.preimage (measurable_id.add_const _)
- have HX (r:Y):(λz=>z+v) ⁻¹' closedBall (x+v) r=closedBall x r:=by ext z;simp only[mem_preimage,mem_closedBall,dist_add_right]
- have z8 (r:Y):volume.real (S∩closedBall (x+v) r)=volume.real (P∩closedBall x r):=by unfold Measure.real;rw[<- ZA volume v (S∩closedBall (x+v) r),preimage_inter,HX]
- have QK (r:Y):volume.real (closedBall (x+v) r)=volume.real (closedBall x r):=by unfold Measure.real;rw[<- ZA volume v (closedBall (x+v) r),HX]
- have Eg:Tendsto (λr:Y=>volume.real (P∩closedBall x r)/volume.real (closedBall x r))
-   (𝓝[>] 0) (𝓝 1):=by
-  change Tendsto (λr:Y=>volume.real (S∩closedBall (x+v) r)/volume.real (closedBall (x+v) r)) _ _ at hy
-  simpa only[z8,QK]using hy
- change Tendsto (λr:Y=>volume.real (S∩closedBall x r)/volume.real (closedBall x r)) _ _ at hx
- have hh:=hx.add Eg
- have hle:(1:Y)+1<=1:=by
-  apply le_of_tendsto_of_tendsto' hh EO;intro r;change volume.real (S∩closedBall x r)/volume.real (closedBall x r)+
-   volume.real (P∩closedBall x r)/volume.real (closedBall x r)<=1
-  rw[<- add_div];apply div_le_one_of_le₀ _ Zy;have hd:AEDisjoint volume (S∩closedBall x r) (P∩closedBall x r):=
-   by change volume ((S∩closedBall x r)∩(P∩closedBall x r))=0;apply qD (t:=S∩P) _ Di;exact λz hz=>⟨hz.1.1,hz.2.1⟩
-  rw[<- measureReal_union₀ ((hP.inter isClosed_closedBall.measurableSet).nullMeasurableSet) hd];exact measureReal_mono (union_subset inter_subset_right inter_subset_right)
- linarith
-lemma c5 {d:ℕ}(S:Set (Q d->ς))
-  (hS:MeasurableSet S)(aaT:Set (Q d->ς))
-  (Di:∀v∈aaT,volume (S∩(λz=>z+v) ⁻¹' S)=0)
-  (r:ℝ≥0∞)(hr:r<volume S):
-  ∃K⊆S,IsCompact K∧r<volume K∧∀x∈K,∀v∈aaT,x+v∉K:=by
- have jL:volume (S \ cV S)=0:=by have h:=(ae_restrict_iff' hS).mp (yF S);rw[Vv]at h;convert h using 2;ext x;simp[Classical.not_imp]
- obtain⟨B,hB,TG,TH⟩:=exists_measurable_superset_of_null jL
- obtain⟨K,hK,TI,TJ⟩:=(hS.diff TG).exists_lt_isCompact_of_ne_top
-  (wU _ _) (by rwa[measure_sdiff_null TH]:r<volume (S\B))
- have z0 (x)(hx:x∈K):x∈cV S:=by by_contra h;exact(hK hx).2 (hB ⟨(hK hx).1,h⟩)
- refine⟨K,λx hx=>(hK hx).1,TI,TJ,?_⟩
- exact λx hx v hv h=>tH S hS v (Di v hv) x (z0 x hx) (z0 _ h)
+def cV {d:ℕ}(S:Set (Q d->ς)):= {x | Tendsto (λr:Y=>volume.real (S∩closedBall x r)/volume.real (closedBall x r)) (𝓝[>] 0) (𝓝 1)}
+lemma yF {d:ℕ}(S:Set (Q d->ς)): ∀ᵐ x ∂volume.restrict S,x∈cV S:=by filter_upwards[IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div volume S 1]with x hx;have h:=hx (λ_:Y=>x) id abb (by filter_upwards[self_mem_nhdsWithin]with r hr;exact mem_closedBall_self (by simpa using(show 0<=r from le_of_lt hr)));have hr:=(ENNReal.tendsto_toReal ENNReal.one_ne_top).comp h;simpa[cV,Measure.real,Function.comp_def,ENNReal.toReal_div]using hr
+lemma tH {d:ℕ}(S:Set (Q d->ς))(hS:MeasurableSet S) (v:Q d->ς)(Di:volume (S∩(λz=>z+v) ⁻¹' S)=0) (x:Q d->ς)(hx:x∈cV S):x+v∉cV S:=by intro hy;let P:=(λz=>z+v) ⁻¹' S;have hP:MeasurableSet P:=hS.preimage (measurable_id.add_const _);have HX (r:Y):(λz=>z+v) ⁻¹' closedBall (x+v) r=closedBall x r:=(by ext z;simp only[mem_preimage,mem_closedBall,dist_add_right]);have z8 (r:Y):volume.real (S∩closedBall (x+v) r)=volume.real (P∩closedBall x r):=(by unfold Measure.real;rw[<- ZA volume v (S∩closedBall (x+v) r),preimage_inter,HX]);have QK (r:Y):volume.real (closedBall (x+v) r)=volume.real (closedBall x r):=(by unfold Measure.real;rw[<- ZA volume v (closedBall (x+v) r),HX]);have Eg:Tendsto (λr:Y=>volume.real (P∩closedBall x r)/volume.real (closedBall x r)) (𝓝[>] 0) (𝓝 1):=(by change Tendsto (λr:Y=>volume.real (S∩closedBall (x+v) r)/volume.real (closedBall (x+v) r)) _ _ at hy;simpa only[z8,QK]using hy);change Tendsto (λr:Y=>volume.real (S∩closedBall x r)/volume.real (closedBall x r)) _ _ at hx;have hh:=hx.add Eg;have hle:(1:Y)+1<=1:=(by apply le_of_tendsto_of_tendsto' hh EO;intro r;change volume.real (S∩closedBall x r)/volume.real (closedBall x r)+ volume.real (P∩closedBall x r)/volume.real (closedBall x r)<=1;rw[<- add_div];apply div_le_one_of_le₀ _ Zy;have hd:AEDisjoint volume (S∩closedBall x r) (P∩closedBall x r):= (by change volume ((S∩closedBall x r)∩(P∩closedBall x r))=0;apply qD (t:=S∩P) _ Di;exact λz hz=>⟨hz.1.1,hz.2.1⟩);rw[<- measureReal_union₀ ((hP.inter isClosed_closedBall.measurableSet).nullMeasurableSet) hd];exact measureReal_mono (union_subset inter_subset_right inter_subset_right));linarith
+lemma c5 {d:ℕ}(S:Set (Q d->ς)) (hS:MeasurableSet S)(aaT:Set (Q d->ς)) (Di:∀v∈aaT,volume (S∩(λz=>z+v) ⁻¹' S)=0) (r:ℝ≥0∞)(hr:r<volume S): ∃K⊆S,IsCompact K∧r<volume K∧∀x∈K,∀v∈aaT,x+v∉K:=by have jL:volume (S \ cV S)=0:=(by have h:=(ae_restrict_iff' hS).mp (yF S);rw[Vv]at h;convert h using 2;ext x;simp[Classical.not_imp]);obtain⟨B,hB,TG,TH⟩:=exists_measurable_superset_of_null jL;obtain⟨K,hK,TI,TJ⟩:=(hS.diff TG).exists_lt_isCompact_of_ne_top (wU _ _) (by rwa[measure_sdiff_null TH]:r<volume (S\B));have z0 (x)(hx:x∈K):x∈cV S:=(by by_contra h;exact(hK hx).2 (hB ⟨(hK hx).1,h⟩));refine⟨K,λx hx=>(hK hx).1,TI,TJ,?_⟩;exact λx hx v hv h=>tH S hS v (Di v hv) x (z0 x hx) (z0 _ h)
 end eH
 end
 section
 open Set Filter MeasureTheory
 open scoped ENNReal Topology InnerProductSpace
 namespace eH
-lemma wE {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ]
-  (f:Lp Y 2 μ)(hf:‖f‖<=1):
-  (∫x,f x ∂μ)^2<=μ.real (Function.support f):=by
- let S:=Function.support f
- have hS:MeasurableSet S:=(Lp.stronglyMeasurable f).measurableSet_support
- let u:=indicatorConstLp 2 hS (wU μ S) (1:Y)
- have h:=real_inner_mul_inner_self_le u f
- have hi:inner Y u f=∫x,f x ∂μ:=by rw[VG hS (wU μ S) f];exact setIntegral_eq_integral_of_forall_compl_eq_zero (λx hx=>Function.notMem_support.mp hx)
- have hu:inner Y u u=μ.real S:=by unfold u;rw[L2.inner_indicatorConstLp_indicatorConstLp (𝕜:=Y)];simp
- rw[hi,hu,Wf]at h
- have h1:‖f‖^2<=1:=by nlinarith[eF (1-‖f‖),e4 (by linarith:0<=1-‖f‖) (by positivity:0<=1+‖f‖)]
- simpa[Qx]using h.trans (by simpa using eu h1 (Zy:0<=μ.real S))
-lemma jX {d:ℕ}(f:Lp Y 2 (volume:Measure (Q d->ς)))
-  (hf:‖f‖<=1)(ke:∀ᵐ x,0<=f x)(aaT:Set (Q d->ς))
-  (hzero:∀v∈aaT,(∫x,f x*f (x+v))=0)(r:Y)(hr:0<=r)
-  (Dj:r<(∫x,f x)^2):
-  ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧
-   ∀x∈K,∀v∈aaT,x+v∉K:=by
- let S:=Function.support f
- have hS:MeasurableSet S:=(Lp.stronglyMeasurable f).measurableSet_support
- have hn (v)(hv:v∈aaT):volume (S∩(λz=>z+v) ⁻¹' S)=0:=by
-  have hp:=V3 (volume:Measure (Q d->ς)) v;have D4:Integrable (λx=>f x*f (x+v)):=(Lp.memLp f).integrable_mul ((Lp.memLp f).comp_measurePreserving hp);have qX:∀ᵐ x,0<=f x*f (x+v):=by filter_upwards[ke,hp.quasiMeasurePreserving.ae ke]with x h1 h2 using e4 h1 h2
-  have hz:=(YA qX D4).mp (hzero v hv);have AI:∀ᵐ x,x∉(S∩(λz=>z+v) ⁻¹' S):=by
-   filter_upwards[hz]with x hx
-   rintro⟨ha,hb⟩;exact(Yw ha hb) hx
-  simpa only[Vv,not_not,ofPred_mem_eq]using AI
- have cF:ϋ r<volume S:=(YX hr (wU _ _)).2
-  (Dj.trans_le (wE volume f hf))
- obtain⟨K,_,hc,hv,hi⟩:=c5 S hS aaT hn _ cF
- exact⟨K,hc,(YX hr (wU _ _)).1 hv,hi⟩
+lemma wE {X:Type*}[Ϗ X](μ:Measure X)[IsFiniteMeasure μ] (f:Lp Y 2 μ)(hf:‖f‖<=1): (∫x,f x ∂μ)^2<=μ.real (Function.support f):=by let S:=Function.support f;have hS:MeasurableSet S:=(Lp.stronglyMeasurable f).measurableSet_support;let u:=indicatorConstLp 2 hS (wU μ S) (1:Y);have h:=real_inner_mul_inner_self_le u f;have hi:inner Y u f=∫x,f x ∂μ:=(by rw[VG hS (wU μ S) f];exact setIntegral_eq_integral_of_forall_compl_eq_zero (λx hx=>Function.notMem_support.mp hx));have hu:inner Y u u=μ.real S:=(by unfold u;rw[L2.inner_indicatorConstLp_indicatorConstLp (𝕜:=Y)];simp);rw[hi,hu,Wf]at h;have h1:‖f‖^2<=1:=(by nlinarith[eF (1-‖f‖),e4 (by linarith:0<=1-‖f‖) (by positivity:0<=1+‖f‖)]);simpa[Qx]using h.trans (by simpa using eu h1 (Zy:0<=μ.real S))
+lemma jX {d:ℕ}(f:Lp Y 2 (volume:Measure (Q d->ς))) (hf:‖f‖<=1)(ke:∀ᵐ x,0<=f x)(aaT:Set (Q d->ς)) (hzero:∀v∈aaT,(∫x,f x*f (x+v))=0)(r:Y)(hr:0<=r) (Dj:r<(∫x,f x)^2): ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧ ∀x∈K,∀v∈aaT,x+v∉K:=by let S:=Function.support f;have hS:MeasurableSet S:=(Lp.stronglyMeasurable f).measurableSet_support;have hn (v)(hv:v∈aaT):volume (S∩(λz=>z+v) ⁻¹' S)=0:=(by have hp:=V3 (volume:Measure (Q d->ς)) v;have D4:Integrable (λx=>f x*f (x+v)):=(Lp.memLp f).integrable_mul ((Lp.memLp f).comp_measurePreserving hp);have qX:∀ᵐ x,0<=f x*f (x+v):=(by filter_upwards[ke,hp.quasiMeasurePreserving.ae ke]with x h1 h2 using e4 h1 h2);have hz:=(YA qX D4).mp (hzero v hv);have AI:∀ᵐ x,x∉(S∩(λz=>z+v) ⁻¹' S):=(by filter_upwards[hz]with x hx;rintro⟨ha,hb⟩;exact(Yw ha hb) hx);simpa only[Vv,not_not,ofPred_mem_eq]using AI);have cF:ϋ r<volume S:=(YX hr (wU _ _)).2 (Dj.trans_le (wE volume f hf));obtain⟨K,_,hc,hv,hi⟩:=c5 S hS aaT hn _ cF;exact⟨K,hc,(YX hr (wU _ _)).1 hv,hi⟩
 end eH
 end
 section
 open Set Finset MeasureTheory
 open scoped ENNReal
 namespace eH
-lemma lI {d:ℕ}(aaT:Set (Q d->ς))
-  (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y)
-  (hc:Ξ (λb:kv (volume:Measure (Q d->ς))=>aa2 (kn b)))
-  (hp:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->0<=aa2 f)
-  (hz:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->aa2 f=0->∀v∈aaT,(∫x,f x*f (x+v))=0)
-  (m:Y)(approx:∀η:Y,0<η->∃(k:ℕ) (f:Q k->Lp Y 2 (volume:Measure (Q d->ς)))
-   (c:Q k->Y),(∀i,‖f i‖<=1)∧(∀i,∀ᵐ x,0<=f i x)∧(∀i,0<=c i)∧
-   (∑i,c i)=1∧m-η<=∑i,c i*(∫x,f i x)^2∧∑i,c i*aa2 (f i)<=η)
-  (r:Y)(hr:0<=r)(hm:r< m):
-  ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀x∈K,∀v∈aaT,x+v∉K:=by
- let μ:=(volume:Measure (Q d->ς))
- let:ϒ (kv μ):=isCompact_iff_compactSpace.mp (u4 μ)
- obtain⟨b,hb,TK⟩:=yD (B:=kv μ) (λb=>(∫x,kn b x ∂μ)^2)
-  (λb=>aa2 (kn b)) ((o9 μ).pow 2) hc
-  (λb=>hp _ (nX b) (oc b)) m (λη he=>by
-   obtain⟨k,f,c,hn,qX,hc',hs,h1,h2⟩:=approx η he;refine⟨k,λi=>qx (f i) (hn i) (qX i),c,hc',hs,?_,?_⟩
-   ·simpa only[bR]using h1
-   ·simpa only[bR]using h2)
- exact jX (kn b) (nX b) (oc b) aaT
-  (hz _ (nX b) (oc b) hb) r hr (hm.trans_le TK)
+lemma lI {d:ℕ}(aaT:Set (Q d->ς)) (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y) (hc:Ξ (λb:kv (volume:Measure (Q d->ς))=>aa2 (kn b))) (hp:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->0<=aa2 f) (hz:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->aa2 f=0->∀v∈aaT,(∫x,f x*f (x+v))=0) (m:Y)(approx:∀η:Y,0<η->∃(k:ℕ) (f:Q k->Lp Y 2 (volume:Measure (Q d->ς))) (c:Q k->Y),(∀i,‖f i‖<=1)∧(∀i,∀ᵐ x,0<=f i x)∧(∀i,0<=c i)∧ (∑i,c i)=1∧m-η<=∑i,c i*(∫x,f i x)^2∧∑i,c i*aa2 (f i)<=η) (r:Y)(hr:0<=r)(hm:r< m): ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀x∈K,∀v∈aaT,x+v∉K:=by let μ:=(volume:Measure (Q d->ς));let:ϒ (kv μ):=isCompact_iff_compactSpace.mp (u4 μ);obtain⟨b,hb,TK⟩:=yD (B:=kv μ) (λb=>(∫x,kn b x ∂μ)^2) (λb=>aa2 (kn b)) ((o9 μ).pow 2) hc (λb=>hp _ (nX b) (oc b)) m (λη he=>by obtain⟨k,f,c,hn,qX,hc',hs,h1,h2⟩:=approx η he;refine⟨k,λi=>qx (f i) (hn i) (qX i),c,hc',hs,?_,?_⟩;(·simpa only[bR]using h1);·simpa only[bR]using h2);exact jX (kn b) (nX b) (oc b) aaT (hz _ (nX b) (oc b) hb) r hr (hm.trans_le TK)
 end eH
 end
 section
 open Set Finset MeasureTheory
 open scoped InnerProductSpace
 namespace eH
-lemma dX {d:ℕ}(aaT:Set (Q d->ς))
-  (ν:Measure ((Q d->ς)×(Q d->ς)))
-  (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y)
-  (hc:Ξ (λb:kv (volume:Measure (Q d->ς))=>aa2 (kn b)))
-  (hp:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->0<=aa2 f)
-  (hz:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->aa2 f=0->∀v∈aaT,(∫x,f x*f (x+v))=0)
-  (heval:∀f:C((Q d->ς),Y),aa2 (ContinuousMap.toLp 2 volume Y f)=∫z,f z.1*f z.2 ∂ν)
-  (m:Y)(mix:∀η:Y,0<η->∃(k:ℕ) (c:Q k->Y) (f:Q k->C((Q d->ς),Y)),
-   (∀i,0<=c i)∧(∑i,c i)=1∧(∀i x,0<=f i x)∧(∀i,(∫x,(f i x)^2)<=1)∧
-   m-η<=∑i,c i*(∫x,f i x)^2∧∑i,c i*(∫z,f i z.1*f i z.2 ∂ν)<=η)
-  (r:Y)(hr:0<=r)(hm:r< m):
-  ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀x∈K,∀v∈aaT,x+v∉K:=by
- apply lI aaT aa2 hc hp hz m _ r hr hm
- intro η hη
- obtain⟨k,c,f,hw,hs,QL,Nr,Jg,GA⟩:=mix η hη
- let g (i:Q k):=ContinuousMap.toLp 2 volume Y (f i)
- have heq (i:Q k):g i=ᵐ[volume] (f i:_->Y):=(f i).coeFn_toLp (p:=2) (𝕜:=Y) volume
- refine⟨k,g,c,?_,?_,hw,hs,?_,?_⟩
- ·intro i
-  have eq:‖g i‖^2=∫x,(f i x)^2:=by rw[<- Wf];change inner Y (ContinuousMap.toLp 2 volume Y (f i)) (ContinuousMap.toLp 2 volume Y (f i))=_;rw[ContinuousMap.inner_toLp];simp[sq]
-  nlinarith[Nr i,qv (g i)]
- ·intro i
-  filter_upwards[heq i]with x hx
-  rw[hx];exact QL i x
- ·simpa only[λi=>s_ (heq i)]using Jg
- ·simpa only[g,heval]using GA
+lemma dX {d:ℕ}(aaT:Set (Q d->ς)) (ν:Measure ((Q d->ς)×(Q d->ς))) (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y) (hc:Ξ (λb:kv (volume:Measure (Q d->ς))=>aa2 (kn b))) (hp:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->0<=aa2 f) (hz:∀f,‖f‖<=1->(∀ᵐ x,0<=f x)->aa2 f=0->∀v∈aaT,(∫x,f x*f (x+v))=0) (heval:∀f:C((Q d->ς),Y),aa2 (ContinuousMap.toLp 2 volume Y f)=∫z,f z.1*f z.2 ∂ν) (m:Y)(mix:∀η:Y,0<η->∃(k:ℕ) (c:Q k->Y) (f:Q k->C((Q d->ς),Y)), (∀i,0<=c i)∧(∑i,c i)=1∧(∀i x,0<=f i x)∧(∀i,(∫x,(f i x)^2)<=1)∧ m-η<=∑i,c i*(∫x,f i x)^2∧∑i,c i*(∫z,f i z.1*f i z.2 ∂ν)<=η) (r:Y)(hr:0<=r)(hm:r< m): ∃K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀x∈K,∀v∈aaT,x+v∉K:=by apply lI aaT aa2 hc hp hz m _ r hr hm;intro η hη;obtain⟨k,c,f,hw,hs,QL,Nr,Jg,GA⟩:=mix η hη;let g (i:Q k):=ContinuousMap.toLp 2 volume Y (f i);have heq (i:Q k):g i=ᵐ[volume] (f i:_->Y):=(f i).coeFn_toLp (p:=2) (𝕜:=Y) volume;refine⟨k,g,c,?_,?_,hw,hs,?_,?_⟩;(·intro i;have eq:‖g i‖^2=∫x,(f i x)^2:=(by rw[<- Wf];change inner Y (ContinuousMap.toLp 2 volume Y (f i)) (ContinuousMap.toLp 2 volume Y (f i))=_;rw[ContinuousMap.inner_toLp];simp[sq]);nlinarith[Nr i,qv (g i)]);(·intro i;filter_upwards[heq i]with x hx;rw[hx];exact QL i x);(·simpa only[λi=>s_ (heq i)]using Jg);·simpa only[g,heval]using GA
 end eH
 end
 end
@@ -7314,86 +5347,15 @@ section
 open MeasureTheory Finset UnitAddTorus Complex
 open scoped Topology Real ComplexConjugate
 namespace eE
-lemma qF {ι:Type*}[Fintype ι](g:Μ ι->ℂ)
-  (hg:MemLp g 2 volume)(x:Μ ι):
-  HasSum (λn=>((‖mFourierCoeff g n‖^2:Y):ℂ)*mFourier n x)
-   (∫t,conj (g t)*g (t+x)):=by
- rw[fu]at hg ⊢
- let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς))
- let G (t:Μ ι):=g (t+x)
- have hG:MemLp G 2 μ:=hg.comp_measurePreserving (V3 μ x)
- have h:=ZJ (hg.toLp g) (hG.toLp G)
- have eq:(∫t,conj ((hg.toLp g) t)*(hG.toLp G) t ∂μ)=∫t,conj (g t)*g (t+x) ∂μ:=by
-  apply s_;filter_upwards[hg.coeFn_toLp,hG.coeFn_toLp]with t he hf
-  rw[he,hf]
- change HasSum _ (∫t,conj (g t)*g (t+x) ∂μ)
- rw[<- eq]
- apply h.congr_fun
- intro n
- have cf (v:Μ ι->ℂ)(hv:MemLp v 2 μ):mFourierCoeff (hv.toLp v) n=mFourierCoeff v n:=by
-  apply s_;filter_upwards[hv.coeFn_toLp]with t ht
-  rw[ht]
- rw[cf,cf]
- symm
- change conj (mFourierCoeff g n)*mFourierCoeff (λt=>g (t+x)) n=_
- rw[cm]
- rw[show conj (mFourierCoeff g n)*(mFourier n x*mFourierCoeff g n)=
-  (conj (mFourierCoeff g n)*mFourierCoeff g n)*mFourier n x by ring]
- rw[Complex.conj_mul',Complex.ofReal_pow]
-lemma bT {ι:Type*}[Fintype ι](g:Μ ι->Y)(hg:MemLp g 2 volume)
-  (L:Y)(x:ι->Y):
-  HasSum (λn=>‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2*
-   Real.cos (∑i,(2*π*(n i:Y)/L)*x i))
-   (∫t,g t *g (t+λi=>((x i/L:Y):ς))):=by
- let G (t:Μ ι):ℂ:=(g t:ℂ)
- have gI:=Complex.ofRealCLM.comp_memLp' hg
- let u:Μ ι:=λi=>((x i/L:Y):ς)
- have h:=RCLike.hasSum_re ℂ (qF G gI u)
- have hm:(∫t,conj (G t)*G (t+u))=(↑(∫t,g t*g (t+u)):ℂ):=by rw[<- Yo];apply s_;exact nw _ (λt=>by simp[G])
- change HasSum (λn=>((↑(‖mFourierCoeff G n‖^2:Y):ℂ)*mFourier n u).re)
-   (∫t,conj (G t)*G (t+u)).re at h
- rw[hm,Complex.ofReal_re]at h
- apply h.congr_fun
- intro n
- change ‖mFourierCoeff G n‖^2*_=_
- simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,Ge]
- rw[show mFourier n u=_ from cH n (λi=>x i/L),Complex.exp_ofReal_mul_I_re]
- congr 2
- apply b_ rfl
- intro i _
- ring
+lemma qF {ι:Type*}[Fintype ι](g:Μ ι->ℂ) (hg:MemLp g 2 volume)(x:Μ ι): HasSum (λn=>((‖mFourierCoeff g n‖^2:Y):ℂ)*mFourier n x) (∫t,conj (g t)*g (t+x)):=by rw[fu]at hg ⊢;let μ:=Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς));let G (t:Μ ι):=g (t+x);have hG:MemLp G 2 μ:=hg.comp_measurePreserving (V3 μ x);have h:=ZJ (hg.toLp g) (hG.toLp G);have eq:(∫t,conj ((hg.toLp g) t)*(hG.toLp G) t ∂μ)=∫t,conj (g t)*g (t+x) ∂μ:=(by apply s_;filter_upwards[hg.coeFn_toLp,hG.coeFn_toLp]with t he hf;rw[he,hf]);change HasSum _ (∫t,conj (g t)*g (t+x) ∂μ);rw[<- eq];apply h.congr_fun;intro n;have cf (v:Μ ι->ℂ)(hv:MemLp v 2 μ):mFourierCoeff (hv.toLp v) n=mFourierCoeff v n:=(by apply s_;filter_upwards[hv.coeFn_toLp]with t ht;rw[ht]);rw[cf,cf];symm;change conj (mFourierCoeff g n)*mFourierCoeff (λt=>g (t+x)) n=_;rw[cm];rw[show conj (mFourierCoeff g n)*(mFourier n x*mFourierCoeff g n)= (conj (mFourierCoeff g n)*mFourierCoeff g n)*mFourier n x by ring];rw[Complex.conj_mul',Complex.ofReal_pow]
+lemma bT {ι:Type*}[Fintype ι](g:Μ ι->Y)(hg:MemLp g 2 volume) (L:Y)(x:ι->Y): HasSum (λn=>‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2* Real.cos (∑i,(2*π*(n i:Y)/L)*x i)) (∫t,g t *g (t+λi=>((x i/L:Y):ς))):=by let G (t:Μ ι):ℂ:=(g t:ℂ);have gI:=Complex.ofRealCLM.comp_memLp' hg;let u:Μ ι:=λi=>((x i/L:Y):ς);have h:=RCLike.hasSum_re ℂ (qF G gI u);have hm:(∫t,conj (G t)*G (t+u))=(↑(∫t,g t*g (t+u)):ℂ):=(by rw[<- Yo];apply s_;exact nw _ (λt=>by simp[G]));change HasSum (λn=>((↑(‖mFourierCoeff G n‖^2:Y):ℂ)*mFourier n u).re) (∫t,conj (G t)*G (t+u)).re at h;rw[hm,Complex.ofReal_re]at h;apply h.congr_fun;intro n;change ‖mFourierCoeff G n‖^2*_=_;simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,Ge];rw[show mFourier n u=_ from cH n (λi=>x i/L),Complex.exp_ofReal_mul_I_re];congr 2;apply b_ rfl;intro i _;ring
 end eE
 end
 section
 open Filter Finset Set Metric
 open scoped Topology
 namespace kc
-lemma pQ {X J:Type*}[ϖ X](a:J->X->Y)
-  (ac:∀j,Ξ (a j))(ap:∀j x,0<=a j x)
-  (asum:∀x,Τ (λj=>a j x))(unit:∀x,(∑' j,a j x)<=1)
-  (b:J->Y)(bb:∀j, |b j|<=1)
-  (decay:∀ε:Y,0<ε->∃s:Ε J,∀j∉s, |b j| <ε):
-  Ξ (λx=>∑' j,a j x*b j):=by
- classical
- have AU (x:X):Τ (λj=>‖a j x*b j‖):=by apply(asum x).of_nonneg_of_le (λ_=>qv _);intro j;simp only[Real.norm_eq_abs,oe,qZ (ap j x)];exact P6 (ap j x) (bb j)
- apply continuous_of_uniform_approx_of_continuous
- intro u hu
- obtain⟨ε,hε,small⟩:=Metric.mem_uniformity_dist.mp hu
- obtain⟨s,hs⟩:=decay (ε/2) (by positivity)
- refine⟨λx=>∑j∈s,a j x*b j,Y_ s (λj _=>(ac j).mul_const _),λx=>small ?_⟩
- change dist (∑' j,a j x*b j) (∑j∈s,a j x*b j)<ε
- rw[aat,<-(AU x).of_norm.sum_add_tsum_subtype_compl s,add_sub_cancel_left]
- have h1:=aaE ((AU x).subtype (↑s:Set J)ᶜ)
- have h2:(∑' p:{j:J//j∉s},‖a p.val x*b p.val‖)≤
-   ∑' p:{j:J//j∉s},a p.val x*(ε/2):=by
-  apply((AU x).subtype _).tsum_le_tsum _ (((asum x).subtype _).mul_right _)
-  intro j
-  simp only[Real.norm_eq_abs,oe,qZ (ap _ x)]
-  exact eu (hs _ j.property).le (ap _ x)
- have h3:=(asum x).tsum_subtype_le (λj=>a j x) (↑s:Set J)ᶜ (λj=>ap j x)
- rw[aaV]at h2
- have h4:=ez (h3.trans (unit x)) (show 0<=ε/2 by positivity)
- exact(h1.trans (h2.trans h4)).trans_lt (by linarith)
+lemma pQ {X J:Type*}[ϖ X](a:J->X->Y) (ac:∀j,Ξ (a j))(ap:∀j x,0<=a j x) (asum:∀x,Τ (λj=>a j x))(unit:∀x,(∑' j,a j x)<=1) (b:J->Y)(bb:∀j, |b j|<=1) (decay:∀ε:Y,0<ε->∃s:Ε J,∀j∉s, |b j| <ε): Ξ (λx=>∑' j,a j x*b j):=by classical have AU (x:X):Τ (λj=>‖a j x*b j‖):=(by apply(asum x).of_nonneg_of_le (λ_=>qv _);intro j;simp only[Real.norm_eq_abs,oe,qZ (ap j x)];exact P6 (ap j x) (bb j));apply continuous_of_uniform_approx_of_continuous;intro u hu;obtain⟨ε,hε,small⟩:=Metric.mem_uniformity_dist.mp hu;obtain⟨s,hs⟩:=decay (ε/2) (by positivity);refine⟨λx=>∑j∈s,a j x*b j,Y_ s (λj _=>(ac j).mul_const _),λx=>small ?_⟩;change dist (∑' j,a j x*b j) (∑j∈s,a j x*b j)<ε;rw[aat,<-(AU x).of_norm.sum_add_tsum_subtype_compl s,add_sub_cancel_left];have h1:=aaE ((AU x).subtype (↑s:Set J)ᶜ);have h2:(∑' p:{j:J//j∉s},‖a p.val x*b p.val‖)≤ ∑' p:{j:J//j∉s},a p.val x*(ε/2):=(by apply((AU x).subtype _).tsum_le_tsum _ (((asum x).subtype _).mul_right _);intro j;simp only[Real.norm_eq_abs,oe,qZ (ap _ x)];exact eu (hs _ j.property).le (ap _ x));have h3:=(asum x).tsum_subtype_le (λj=>a j x) (↑s:Set J)ᶜ (λj=>ap j x);rw[aaV]at h2;have h4:=ez (h3.trans (unit x)) (show 0<=ε/2 by positivity);exact(h1.trans (h2.trans h4)).trans_lt (by linarith)
 end kc
 end
 section
@@ -7414,10 +5376,8 @@ lemma jr {d:ℕ}(Ω:Y->Y)(lim:Tendsto Ω atTop (𝓝 0))
  have hl: |(n i:Y)| <=‖v‖:=by simpa[v,Real.norm_eq_abs]using Zv v i
  have hr:R<=‖v‖/L:=by
   apply(u_ hL).mpr;rcases hi with hi|hi
-  ·have h:(n i:Y)< -(D:Y):=by exact_mod_cast hi
-   linarith[neg_le_abs (n i:Y)]
-  ·have h:(D:Y)<(n i:Y):=by exact_mod_cast hi
-   linarith[VP (n i:Y)]
+  ·have h:(n i:Y)< -(D:Y):=(by exact_mod_cast hi);linarith[neg_le_abs (n i:Y)]
+  ·have h:(D:Y)<(n i:Y):=(by exact_mod_cast hi);linarith[VP (n i:Y)]
  simpa[Real.dist_eq]using hR _ hr
 end kc
 end
@@ -7425,120 +5385,24 @@ section
 open MeasureTheory UnitAddTorus Finset
 open scoped Topology Real InnerProductSpace
 namespace kc
-lemma oR {ι:Type*}[Fintype ι](f:Lp Y 2 (volume:Measure (Μ ι))):
-  HasSum (λn=>‖mFourierCoeff (λt=>(f t:ℂ)) n‖^2) (‖f‖^2):=by
- have h:=eE.bT f (Lp.memLp f) 1 0
- rw[<- Wf,L2.inner_def]
- simpa[show(λ_:ι=>(0:ς))=0 from rfl,Real.inner_apply,Qx]using h
-lemma iT {ι X:Type*}[Fintype ι][ϖ X]
-  (f:X->Lp Y 2 (volume:Measure (Μ ι)))
-  (weak:∀h,Ξ (λx=>inner Y (f x) h))(n:ι->ℤ):
-  Ξ (λx=>‖mFourierCoeff (λt=>(f x t:ℂ)) n‖^2):=by
- let c:=mFourier (-n)
- let R:C(Μ ι,Y):=⟨λt=>(c t).re,Complex.continuous_re.comp c.continuous⟩
- let I:C(Μ ι,Y):=⟨λt=>(c t).im,Complex.continuous_im.comp c.continuous⟩
- let h:=R.toLp 2 volume Y
- let k:=I.toLp 2 volume Y
- have eq (x:X):mFourierCoeff (λt=>(f x t:ℂ)) n=
-   ⟨inner Y (f x) h,inner Y (f x) k⟩:=by
-  have gI:Integrable (λt=>c t*(f x t:ℂ)):=by
-   apply((Complex.ofRealCLM.comp_memLp' (Lp.memLp (f x))).integrable (by norm_num)).bdd_mul
-    c.continuous.aestronglyMeasurable (c:=1)
-   exact nw _ (λt=>by simp[c,mFourier,JR])
-  change (∫t,c t*(f x t:ℂ) ∂Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς)))=_
-  rw[<- eE.fu]
-  simp only[L2.inner_def,Real.inner_apply]
-  apply Complex.ext
-  ·change RCLike.re (∫t,c t *(f x t:ℂ))=_
-   rw[<- integral_re gI];apply s_;filter_upwards[R.coeFn_toLp (p:=2) (𝕜:=Y) volume]with t ht
-   change (c t *(f x t:ℂ)).re=f x t *h t;rw[show h t=(c t).re from ht];simp[j_]
-  ·change RCLike.im (∫t,c t *(f x t:ℂ))=_
-   rw[<- integral_im gI];apply s_;filter_upwards[I.coeFn_toLp (p:=2) (𝕜:=Y) volume]with t ht
-   change (c t *(f x t:ℂ)).im=f x t *k t;rw[show k t=(c t).im from ht];simp[j_]
- simp_rw[eq]
- simp only[<- Complex.normSq_eq_norm_sq,Complex.normSq_apply]
- exact((weak h).mul (weak h)).add ((weak k).mul (weak k))
+lemma oR {ι:Type*}[Fintype ι](f:Lp Y 2 (volume:Measure (Μ ι))): HasSum (λn=>‖mFourierCoeff (λt=>(f t:ℂ)) n‖^2) (‖f‖^2):=by have h:=eE.bT f (Lp.memLp f) 1 0;rw[<- Wf,L2.inner_def];simpa[show(λ_:ι=>(0:ς))=0 from rfl,Real.inner_apply,Qx]using h
+lemma iT {ι X:Type*}[Fintype ι][ϖ X] (f:X->Lp Y 2 (volume:Measure (Μ ι))) (weak:∀h,Ξ (λx=>inner Y (f x) h))(n:ι->ℤ): Ξ (λx=>‖mFourierCoeff (λt=>(f x t:ℂ)) n‖^2):=by let c:=mFourier (-n);let R:C(Μ ι,Y):=⟨λt=>(c t).re,Complex.continuous_re.comp c.continuous⟩;let I:C(Μ ι,Y):=⟨λt=>(c t).im,Complex.continuous_im.comp c.continuous⟩;let h:=R.toLp 2 volume Y;let k:=I.toLp 2 volume Y;have eq (x:X):mFourierCoeff (λt=>(f x t:ℂ)) n= ⟨inner Y (f x) h,inner Y (f x) k⟩:=(by have gI:Integrable (λt=>c t*(f x t:ℂ)):=(by apply((Complex.ofRealCLM.comp_memLp' (Lp.memLp (f x))).integrable (by norm_num)).bdd_mul c.continuous.aestronglyMeasurable (c:=1);exact nw _ (λt=>by simp[c,mFourier,JR]));change (∫t,c t*(f x t:ℂ) ∂Measure.pi (λ_:ι=>(AddCircle.haarAddCircle:Measure ς)))=_;rw[<- eE.fu];simp only[L2.inner_def,Real.inner_apply];apply Complex.ext;(·change RCLike.re (∫t,c t *(f x t:ℂ))=_;rw[<- integral_re gI];apply s_;filter_upwards[R.coeFn_toLp (p:=2) (𝕜:=Y) volume]with t ht;change (c t *(f x t:ℂ)).re=f x t *h t;rw[show h t=(c t).re from ht];simp[j_]);·change RCLike.im (∫t,c t *(f x t:ℂ))=_;rw[<- integral_im gI];apply s_;filter_upwards[I.coeFn_toLp (p:=2) (𝕜:=Y) volume]with t ht;change (c t *(f x t:ℂ)).im=f x t *k t;rw[show k t=(c t).im from ht];simp[j_]);simp_rw[eq];simp only[<- Complex.normSq_eq_norm_sq,Complex.normSq_apply];exact((weak h).mul (weak h)).add ((weak k).mul (weak k))
 end kc
 end
 section
 open MeasureTheory Filter Set Submodule
 open scoped Topology
 namespace kc
-lemma pT {d:ℕ}(μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ]
-  (hs:∀ᵐ x ∂μ,‖x‖=1)
-  (uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
-  (f:ο Y (Q d)->Y)(hc:Ξ f)(hi:Integrable f μ)
-  (nn:∀ᵐ x ∂μ,0<=f x)(h0:(∫x,f x ∂μ)=0)(y:ο Y (Q d))(hy:‖y‖=1):
-  f y=0:=by
- obtain⟨x,hx,hσ⟩:=(hs.and (show ∀ᵐ x ∂μ,x∈μ.support from Measure.support_mem_ae)).exists
- let e:=(Y ∙ (x-y))ᗮ.reflection
- have he:=X_ (hx.trans hy.symm)
- have TL:∀ᵐ t ∂μ,f t=0:=(YA nn hi).mp h0
- have TN:∀ᵐ t ∂μ,f (e t)=0:=(uK e).quasiMeasurePreserving.tendsto_ae TL
- have support:μ.support⊆{z | f (e z)=0}:=
-  Measure.support_subset_of_isClosed (isClosed_eq (hc.comp e.continuous) k_) TN
- exact he▸support hσ
+lemma pT {d:ℕ}(μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ] (hs:∀ᵐ x ∂μ,‖x‖=1) (uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ) (f:ο Y (Q d)->Y)(hc:Ξ f)(hi:Integrable f μ) (nn:∀ᵐ x ∂μ,0<=f x)(h0:(∫x,f x ∂μ)=0)(y:ο Y (Q d))(hy:‖y‖=1): f y=0:=by obtain⟨x,hx,hσ⟩:=(hs.and (show ∀ᵐ x ∂μ,x∈μ.support from Measure.support_mem_ae)).exists;let e:=(Y ∙ (x-y))ᗮ.reflection;have he:=X_ (hx.trans hy.symm);have TL:∀ᵐ t ∂μ,f t=0:=(YA nn hi).mp h0;have TN:∀ᵐ t ∂μ,f (e t)=0:=(uK e).quasiMeasurePreserving.tendsto_ae TL;have support:μ.support⊆{z | f (e z)=0}:= Measure.support_subset_of_isClosed (isClosed_eq (hc.comp e.continuous) k_) TN;exact he▸support hσ
 end kc
 end
 section
 open MeasureTheory Filter Finset UnitAddTorus WithLp
 open scoped Topology Real InnerProductSpace
 namespace kc
-lemma jY {d:ℕ}(L:Y)
-  (g:Lp Y 2 (volume:Measure (Μ (Q d)))):
-  Ξ (λx:ο Y (Q d)=>∫t,g t*g (t+λi=>((x i/L:Y):ς))):=by
- let a (n:Q d->ℤ):=‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2
- let f (n:Q d->ℤ)(x:ο Y (Q d)):=a n*Real.cos (∑i,(2*π*(n i:Y)/L)*x i)
- have eq (x:ο Y (Q d)):=(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq
- simp_rw[<- eq]
- apply continuous_tsum (u:=a)
- ·intro n;fun_prop
- ·exact(oR g).summable
- ·intro n x
-  rw[Real.norm_eq_abs,oe,qZ (eF _)];exact P6 (eF _) (Real.abs_cos_le_one _)
-lemma fZ {d:ℕ}(hd:3<=d)(L:Y)
-  (μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1)(uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
-  (g:Lp Y 2 (volume:Measure (Μ (Q d)))):
-  (∫x,∫t,g t*g (t+λi=>((x i/L:Y):ς)) ∂volume ∂μ)=
-   ∑' n:Q d->ℤ,‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2*
-    ag.eA d (‖(toLp 2 (λi=>(n i:Y)):ο Y (Q d))‖/L):=by
- let j:Q d:=⟨0,by omega⟩
- let a (n:Q d->ℤ):=‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2
- let f (n:Q d->ℤ)(x:ο Y (Q d)):=a n*Real.cos (∑i,(2*π*(n i:Y)/L)*x i)
- have pos (n):0<=a n:=eF _
- have bound n x:‖f n x‖<=a n:=by simp only[f,Real.norm_eq_abs,oe,qZ (pos n)];exact P6 (pos n) (Real.abs_cos_le_one _)
- have AG (n):Integrable (f n) μ:=
-  (o_ (a n)).mono' (by unfold f;fun_prop) (nw _ (bound n))
- have AH:Τ (λn=>∫x,‖f n x‖ ∂μ):=by apply(oR g).summable.of_nonneg_of_le (λn=>V8 (λ_=>qv _));intro n;simpa[a]using VD (AG n).norm (o_ (a n)) (bound n)
- have eval (n):(∫x,f n x ∂μ)=a n*ag.eA d
-   (‖(toLp 2 (λi=>(n i:Y)):ο Y (Q d))‖/L):=by
-  let v:ο Y (Q d):=toLp 2 λi=>(n i:Y)
-  have e:=aY.a4 j hd μ hS uK (2*π/L) v
-  have dot (x:ο Y (Q d)):(2*π/L)*inner Y v x=∑i,(2*π*(n i:Y)/L)*x i:=by simp only[YI,v,Real.inner_apply,ew];apply fT rfl;intro i _;ring
-  simp_rw[dot]at e
-  rw[show(∫x,f n x ∂μ)=a n*∫x,Real.cos (∑i,(2*π*(n i:Y)/L)*x i) ∂μ from xu _ _,e]
-  unfold ag.eA
-  rw[show 2*π/L*‖v‖=2*π*(‖v‖/L) by ring]
- have hh:=(XB AG AH).tsum_eq
- simp_rw[eval]at hh
- rw[hh]
- apply s_
- exact nw _ λx=>(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq.symm
-lemma dw {d:ℕ}(hd:3<=d)(L:Y)(hL:0<L)
-  (μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1)(uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
-  {X:Type*}[ϖ X](g:X->Lp Y 2 (volume:Measure (Μ (Q d))))
-  (weak:∀h,Ξ (λx=>inner Y (g x) h))(un:∀x,‖g x‖<=1):
-  Ξ (λz=>∫x,∫t,g z t*g z (t+λi=>((x i/L:Y):ς)) ∂volume ∂μ):=by
- obtain⟨_,hb,lim⟩:=ag.fP hd
- simp_rw[fZ hd L μ hS uK]
- apply pQ (ac:=iT g weak) (ap:=λ_ _=>eF _)
-  (asum:=λz=>(oR (g z)).summable)
- ·intro z
-  rw[(oR (g z)).tsum_eq];nlinarith only[eF (1-‖g z‖),e4 (sub_nonneg.mpr (un z)) (by positivity:0<=1+‖g z‖)]
- ·exact λn=>hb _
- ·exact jr _ lim L hL
+lemma jY {d:ℕ}(L:Y) (g:Lp Y 2 (volume:Measure (Μ (Q d)))): Ξ (λx:ο Y (Q d)=>∫t,g t*g (t+λi=>((x i/L:Y):ς))):=by let a (n:Q d->ℤ):=‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2;let f (n:Q d->ℤ)(x:ο Y (Q d)):=a n*Real.cos (∑i,(2*π*(n i:Y)/L)*x i);have eq (x:ο Y (Q d)):=(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq;simp_rw[<- eq];apply continuous_tsum (u:=a);(·intro n;fun_prop);(·exact(oR g).summable);·intro n x;rw[Real.norm_eq_abs,oe,qZ (eF _)];exact P6 (eF _) (Real.abs_cos_le_one _)
+lemma fZ {d:ℕ}(hd:3<=d)(L:Y) (μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ] (hS:∀ᵐ x ∂μ,‖x‖=1)(uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ) (g:Lp Y 2 (volume:Measure (Μ (Q d)))): (∫x,∫t,g t*g (t+λi=>((x i/L:Y):ς)) ∂volume ∂μ)= ∑' n:Q d->ℤ,‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2* ag.eA d (‖(toLp 2 (λi=>(n i:Y)):ο Y (Q d))‖/L):=by let j:Q d:=⟨0,by omega⟩;let a (n:Q d->ℤ):=‖mFourierCoeff (λt=>(g t:ℂ)) n‖^2;let f (n:Q d->ℤ)(x:ο Y (Q d)):=a n*Real.cos (∑i,(2*π*(n i:Y)/L)*x i);have pos (n):0<=a n:=eF _;have bound n x:‖f n x‖<=a n:=(by simp only[f,Real.norm_eq_abs,oe,qZ (pos n)];exact P6 (pos n) (Real.abs_cos_le_one _));have AG (n):Integrable (f n) μ:= (o_ (a n)).mono' (by unfold f;fun_prop) (nw _ (bound n));have AH:Τ (λn=>∫x,‖f n x‖ ∂μ):=(by apply(oR g).summable.of_nonneg_of_le (λn=>V8 (λ_=>qv _));intro n;simpa[a]using VD (AG n).norm (o_ (a n)) (bound n));have eval (n):(∫x,f n x ∂μ)=a n*ag.eA d (‖(toLp 2 (λi=>(n i:Y)):ο Y (Q d))‖/L):=(by let v:ο Y (Q d):=toLp 2 λi=>(n i:Y);have e:=aY.a4 j hd μ hS uK (2*π/L) v;have dot (x:ο Y (Q d)):(2*π/L)*inner Y v x=∑i,(2*π*(n i:Y)/L)*x i:=(by simp only[YI,v,Real.inner_apply,ew];apply fT rfl;intro i _;ring);simp_rw[dot]at e;rw[show(∫x,f n x ∂μ)=a n*∫x,Real.cos (∑i,(2*π*(n i:Y)/L)*x i) ∂μ from xu _ _,e];unfold ag.eA;rw[show 2*π/L*‖v‖=2*π*(‖v‖/L) by ring]);have hh:=(XB AG AH).tsum_eq;simp_rw[eval]at hh;rw[hh];apply s_;exact nw _ λx=>(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq.symm
+lemma dw {d:ℕ}(hd:3<=d)(L:Y)(hL:0<L) (μ:Measure (ο Y (Q d)))[IsProbabilityMeasure μ] (hS:∀ᵐ x ∂μ,‖x‖=1)(uK:∀e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ) {X:Type*}[ϖ X](g:X->Lp Y 2 (volume:Measure (Μ (Q d)))) (weak:∀h,Ξ (λx=>inner Y (g x) h))(un:∀x,‖g x‖<=1): Ξ (λz=>∫x,∫t,g z t*g z (t+λi=>((x i/L:Y):ς)) ∂volume ∂μ):=by obtain⟨_,hb,lim⟩:=ag.fP hd;simp_rw[fZ hd L μ hS uK];apply pQ (ac:=iT g weak) (ap:=λ_ _=>eF _) (asum:=λz=>(oR (g z)).summable);(·intro z;rw[(oR (g z)).tsum_eq];nlinarith only[eF (1-‖g z‖),e4 (sub_nonneg.mpr (un z)) (by positivity:0<=1+‖g z‖)]);(·exact λn=>hb _);·exact jr _ lim L hL
 end kc
 end
 section
@@ -7599,26 +5463,17 @@ end
 section
 open MeasureTheory Set
 namespace ag
-lemma vd (d:ℕ)(hd:5<=d):jB d:=by
- intro b ind L A hL _ cp edge tr;by_contra! pB;have yj:0<=b:=by simpa using ind L hL ∅ isCompact_empty (by simp)
- obtain⟨μ,TO,hs,uK⟩:=ft (⟨0,by omega⟩:Q d);let:IsProbabilityMeasure μ:=TO;obtain⟨ν,TP,zero,eval⟩:=AT L μ hs A edge;let:IsProbabilityMeasure ν:=TP;have:IsProbabilityMeasure (volume:Measure ς):=by rw[AddCircle.volume_eq_smul_haarAddCircle];simpa using(inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
- obtain⟨K,hK,hm,avoid⟩:=d7 (by omega:3<=d) L (by linarith)
-  μ hs uK ν eval (∫z,A z) (oj.gT (volume:Measure (kE d)) ν A tr zero cp) b yj pB
- exact(ind L hL K hK avoid).not_gt hm
+lemma vd (d:ℕ)(hd:5<=d):jB d:=by intro b ind L A hL _ cp edge tr;by_contra! pB;have yj:0<=b:=(by simpa using ind L hL ∅ isCompact_empty (by simp));obtain⟨μ,TO,hs,uK⟩:=ft (⟨0,by omega⟩:Q d);let:IsProbabilityMeasure μ:=TO;obtain⟨ν,TP,zero,eval⟩:=AT L μ hs A edge;let:IsProbabilityMeasure ν:=TP;have:IsProbabilityMeasure (volume:Measure ς):=(by rw[AddCircle.volume_eq_smul_haarAddCircle];simpa using(inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς)));obtain⟨K,hK,hm,avoid⟩:=d7 (by omega:3<=d) L (by linarith) μ hs uK ν eval (∫z,A z) (oj.gT (volume:Measure (kE d)) ν A tr zero cp) b yj pB;exact(ind L hL K hK avoid).not_gt hm
 end ag
 end
-lemma dn.M1:OMA.av.H2:=
- ag.rK ag.vd
+lemma dn.M1:OMA.av.H2:= ag.rK ag.vd
 end
 section
 open Finset Matrix
 open scoped Classical
 namespace dA
-def eO {d:ℕ}(k:ℤ)(w:Q d->ℤ):Prop:=
- ∀i,k∣w i
-def ak {d:ℕ}(L:ℕ)(A:Ζ (Q d) (Q d) ℤ):Prop:=
- Aᵀ *A=((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)∧
- A*Aᵀ =((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)
+def eO {d:ℕ}(k:ℤ)(w:Q d->ℤ):Prop:= ∀i,k∣w i
+def ak {d:ℕ}(L:ℕ)(A:Ζ (Q d) (Q d) ℤ):Prop:= Aᵀ *A=((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)∧ A*Aᵀ =((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)
 lemma lJ {d:ℕ}:ak 1 (1:Ζ (Q d) (Q d) ℤ):=by constructor<;>simp
 lemma ak.mul {d L₁ L₂ :ℕ}{A B:Ζ (Q d) (Q d) ℤ}
   (hA:ak L₁ A)(hB:ak L₂ B):
@@ -7638,13 +5493,7 @@ lemma ak.mul {d L₁ L₂ :ℕ}{A B:Ζ (Q d) (Q d) ℤ}
    _=((L₂ :ℤ)^2)•(A*Aᵀ):=by rw[Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul]
    _=((L₂ :ℤ)^2)•(((L₁ :ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)):=by rw[hA.2]
    _=(((L₁ *L₂ :ℕ):ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by rw[Yb];congr 1;push_cast;ring
-lemma ak.smul {d L:ℕ}(c:ℕ){A:Ζ (Q d) (Q d) ℤ}
-  (hA:ak L A):ak (c*L) ((c:ℤ)•A):=by
- constructor
- ·rw[Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.1,Yb,Yb]
-  congr 1;push_cast;ring
- ·rw[Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.2,Yb,Yb]
-  congr 1;push_cast;ring
+lemma ak.smul {d L:ℕ}(c:ℕ){A:Ζ (Q d) (Q d) ℤ} (hA:ak L A):ak (c*L) ((c:ℤ)•A):=by constructor;(·rw[Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.1,Yb,Yb];congr 1;push_cast;ring);·rw[Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.2,Yb,Yb];congr 1;push_cast;ring
 lemma ak.Dk {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
   (hA:ak L A)(w:Q d->ℤ):
   (A*ᵥ w) ⬝ᵥ (A*ᵥ w)=(L:ℤ)^2*(w ⬝ᵥ w):=by
@@ -7654,36 +5503,9 @@ lemma ak.Dk {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
   _=((Aᵀ *A)*ᵥ w) ⬝ᵥ w:=by rw[Matrix.mulVec_mulVec]
   _=(((L:ℤ)^2)•w) ⬝ᵥ w:=by rw[hA.1,Matrix.smul_mulVec,Matrix.one_mulVec]
   _=(L:ℤ)^2*(w ⬝ᵥ w):=by rw[XW,c_]
-lemma ak.cP {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
-  (hA:ak L A)(w:Q d->ℤ):
-  ∑i,((A*ᵥ w) i:Y)^2=(L:Y)^2*∑i,(w i:Y)^2:=by
- have h:=hA.Dk w
- simp only[dotProduct,<-Qx]at h
- exact_mod_cast h
-lemma ak.aA {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
-  (hL:0<L)(hA:ak L A){w:Q d->ℤ}(hw:w≠0):
-  Aᵀ *ᵥ w≠0:=by
- intro hz
- have h1:A*ᵥ (Aᵀ *ᵥ w)=0:=by rw[hz,Matrix.mulVec_zero]
- rw[Matrix.mulVec_mulVec,hA.2,Matrix.smul_mulVec,Matrix.one_mulVec]at h1
- apply hw
- funext i
- have hi:=IV h1 i
- simp only[y_,c_,VA]at hi
- have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega))
- exact(mul_eq_zero.mp hi).resolve_left AV
-lemma ak.yG {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
-  (hL:0<L)(hA:ak L A){w:Q d->ℤ}(hw:w≠0):
-  A*ᵥ w≠0:=by
- intro hz
- have h1:Aᵀ *ᵥ (A*ᵥ w)=0:=by rw[hz,Matrix.mulVec_zero]
- rw[Matrix.mulVec_mulVec,hA.1,Matrix.smul_mulVec,Matrix.one_mulVec]at h1
- apply hw
- funext i
- have hi:=IV h1 i
- simp only[y_,c_,VA]at hi
- have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega))
- exact(mul_eq_zero.mp hi).resolve_left AV
+lemma ak.cP {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ} (hA:ak L A)(w:Q d->ℤ): ∑i,((A*ᵥ w) i:Y)^2=(L:Y)^2*∑i,(w i:Y)^2:=by have h:=hA.Dk w;simp only[dotProduct,<-Qx]at h;exact_mod_cast h
+lemma ak.aA {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ} (hL:0<L)(hA:ak L A){w:Q d->ℤ}(hw:w≠0): Aᵀ *ᵥ w≠0:=by intro hz;have h1:A*ᵥ (Aᵀ *ᵥ w)=0:=(by rw[hz,Matrix.mulVec_zero]);rw[Matrix.mulVec_mulVec,hA.2,Matrix.smul_mulVec,Matrix.one_mulVec]at h1;apply hw;funext i;have hi:=IV h1 i;simp only[y_,c_,VA]at hi;have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega));exact(mul_eq_zero.mp hi).resolve_left AV
+lemma ak.yG {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ} (hL:0<L)(hA:ak L A){w:Q d->ℤ}(hw:w≠0): A*ᵥ w≠0:=by intro hz;have h1:Aᵀ *ᵥ (A*ᵥ w)=0:=(by rw[hz,Matrix.mulVec_zero]);rw[Matrix.mulVec_mulVec,hA.1,Matrix.smul_mulVec,Matrix.one_mulVec]at h1;apply hw;funext i;have hi:=IV h1 i;simp only[y_,c_,VA]at hi;have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega));exact(mul_eq_zero.mp hi).resolve_left AV
 lemma ak.AX {d L:ℕ}{A:Ζ (Q d) (Q d) ℤ}
   (hA:ak L A):
   let AR:Ζ (Q d) (Q d) Y:=A.map (Int.cast:ℤ->Y)
@@ -7799,35 +5621,9 @@ lemma zD {d q L m:ℕ}{B:Q m->Ζ (Q d) (Q d) ℤ}{δ:Y}
     ¬eO ((q:ℤ)*(L:ℤ)^2) ((B i)ᵀ *ᵥ w)).card:Y):=by
    exact_mod_cast XT eD
   exact n6.trans (QO w M6)
-lemma d3 {ng nb a b:ℕ}(qc:Nat.Coprime ng nb)
-  (ha:∀r:ℕ,r.Prime->r∣a->r∣ng)
-  (hb:∀r:ℕ,r.Prime->r∣b->r∣nb):Nat.Coprime a b:=by
- by_contra TQ
- have pB:1<Nat.gcd a b:=by
-  have e9:Nat.gcd a b≠1:=TQ;by_cases hz:Nat.gcd a b=0
-  ·exfalso
-   have EB:a=0:=(Nat.gcd_eq_zero_iff.mp hz).1;have Ar:b=0:=(Nat.gcd_eq_zero_iff.mp hz).2;have TR:2∣ng:=ha 2 Uu (EB▸ZS 2);have TS:2∣nb:=hb 2 Uu (Ar▸ZS 2);have TT:2∣Nat.gcd ng nb:=Nat.dvd_gcd TR TS;rw[qc.gcd_eq_one]at TT;omega
-  ·omega
- let r:=(Nat.gcd a b).minFac
- have hr:r.Prime:=Nat.minFac_prime (by omega)
- have OZ:r∣Nat.gcd a b:=Nat.minFac_dvd _
- have O0:r∣ng:=ha r hr (OZ.trans (Nat.gcd_dvd_left a b))
- have O1:r∣nb:=hb r hr (OZ.trans (Nat.gcd_dvd_right a b))
- have O2:r∣Nat.gcd ng nb:=Nat.dvd_gcd O0 O1
- rw[qc.gcd_eq_one]at O2
- exact hr.not_dvd_one O2
-lemma gU {d:ℕ}{k:ℤ}(M:Ζ (Q d) (Q d) ℤ)
-  {w:Q d->ℤ}(h:eO k w):eO k (M*ᵥ w):=by
- intro i
- simp only[Matrix.mulVec,dotProduct]
- exact Finset.dvd_sum λj _=>MF (h j) (M i j)
-lemma jZ {d:ℕ}{a b:ℕ}(qc:Nat.Coprime a b)
-  {w:Q d->ℤ}(h:eO (a:ℤ) ((b:ℤ)•w)):eO (a:ℤ) w:=by
- intro i
- have hi:=h i
- simp only[y_,c_]at hi
- have Dm:=Nat.isCoprime_iff_coprime.mpr qc
- exact Dm.dvd_of_dvd_mul_left hi
+lemma d3 {ng nb a b:ℕ}(qc:Nat.Coprime ng nb) (ha:∀r:ℕ,r.Prime->r∣a->r∣ng) (hb:∀r:ℕ,r.Prime->r∣b->r∣nb):Nat.Coprime a b:=by by_contra TQ;have pB:1<Nat.gcd a b:=(by have e9:Nat.gcd a b≠1:=TQ;by_cases hz:Nat.gcd a b=0;(·exfalso;have EB:a=0:=(Nat.gcd_eq_zero_iff.mp hz).1;have Ar:b=0:=(Nat.gcd_eq_zero_iff.mp hz).2;have TR:2∣ng:=ha 2 Uu (EB▸ZS 2);have TS:2∣nb:=hb 2 Uu (Ar▸ZS 2);have TT:2∣Nat.gcd ng nb:=Nat.dvd_gcd TR TS;rw[qc.gcd_eq_one]at TT;omega);·omega);let r:=(Nat.gcd a b).minFac;have hr:r.Prime:=Nat.minFac_prime (by omega);have OZ:r∣Nat.gcd a b:=Nat.minFac_dvd _;have O0:r∣ng:=ha r hr (OZ.trans (Nat.gcd_dvd_left a b));have O1:r∣nb:=hb r hr (OZ.trans (Nat.gcd_dvd_right a b));have O2:r∣Nat.gcd ng nb:=Nat.dvd_gcd O0 O1;rw[qc.gcd_eq_one]at O2;exact hr.not_dvd_one O2
+lemma gU {d:ℕ}{k:ℤ}(M:Ζ (Q d) (Q d) ℤ) {w:Q d->ℤ}(h:eO k w):eO k (M*ᵥ w):=by intro i;simp only[Matrix.mulVec,dotProduct];exact Finset.dvd_sum λj _=>MF (h j) (M i j)
+lemma jZ {d:ℕ}{a b:ℕ}(qc:Nat.Coprime a b) {w:Q d->ℤ}(h:eO (a:ℤ) ((b:ℤ)•w)):eO (a:ℤ) w:=by intro i;have hi:=h i;simp only[y_,c_]at hi;have Dm:=Nat.isCoprime_iff_coprime.mpr qc;exact Dm.dvd_of_dvd_mul_left hi
 lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
   {u5:Q m₁ ->Ζ (Q d) (Q d) ℤ}
   {od:Q m₂ ->Ζ (Q d) (Q d) ℤ}
@@ -7861,8 +5657,7 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
   rcases hr.dvd_mul.mp hd with h1 | h2
   ·exact S_ (xd r hr h1) nb
   ·exact MF (xe r hr h2) ng
- ·intro t
-  exact(Cm _).mul (Cn _)
+ ·intro t;exact(Cm _).mul (Cn _)
  ·intro w hw
   let P (t:Q (m₁ *m₂)):Prop:=
    eO (((L₁ *L₂ :ℕ):ℤ)^2) ((B t)ᵀ *ᵥ w)∧
@@ -7887,11 +5682,7 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
      (if vE i then (m₂ :Y) else 0)+δ₂ *(m₂ :Y):=by
    intro i
    by_cases hi:vE i
-   ·rw[VI hi]
-    have hle:(∑j:Q m₂,if aa2 (i,j) then (1:Y) else 0)<=∑_j:Q m₂,(1:Y):=
-     kq λj _=>by split_ifs<;>norm_num
-    simp only[t_,Xc,g_,wk,x4]at hle;have dq:0<=δ₂ *(m₂ :Y):=by positivity
-    linarith
+   ·rw[VI hi];have hle:(∑j:Q m₂,if aa2 (i,j) then (1:Y) else 0)<=∑_j:Q m₂,(1:Y):= kq λj _=>(by split_ifs<;>norm_num);simp only[t_,Xc,g_,wk,x4]at hle;have dq:0<=δ₂ *(m₂ :Y):=(by positivity);linarith
    ·rw[Qz hi,Wt]
     let u:Q d->ℤ:=(u5 i)ᵀ *ᵥ w;have Nv:u≠0:=(Cm i).aA HZ hw;have K4:∀j:Q m₂,aa2 (i,j)->
       eO ((L₂ :ℤ)^2) ((od j)ᵀ *ᵥ u)∧
@@ -7934,9 +5725,7 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
     kq λi _=>mw i
    _=((univ.filter vE).card:Y)*(m₂ :Y)+(m₁ :Y)*(δ₂ *(m₂ :Y)):=by
     rw[f_];congr 1
-    ·rw[<- YK,nA]
-     refine b_ rfl λi _=> ?_
-     split_ifs<;>ring
+    ·rw[<- YK,nA];refine b_ rfl λi _=> ?_;split_ifs<;>ring
     ·simp
    _<=(xE*(m₁ :Y))*(m₂ :Y)+(m₁ :Y)*(δ₂ *(m₂ :Y)):=by have h1:=Ji w hw;have QQ:(0:Y)<=(m₂ :Y):=nD m₂;nlinarith
    _=(xE+δ₂)*((m₁ *m₂ :ℕ):Y):=by push_cast;ring
@@ -7967,63 +5756,17 @@ lemma jt {d:ℕ}
     ·rw[h0,mul_zero]at Dq;omega
     ·exact ke
    by_cases K8:nb=1
-   ·have heq:q=p^a:=by rw[<- Dq,K8,x4]
-    rw[heq];exact O3 p a hp ha δ kQ
-   ·have GJ:nb<q:=by nlinarith
-    have qc:Nat.Coprime ng nb:=
-     (Nat.coprime_ordCompl hp (show q≠0 by omega)).pow_left a
-    obtain⟨L₁,m₁,u5,Dn⟩:= O3 p a hp ha (δ/2) (by linarith);obtain⟨L₂,m₂,od,Dp⟩:=ih nb GJ ES (δ/2) (by linarith);obtain⟨B,hF⟩:=zE (by linarith) (by linarith) qc Dn Dp;rw[Dq,add_halves]at hF;exact⟨L₁ *L₂,m₁ *m₂,B,hF⟩
+   ·have heq:q=p^a:=(by rw[<- Dq,K8,x4]);rw[heq];exact O3 p a hp ha δ kQ
+   ·have GJ:nb<q:=(by nlinarith);have qc:Nat.Coprime ng nb:= (Nat.coprime_ordCompl hp (show q≠0 by omega)).pow_left a;obtain⟨L₁,m₁,u5,Dn⟩:= O3 p a hp ha (δ/2) (by linarith);obtain⟨L₂,m₂,od,Dp⟩:=ih nb GJ ES (δ/2) (by linarith);obtain⟨B,hF⟩:=zE (by linarith) (by linarith) qc Dn Dp;rw[Dq,add_halves]at hF;exact⟨L₁ *L₂,m₁ *m₂,B,hF⟩
 def eb {d:ℕ}(p:ℕ)(w:Q d->ℤ):ℕ:=
  if h:(univ.filter λi:Q d=>w i≠0).Nonempty then
   ((univ.filter λi:Q d=>w i≠0).image (λi=>padicValNat p (w i).natAbs)).min'
    (Finset.Nonempty.image h _)
  else 0
-lemma nT {p k:ℕ}(hp:p.Prime){x:ℤ}(hx:x≠0):
-  ((p:ℤ)^k∣x)↔k<=padicValNat p x.natAbs:=by
- have h1:((p:ℤ)^k∣x)↔(p^k∣x.natAbs):=by rw[<- Int.natCast_pow,Int.natCast_dvd]
- rw[h1]
- exact padicValNat_dvd_iff_le_of_ne_one hp.ne_one (Int.natAbs_ne_zero.mpr hx)
-lemma kb {d p k:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0):
-  eO ((p:ℤ)^k) w↔k<=eb p w:=by
- have e9:(univ.filter λi:Q d=>w i≠0).Nonempty:=by
-  by_contra h;rw[Wx]at h;apply hw;funext i;by_contra hi;have:i∈univ.filter λj:Q d=>w j≠0:=mem_filter.mpr ⟨mem_univ i,hi⟩
-  rw[h]at this;exact Wy i this
- unfold eb
- rw[Yk e9,Finset.le_min'_iff]
- constructor
- ·intro hd m hm
-  obtain⟨i,hi,rfl⟩:=mem_image.mp hm;have ET:w i≠0:=(mem_filter.mp hi).2;exact(nT hp ET).mp (hd i)
- ·intro hle i
-  by_cases ET:w i=0
-  ·rw[ET];exact ZS _
-  ·rw[nT hp ET]
-   exact hle _ (mem_image.mpr ⟨i,mem_filter.mpr ⟨mem_univ i,ET⟩,rfl⟩)
-lemma fy {d p c:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0):
-  eb p (((p:ℤ)^c)•w)=c+eb p w:=by
- have yw:((p:ℤ)^c)≠0:=L3 c (Int.natCast_ne_zero.mpr hp.ne_zero)
- have EU:((p:ℤ)^c)•w≠0:=by intro hz;apply hw;funext i;have hi:=IV hz i;simp only[y_,c_,VA]at hi;exact(mul_eq_zero.mp hi).resolve_left yw
- apply VQ
- ·by_contra pB
-  push Not at pB;have hd:eO ((p:ℤ)^(c+eb p w+1)) (((p:ℤ)^c)•w):=
-   (kb hp EU).mpr (by omega)
-  have vj:eO ((p:ℤ)^(eb p w+1)) w:=by
-   intro i;obtain⟨t,ht⟩:=hd i;simp only[y_,c_]at ht;refine⟨t, ?_⟩;have rJ:(p:ℤ)^c*w i=(p:ℤ)^c*((p:ℤ)^(eb p w+1)*t):=by rw[ht,<-eG,<-RJ,aah]
-   exact n8 yw rJ
-  have:=(kb hp hw).mp vj;omega
- ·rw[<- kb hp EU]
-  have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO;intro i;obtain⟨t,ht⟩:=hd i;refine⟨t, ?_⟩;simp only[y_,c_];rw[ht,RJ,eG]
-lemma iU {d p:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0):
-  ∃w₀ :Q d->ℤ,w=((p:ℤ)^eb p w)•w₀ ∧¬eO (p:ℤ) w₀ ∧w₀ ≠0:=by
- have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO
- let w₀ :Q d->ℤ:=λi=>w i/(p:ℤ)^eb p w
- have heq:w=((p:ℤ)^eb p w)•w₀ :=by funext i;simp only[y_,c_,w₀];exact(Int.mul_ediv_cancel' (hd i)).symm
- have zj:¬eO (p:ℤ) w₀ :=by
-  intro h;have uI:eO ((p:ℤ)^(eb p w+1)) w:=by
-   intro i;have hi:w i=(p:ℤ)^eb p w*w₀ i:=by simpa[y_,c_]using IV heq i
-   rw[hi,Xm];obtain⟨t,ht⟩:=h i;exact⟨t,by rw[ht];ring⟩
-  have:=(kb hp hw).mp uI;omega
- have e9:w₀ ≠0:=by intro hz;rw[hz,smul_zero]at heq;exact hw heq
- exact⟨w₀,heq,zj,e9⟩
+lemma nT {p k:ℕ}(hp:p.Prime){x:ℤ}(hx:x≠0): ((p:ℤ)^k∣x)↔k<=padicValNat p x.natAbs:=by have h1:((p:ℤ)^k∣x)↔(p^k∣x.natAbs):=(by rw[<- Int.natCast_pow,Int.natCast_dvd]);rw[h1];exact padicValNat_dvd_iff_le_of_ne_one hp.ne_one (Int.natAbs_ne_zero.mpr hx)
+lemma kb {d p k:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0): eO ((p:ℤ)^k) w↔k<=eb p w:=by have e9:(univ.filter λi:Q d=>w i≠0).Nonempty:=(by by_contra h;rw[Wx]at h;apply hw;funext i;by_contra hi;have:i∈univ.filter λj:Q d=>w j≠0:=mem_filter.mpr ⟨mem_univ i,hi⟩;rw[h]at this;exact Wy i this);unfold eb;rw[Yk e9,Finset.le_min'_iff];constructor;(·intro hd m hm;obtain⟨i,hi,rfl⟩:=mem_image.mp hm;have ET:w i≠0:=(mem_filter.mp hi).2;exact(nT hp ET).mp (hd i));·intro hle i;by_cases ET:w i=0;(·rw[ET];exact ZS _);·rw[nT hp ET];exact hle _ (mem_image.mpr ⟨i,mem_filter.mpr ⟨mem_univ i,ET⟩,rfl⟩)
+lemma fy {d p c:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0): eb p (((p:ℤ)^c)•w)=c+eb p w:=by have yw:((p:ℤ)^c)≠0:=L3 c (Int.natCast_ne_zero.mpr hp.ne_zero);have EU:((p:ℤ)^c)•w≠0:=(by intro hz;apply hw;funext i;have hi:=IV hz i;simp only[y_,c_,VA]at hi;exact(mul_eq_zero.mp hi).resolve_left yw);apply VQ;(·by_contra pB;push Not at pB;have hd:eO ((p:ℤ)^(c+eb p w+1)) (((p:ℤ)^c)•w):= (kb hp EU).mpr (by omega);have vj:eO ((p:ℤ)^(eb p w+1)) w:=(by intro i;obtain⟨t,ht⟩:=hd i;simp only[y_,c_]at ht;refine⟨t, ?_⟩;have rJ:(p:ℤ)^c*w i=(p:ℤ)^c*((p:ℤ)^(eb p w+1)*t):=(by rw[ht,<-eG,<-RJ,aah]);exact n8 yw rJ);have:=(kb hp hw).mp vj;omega);·rw[<- kb hp EU];have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO;intro i;obtain⟨t,ht⟩:=hd i;refine⟨t, ?_⟩;simp only[y_,c_];rw[ht,RJ,eG]
+lemma iU {d p:ℕ}(hp:p.Prime){w:Q d->ℤ}(hw:w≠0): ∃w₀ :Q d->ℤ,w=((p:ℤ)^eb p w)•w₀ ∧¬eO (p:ℤ) w₀ ∧w₀ ≠0:=by have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO;let w₀ :Q d->ℤ:=λi=>w i/(p:ℤ)^eb p w;have heq:w=((p:ℤ)^eb p w)•w₀ :=(by funext i;simp only[y_,c_,w₀];exact(Int.mul_ediv_cancel' (hd i)).symm);have zj:¬eO (p:ℤ) w₀ :=(by intro h;have uI:eO ((p:ℤ)^(eb p w+1)) w:=(by intro i;have hi:w i=(p:ℤ)^eb p w*w₀ i:=(by simpa[y_,c_]using IV heq i);rw[hi,Xm];obtain⟨t,ht⟩:=h i;exact⟨t,by rw[ht];ring⟩);have:=(kb hp hw).mp uI;omega);have e9:w₀ ≠0:=(by intro hz;rw[hz,smul_zero]at heq;exact hw heq);exact⟨w₀,heq,zj,e9⟩
 lemma jD {d p s:ℕ}(hp:p.Prime){A:Ζ (Q d) (Q d) ℤ}
   (hA:ak (p^s) A){w₀ :Q d->ℤ}(zj:¬eO (p:ℤ) w₀):
   eb p (Aᵀ *ᵥ w₀)<=2*s:=by
@@ -8099,18 +5842,14 @@ lemma j0 {d:ℕ}{A B:Ε (Q d)}(n6:A.card=B.card):
   if hj:j∈B then (e₁.symm ⟨j,hj⟩).1 else (e₂.symm ⟨j,mem_compl.mpr hj⟩).1
  have TY:∀i,g (f i)=i:=by
   intro i;by_cases hi:i∈A
-  ·have EV:f i∈B:=by dsimp[f];rw[Yk hi];exact(e₁ ⟨i,hi⟩).2
-   dsimp[g];rw[Yk EV];have:(⟨f i,EV⟩:{y//y∈B})=e₁ ⟨i,hi⟩:=by apply Sy;dsimp[f];rw[Yk hi]
-   rw[this,Rs]
+  ·have EV:f i∈B:=(by dsimp[f];rw[Yk hi];exact(e₁ ⟨i,hi⟩).2);dsimp[g];rw[Yk EV];have:(⟨f i,EV⟩:{y//y∈B})=e₁ ⟨i,hi⟩:=(by apply Sy;dsimp[f];rw[Yk hi]);rw[this,Rs]
   ·have EV:f i∉B:=by
     dsimp[f];rw[V9 hi];exact mem_compl.mp (e₂ ⟨i,mem_compl.mpr hi⟩).2
    dsimp[g];rw[V9 EV];have:(⟨f i,mem_compl.mpr EV⟩:{y//y∈Bᶜ})=e₂ ⟨i,mem_compl.mpr hi⟩:=by apply Sy;dsimp[f];rw[V9 hi]
    rw[this,Rs]
  have T0:∀j,f (g j)=j:=by
   intro j;by_cases hj:j∈B
-  ·have EW:g j∈A:=by dsimp[g];rw[Yk hj];exact(e₁.symm ⟨j,hj⟩).2
-   dsimp[f];rw[Yk EW];have:(⟨g j,EW⟩:{x//x∈A})=e₁.symm ⟨j,hj⟩:=by apply Sy;dsimp[g];rw[Yk hj]
-   rw[this,VU]
+  ·have EW:g j∈A:=(by dsimp[g];rw[Yk hj];exact(e₁.symm ⟨j,hj⟩).2);dsimp[f];rw[Yk EW];have:(⟨g j,EW⟩:{x//x∈A})=e₁.symm ⟨j,hj⟩:=(by apply Sy;dsimp[g];rw[Yk hj]);rw[this,VU]
   ·have EW:g j∉A:=by
     dsimp[g];rw[V9 hj];exact mem_compl.mp (e₂.symm ⟨j,mem_compl.mpr hj⟩).2
    dsimp[f];rw[V9 EW];have:(⟨g j,mem_compl.mpr EW⟩:{x//x∈Aᶜ})=e₂.symm ⟨j,mem_compl.mpr hj⟩:=by apply Sy;dsimp[g];rw[V9 hj]
@@ -8119,64 +5858,20 @@ lemma j0 {d:ℕ}{A B:Ε (Q d)}(n6:A.card=B.card):
  change f i∈B↔i∈A
  by_cases hi:i∈A
  ·simp[f,hi,(e₁ ⟨i,hi⟩).2]
- ·have:(e₂ ⟨i,mem_compl.mpr hi⟩).1∉B:=mem_compl.mp (e₂ ⟨i,mem_compl.mpr hi⟩).2
-  simp[f,hi,this]
-lemma bV {d:ℕ}(ey S:Ε (Q d))
-  (n6:S.card=ey.card):
-  ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈S).card*
-   d.choose ey.card=Fintype.card (Η (Q d)):=by
- let r:=ey.card
- let mR:Ε (Ε (Q d)):=(univ:Ε (Q d)).powersetCard r
- have BL:mR.card=d.choose r:=by simp[mR,Finset.card_powersetCard]
- have vF:∀AY∈mR,∀AZ∈mR,
-   ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈AY).card=
-   ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈AZ).card:=by
-  intro AY NB AZ NC
-  have OX:AY.card=r:=(mem_powersetCard.mp NB).2
-  have OY:AZ.card=r:=(mem_powersetCard.mp NC).2
-  obtain⟨τ,p8⟩:=j0 (A:=AZ) (B:=AY) (by omega)
-  refine Z9 (λσ _=>σ*τ) ?_ ?_ ?_
-  ·intro σ hσ
-   have h1:=(mem_filter.mp hσ).2;refine mem_filter.mpr ⟨mem_univ _,λi=> ?_⟩;simp only[XI];rw[h1 (τ i),p8 i]
-  ·intro NA _ σ₂ _ heq
-   exact mul_right_cancel heq
-  ·intro ρ k1
-   have h2:=(mem_filter.mp k1).2;refine⟨ρ*τ⁻¹,mem_filter.mpr ⟨mem_univ _,λi=> ?_⟩,by simp⟩;simp only[XI];rw[h2 (τ⁻¹ i),<-p8 (τ⁻¹ i)];simp
- have ND:=mem_powersetCard.mpr ⟨ZY S,n6⟩
- let c:=((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈S).card
- have vG:(univ:Ε (Η (Q d)))=
-   mR.biUnion (λT=>(univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈T):=by
-  ext σ
-  simp only[mem_univ,mem_biUnion,VX,Ws,true_iff]
-  let T:=univ.filter λi=>σ i∈ey
-  have yI:T.card=r:=by
-   have:T=ey.map σ.symm.toEmbedding:=by ext i;simp[T]
-   rw[this,XY]
-  exact⟨T,mem_powersetCard.mpr ⟨ZY T,yI⟩,λi=>by simp[T]⟩
- have QS:Fintype.card (Η (Q d))=mR.card*c:=by
-  rw[<- N_,vG,XR]
-  ·rw[b_ rfl (λT hT=>vF T hT S ND),t_,c_]
-  ·intro AY _ AZ _ e9
-   change Disjoint _ _;rw[aac];intro σ h1 h2;apply e9;ext i;rw[<- (mem_filter.mp h1).2 i,(mem_filter.mp h2).2 i]
- rw[QS,BL]
- ring
+ ·have:(e₂ ⟨i,mem_compl.mpr hi⟩).1∉B:=mem_compl.mp (e₂ ⟨i,mem_compl.mpr hi⟩).2;simp[f,hi,this]
+lemma bV {d:ℕ}(ey S:Ε (Q d)) (n6:S.card=ey.card): ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈S).card* d.choose ey.card=Fintype.card (Η (Q d)):=by let r:=ey.card;let mR:Ε (Ε (Q d)):=(univ:Ε (Q d)).powersetCard r;have BL:mR.card=d.choose r:=(by simp[mR,Finset.card_powersetCard]);have vF:∀AY∈mR,∀AZ∈mR, ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈AY).card= ((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈AZ).card:=(by intro AY NB AZ NC;have OX:AY.card=r:=(mem_powersetCard.mp NB).2;have OY:AZ.card=r:=(mem_powersetCard.mp NC).2;obtain⟨τ,p8⟩:=j0 (A:=AZ) (B:=AY) (by omega);refine Z9 (λσ _=>σ*τ) ?_ ?_ ?_;(·intro σ hσ;have h1:=(mem_filter.mp hσ).2;refine mem_filter.mpr ⟨mem_univ _,λi=> ?_⟩;simp only[XI];rw[h1 (τ i),p8 i]);(·intro NA _ σ₂ _ heq;exact mul_right_cancel heq);·intro ρ k1;have h2:=(mem_filter.mp k1).2;refine⟨ρ*τ⁻¹,mem_filter.mpr ⟨mem_univ _,λi=> ?_⟩,by simp⟩;simp only[XI];rw[h2 (τ⁻¹ i),<-p8 (τ⁻¹ i)];simp);have ND:=mem_powersetCard.mpr ⟨ZY S,n6⟩;let c:=((univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈S).card;have vG:(univ:Ε (Η (Q d)))= mR.biUnion (λT=>(univ:Ε (Η (Q d))).filter λσ=>∀i,σ i∈ey↔i∈T):=(by ext σ;simp only[mem_univ,mem_biUnion,VX,Ws,true_iff];let T:=univ.filter λi=>σ i∈ey;have yI:T.card=r:=(by have:T=ey.map σ.symm.toEmbedding:=(by ext i;simp[T]);rw[this,XY]);exact⟨T,mem_powersetCard.mpr ⟨ZY T,yI⟩,λi=>by simp[T]⟩);have QS:Fintype.card (Η (Q d))=mR.card*c:=(by rw[<- N_,vG,XR];(·rw[b_ rfl (λT hT=>vF T hT S ND),t_,c_]);·intro AY _ AZ _ e9;change Disjoint _ _;rw[aac];intro σ h1 h2;apply e9;ext i;rw[<- (mem_filter.mp h1).2 i,(mem_filter.mp h2).2 i]);rw[QS,BL];ring
 lemma jE {d:ℕ}(P:(Q d->Bool)->Prop)[DecidablePred P](i₀ :Q d)
   (La:∀ε:Q d->Bool,P ε∨P (Function.update ε i₀ (!ε i₀))):
   Fintype.card (Q d->Bool)<=2*((univ:Ε (Q d->Bool)).filter P).card:=by
  let flip:(Q d->Bool)->(Q d->Bool):=λε=>Function.update ε i₀ (!ε i₀)
- have rM:Function.Involutive flip:=by
-  intro ε;funext j;by_cases hj:j=i₀
-  ·subst hj;simp[flip]
-  ·simp[flip,hj]
+ have rM:Function.Involutive flip:=by intro ε;funext j;by_cases hj:j=i₀;(·subst hj;simp[flip]);·simp[flip,hj]
  have Dr:
    ((univ:Ε (Q d->Bool)).filter λε=>P (flip ε)).card=
    ((univ:Ε (Q d->Bool)).filter P).card:=by
   refine Z9 (λε _=>flip ε) ?_ ?_ ?_
   ·intro ε hε;exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hε).2⟩
   ·intro ε₁ _ ε₂ _ heq;exact rM.injective heq
-  ·intro ε hε
-   exact⟨flip ε,mem_filter.mpr ⟨mem_univ _,by rw[rM ε];exact(mem_filter.mp hε).2⟩,
-    rM ε⟩
+  ·intro ε hε;exact⟨flip ε,mem_filter.mpr ⟨mem_univ _,by rw[rM ε];exact(mem_filter.mp hε).2⟩, rM ε⟩
  have bO:(univ:Ε (Q d->Bool))⊆
    ((univ:Ε (Q d->Bool)).filter P)∪
    ((univ:Ε (Q d->Bool)).filter λε=>P (flip ε)):=by
@@ -8199,13 +5894,7 @@ lemma jF {d:ℕ}(S:Ε (Q d))(hS:S.Nonempty)
  let Φ:{ε:Q d->Bool//aa2 ε}×(T->Bool)->(Q d->Bool):=
   λ⟨⟨ε,_⟩,b⟩ i=>if hi:i∈T then xor (ε i) (b ⟨i,hi⟩) else ε i
  have Jm:Ο Φ:=by
-  rintro⟨⟨ε₁,vH⟩,Lb⟩ ⟨⟨ε₂,vI⟩,b₂⟩ heq;have GN:k₀ ∉T:=notMem_erase k₀ S;have iV:ε₁ k₀ =ε₂ k₀ :=by have h:=IV heq k₀;simpa[Φ,GN]using h
-  have NI:∀k∈S,ε₁ k=ε₂ k:=NH k₀ sE ε₁ ε₂ vH vI iV;have hε:ε₁ =ε₂ :=by
-   funext i;by_cases hi:i∈S
-   ·exact NI i hi
-   ·have NJ:i∉T:=λhc=>hi (mem_of_mem_erase hc)
-    have h:=IV heq i;simpa[Φ,NJ]using h
-  have hb:Lb=b₂ :=by funext ⟨i,hi⟩;have h:=IV heq i;simp only[Φ,Yk hi,hε]at h;cases ε₂ i<;>cases h1:Lb ⟨i,hi⟩<;>cases h2:b₂ ⟨i,hi⟩<;>simp_all
+  rintro⟨⟨ε₁,vH⟩,Lb⟩ ⟨⟨ε₂,vI⟩,b₂⟩ heq;have GN:k₀ ∉T:=notMem_erase k₀ S;have iV:ε₁ k₀ =ε₂ k₀ :=(by have h:=IV heq k₀;simpa[Φ,GN]using h);have NI:∀k∈S,ε₁ k=ε₂ k:=NH k₀ sE ε₁ ε₂ vH vI iV;have hε:ε₁ =ε₂ :=(by funext i;by_cases hi:i∈S;(·exact NI i hi);·have NJ:i∉T:=λhc=>hi (mem_of_mem_erase hc);have h:=IV heq i;simpa[Φ,NJ]using h);have hb:Lb=b₂ :=by funext ⟨i,hi⟩;have h:=IV heq i;simp only[Φ,Yk hi,hε]at h;cases ε₂ i<;>cases h1:Lb ⟨i,hi⟩<;>cases h2:b₂ ⟨i,hi⟩<;>simp_all
   cases hε
   cases hb
   rfl
@@ -8217,132 +5906,21 @@ lemma jF {d:ℕ}(S:Ε (Q d))(hS:S.Nonempty)
   rw[Fintype.card_subtype]
  rw[EX]at hle
  exact hle
-def ej {d:ℕ}(eh:Q d->ℤ)(σ:Η (Q d))(ε:Q d->Bool)
-  (i:Q d):ℤ:=
- (if ε i then (1:ℤ) else-1)*eh (σ i)
-lemma bY {d:ℕ}(eh:Q d->ℤ)(σ:Η (Q d))
-  (ε:Q d->Bool):ej eh σ ε ⬝ᵥ ej eh σ ε=eh ⬝ᵥ eh:=by
- simp only[dotProduct,ej]
- have nZ:∀i:Q d,
-   ((if ε i then (1:ℤ) else-1)*eh (σ i))*((if ε i then (1:ℤ) else-1)*eh (σ i))=
-    eh (σ i)*eh (σ i):=by
-  intro i;cases ε i<;>simp
- simp_rw[nZ]
- exact PU σ (λj=>eh j*eh j)
-def eW {d:ℕ}(N:ℤ)(u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:=
- N•(1:Ζ (Q d) (Q d) ℤ)-(2:ℤ)•Matrix.vecMulVec u u
-lemma bD {d:ℕ}(u w:Q d->ℤ)(k:Q d):
-  (Matrix.vecMulVec u u*ᵥ w) k=(u ⬝ᵥ w)*u k:=by
- simp only[Matrix.mulVec,Matrix.vecMulVec_apply,dotProduct,nA]
- refine b_ rfl λj _=> ?_
- ring
-lemma bZ {d:ℕ}(N:ℤ)(u:Q d->ℤ):
-  (eW N u)ᵀ =eW N u:=by
- ext i j
- simp only[eW,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply,
-  Matrix.one_apply,Matrix.vecMulVec_apply,c_]
- by_cases h:i=j
- ·subst h;ring
- ·have h' :j≠i:=Zi h
-  simp[h,h'];ring
-lemma f3 {d:ℕ}{L:ℕ}{u:Q d->ℤ}(hu:u ⬝ᵥ u=(L:ℤ)):
-  ak L (eW (L:ℤ) u):=by
- have nZ:eW (L:ℤ) u*eW (L:ℤ) u=
-   ((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by
-  ext i j
-  simp only[eW,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,
-   Matrix.one_apply,Matrix.vecMulVec_apply,c_]
-  have qY:∀k:Q d,
-    ((L:ℤ)*(if i=k then 1 else 0)-2*(u i*u k))*
-    ((L:ℤ)*(if k=j then 1 else 0)-2*(u k*u j))=
-    (L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0)
-    -2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j)
-    -2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0)
-    +4*(u i*u j)*(u k*u k):=λk=>by ring
-  simp_rw[qY,f_,wD]
-  have h1:(∑k:Q d,(L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
-    (L:ℤ)^2*(if i=j then 1 else 0):=by
-   rw[r_ i]
-   ·simp
-   ·intro k _ A0;simp[A0.symm]
-   ·intro hi;exact absurd (mem_univ i) hi
-  have h2:(∑k:Q d,2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
-    2*(L:ℤ)*(u i*u j):=by
-   rw[r_ i]
-   ·simp
-   ·intro k _ A0;simp[A0.symm]
-   ·intro hi;exact absurd (mem_univ i) hi
-  have h3:(∑k:Q d,2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
-    2*(L:ℤ)*(u i*u j):=by
-   rw[r_ j]
-   ·simp
-   ·intro k _ Lc;simp[Lc]
-   ·intro hj;exact absurd (mem_univ j) hj
-  have h4:(∑k:Q d,4*(u i*u j)*(u k*u k))=4*(u i*u j)*(L:ℤ):=by rw[<- ew];simpa[dotProduct]using congrArg (λt=>4*(u i*u j)*t) hu
-  rw[h1,h2,h3,h4]
-  ring
- exact⟨by rw[bZ];exact nZ,by rw[bZ];exact nZ⟩
-def eN {d:ℕ}(u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:=
- (16:ℤ)•(1:Ζ (Q d) (Q d) ℤ)-Matrix.vecMulVec u u
-lemma b0 {d:ℕ}(u:Q d->ℤ):(eN u)ᵀ =eN u:=by
- ext i j;simp only[eN,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply,
-  Matrix.one_apply,Matrix.vecMulVec_apply,c_]
- by_cases h:i=j
- ·subst h;ring
- ·have h' :j≠i:=Zi h
-  simp[h,h'];ring
-lemma f4 {d:ℕ}{u:Q d->ℤ}(hu:u ⬝ᵥ u=32):
-  ak 16 (eN u):=by
- have nZ:eN u*eN u=((16:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by
-  ext i j;simp only[eN,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,
-   Matrix.one_apply,Matrix.vecMulVec_apply,c_]
-  have qY:∀k:Q d,
-    (16*(if i=k then 1 else 0)-u i*u k)*
-    (16*(if k=j then 1 else 0)-u k*u j)=
-    256*(if i=k then 1 else 0)*(if k=j then 1 else 0)
-    -16*(if i=k then 1 else 0)*(u k*u j)
-    -16*(u i*u k)*(if k=j then 1 else 0)
-    +(u i*u j)*(u k*u k):=λk=>by ring
-  simp_rw[qY,f_,wD];have h1:(∑k:Q d,(256:ℤ)*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
-    256*(if i=j then 1 else 0):=by
-   rw[r_ i]
-   ·simp
-   ·intro k _ A0;simp[A0.symm]
-   ·intro hi;exact absurd (mem_univ i) hi
-  have h2:(∑k:Q d,(16:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
-    16*(u i*u j):=by
-   rw[r_ i]
-   ·simp
-   ·intro k _ A0;simp[A0.symm]
-   ·intro hi;exact absurd (mem_univ i) hi
-  have h3:(∑k:Q d,(16:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
-    16*(u i*u j):=by
-   rw[r_ j]
-   ·simp
-   ·intro k _ Lc;simp[Lc]
-   ·intro hj;exact absurd (mem_univ j) hj
-  have h4:(∑k:Q d,(u i*u j)*(u k*u k))=(u i*u j)*32:=by rw[<- ew];simpa[dotProduct]using congrArg (λt=>(u i*u j)*t) hu
-  rw[h1,h2,h3,h4];ring
- exact⟨by rw[b0];exact nZ,by rw[b0];exact nZ⟩
+def ej {d:ℕ}(eh:Q d->ℤ)(σ:Η (Q d))(ε:Q d->Bool) (i:Q d):ℤ:= (if ε i then (1:ℤ) else-1)*eh (σ i)
+lemma bY {d:ℕ}(eh:Q d->ℤ)(σ:Η (Q d)) (ε:Q d->Bool):ej eh σ ε ⬝ᵥ ej eh σ ε=eh ⬝ᵥ eh:=by simp only[dotProduct,ej];have nZ:∀i:Q d, ((if ε i then (1:ℤ) else-1)*eh (σ i))*((if ε i then (1:ℤ) else-1)*eh (σ i))= eh (σ i)*eh (σ i):=(by intro i;cases ε i<;>simp);simp_rw[nZ];exact PU σ (λj=>eh j*eh j)
+def eW {d:ℕ}(N:ℤ)(u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:= N•(1:Ζ (Q d) (Q d) ℤ)-(2:ℤ)•Matrix.vecMulVec u u
+lemma bD {d:ℕ}(u w:Q d->ℤ)(k:Q d): (Matrix.vecMulVec u u*ᵥ w) k=(u ⬝ᵥ w)*u k:=by simp only[Matrix.mulVec,Matrix.vecMulVec_apply,dotProduct,nA];refine b_ rfl λj _=> ?_;ring
+lemma bZ {d:ℕ}(N:ℤ)(u:Q d->ℤ): (eW N u)ᵀ =eW N u:=by ext i j;simp only[eW,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply, Matrix.one_apply,Matrix.vecMulVec_apply,c_];by_cases h:i=j;(·subst h;ring);·have h' :j≠i:=Zi h;simp[h,h'];ring
+lemma f3 {d:ℕ}{L:ℕ}{u:Q d->ℤ}(hu:u ⬝ᵥ u=(L:ℤ)): ak L (eW (L:ℤ) u):=by have nZ:eW (L:ℤ) u*eW (L:ℤ) u= ((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=(by ext i j;simp only[eW,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply, Matrix.one_apply,Matrix.vecMulVec_apply,c_];have qY:∀k:Q d, ((L:ℤ)*(if i=k then 1 else 0)-2*(u i*u k))* ((L:ℤ)*(if k=j then 1 else 0)-2*(u k*u j))= (L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0) -2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j) -2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0) +4*(u i*u j)*(u k*u k):=λk=>(by ring);simp_rw[qY,f_,wD];have h1:(∑k:Q d,(L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0))= (L:ℤ)^2*(if i=j then 1 else 0):=(by rw[r_ i];(·simp);(·intro k _ A0;simp[A0.symm]);·intro hi;exact absurd (mem_univ i) hi);have h2:(∑k:Q d,2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j))= 2*(L:ℤ)*(u i*u j):=(by rw[r_ i];(·simp);(·intro k _ A0;simp[A0.symm]);·intro hi;exact absurd (mem_univ i) hi);have h3:(∑k:Q d,2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0))= 2*(L:ℤ)*(u i*u j):=(by rw[r_ j];(·simp);(·intro k _ Lc;simp[Lc]);·intro hj;exact absurd (mem_univ j) hj);have h4:(∑k:Q d,4*(u i*u j)*(u k*u k))=4*(u i*u j)*(L:ℤ):=(by rw[<- ew];simpa[dotProduct]using congrArg (λt=>4*(u i*u j)*t) hu);rw[h1,h2,h3,h4];ring);exact⟨by rw[bZ];exact nZ,by rw[bZ];exact nZ⟩
+def eN {d:ℕ}(u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:= (16:ℤ)•(1:Ζ (Q d) (Q d) ℤ)-Matrix.vecMulVec u u
+lemma b0 {d:ℕ}(u:Q d->ℤ):(eN u)ᵀ =eN u:=by ext i j;simp only[eN,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply, Matrix.one_apply,Matrix.vecMulVec_apply,c_];by_cases h:i=j;(·subst h;ring);·have h' :j≠i:=Zi h;simp[h,h'];ring
+lemma f4 {d:ℕ}{u:Q d->ℤ}(hu:u ⬝ᵥ u=32): ak 16 (eN u):=by have nZ:eN u*eN u=((16:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=(by ext i j;simp only[eN,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply, Matrix.one_apply,Matrix.vecMulVec_apply,c_];have qY:∀k:Q d, (16*(if i=k then 1 else 0)-u i*u k)* (16*(if k=j then 1 else 0)-u k*u j)= 256*(if i=k then 1 else 0)*(if k=j then 1 else 0) -16*(if i=k then 1 else 0)*(u k*u j) -16*(u i*u k)*(if k=j then 1 else 0) +(u i*u j)*(u k*u k):=λk=>(by ring);simp_rw[qY,f_,wD];have h1:(∑k:Q d,(256:ℤ)*(if i=k then 1 else 0)*(if k=j then 1 else 0))= 256*(if i=j then 1 else 0):=(by rw[r_ i];(·simp);(·intro k _ A0;simp[A0.symm]);·intro hi;exact absurd (mem_univ i) hi);have h2:(∑k:Q d,(16:ℤ)*(if i=k then 1 else 0)*(u k*u j))= 16*(u i*u j):=(by rw[r_ i];(·simp);(·intro k _ A0;simp[A0.symm]);·intro hi;exact absurd (mem_univ i) hi);have h3:(∑k:Q d,(16:ℤ)*(u i*u k)*(if k=j then 1 else 0))= 16*(u i*u j):=(by rw[r_ j];(·simp);(·intro k _ Lc;simp[Lc]);·intro hj;exact absurd (mem_univ j) hj);have h4:(∑k:Q d,(u i*u j)*(u k*u k))=(u i*u j)*32:=(by rw[<- ew];simpa[dotProduct]using congrArg (λt=>(u i*u j)*t) hu);rw[h1,h2,h3,h4];ring);exact⟨by rw[b0];exact nZ,by rw[b0];exact nZ⟩
 lemma yJ {d r:ℕ}(hd:5<=d)(O0:2<=r)(O1:r<=5):
   d<=(r-1)*2^(r-2)*d.choose r:=by
  obtain⟨k,rfl⟩:=ZT hd
- have h2:2*(k+5)<=(k+5).choose 2:=by
-  rw[Y7];have eD:(k+5)-1=k+4:=by omega
-  rw[eD];have:4*(k+5)<=(k+5)*(k+4):=by nlinarith
-  omega
- have h3:2*(k+5)<=(k+5).choose 3:=by
-  have h:(k+5).choose 3*3=(k+5).choose 2*((k+5)-2):=
-   St (k+5) 2
-  have eD:(k+5)-2=k+3:=by omega
-  rw[eD]at h;have:6*(k+5)<=(k+5).choose 2*(k+3):=by nlinarith
-  omega
- have h4:k+5<=(k+5).choose 4:=by
-  have h:(k+5).choose 4*4=(k+5).choose 3*((k+5)-3):=
-   St (k+5) 3
-  have eD:(k+5)-3=k+2:=by omega
-  rw[eD]at h;have:4*(k+5)<=(k+5).choose 3*(k+2):=by nlinarith
-  omega
+ have h2:2*(k+5)<=(k+5).choose 2:=by rw[Y7];have eD:(k+5)-1=k+4:=(by omega);rw[eD];have:4*(k+5)<=(k+5)*(k+4):=(by nlinarith);omega
+ have h3:2*(k+5)<=(k+5).choose 3:=by have h:(k+5).choose 3*3=(k+5).choose 2*((k+5)-2):= St (k+5) 2;have eD:(k+5)-2=k+3:=(by omega);rw[eD]at h;have:6*(k+5)<=(k+5).choose 2*(k+3):=(by nlinarith);omega
+ have h4:k+5<=(k+5).choose 4:=by have h:(k+5).choose 4*4=(k+5).choose 3*((k+5)-3):= St (k+5) 3;have eD:(k+5)-3=k+2:=(by omega);rw[eD]at h;have:4*(k+5)<=(k+5).choose 3*(k+2):=(by nlinarith);omega
  interval_cases r
  ·norm_num;omega
  ·norm_num;omega
@@ -8352,35 +5930,10 @@ lemma yJ {d r:ℕ}(hd:5<=d)(O0:2<=r)(O1:r<=5):
   | 0=>decide
   | 1=>decide
   | k' +2=>
-   have O5:2*(k' +2+5)<=(k' +2+5).choose 4:=by
-    have h:(k' +2+5).choose 4*4=(k' +2+5).choose 3*((k' +2+5)-3):=
-     St (k' +2+5) 3
-    have eD:(k' +2+5)-3=k' +4:=by omega
-    rw[eD]at h;have:8*(k' +2+5)<=(k' +2+5).choose 3*(k' +4):=by nlinarith
-    omega
-   have h5:k' +2+5<=(k' +2+5).choose 5:=by
-    have h:(k' +2+5).choose 5*5=(k' +2+5).choose 4*((k' +2+5)-4):=
-     St (k' +2+5) 4
-    have eD:(k' +2+5)-4=k' +3:=by omega
-    rw[eD]at h;have:5*(k' +2+5)<=(k' +2+5).choose 4*(k' +3):=by nlinarith
-    omega
+   have O5:2*(k' +2+5)<=(k' +2+5).choose 4:=by have h:(k' +2+5).choose 4*4=(k' +2+5).choose 3*((k' +2+5)-3):= St (k' +2+5) 3;have eD:(k' +2+5)-3=k' +4:=(by omega);rw[eD]at h;have:8*(k' +2+5)<=(k' +2+5).choose 3*(k' +4):=(by nlinarith);omega
+   have h5:k' +2+5<=(k' +2+5).choose 5:=by have h:(k' +2+5).choose 5*5=(k' +2+5).choose 4*((k' +2+5)-4):= St (k' +2+5) 4;have eD:(k' +2+5)-4=k' +3:=(by omega);rw[eD]at h;have:5*(k' +2+5)<=(k' +2+5).choose 4*(k' +3):=(by nlinarith);omega
    omega
-lemma yK {d:ℕ}(hd:5<=d):d<=d.choose 4:=by
- obtain⟨k,rfl⟩:=ZT hd;have h2:2*(k+5)<=(k+5).choose 2:=by
-  rw[Y7];have eD:(k+5)-1=k+4:=by omega
-  rw[eD];have:4*(k+5)<=(k+5)*(k+4):=by nlinarith
-  omega
- have h3:2*(k+5)<=(k+5).choose 3:=by
-  have h:(k+5).choose 3*3=(k+5).choose 2*((k+5)-2):=
-   St (k+5) 2
-  have eD:(k+5)-2=k+3:=by omega
-  rw[eD]at h;have:6*(k+5)<=(k+5).choose 2*(k+3):=by nlinarith
-  omega
- have h:(k+5).choose 4*4=(k+5).choose 3*((k+5)-3):=
-  St (k+5) 3
- have eD:(k+5)-3=k+2:=by omega
- rw[eD]at h;have:4*(k+5)<=(k+5).choose 3*(k+2):=by nlinarith
- omega
+lemma yK {d:ℕ}(hd:5<=d):d<=d.choose 4:=by obtain⟨k,rfl⟩:=ZT hd;have h2:2*(k+5)<=(k+5).choose 2:=(by rw[Y7];have eD:(k+5)-1=k+4:=(by omega);rw[eD];have:4*(k+5)<=(k+5)*(k+4):=(by nlinarith);omega);have h3:2*(k+5)<=(k+5).choose 3:=(by have h:(k+5).choose 3*3=(k+5).choose 2*((k+5)-2):= St (k+5) 2;have eD:(k+5)-2=k+3:=(by omega);rw[eD]at h;have:6*(k+5)<=(k+5).choose 2*(k+3):=(by nlinarith);omega);have h:(k+5).choose 4*4=(k+5).choose 3*((k+5)-3):= St (k+5) 3;have eD:(k+5)-3=k+2:=(by omega);rw[eD]at h;have:4*(k+5)<=(k+5).choose 3*(k+2):=(by nlinarith);omega
 lemma BM {d p:ℕ}(hp:p.Prime)(nW:¬(p:ℤ)∣2)
   (eh w₀ :Q d->ℤ)(n7:eh ⬝ᵥ eh=(p:ℤ)^2)(h7:w₀ ≠0)
   (i₀ :Q d)(q5:¬(p:ℤ)∣w₀ i₀)
@@ -8393,19 +5946,7 @@ lemma BM {d p:ℕ}(hp:p.Prime)(nW:¬(p:ℤ)∣2)
  intro ε
  let ε' :=Function.update ε i₀ (!ε i₀)
  have rN:¬(p:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)∨¬(p:ℤ)∣(ej eh σ ε' ⬝ᵥ w₀):=by
-  by_contra mS;push Not at mS;have gE:(p:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀):=
-   Wa mS.1 mS.2
-  have iG:(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀)=
-    (if ε i₀ then (2:ℤ) else-2)*eh (σ i₀)*w₀ i₀ :=by
-   simp only[dotProduct,<-wD]
-   rw[r_ i₀]
-   ·simp only[ej,ε',Function.update_self]
-    cases ε i₀ <;>simp<;>ring
-   ·intro j _ Lf
-    simp only[ej,ε',YT Lf];ring
-   ·intro hi;exact absurd (mem_univ i₀) hi
-  rw[iG]at gE;have NK:¬(p:ℤ)∣(if ε i₀ then (2:ℤ) else-2):=by cases ε i₀ <;>simpa using nW
-  rcases bA.dvd_or_dvd gE with oM | h3
+  by_contra mS;push Not at mS;have gE:(p:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀):= Wa mS.1 mS.2;have iG:(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀)= (if ε i₀ then (2:ℤ) else-2)*eh (σ i₀)*w₀ i₀ :=(by simp only[dotProduct,<-wD];rw[r_ i₀];(·simp only[ej,ε',Function.update_self];cases ε i₀ <;>simp<;>ring);(·intro j _ Lf;simp only[ej,ε',YT Lf];ring);·intro hi;exact absurd (mem_univ i₀) hi);rw[iG]at gE;have NK:¬(p:ℤ)∣(if ε i₀ then (2:ℤ) else-2):=(by cases ε i₀ <;>simpa using nW);rcases bA.dvd_or_dvd gE with oM | h3
   ·rcases bA.dvd_or_dvd oM with h1 | h2
    ·exact NK h1
    ·exact hσ h2
@@ -8413,9 +5954,7 @@ lemma BM {d p:ℕ}(hp:p.Prime)(nW:¬(p:ℤ)∣2)
  have w5:∀δ₀ :Q d->Bool,¬(p:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)->
    eb p ((eW ((p:ℤ)^2) (ej eh σ δ₀))ᵀ *ᵥ w₀)=0:=by
   intro δ₀ yL
-  have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ δ₀)):=by
-   have A1:ej eh σ δ₀ ⬝ᵥ ej eh σ δ₀ =((p^2:ℕ):ℤ):=by rw[bY,n7];push_cast;rfl
-   exact_mod_cast f3 A1
+  have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ δ₀)):=by have A1:ej eh σ δ₀ ⬝ᵥ ej eh σ δ₀ =((p^2:ℕ):ℤ):=(by rw[bY,n7];push_cast;rfl);exact_mod_cast f3 A1
   have e9:(eW ((p:ℤ)^2) (ej eh σ δ₀))ᵀ *ᵥ w₀ ≠0:=
    n3.aA (SA hp.pos 2) h7
   by_contra ke
@@ -8447,9 +5986,7 @@ lemma iW {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
   (σ:Η (Q d))(ε:Q d->Bool)
   (h3:3<=eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)):
   ∃lam:ℤ,¬(p:ℤ)∣lam∧∀k,(p:ℤ)∣w₀ k-2*lam*ej eh σ ε k:=by
- have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ ε)):=by
-  have A1:ej eh σ ε ⬝ᵥ ej eh σ ε=((p^2:ℕ):ℤ):=by rw[bY,n7];push_cast;rfl
-  exact_mod_cast f3 A1
+ have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ ε)):=by have A1:ej eh σ ε ⬝ᵥ ej eh σ ε=((p^2:ℕ):ℤ):=(by rw[bY,n7];push_cast;rfl);exact_mod_cast f3 A1
  have e9:(eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀ ≠0:=
   n3.aA (SA hp.pos 2) h7
  have O6:=(kb hp e9).mpr h3
@@ -8461,25 +5998,14 @@ lemma iW {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
   ring
  let k0:Q d:=σ.symm ⟨0,by omega⟩
  have QT:ej eh σ ε k0=1∨ej eh σ ε k0=-1:=by simp only[ej,k0,VU,qd];cases ε k0<;>simp
- have Lg:(p:ℤ)^2∣2*(ej eh σ ε ⬝ᵥ w₀)*ej eh σ ε k0:=by
-  have h1:(p:ℤ)^2∣((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀) k0:=
-   Z8 ⟨(p:ℤ),by ring⟩ (O6 k0)
-  rw[hval k0]at h1;have:=Wa (ZB ((p:ℤ)^2) (w₀ k0)) h1;simpa using this
+ have Lg:(p:ℤ)^2∣2*(ej eh σ ε ⬝ᵥ w₀)*ej eh σ ε k0:=by have h1:(p:ℤ)^2∣((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀) k0:= Z8 ⟨(p:ℤ),by ring⟩ (O6 k0);rw[hval k0]at h1;have:=Wa (ZB ((p:ℤ)^2) (w₀ k0)) h1;simpa using this
  have GQ:(p:ℤ)^2∣2*(ej eh σ ε ⬝ᵥ w₀):=by rcases QT with h1 | h1<;>simpa[h1]using Lg
- have EZ:IsCoprime ((p:ℤ)^2) 2:=by
-  have GR:Nat.Coprime (p^2) 2:=
-   (hp.coprime_iff_not_dvd.mpr λh=>by have:=YF (by decide) h;have:=hp.two_le;omega).pow_left 2
-  exact_mod_cast Nat.isCoprime_iff_coprime.mpr GR
+ have EZ:IsCoprime ((p:ℤ)^2) 2:=by have GR:Nat.Coprime (p^2) 2:= (hp.coprime_iff_not_dvd.mpr λh=>by have:=YF (by decide) h;have:=hp.two_le;omega).pow_left 2;exact_mod_cast Nat.isCoprime_iff_coprime.mpr GR
  have Jo:=EZ.dvd_of_dvd_mul_left GQ
  obtain⟨lam,yM⟩:=Jo
  have Lh:=L3 2 (Int.natCast_ne_zero.mpr hp.ne_zero)
- have qk:∀k,(p:ℤ)∣w₀ k-2*lam*ej eh σ ε k:=by
-  intro k;obtain⟨t,ht⟩:= O6 k;rw[hval k,yM]at ht;refine⟨t, ?_⟩;have rJ:(p:ℤ)^2*(w₀ k-2*lam*ej eh σ ε k)=(p:ℤ)^2*((p:ℤ)*t):=by linarith[show(p:ℤ)^3=(p:ℤ)^2*(p:ℤ) by ring]
-  exact n8 Lh rJ
- have f5:¬(p:ℤ)∣lam:=by
-  intro T2;apply kx;intro k;have h1:=qk k;have h2:(p:ℤ)∣2*lam*ej eh σ ε k:=
-   S_ (MF T2 2) _
-  have:=dvd_add h1 h2;simpa using this
+ have qk:∀k,(p:ℤ)∣w₀ k-2*lam*ej eh σ ε k:=by intro k;obtain⟨t,ht⟩:= O6 k;rw[hval k,yM]at ht;refine⟨t, ?_⟩;have rJ:(p:ℤ)^2*(w₀ k-2*lam*ej eh σ ε k)=(p:ℤ)^2*((p:ℤ)*t):=(by linarith[show(p:ℤ)^3=(p:ℤ)^2*(p:ℤ) by ring]);exact n8 Lh rJ
+ have f5:¬(p:ℤ)∣lam:=by intro T2;apply kx;intro k;have h1:=qk k;have h2:(p:ℤ)∣2*lam*ej eh σ ε k:= S_ (MF T2 2) _;have:=dvd_add h1 h2;simpa using this
  exact⟨lam,f5,qk⟩
 lemma Dt {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
   (nW:¬(p:ℤ)∣2)
@@ -8508,10 +6034,7 @@ lemma Dt {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
     ·exact nW xq
     ·exact f5 wz
    ·exact A2 T3
-  ·intro Du GU
-   have Dv:(p:ℤ)∣ej eh σ ε k:=by dsimp[ej];exact MF GU _
-   have h1:=dvd_add (qk k) (MF Dv (2*lam));have heq:(w₀ k-2*lam*ej eh σ ε k)+2*lam*ej eh σ ε k=w₀ k:=by ring
-   exact Du (heq▸h1)
+  ·intro Du GU;have Dv:(p:ℤ)∣ej eh σ ε k:=(by dsimp[ej];exact MF GU _);have h1:=dvd_add (qk k) (MF Dv (2*lam));have heq:(w₀ k-2*lam*ej eh σ ε k)+2*lam*ej eh σ ε k=w₀ k:=(by ring);exact Du (heq▸h1)
  by_cases bz:kN.card=ey.card
  ·have yO:∀σ:Η (Q d),
     ((univ:Ε (Q d->Bool)).filter λε=>
@@ -8521,11 +6044,7 @@ lemma Dt {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
    by_cases ny:∀k,σ k∈ey↔k∈kN
    ·rw[VI ny,<-bz]
     refine jF kN q6 _ λk₀ sE ε₁ ε₂ vH vI iV k hk=> ?_
-    obtain⟨kF,mU,vJ⟩:=iW hd hp q0 eh w₀ n7 qd kx h7 σ ε₁ vH;obtain⟨bG,-,vK⟩:=iW hd hp q0 eh w₀ n7 qd kx h7 σ ε₂ vI;have E0:(p:ℤ)∣2*(kF-bG)*ej eh σ ε₁ k₀ :=by
-     have h1:=vJ k₀;have h2:=vK k₀;have Dw:ej eh σ ε₁ k₀ =ej eh σ ε₂ k₀ :=by simp[ej,iV]
-     rw[<- Dw]at h2;have eD:=Wa h2 h1;have heq:(w₀ k₀ -2*bG*ej eh σ ε₁ k₀)-(w₀ k₀ -2*kF*ej eh σ ε₁ k₀)=
-       2*(kF-bG)*ej eh σ ε₁ k₀ :=by ring
-     exact heq▸eD
+    obtain⟨kF,mU,vJ⟩:=iW hd hp q0 eh w₀ n7 qd kx h7 σ ε₁ vH;obtain⟨bG,-,vK⟩:=iW hd hp q0 eh w₀ n7 qd kx h7 σ ε₂ vI;have E0:(p:ℤ)∣2*(kF-bG)*ej eh σ ε₁ k₀ :=by have h1:=vJ k₀;have h2:=vK k₀;have Dw:ej eh σ ε₁ k₀ =ej eh σ ε₂ k₀ :=(by simp[ej,iV]);rw[<- Dw]at h2;have eD:=Wa h2 h1;have heq:(w₀ k₀ -2*bG*ej eh σ ε₁ k₀)-(w₀ k₀ -2*kF*ej eh σ ε₁ k₀)= 2*(kF-bG)*ej eh σ ε₁ k₀ :=(by ring);exact heq▸eD
     have Dx:¬(p:ℤ)∣ej eh σ ε₁ k₀ :=by have yP:¬(p:ℤ)∣eh (σ k₀):=(om _).mp ((ny k₀).mpr sE);dsimp[ej];cases ε₁ k₀ <;>simpa using yP
     have yQ:(p:ℤ)∣kF-bG:=by
      rcases bA.dvd_or_dvd E0 with oM | h3
@@ -8533,13 +6052,7 @@ lemma Dt {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2)
       ·exact absurd h1 nW
       ·exact h2
      ·exact absurd h3 Dx
-    have Li:(p:ℤ)∣2*kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by
-     have h1:=vJ k;have h2:=vK k;have h3:(p:ℤ)∣2*(kF-bG)*ej eh σ ε₂ k:=
-      S_ (MF yQ 2) _
-     have h4:=Wa (Wa h2 h1) h3;have heq:((w₀ k-2*bG*ej eh σ ε₂ k)-(w₀ k-2*kF*ej eh σ ε₁ k))-
-       2*(kF-bG)*ej eh σ ε₂ k=
-       2*kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by ring
-     exact heq▸h4
+    have Li:(p:ℤ)∣2*kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by have h1:=vJ k;have h2:=vK k;have h3:(p:ℤ)∣2*(kF-bG)*ej eh σ ε₂ k:= S_ (MF yQ 2) _;have h4:=Wa (Wa h2 h1) h3;have heq:((w₀ k-2*bG*ej eh σ ε₂ k)-(w₀ k-2*kF*ej eh σ ε₁ k))- 2*(kF-bG)*ej eh σ ε₂ k= 2*kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=(by ring);exact heq▸h4
     have f6:(p:ℤ)∣ej eh σ ε₁ k-ej eh σ ε₂ k:=by
      rcases bA.dvd_or_dvd Li with oM | h3
      ·rcases bA.dvd_or_dvd oM with h1 | h2
@@ -8633,57 +6146,18 @@ lemma pU {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2):
   else if i.val=4 then (e:ℤ)
   else 0
  have qd:eh ⟨0,by omega⟩=1:=by simp[eh]
- have cC:eh ⬝ᵥ eh=(p:ℤ)^2:=by
-  let F5:Ε (Q d):=
-   {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
-  have eD:∑i:Q d,eh i*eh i=∑i∈F5,eh i*eh i:=by
-   symm;refine Finset.sum_subset (ZY F5) λi _ hi=> ?_
-   have O7:5<= i.val:=by
-    by_contra bw;push Not at bw;apply hi;rcases i with⟨v,hv⟩
-    interval_cases v<;>simp[F5]
-   have hz:eh i=0:=by dsimp[eh];split_ifs<;>omega
-   simp[hz]
-  change ∑i:Q d,eh i*eh i=(p:ℤ)^2;rw[eD];have NL:∑i∈F5,eh i*eh i=1+(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2:=by
-   simp only[F5,aaj,Finset.sum_singleton,Finset.mem_insert,
-    aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh]
-   norm_num;ring
-  rw[NL];have sY:1<=p^2:=by have:=hp.two_le;nlinarith
-  have WY:(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2=(p:ℤ)^2-1:=by
-   have O5:a^2+b^2+c^2+e^2+1=p^2:=by omega
-   have QU:((a^2+b^2+c^2+e^2+1:ℕ):ℤ)=((p^2:ℕ):ℤ):=by exact_mod_cast O5
-   push_cast at QU;linarith
-  linarith
+ have cC:eh ⬝ᵥ eh=(p:ℤ)^2:=by let F5:Ε (Q d):= {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have eD:∑i:Q d,eh i*eh i=∑i∈F5,eh i*eh i:=(by symm;refine Finset.sum_subset (ZY F5) λi _ hi=> ?_;have O7:5<= i.val:=(by by_contra bw;push Not at bw;apply hi;rcases i with⟨v,hv⟩;interval_cases v<;>simp[F5]);have hz:eh i=0:=(by dsimp[eh];split_ifs<;>omega);simp[hz]);change ∑i:Q d,eh i*eh i=(p:ℤ)^2;rw[eD];have NL:∑i∈F5,eh i*eh i=1+(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2:=(by simp only[F5,aaj,Finset.sum_singleton,Finset.mem_insert, aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh];norm_num;ring);rw[NL];have sY:1<=p^2:=(by have:=hp.two_le;nlinarith);have WY:(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2=(p:ℤ)^2-1:=(by have O5:a^2+b^2+c^2+e^2+1=p^2:=(by omega);have QU:((a^2+b^2+c^2+e^2+1:ℕ):ℤ)=((p^2:ℕ):ℤ):=(by exact_mod_cast O5);push_cast at QU;linarith);linarith
  let ey:Ε (Q d):=univ.filter λi:Q d=>¬(p:ℤ)∣eh i
- have GW:ey.card<=5:=by
-  let F5:Ε (Q d):=
-   {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
-  have eD:ey⊆F5:=by
-   intro i hi;have zj:=(mem_filter.mp hi).2;have O7:i.val<5:=by
-    by_contra Ag;have hz:eh i=0:=by dsimp[eh];split_ifs<;>omega
-    exact zj (hz▸ZS _)
-   rcases i with⟨v,hv⟩
-   interval_cases v<;>simp[F5]
-  have T6:F5.card<=5:=by refine(Xz _ _).trans ?_;have:=Xz (⟨1,by omega⟩:Q d) {⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨2,by omega⟩:Q d) {⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨3,by omega⟩:Q d) {⟨4,by omega⟩};simp only[card_singleton]at *;omega
-  exact(XT eD).trans T6
+ have GW:ey.card<=5:=by let F5:Ε (Q d):= {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have eD:ey⊆F5:=(by intro i hi;have zj:=(mem_filter.mp hi).2;have O7:i.val<5:=(by by_contra Ag;have hz:eh i=0:=(by dsimp[eh];split_ifs<;>omega);exact zj (hz▸ZS _));rcases i with⟨v,hv⟩;interval_cases v<;>simp[F5]);have T6:F5.card<=5:=(by refine(Xz _ _).trans ?_;have:=Xz (⟨1,by omega⟩:Q d) {⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨2,by omega⟩:Q d) {⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨3,by omega⟩:Q d) {⟨4,by omega⟩};simp only[card_singleton]at *;omega);exact(XT eD).trans T6
  have Lj:(⟨0,by omega⟩:Q d)∈ey:=by refine mem_filter.mpr ⟨mem_univ _, ?_⟩;simp only[eh,↓reduceIte];intro uI;exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp uI)
- have GX:2<=ey.card:=by
-  by_contra bw;have ra:ey.card<=1:=by omega
-  have tI:ey={⟨0,by omega⟩}:=by have eD:({⟨0,by omega⟩}:Ε (Q d))⊆ey:=Finset.singleton_subset_iff.mpr Lj;exact(Finset.eq_of_subset_of_card_le eD (by simp;omega)).symm
-  have Dy:∀i:Q d,i≠⟨0,by omega⟩->(p:ℤ)∣eh i:=by intro i hi;by_contra zj;have D4:i∈ey:=mem_filter.mpr ⟨mem_univ i,zj⟩;rw[tI,abq]at D4;exact hi D4
-  have GY:(p:ℤ)∣∑i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=
-   Finset.dvd_sum λi hi=>S_ (Dy i (mem_erase.mp hi).1) _
-  have iD:(p:ℤ)^2=1+∑i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=by rw[<- cC];change ∑i:Q d,eh i*eh i=_;rw[<- YY univ (λi=>eh i*eh i) (mem_univ ⟨0,by omega⟩)];simp[eh]
-  have E1:(p:ℤ)∣(p:ℤ)^2:=Xy _ (by decide);have GZ:(p:ℤ)∣1:=by have:=Wa E1 GY;rwa[iD,add_sub_cancel_right]at this
-  exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp GZ)
+ have GX:2<=ey.card:=by by_contra bw;have ra:ey.card<=1:=(by omega);have tI:ey={⟨0,by omega⟩}:=(by have eD:({⟨0,by omega⟩}:Ε (Q d))⊆ey:=Finset.singleton_subset_iff.mpr Lj;exact(Finset.eq_of_subset_of_card_le eD (by simp;omega)).symm);have Dy:∀i:Q d,i≠⟨0,by omega⟩->(p:ℤ)∣eh i:=(by intro i hi;by_contra zj;have D4:i∈ey:=mem_filter.mpr ⟨mem_univ i,zj⟩;rw[tI,abq]at D4;exact hi D4);have GY:(p:ℤ)∣∑i∈univ.erase ⟨0,by omega⟩,eh i*eh i:= Finset.dvd_sum λi hi=>S_ (Dy i (mem_erase.mp hi).1) _;have iD:(p:ℤ)^2=1+∑i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=(by rw[<- cC];change ∑i:Q d,eh i*eh i=_;rw[<- YY univ (λi=>eh i*eh i) (mem_univ ⟨0,by omega⟩)];simp[eh]);have E1:(p:ℤ)∣(p:ℤ)^2:=Xy _ (by decide);have GZ:(p:ℤ)∣1:=(by have:=Wa E1 GY;rwa[iD,add_sub_cancel_right]at this);exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp GZ)
  let ι:=Η (Q d)×(Q d->Bool)
  let M:=Fintype.card ι
  have hM:0<M:=VM
  let eqv:ι≃Q M:=Ϛ ι
  let eX:ι->Ζ (Q d) (Q d) ℤ:=λq=>eW ((p:ℤ)^2) (ej eh q.1 q.2)
  let A:Q M->Ζ (Q d) (Q d) ℤ:=λi=>eX (eqv.symm i)
- have q7:∀q:ι,ak (p^2) (eX q):=λq=>by
-  have A1:ej eh q.1 q.2 ⬝ᵥ ej eh q.1 q.2=((p^2:ℕ):ℤ):=by rw[bY,cC];push_cast;rfl
-  exact_mod_cast f3 A1
+ have q7:∀q:ι,ak (p^2) (eX q):=λq=>by have A1:ej eh q.1 q.2 ⬝ᵥ ej eh q.1 q.2=((p^2:ℕ):ℤ):=(by rw[bY,cC];push_cast;rfl);exact_mod_cast f3 A1
  refine⟨M,A,hM,λi=>q7 (eqv.symm i),λw hw=> ?_⟩
  obtain⟨w₀,Dz,kx,h7⟩:=iU hp hw
  have c4:∀q:ι,
@@ -8719,13 +6193,7 @@ lemma pU {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2):
  have q5:¬(p:ℤ)∣w₀ i₀ :=(mem_filter.mp ig).2
  let kh:Ε ι:=univ.filter λq:ι=>eb p ((eX q)ᵀ *ᵥ w₀)=0
  have yT:ey.card*M<=2*d*kh.card:=by
-  have tJ:kh.card=
-    ∑σ:Η (Q d),
-     ((univ:Ε (Q d->Bool)).filter λε=>eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=by
-   simp only[kh,Yc]
-   exact kM _
-  have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=
-   BF _ _
+  have tJ:kh.card= ∑σ:Η (Q d), ((univ:Ε (Q d->Bool)).filter λε=>eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=(by simp only[kh,Yc];exact kM _);have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):= BF _ _
   have Jp:((univ:Ε (Η (Q d))).filter λσ=>σ i₀ ∈ey).card*
     Fintype.card (Q d->Bool)<=2*kh.card:=by
    rw[tJ,ew]
@@ -8754,18 +6222,8 @@ lemma pU {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2):
   intro q
   have hb:=lK q
   by_cases h0:eb p ((eX q)ᵀ *ᵥ w₀)=0
-  ·have gx:q∈kh:=mem_filter.mpr ⟨mem_univ q,h0⟩
-   have lL:q∉n4:=λhc=>by have:=(mem_filter.mp hc).2;omega
-   rw[VI gx,Qz lL,h0];norm_num
-  ·by_cases h3:3<=eb p ((eX q)ᵀ *ᵥ w₀)
-   ·have gx:q∉kh:=λhc=>h0 (mem_filter.mp hc).2
-    have lL:q∈n4:=mem_filter.mpr ⟨mem_univ q,h3⟩;rw[Qz gx,VI lL];have:((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ)<=2:=hb.2;have:(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y)<=2:=by exact_mod_cast this
-    linarith
-   ·have gx:q∉kh:=λhc=>h0 (mem_filter.mp hc).2
-    have lL:q∉n4:=λhc=>h3 (mem_filter.mp hc).2
-    rw[Qz gx,Qz lL];have:((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ)≤0:=by omega
-    have:(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y)≤0:=by exact_mod_cast this
-    linarith
+  ·have gx:q∈kh:=mem_filter.mpr ⟨mem_univ q,h0⟩;have lL:q∉n4:=λhc=>(by have:=(mem_filter.mp hc).2;omega);rw[VI gx,Qz lL,h0];norm_num
+  ·by_cases h3:3<=eb p ((eX q)ᵀ *ᵥ w₀);(·have gx:q∉kh:=λhc=>h0 (mem_filter.mp hc).2;have lL:q∈n4:=mem_filter.mpr ⟨mem_univ q,h3⟩;rw[Qz gx,VI lL];have:((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ)<=2:=hb.2;have:(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y)<=2:=(by exact_mod_cast this);linarith);·have gx:q∉kh:=λhc=>h0 (mem_filter.mp hc).2;have lL:q∉n4:=λhc=>h3 (mem_filter.mp hc).2;rw[Qz gx,Qz lL];have:((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ)≤0:=(by omega);have:(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y)≤0:=(by exact_mod_cast this);linarith
  have yU:
    (∑q:ι,(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y))≤
     -2*(kh.card:Y)+2*(n4.card:Y):=by
@@ -8775,30 +6233,11 @@ lemma pU {d p:ℕ}(hd:5<=d)(hp:p.Prime)(q0:p≠2):
     kq λq _=>Ew q
    _=-2*(kh.card:Y)+2*(n4.card:Y):=by rw[f_];simp only[Finset.sum_ite_mem,Yt,t_,wk];ring
  have fk:(0:Y)<(d:Y):=by exact_mod_cast(show 0<d by omega)
- have Lk:(ey.card:Y)*(M:Y)/(d:Y)<=2*(kh.card:Y):=by
-  rw[kS fk];have h:((ey.card*M:ℕ):Y)<=((2*d*kh.card:ℕ):Y):=by exact_mod_cast yT
-  push_cast at h;linarith
+ have Lk:(ey.card:Y)*(M:Y)/(d:Y)<=2*(kh.card:Y):=by rw[kS fk];have h:((ey.card*M:ℕ):Y)<=((2*d*kh.card:ℕ):Y):=(by exact_mod_cast yT);push_cast at h;linarith
  have NM:d<=(ey.card-1)*2^(ey.card-2)*d.choose ey.card:=
   yJ hd GX GW
- have T8:2*(n4.card:Y)<=((ey.card:Y)-1)*(M:Y)/(d:Y):=by
-  rw[u_ fk];have hpow:2^(ey.card-1)=2*2^(ey.card-2):=by rw[<- pow_succ'];congr 1;omega
-  have h1:(n4.card:Y)*(2*((2^(ey.card-2):ℕ):Y)*(d.choose ey.card:Y))<=(M:Y):=by
-   have h:((n4.card*(2^(ey.card-1)*d.choose ey.card):ℕ):Y)<=(M:Y):=
-    Nat.cast_le.mpr Jq
-   rw[hpow]at h;push_cast at h ⊢;linarith
-  have h2:(d:Y)<=((ey.card-1:ℕ):Y)*((2^(ey.card-2):ℕ):Y)*
-    (d.choose ey.card:Y):=by exact_mod_cast NM
-  have T9:((ey.card-1:ℕ):Y)=(ey.card:Y)-1:=by
-   have:1<=ey.card:=by omega
-   simpa using Nat.cast_sub (R:=Y) this
-  rw[T9]at h2;have Jr:(0:Y)<=2*(n4.card:Y):=
-   e4 (by norm_num) (nD _)
-  have RT:(0:Y)<((2^(ey.card-2):ℕ):Y)*(d.choose ey.card:Y):=by have Vm:0<d.choose ey.card:=Nat.choose_pos (by omega);positivity
-  nlinarith[eu h2 Jr]
- have A4:-2*(kh.card:Y)+2*(n4.card:Y)<=-(1/(d:Y))*(M:Y):=by
-  have:-((ey.card:Y)*(M:Y)/(d:Y))+((ey.card:Y)-1)*(M:Y)/(d:Y)=
-    -(1/(d:Y))*(M:Y):=by ring
-  linarith
+ have T8:2*(n4.card:Y)<=((ey.card:Y)-1)*(M:Y)/(d:Y):=by rw[u_ fk];have hpow:2^(ey.card-1)=2*2^(ey.card-2):=(by rw[<- pow_succ'];congr 1;omega);have h1:(n4.card:Y)*(2*((2^(ey.card-2):ℕ):Y)*(d.choose ey.card:Y))<=(M:Y):=(by have h:((n4.card*(2^(ey.card-1)*d.choose ey.card):ℕ):Y)<=(M:Y):= Nat.cast_le.mpr Jq;rw[hpow]at h;push_cast at h ⊢;linarith);have h2:(d:Y)<=((ey.card-1:ℕ):Y)*((2^(ey.card-2):ℕ):Y)* (d.choose ey.card:Y):=(by exact_mod_cast NM);have T9:((ey.card-1:ℕ):Y)=(ey.card:Y)-1:=(by have:1<=ey.card:=(by omega);simpa using Nat.cast_sub (R:=Y) this);rw[T9]at h2;have Jr:(0:Y)<=2*(n4.card:Y):= e4 (by norm_num) (nD _);have RT:(0:Y)<((2^(ey.card-2):ℕ):Y)*(d.choose ey.card:Y):=(by have Vm:0<d.choose ey.card:=Nat.choose_pos (by omega);positivity);nlinarith[eu h2 Jr]
+ have A4:-2*(kh.card:Y)+2*(n4.card:Y)<=-(1/(d:Y))*(M:Y):=by have:-((ey.card:Y)*(M:Y)/(d:Y))+((ey.card:Y)-1)*(M:Y)/(d:Y)= -(1/(d:Y))*(M:Y):=(by ring);linarith
  exact yU.trans A4
 lemma BN {d:ℕ}(eh w₀ :Q d->ℤ)(n7:eh ⬝ᵥ eh=32)(h7:w₀ ≠0)
   (i₀ :Q d)(q5:¬(2:ℤ)∣w₀ i₀)
@@ -8811,26 +6250,14 @@ lemma BN {d:ℕ}(eh w₀ :Q d->ℤ)(n7:eh ⬝ᵥ eh=32)(h7:w₀ ≠0)
  intro ε
  let ε' :=Function.update ε i₀ (!ε i₀)
  have rN:¬(4:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)∨¬(4:ℤ)∣(ej eh σ ε' ⬝ᵥ w₀):=by
-  by_contra mS;push Not at mS;have gE:(4:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀):=
-   Wa mS.1 mS.2
-  have iG:(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀)=
-    (if ε i₀ then (2:ℤ) else-2)*eh (σ i₀)*w₀ i₀ :=by
-   simp only[dotProduct,<-wD]
-   rw[r_ i₀]
-   ·simp only[ej,ε',Function.update_self]
-    cases ε i₀ <;>simp<;>ring
-   ·intro j _ Lf
-    simp only[ej,ε',YT Lf];ring
-   ·intro hi;exact absurd (mem_univ i₀) hi
+  by_contra mS;push Not at mS;have gE:(4:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀):= Wa mS.1 mS.2;have iG:(ej eh σ ε ⬝ᵥ w₀)-(ej eh σ ε' ⬝ᵥ w₀)= (if ε i₀ then (2:ℤ) else-2)*eh (σ i₀)*w₀ i₀ :=by simp only[dotProduct,<-wD];rw[r_ i₀];(·simp only[ej,ε',Function.update_self];cases ε i₀ <;>simp<;>ring);(·intro j _ Lf;simp only[ej,ε',YT Lf];ring);·intro hi;exact absurd (mem_univ i₀) hi
   rw[iG]at gE;have E3:¬(2:ℤ)∣eh (σ i₀)*w₀ i₀ :=by
    intro h2;rcases (Nat.prime_iff_prime_int.mp hp).dvd_or_dvd h2 with h1 | wz
    ·exact hσ h1
    ·exact q5 wz
   apply E3;obtain⟨t,ht⟩:=gE;cases hε:ε i₀ <;>rw[hε]at ht
-  ·simp only[Bool.false_eq_true,↓reduceIte]at ht
-   exact⟨-t,by linarith⟩
-  ·simp only[↓reduceIte]at ht
-   exact⟨t,by linarith⟩
+  ·simp only[Bool.false_eq_true,↓reduceIte]at ht;exact⟨-t,by linarith⟩
+  ·simp only[↓reduceIte]at ht;exact⟨t,by linarith⟩
  have xF:∀δ₀ :Q d->Bool,¬(4:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)->
    eb 2 ((eN (ej eh σ δ₀))ᵀ *ᵥ w₀)<=1:=by
   intro δ₀ yL
@@ -8850,10 +6277,7 @@ lemma BN {d:ℕ}(eh w₀ :Q d->ℤ)(n7:eh ⬝ᵥ eh=32)(h7:w₀ ≠0)
   have Js:(4:ℤ)∣16*w₀ i₀ :=⟨4*w₀ i₀,by ring⟩
   have E5:(4:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)*ej eh σ δ₀ i₀ :=by have:=Wa Js (by norm_num at Ll;exact Ll);simpa using this
   have mT:¬(2:ℤ)∣ej eh σ δ₀ i₀ :=by dsimp[ej];cases δ₀ i₀ <;>simpa using hσ
-  have NN:IsCoprime (4:ℤ) (ej eh σ δ₀ i₀):=by
-   have E9:IsCoprime (2:ℤ) (ej eh σ δ₀ i₀):=
-    (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr mT
-   have Fa:IsCoprime ((2:ℤ)^2) (ej eh σ δ₀ i₀):=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
+  have NN:IsCoprime (4:ℤ) (ej eh σ δ₀ i₀):=by have E9:IsCoprime (2:ℤ) (ej eh σ δ₀ i₀):= (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr mT;have Fa:IsCoprime ((2:ℤ)^2) (ej eh σ δ₀ i₀):=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
   exact yL (NN.dvd_of_dvd_mul_right E5)
  rcases rN with h1 | h2
  ·exact Or.inl (xF ε h1)
@@ -8877,21 +6301,10 @@ lemma iX {d:ℕ}(hd:5<=d)
    Matrix.one_mulVec,TB,y_,c_,bD]
  let k2:Q d:=σ.symm ⟨2,by omega⟩
  have QV:ej eh σ ε k2=1∨ej eh σ ε k2=-1:=by simp only[ej,k2,VU,qe];cases ε k2<;>simp
- have G0:(16:ℤ)∣(ej eh σ ε ⬝ᵥ w₀):=by
-  have h1:(16:ℤ)∣((eN (ej eh σ ε))ᵀ *ᵥ w₀) k2:=
-   Z8 (show(16:ℤ)∣(2:ℤ)^(4+qN) by rw[RJ];exact⟨(2:ℤ)^qN,by norm_num⟩) (O8 k2)
-  rw[hval k2]at h1;have h2:=Wa (ZB (16:ℤ) (w₀ k2)) h1;have h3:(16:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)*ej eh σ ε k2:=by simpa using h2
-  rcases QV with hu | hu<;>simpa[hu]using h3
+ have G0:(16:ℤ)∣(ej eh σ ε ⬝ᵥ w₀):=by have h1:(16:ℤ)∣((eN (ej eh σ ε))ᵀ *ᵥ w₀) k2:= Z8 (show(16:ℤ)∣(2:ℤ)^(4+qN) by rw[RJ];exact⟨(2:ℤ)^qN,by norm_num⟩) (O8 k2);rw[hval k2]at h1;have h2:=Wa (ZB (16:ℤ) (w₀ k2)) h1;have h3:(16:ℤ)∣(ej eh σ ε ⬝ᵥ w₀)*ej eh σ ε k2:=(by simpa using h2);rcases QV with hu | hu<;>simpa[hu]using h3
  obtain⟨lam,yM⟩:=G0
- have qk:∀k,(2:ℤ)^qN∣w₀ k-lam*ej eh σ ε k:=by
-  intro k;obtain⟨t,ht⟩:= O8 k;rw[hval k,yM]at ht;refine⟨t, ?_⟩;have rJ:(16:ℤ)*(w₀ k-lam*ej eh σ ε k)=(16:ℤ)*((2:ℤ)^qN*t):=by
-   have Ub:((2:ℕ):ℤ)^(4+qN)=16*(2:ℤ)^qN:=by push_cast;rw[RJ];norm_num
-   rw[Ub]at ht;linarith
-  exact n8 (by norm_num:(16:ℤ)≠0) rJ
- have f5:¬(2:ℤ)∣lam:=by
-  intro Uc;apply kx;intro k;have h1:(2:ℤ)∣w₀ k-lam*ej eh σ ε k:=
-   Z8 (Xy _ (by omega)) (qk k)
-  have h2:(2:ℤ)∣lam*ej eh σ ε k:=S_ Uc _;have:=dvd_add h1 h2;simpa using this
+ have qk:∀k,(2:ℤ)^qN∣w₀ k-lam*ej eh σ ε k:=by intro k;obtain⟨t,ht⟩:= O8 k;rw[hval k,yM]at ht;refine⟨t, ?_⟩;have rJ:(16:ℤ)*(w₀ k-lam*ej eh σ ε k)=(16:ℤ)*((2:ℤ)^qN*t):=(by have Ub:((2:ℕ):ℤ)^(4+qN)=16*(2:ℤ)^qN:=(by push_cast;rw[RJ];norm_num);rw[Ub]at ht;linarith);exact n8 (by norm_num:(16:ℤ)≠0) rJ
+ have f5:¬(2:ℤ)∣lam:=by intro Uc;apply kx;intro k;have h1:(2:ℤ)∣w₀ k-lam*ej eh σ ε k:= Z8 (Xy _ (by omega)) (qk k);have h2:(2:ℤ)∣lam*ej eh σ ε k:=S_ Uc _;have:=dvd_add h1 h2;simpa using this
  exact⟨lam,f5,qk⟩
 lemma BO {d:ℕ}(hd:5<=d)
   (eh w₀ :Q d->ℤ)(n7:eh ⬝ᵥ eh=32)(qe:eh ⟨2,by omega⟩=1)
@@ -8915,17 +6328,12 @@ lemma BO {d:ℕ}(hd:5<=d)
   have O9:(2:ℤ)∣w₀ k-lam*ej eh σ ε k:=by simpa using qk k
   constructor
   ·intro mT GS
-   have h1:(2:ℤ)∣lam*ej eh σ ε k:=by
-    have eD:=Wa GS O9;have heq:w₀ k-(w₀ k-lam*ej eh σ ε k)=lam*ej eh σ ε k:=by ring
-    exact heq▸eD
+   have h1:(2:ℤ)∣lam*ej eh σ ε k:=by have eD:=Wa GS O9;have heq:w₀ k-(w₀ k-lam*ej eh σ ε k)=lam*ej eh σ ε k:=(by ring);exact heq▸eD
    have A2:¬(2:ℤ)∣ej eh σ ε k:=by dsimp[ej];cases ε k<;>simpa using mT
    rcases (Nat.prime_iff_prime_int.mp hp).dvd_or_dvd h1 with xq | wz
    ·exact f5 xq
    ·exact A2 wz
-  ·intro Du GU
-   have Dv:(2:ℤ)∣ej eh σ ε k:=by dsimp[ej];exact MF GU _
-   have h1:=dvd_add O9 (MF Dv lam);have heq:(w₀ k-lam*ej eh σ ε k)+lam*ej eh σ ε k=w₀ k:=by ring
-   exact Du (heq▸h1)
+  ·intro Du GU;have Dv:(2:ℤ)∣ej eh σ ε k:=(by dsimp[ej];exact MF GU _);have h1:=dvd_add O9 (MF Dv lam);have heq:(w₀ k-lam*ej eh σ ε k)+lam*ej eh σ ε k=w₀ k:=(by ring);exact Du (heq▸h1)
  constructor
  ·by_cases bz:kN.card=4
   ·have Fb:
@@ -8970,29 +6378,11 @@ lemma BO {d:ℕ}(hd:5<=d)
       iX hd eh w₀ n7 qe kx h7 2 (by decide) σ ε₁ vH
      obtain⟨bG,-,vK⟩:=
       iX hd eh w₀ n7 qe kx h7 2 (by decide) σ ε₂ vI
-     have Lm:(4:ℤ)∣(kF-bG)*ej eh σ ε₁ k₀ :=by
-      have h1:(4:ℤ)∣w₀ k₀ -kF*ej eh σ ε₁ k₀ :=by simpa[show(2:ℤ)^2=4 by norm_num]using vJ k₀
-      have h2:(4:ℤ)∣w₀ k₀ -bG*ej eh σ ε₂ k₀ :=by simpa[show(2:ℤ)^2=4 by norm_num]using vK k₀
-      have Dw:ej eh σ ε₁ k₀ =ej eh σ ε₂ k₀ :=by simp[ej,iV]
-      rw[<- Dw]at h2;have eD:=Wa h2 h1;have heq:(w₀ k₀ -bG*ej eh σ ε₁ k₀)-(w₀ k₀ -kF*ej eh σ ε₁ k₀)=
-        (kF-bG)*ej eh σ ε₁ k₀ :=by ring
-      exact heq▸eD
+     have Lm:(4:ℤ)∣(kF-bG)*ej eh σ ε₁ k₀ :=by have h1:(4:ℤ)∣w₀ k₀ -kF*ej eh σ ε₁ k₀ :=(by simpa[show(2:ℤ)^2=4 by norm_num]using vJ k₀);have h2:(4:ℤ)∣w₀ k₀ -bG*ej eh σ ε₂ k₀ :=(by simpa[show(2:ℤ)^2=4 by norm_num]using vK k₀);have Dw:ej eh σ ε₁ k₀ =ej eh σ ε₂ k₀ :=(by simp[ej,iV]);rw[<- Dw]at h2;have eD:=Wa h2 h1;have heq:(w₀ k₀ -bG*ej eh σ ε₁ k₀)-(w₀ k₀ -kF*ej eh σ ε₁ k₀)= (kF-bG)*ej eh σ ε₁ k₀ :=(by ring);exact heq▸eD
      have BP:¬(2:ℤ)∣ej eh σ ε₁ k₀ :=by have yP:¬(2:ℤ)∣eh (σ k₀):=(om _).mp ((ny k₀).mpr sE);dsimp[ej];cases ε₁ k₀ <;>simpa using yP
-     have Jt:IsCoprime (4:ℤ) (ej eh σ ε₁ k₀):=by
-      have E9:IsCoprime (2:ℤ) (ej eh σ ε₁ k₀):=
-       (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr BP
-      have Fa:IsCoprime ((2:ℤ)^2) (ej eh σ ε₁ k₀):=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
-     have yQ:(4:ℤ)∣kF-bG:=Jt.dvd_of_dvd_mul_right Lm;have Ud:(4:ℤ)∣kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by
-      have h1:(4:ℤ)∣w₀ k-kF*ej eh σ ε₁ k:=by simpa[show(2:ℤ)^2=4 by norm_num]using vJ k
-      have h2:(4:ℤ)∣w₀ k-bG*ej eh σ ε₂ k:=by simpa[show(2:ℤ)^2=4 by norm_num]using vK k
-      have h3:(4:ℤ)∣(kF-bG)*ej eh σ ε₂ k:=S_ yQ _;have h4:=Wa (Wa h2 h1) h3;have heq:((w₀ k-bG*ej eh σ ε₂ k)-(w₀ k-kF*ej eh σ ε₁ k))-
-        (kF-bG)*ej eh σ ε₂ k=
-        kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by ring
-      exact heq▸h4
-     have Ju:IsCoprime (4:ℤ) kF:=by
-      have E9:IsCoprime (2:ℤ) kF:=
-       (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr mU
-      have Fa:IsCoprime ((2:ℤ)^2) kF:=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
+     have Jt:IsCoprime (4:ℤ) (ej eh σ ε₁ k₀):=by have E9:IsCoprime (2:ℤ) (ej eh σ ε₁ k₀):= (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr BP;have Fa:IsCoprime ((2:ℤ)^2) (ej eh σ ε₁ k₀):=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
+     have yQ:(4:ℤ)∣kF-bG:=Jt.dvd_of_dvd_mul_right Lm;have Ud:(4:ℤ)∣kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=by have h1:(4:ℤ)∣w₀ k-kF*ej eh σ ε₁ k:=(by simpa[show(2:ℤ)^2=4 by norm_num]using vJ k);have h2:(4:ℤ)∣w₀ k-bG*ej eh σ ε₂ k:=(by simpa[show(2:ℤ)^2=4 by norm_num]using vK k);have h3:(4:ℤ)∣(kF-bG)*ej eh σ ε₂ k:=S_ yQ _;have h4:=Wa (Wa h2 h1) h3;have heq:((w₀ k-bG*ej eh σ ε₂ k)-(w₀ k-kF*ej eh σ ε₁ k))- (kF-bG)*ej eh σ ε₂ k= kF*(ej eh σ ε₁ k-ej eh σ ε₂ k):=(by ring);exact heq▸h4
+     have Ju:IsCoprime (4:ℤ) kF:=by have E9:IsCoprime (2:ℤ) kF:= (Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr mU;have Fa:IsCoprime ((2:ℤ)^2) kF:=E9.pow_left;simpa[show(2:ℤ)^2=4 by norm_num]using Fa
      have f6:(4:ℤ)∣ej eh σ ε₁ k-ej eh σ ε₂ k:=
       Ju.dvd_of_dvd_mul_left Ud
      by_contra rO;have A3:¬(2:ℤ)∣eh (σ k):=(om _).mp ((ny k).mpr hk);have rQ:ej eh σ ε₁ k-ej eh σ ε₂ k=2*eh (σ k)∨
@@ -9076,27 +6466,9 @@ lemma pV {d:ℕ}(hd:5<=d):
   else if i.val<=4 then 1
   else 0
  have qe:eh ⟨2,by omega⟩=1:=by simp[eh]
- have cC:eh ⬝ᵥ eh=32:=by
-  let F5:Ε (Q d):=
-   {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
-  have eD:∑i:Q d,eh i*eh i=∑i∈F5,eh i*eh i:=by
-   symm;refine Finset.sum_subset (ZY F5) λi _ hi=> ?_
-   have O7:5<= i.val:=by
-    by_contra bw;push Not at bw;apply hi;rcases i with⟨v,hv⟩
-    interval_cases v<;>simp[F5]
-   have hz:eh i=0:=by dsimp[eh];split_ifs<;>omega
-   simp[hz]
-  change ∑i:Q d,eh i*eh i=32;rw[eD];simp only[F5,aaj,Finset.sum_singleton,Finset.mem_insert,
-   aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh]
-  norm_num
+ have cC:eh ⬝ᵥ eh=32:=by let F5:Ε (Q d):= {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have eD:∑i:Q d,eh i*eh i=∑i∈F5,eh i*eh i:=(by symm;refine Finset.sum_subset (ZY F5) λi _ hi=> ?_;have O7:5<= i.val:=(by by_contra bw;push Not at bw;apply hi;rcases i with⟨v,hv⟩;interval_cases v<;>simp[F5]);have hz:eh i=0:=(by dsimp[eh];split_ifs<;>omega);simp[hz]);change ∑i:Q d,eh i*eh i=32;rw[eD];simp only[F5,aaj,Finset.sum_singleton,Finset.mem_insert, aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh];norm_num
  let ey:Ε (Q d):=univ.filter λi:Q d=>¬(2:ℤ)∣eh i
- have tI:ey={⟨0,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}:=by
-  ext ⟨v,hv⟩;simp only[ey,VX,mem_univ,Ws,mem_insert,abq,abU,eh];by_cases WZ:v<5
-  ·interval_cases v<;>norm_num
-  ·have h1:v≠0:=by omega
-   have h2:v≠1:=by omega
-   have h3:¬v<=4:=by omega
-   simp[h1,h2,h3];omega
+ have tI:ey={⟨0,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}:=by ext ⟨v,hv⟩;simp only[ey,VX,mem_univ,Ws,mem_insert,abq,abU,eh];by_cases WZ:v<5;(·interval_cases v<;>norm_num);·have h1:v≠0:=(by omega);have h2:v≠1:=(by omega);have h3:¬v<=4:=(by omega);simp[h1,h2,h3];omega
  have nG:ey.card=4:=by rw[tI];simp[Finset.card_insert_of_notMem]
  let ι:=Η (Q d)×(Q d->Bool)
  let M:=Fintype.card ι
@@ -9142,13 +6514,7 @@ lemma pV {d:ℕ}(hd:5<=d):
  have q5:¬(2:ℤ)∣w₀ i₀ :=(mem_filter.mp ig).2
  let kh:Ε ι:=univ.filter λq:ι=>eb 2 ((eX q)ᵀ *ᵥ w₀)<=1
  have yT:4*M<=2*d*kh.card:=by
-  have tJ:kh.card=
-    ∑σ:Η (Q d),
-     ((univ:Ε (Q d->Bool)).filter λε=>eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)<=1).card:=by
-   simp only[kh,Yc]
-   exact kM _
-  have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=
-   BF _ _
+  have tJ:kh.card= ∑σ:Η (Q d), ((univ:Ε (Q d->Bool)).filter λε=>eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)<=1).card:=(by simp only[kh,Yc];exact kM _);have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):= BF _ _
   have Jp:((univ:Ε (Η (Q d))).filter λσ=>σ i₀ ∈ey).card*
     Fintype.card (Q d->Bool)<=2*kh.card:=by
    rw[tJ,ew]
@@ -9179,28 +6545,8 @@ lemma pV {d:ℕ}(hd:5<=d):
   intro q
   have hb:=lK q
   by_cases h1:eb 2 ((eX q)ᵀ *ᵥ w₀)<=1
-  ·have gx:q∈kh:=mem_filter.mpr ⟨mem_univ q,h1⟩
-   have lL:q∉qf:=λhc=>by have:=(mem_filter.mp hc).2;omega
-   have t9:q∉qg:=λhc=>by have:=(mem_filter.mp hc).2;omega
-   rw[VI gx,Qz lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=-3:=by omega
-   have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=-3:=by exact_mod_cast this
-   linarith
-  ·by_cases h6:6<=eb 2 ((eX q)ᵀ *ᵥ w₀)
-   ·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2
-    have lL:q∈qf:=mem_filter.mpr ⟨mem_univ q,by omega⟩;have t9:q∈qg:=mem_filter.mpr ⟨mem_univ q,h6⟩;rw[Qz gx,VI lL,VI t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=4:=hb.2;have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=4:=by exact_mod_cast this
-    linarith
-   ·by_cases h5:5<=eb 2 ((eX q)ᵀ *ᵥ w₀)
-    ·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2
-     have lL:q∈qf:=mem_filter.mpr ⟨mem_univ q,h5⟩;have t9:q∉qg:=λhc=>h6 (mem_filter.mp hc).2
-     rw[Qz gx,VI lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=1:=by omega
-     have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=1:=by exact_mod_cast this
-     linarith
-    ·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2
-     have lL:q∉qf:=λhc=>h5 (mem_filter.mp hc).2
-     have t9:q∉qg:=λhc=>h6 (mem_filter.mp hc).2
-     rw[Qz gx,Qz lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)≤0:=by omega
-     have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)≤0:=by exact_mod_cast this
-     linarith
+  ·have gx:q∈kh:=mem_filter.mpr ⟨mem_univ q,h1⟩;have lL:q∉qf:=λhc=>(by have:=(mem_filter.mp hc).2;omega);have t9:q∉qg:=λhc=>(by have:=(mem_filter.mp hc).2;omega);rw[VI gx,Qz lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=-3:=(by omega);have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=-3:=(by exact_mod_cast this);linarith
+  ·by_cases h6:6<=eb 2 ((eX q)ᵀ *ᵥ w₀);(·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2;have lL:q∈qf:=mem_filter.mpr ⟨mem_univ q,by omega⟩;have t9:q∈qg:=mem_filter.mpr ⟨mem_univ q,h6⟩;rw[Qz gx,VI lL,VI t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=4:=hb.2;have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=4:=(by exact_mod_cast this);linarith);·by_cases h5:5<=eb 2 ((eX q)ᵀ *ᵥ w₀);(·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2;have lL:q∈qf:=mem_filter.mpr ⟨mem_univ q,h5⟩;have t9:q∉qg:=λhc=>h6 (mem_filter.mp hc).2;rw[Qz gx,VI lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)<=1:=(by omega);have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)<=1:=(by exact_mod_cast this);linarith);·have gx:q∉kh:=λhc=>h1 (mem_filter.mp hc).2;have lL:q∉qf:=λhc=>h5 (mem_filter.mp hc).2;have t9:q∉qg:=λhc=>h6 (mem_filter.mp hc).2;rw[Qz gx,Qz lL,Qz t9];have:((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ)≤0:=(by omega);have:(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y)≤0:=(by exact_mod_cast this);linarith
  have yU:
    (∑q:ι,(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y))≤
     -3*(kh.card:Y)+(qf.card:Y)+3*(qg.card:Y):=by
@@ -9212,9 +6558,7 @@ lemma pV {d:ℕ}(hd:5<=d):
    _=-3*(kh.card:Y)+(qf.card:Y)+3*(qg.card:Y):=by rw[f_,f_];simp only[Finset.sum_ite_mem,Yt,t_,wk];ring
  have fk:(0:Y)<(d:Y):=by exact_mod_cast(show 0<d by omega)
  have Wk:(d:Y)<=(d.choose 4:Y):=by exact_mod_cast yK hd
- have Lk:6*((M:Y)/(d:Y))<=3*(kh.card:Y):=by
-  rw[<- Tm,kS fk];have h:((4*M:ℕ):Y)<=((2*d*kh.card:ℕ):Y):=by exact_mod_cast yT
-  push_cast at h;linarith
+ have Lk:6*((M:Y)/(d:Y))<=3*(kh.card:Y):=by rw[<- Tm,kS fk];have h:((4*M:ℕ):Y)<=((2*d*kh.card:ℕ):Y):=(by exact_mod_cast yT);push_cast at h;linarith
  have Fd:qf.card*d.choose 4<=M:=G1
  have Fe:qg.card*(8*d.choose 4)<=M:=G3
  have RU:(qf.card:Y)<=(M:Y)/(d:Y):=by rw[u_ fk];have h:((qf.card*d.choose 4:ℕ):Y)<=(M:Y):=Nat.cast_le.mpr Fd;push_cast at h;nlinarith[nD (α:=Y) qf.card]
@@ -9261,27 +6605,16 @@ def BR {T t:ℕ}(ht:t<=T)(M:ℕ):
   ·funext ⟨k,hk⟩
    have hnot:¬(t+k<t):=by omega
    simp only[V9 hnot];congr 1;apply WI;change t+k-t=k;omega
-def oN {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ):
-  ∀T:ℕ,(Q T->Q M)->Ζ (Q d) (Q d) ℤ
- | 0,_=>1
- | T+1,f=>A (f 0)* oN A T (λj=>f j.succ)
+def oN {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ): ∀T:ℕ,(Q T->Q M)->Ζ (Q d) (Q d) ℤ | 0,_=>1 | T+1,f=>A (f 0)* oN A T (λj=>f j.succ)
 lemma qG {d p s M:ℕ}{A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀i,ak (p^s) (A i)):
   ∀T:ℕ,∀f:Q T->Q M,ak (p^(s*T)) (oN A T f)
  | 0,_=>by simpa[oN]using lJ
  | T+1,f=>by
-  have h1:=hA (f 0);have h2:=qG hA T (λj=>f j.succ);have hmul:=h1.mul h2;have qY:p^s*p^(s*T)=p^(s*(T+1)):=by rw[<- RJ];congr 1;ring
-  rwa[qY]at hmul
-def eo {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ)
-  (w:Q d->ℤ)(T:ℕ)(f:Q T->Q M):Q d->ℤ:=
- (oN A T f)ᵀ *ᵥ w
-lemma rR {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ)
-  (w:Q d->ℤ)(f:Q 0->Q M):eo A w 0 f=w:=by
- simp[eo,oN]
-lemma rS {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ)
-  (w:Q d->ℤ)(T:ℕ)(f:Q (T+1)->Q M):
-  eo A w (T+1) f=eo A ((A (f 0))ᵀ *ᵥ w) T (λj=>f j.succ):=by
- simp only[eo,oN,Matrix.transpose_mul,Matrix.mulVec_mulVec]
+  have h1:=hA (f 0);have h2:=qG hA T (λj=>f j.succ);have hmul:=h1.mul h2;have qY:p^s*p^(s*T)=p^(s*(T+1)):=(by rw[<- RJ];congr 1;ring);rwa[qY]at hmul
+def eo {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ) (w:Q d->ℤ)(T:ℕ)(f:Q T->Q M):Q d->ℤ:= (oN A T f)ᵀ *ᵥ w
+lemma rR {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ) (w:Q d->ℤ)(f:Q 0->Q M):eo A w 0 f=w:=by simp[eo,oN]
+lemma rS {d M:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ) (w:Q d->ℤ)(T:ℕ)(f:Q (T+1)->Q M): eo A w (T+1) f=eo A ((A (f 0))ᵀ *ᵥ w) T (λj=>f j.succ):=by simp only[eo,oN,Matrix.transpose_mul,Matrix.mulVec_mulVec]
 lemma Ff {d p s M:ℕ}(hp:p.Prime)
   {A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀i,ak (p^s) (A i))
@@ -9337,12 +6670,7 @@ lemma Ff {d p s M:ℕ}(hp:p.Prime)
     have qX:0<=(ρ*(M:Y))^T*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y)):=by positivity
     exact eu (nS w hw) qX
    _=(ρ*(M:Y))^(T+1)*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y)):=by rw[Xm];ring
-def dJ {d p s M a:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ)
-  (T:ℕ)(w:Q d->ℤ)(K:ℤ):Y:=
- ∑f:Q T->Q M,∑t:Q T,
-  if K<=(eb p (eo A w t.val (λj=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
-   (eb p (eo A w t.val (λj=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
-  then (1:Y) else 0
+def dJ {d p s M a:ℕ}(A:Q M->Ζ (Q d) (Q d) ℤ) (T:ℕ)(w:Q d->ℤ)(K:ℤ):Y:= ∑f:Q T->Q M,∑t:Q T, if K<=(eb p (eo A w t.val (λj=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧ (eb p (eo A w t.val (λj=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ) then (1:Y) else 0
 lemma A5 {d p s M a:ℕ}(hp:p.Prime)
   {A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀i,ak (p^s) (A i))
@@ -9532,10 +6860,8 @@ lemma mV {d p a:ℕ}(hd:5<=d)(hp:p.Prime)(ha:1<=a)
     (∑i:Q M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
       -(1/(d:Y))*(M:Y):=by
   by_cases q0:p=2
-  ·subst q0
-   obtain⟨M,A,hM,n3,rT⟩:=pV hd;exact⟨4,M,A,by decide,hM,n3,rT⟩
-  ·obtain⟨M,A,hM,n3,rT⟩:=pU hd hp q0
-   exact⟨2,M,A,by decide,hM,n3,rT⟩
+  ·subst q0;obtain⟨M,A,hM,n3,rT⟩:=pV hd;exact⟨4,M,A,by decide,hM,n3,rT⟩
+  ·obtain⟨M,A,hM,n3,rT⟩:=pU hd hp q0;exact⟨2,M,A,by decide,hM,n3,rT⟩
  obtain⟨s,M,A,hs,hM,hA,rT⟩:=Q0
  let c:Y:=1/(d:Y)
  let lam:Y:=c/(2*(s:Y)^2)
@@ -9545,12 +6871,8 @@ lemma mV {d p a:ℕ}(hd:5<=d)(hp:p.Prime)(ha:1<=a)
  have qu:0<c:=by dsimp[c];positivity
  have Uj:c<=1/5:=by dsimp[c];rw[W8 (by positivity) (by norm_num)];linarith
  have mW:0<lam:=by dsimp[lam];positivity
- have DC:0<=ρ:=by
-  dsimp[ρ];have h1:c^2/(4*(s:Y)^2)<=1:=by rw[Rt (by positivity)];nlinarith
-  linarith
- have Ln:ρ<1:=by
-  dsimp[ρ];have:0<c^2/(4*(s:Y)^2):=by positivity
-  linarith
+ have DC:0<=ρ:=by dsimp[ρ];have h1:c^2/(4*(s:Y)^2)<=1:=(by rw[Rt (by positivity)];nlinarith);linarith
+ have Ln:ρ<1:=by dsimp[ρ];have:0<c^2/(4*(s:Y)^2):=(by positivity);linarith
  have nS:∀w:Q d->ℤ,w≠0->
    ∑i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
     ρ*(M:Y):=by
@@ -9562,18 +6884,13 @@ lemma mV {d p a:ℕ}(hd:5<=d)(hp:p.Prime)(ha:1<=a)
       lam^2*(s:Y)^2:=by
    intro i
    let Δ:Y:=(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)
-   have Pa: |Δ| <=(s:Y):=by
-    rw[abs_le];have h1:-(s:Y)<=Δ:=by dsimp only[Δ];exact_mod_cast(hb i).1
-    have h2:Δ<=(s:Y):=by dsimp only[Δ];exact_mod_cast(hb i).2
-    exact⟨h1,h2⟩
+   have Pa: |Δ| <=(s:Y):=by rw[abs_le];have h1:-(s:Y)<=Δ:=(by dsimp only[Δ];exact_mod_cast(hb i).1);have h2:Δ<=(s:Y):=(by dsimp only[Δ];exact_mod_cast(hb i).2);exact⟨h1,h2⟩
    have Lr: |lam*Δ| <=1:=by
     rw[oe,q_ mW];have h1:lam* |Δ| <=lam*(s:Y):=eu Pa mW.le
     have h2:lam*(s:Y)<=1:=by dsimp[lam];rw[Xe,Rt (by positivity)];nlinarith
     exact h1.trans h2
    have hq:=BQ Lr
-   have nZ:(lam*Δ)^2<=lam^2*(s:Y)^2:=by
-    rw[wV];have:Δ^2<=(s:Y)^2:=by nlinarith[abs_le.mp Pa]
-    exact eu this (eF lam)
+   have nZ:(lam*Δ)^2<=lam^2*(s:Y)^2:=by rw[wV];have:Δ^2<=(s:Y)^2:=(by nlinarith[abs_le.mp Pa]);exact eu this (eF lam)
    linarith
   calc
    (∑i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)))
@@ -9589,11 +6906,7 @@ lemma mV {d p a:ℕ}(hd:5<=d)(hp:p.Prime)(ha:1<=a)
  let C₀ :Y:=Real.exp (lam*(a:Y))/(1-ρ)
  let T:ℕ:=Nat.ceil (C₀ /δ)+1
  have Lu:0<T:=abX _
- have G6:C₀ <=δ*(T:Y):=by
-  have NU:C₀ /δ<=(Nat.ceil (C₀ /δ):Y):=Nat.le_ceil _;have NV:C₀ /δ<=(T:Y):=by
-   have:(Nat.ceil (C₀ /δ):Y)<=(T:Y):=by exact_mod_cast Zq _
-   exact NU.trans this
-  linarith[(kS kQ).mp NV]
+ have G6:C₀ <=δ*(T:Y):=by have NU:C₀ /δ<=(Nat.ceil (C₀ /δ):Y):=Nat.le_ceil _;have NV:C₀ /δ<=(T:Y):=(by have:(Nat.ceil (C₀ /δ):Y)<=(T:Y):=(by exact_mod_cast Zq _);exact NU.trans this);linarith[(kS kQ).mp NV]
  let m:ℕ:=T*M^T
  have Lv:0< m:=Sx Lu (SA hM T)
  let f7:=Q T×(Q T->Q M)
@@ -9603,12 +6916,8 @@ lemma mV {d p a:ℕ}(hd:5<=d)(hp:p.Prime)(ha:1<=a)
   ((p:ℤ)^(s*(T-t.val)))•oN A t.val (λj=>f ⟨j.val,by omega⟩)
  let B:Q m->Ζ (Q d) (Q d) ℤ:=λi=>wP (DD.symm i)
  refine⟨p^(s*T),m,B,SA hp.pos _,Lv, ?_, ?_, ?_⟩
- ·intro r hr hd
-  have Uk:r∣p:=hr.dvd_of_dvd_pow hd;have Q5:r=p:=(Nat.prime_dvd_prime_iff_eq hr hp).mp Uk;rw[Q5];exact Xy p (by omega)
- ·intro i
-  rcases Ul:DD.symm i with⟨t,f⟩
-  change ak (p^(s*T)) (wP (DD.symm i));rw[Ul];dsimp only[wP];have h1:=(qG hA t.val (λj=>f ⟨j.val,by omega⟩)).smul (p^(s*(T-t.val)));have qY:p^(s*(T-t.val))*p^(s*t.val)=p^(s*T):=by rw[<- RJ,<-V7];congr 2;omega
-  rw[qY]at h1;simpa only[Yd]using h1
+ ·intro r hr hd;have Uk:r∣p:=hr.dvd_of_dvd_pow hd;have Q5:r=p:=(Nat.prime_dvd_prime_iff_eq hr hp).mp Uk;rw[Q5];exact Xy p (by omega)
+ ·intro i;rcases Ul:DD.symm i with⟨t,f⟩;change ak (p^(s*T)) (wP (DD.symm i));rw[Ul];dsimp only[wP];have h1:=(qG hA t.val (λj=>f ⟨j.val,by omega⟩)).smul (p^(s*(T-t.val)));have qY:p^(s*(T-t.val))*p^(s*t.val)=p^(s*T):=(by rw[<- RJ,<-V7];congr 2;omega);rw[qY]at h1;simpa only[Yd]using h1
  ·intro w hw
   have G7:∀q:f7,
     (eO (((p^(s*T):ℕ):ℤ)^2) ((wP q)ᵀ *ᵥ w)∧
@@ -9736,82 +7045,16 @@ lemma qO (d:ℕ):
  obtain⟨_,hy,rfl⟩:=List.mem_map.mp hx
  obtain⟨v,_,rfl⟩:=List.mem_map.mp hy
  exact refl v
-lemma b9 (d:ℕ):ϒ (Α (Q d) Y):=by
- apply isCompact_iff_compactSpace.mp;apply(isCompact_Icc (a:=(-1:Y)) (b:=1)).matrix.of_isClosed_subset
- ·exact isClosed_unitary
- ·intro M hM i j
-  exact abs_le.mp (by simpa[Real.norm_eq_abs]using Zw hM i j)
+lemma b9 (d:ℕ):ϒ (Α (Q d) Y):=by apply isCompact_iff_compactSpace.mp;apply(isCompact_Icc (a:=(-1:Y)) (b:=1)).matrix.of_isClosed_subset;(·exact isClosed_unitary);·intro M hM i j;exact abs_le.mp (by simpa[Real.norm_eq_abs]using Zw hM i j)
 end aE.rU
 open MeasureTheory ProbabilityTheory Filter Topology Set
 namespace aE.A8
-lemma mX {X E:Type*}[ϖ X][ϒ X]
-  [Ϗ X][OpensMeasurableSpace X]
-  [NormedAddCommGroup E][NormedSpace Y E][CompleteSpace E]
-  [Ϗ E][ϗ E](μ:Measure X)[IsProbabilityMeasure μ]
-  (D:Set X)(hD:Dense D)(f:C(X,E)){ε:Y}(hε:0<ε):
-  ∃n:ℕ,0<n∧∃u:Q n->X,(∀i,u i∈D)∧
-   ‖(n:Y)⁻¹•(∑i,f (u i))-∫x,f x ∂μ‖<ε:=by
- classical
- let laws:=λ_:ℕ=>μ
- let P:=Measure.infinitePi laws
- let F (i:ℕ)(ω:ℕ->X):=f (ω i)
- have hf:Integrable f μ:=
-  f.continuous.integrable_of_hasCompactSupport (kC _)
- have pre (i:ℕ):MeasurePreserving (Function.eval i) P μ:=
-  measurePreserving_eval_infinitePi laws i
- have hi:iIndepFun F P:=
-  iIndepFun_infinitePi (P:=laws) (X:=λ_=>(f:X->E)) (λ_=>f.continuous.measurable)
- have hL:=strong_law_ae F ((pre 0).integrable_comp hf.1 |>.2 hf)
-  (λ_ _ hij=>hi.indepFun hij)
-  (λi=>((pre i).hasLaw.identDistrib (pre 0).hasLaw).comp f.continuous.measurable)
- have Dj:∫w,F 0 w ∂P=∫x,f x ∂μ:=by
-  have q:=Y6 ((pre 0).measurable.aemeasurable)
-   (f:=(f:X->E)) (by rw[(pre 0).map_eq];exact hf.1)
-  simpa[(pre 0).map_eq,F,Function.eval]using q.symm
- rw[Dj]at hL
- obtain⟨ω,Um⟩:=hL.exists
- obtain⟨N,hN⟩:=Metric.tendsto_atTop.mp Um ε hε
- let n:=N+1
- let avg (v:Q n->X):E:=(n:Y)⁻¹•∑i,f (v i)
- have DE:Ξ avg:=by dsimp[avg];fun_prop
- let U:=avg ⁻¹' Metric.ball (∫x,f x ∂μ) ε
- have NY:IsOpen U:=DE.isOpen_preimage _ Metric.isOpen_ball
- have e9:U.Nonempty:=by refine⟨λi=>ω i, ?_⟩;change dist ((n:Y)⁻¹•∑i:Q n,f (ω (i:ℕ))) (∫x,f x ∂μ)<ε;rw[aam (λi=>f (ω i))];exact hN n (Zq _)
- have hd:Dense ((Set.univ:Set (Q n)).pi (λ_=>D)):=dense_pi _ λ_ _=>hD
- obtain⟨v,hv,Un⟩:=hd.exists_mem_open NY e9
- exact⟨n,abX _,v,λi=>hv i (Set.mem_univ _),
-  by simpa[U,avg,Metric.mem_ball,aat]using Un⟩
-lemma lM {X T:Type*}[ϖ X][ϒ X]
-  [Ϗ X][OpensMeasurableSpace X][ϖ T][ϒ T]
-  (μ:Measure X)[IsProbabilityMeasure μ](D:Set X)(hD:Dense D)
-  (K:C(X×T,Y)){ε:Y}(hε:0<ε):
-  ∃n:ℕ,0<n∧∃u:Q n->X,(∀i,u i∈D)∧
-   ∀t, |(n:Y)⁻¹*(∑i,K (u i,t))-∫x,K (x,t) ∂μ| <ε:=by
- let:Ϗ C(T,Y):=borel _
- let:ϗ C(T,Y):=⟨rfl⟩
- have hf:Integrable K.curry μ:=
-  K.curry.continuous.integrable_of_hasCompactSupport (kC _)
- obtain⟨n,hn,u,hu,he⟩:=mX μ D hD K.curry hε
- refine⟨n,hn,u,hu,λt=> ?_⟩
- have ht:=(ContinuousMap.norm_coe_le_norm
-  ((n:Y)⁻¹•(∑i,K.curry (u i))-∫x,K.curry x ∂μ) t).trans_lt he
- simpa only[ContinuousMap.sub_apply,ZQ,VH,
-  ContinuousMap.integral_apply hf,ContinuousMap.curry_apply,c_,Real.norm_eq_abs]using ht
+lemma mX {X E:Type*}[ϖ X][ϒ X] [Ϗ X][OpensMeasurableSpace X] [NormedAddCommGroup E][NormedSpace Y E][CompleteSpace E] [Ϗ E][ϗ E](μ:Measure X)[IsProbabilityMeasure μ] (D:Set X)(hD:Dense D)(f:C(X,E)){ε:Y}(hε:0<ε): ∃n:ℕ,0<n∧∃u:Q n->X,(∀i,u i∈D)∧ ‖(n:Y)⁻¹•(∑i,f (u i))-∫x,f x ∂μ‖<ε:=by classical let laws:=λ_:ℕ=>μ;let P:=Measure.infinitePi laws;let F (i:ℕ)(ω:ℕ->X):=f (ω i);have hf:Integrable f μ:= f.continuous.integrable_of_hasCompactSupport (kC _);have pre (i:ℕ):MeasurePreserving (Function.eval i) P μ:= measurePreserving_eval_infinitePi laws i;have hi:iIndepFun F P:= iIndepFun_infinitePi (P:=laws) (X:=λ_=>(f:X->E)) (λ_=>f.continuous.measurable);have hL:=strong_law_ae F ((pre 0).integrable_comp hf.1 |>.2 hf) (λ_ _ hij=>hi.indepFun hij) (λi=>((pre i).hasLaw.identDistrib (pre 0).hasLaw).comp f.continuous.measurable);have Dj:∫w,F 0 w ∂P=∫x,f x ∂μ:=(by have q:=Y6 ((pre 0).measurable.aemeasurable) (f:=(f:X->E)) (by rw[(pre 0).map_eq];exact hf.1);simpa[(pre 0).map_eq,F,Function.eval]using q.symm);rw[Dj]at hL;obtain⟨ω,Um⟩:=hL.exists;obtain⟨N,hN⟩:=Metric.tendsto_atTop.mp Um ε hε;let n:=N+1;let avg (v:Q n->X):E:=(n:Y)⁻¹•∑i,f (v i);have DE:Ξ avg:=(by dsimp[avg];fun_prop);let U:=avg ⁻¹' Metric.ball (∫x,f x ∂μ) ε;have NY:IsOpen U:=DE.isOpen_preimage _ Metric.isOpen_ball;have e9:U.Nonempty:=(by refine⟨λi=>ω i, ?_⟩;change dist ((n:Y)⁻¹•∑i:Q n,f (ω (i:ℕ))) (∫x,f x ∂μ)<ε;rw[aam (λi=>f (ω i))];exact hN n (Zq _));have hd:Dense ((Set.univ:Set (Q n)).pi (λ_=>D)):=dense_pi _ λ_ _=>hD;obtain⟨v,hv,Un⟩:=hd.exists_mem_open NY e9;exact⟨n,abX _,v,λi=>hv i (Set.mem_univ _), by simpa[U,avg,Metric.mem_ball,aat]using Un⟩
+lemma lM {X T:Type*}[ϖ X][ϒ X] [Ϗ X][OpensMeasurableSpace X][ϖ T][ϒ T] (μ:Measure X)[IsProbabilityMeasure μ](D:Set X)(hD:Dense D) (K:C(X×T,Y)){ε:Y}(hε:0<ε): ∃n:ℕ,0<n∧∃u:Q n->X,(∀i,u i∈D)∧ ∀t, |(n:Y)⁻¹*(∑i,K (u i,t))-∫x,K (x,t) ∂μ| <ε:=by let:Ϗ C(T,Y):=borel _;let:ϗ C(T,Y):=⟨rfl⟩;have hf:Integrable K.curry μ:= K.curry.continuous.integrable_of_hasCompactSupport (kC _);obtain⟨n,hn,u,hu,he⟩:=mX μ D hD K.curry hε;refine⟨n,hn,u,hu,λt=> ?_⟩;have ht:=(ContinuousMap.norm_coe_le_norm ((n:Y)⁻¹•(∑i,K.curry (u i))-∫x,K.curry x ∂μ) t).trans_lt he;simpa only[ContinuousMap.sub_apply,ZQ,VH, ContinuousMap.integral_apply hf,ContinuousMap.curry_apply,c_,Real.norm_eq_abs]using ht
 end aE.A8
 open MeasureTheory TopologicalSpace
 namespace aE.rU
-lemma dK (d:ℕ)[Ϗ (Α (Q d) Y)]
-  [ϗ (Α (Q d) Y)]{T:Type*}[ϖ T][ϒ T]:
-  ∃μ:Measure (Α (Q d) Y),μ.IsHaarMeasure∧IsProbabilityMeasure μ∧
-   ∀K:C(Α (Q d) Y×T,Y),∀ε:Y,0<ε->
-    ∃n:ℕ,0<n∧∃R:Q n->Α (Q d) Y,
-     (∀a i j,∃q:ℚ,(R a).val i j=(q:Y))∧
-     ∀t, |(n:Y)⁻¹*(∑a,K (R a,t))-∫x,K (x,t) ∂μ| <ε:=by
- let:ϒ (Α (Q d) Y):=b9 d
- let μ:Measure (Α (Q d) Y):=Measure.haarMeasure ⊤
- let:IsProbabilityMeasure μ:=⟨Ya⟩
- exact⟨μ,inferInstanceAs (Measure.haarMeasure _).IsHaarMeasure,inferInstance,
-  λK ε hε=>aE.A8.lM μ _ (qO d) K hε⟩
+lemma dK (d:ℕ)[Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]{T:Type*}[ϖ T][ϒ T]: ∃μ:Measure (Α (Q d) Y),μ.IsHaarMeasure∧IsProbabilityMeasure μ∧ ∀K:C(Α (Q d) Y×T,Y),∀ε:Y,0<ε-> ∃n:ℕ,0<n∧∃R:Q n->Α (Q d) Y, (∀a i j,∃q:ℚ,(R a).val i j=(q:Y))∧ ∀t, |(n:Y)⁻¹*(∑a,K (R a,t))-∫x,K (x,t) ∂μ| <ε:=by let:ϒ (Α (Q d) Y):=b9 d;let μ:Measure (Α (Q d) Y):=Measure.haarMeasure ⊤;let:IsProbabilityMeasure μ:=⟨Ya⟩;exact⟨μ,inferInstanceAs (Measure.haarMeasure _).IsHaarMeasure,inferInstance, λK ε hε=>aE.A8.lM μ _ (qO d) K hε⟩
 end aE.rU
 end
 namespace aE.gF
@@ -9865,11 +7108,8 @@ lemma cq {n:ℕ}
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
   have hm:=hc.measurable
   refine⟨P5 hm.aemeasurable, ?_, ?_⟩
-  ·apply(eae hm.aemeasurable (by exact Vy (by fun_prop) (by fun_prop))).mpr
-   apply nw;intro A;obtain⟨e,rfl⟩:=(eS d).surjective A;change ‖ύ (𝕜:=Y) _ u‖=1;rw[ka,e.norm_map,hu]
-  ·intro e
-   let A:=eS d e;have jP (B:(Α (Q d) Y)):e (orbit B)= orbit (A*B):=by change e _=ύ (𝕜:=Y) (A.val*B.val) u;rw[KU];change e _=ύ (𝕜:=Y) A.val (orbit B);exact(ka d e _).symm
-   refine⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw[Xh e.continuous.measurable hm];have tF:(e∘orbit)= orbit∘(λB=>A*B):=funext jP;rw[tF,<-Xh hm (by fun_prop),Y9]
+  ·apply(eae hm.aemeasurable (by exact Vy (by fun_prop) (by fun_prop))).mpr;apply nw;intro A;obtain⟨e,rfl⟩:=(eS d).surjective A;change ‖ύ (𝕜:=Y) _ u‖=1;rw[ka,e.norm_map,hu]
+  ·intro e;let A:=eS d e;have jP (B:(Α (Q d) Y)):e (orbit B)= orbit (A*B):=(by change e _=ύ (𝕜:=Y) (A.val*B.val) u;rw[KU];change e _=ύ (𝕜:=Y) A.val (orbit B);exact(ka d e _).symm);refine⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw[Xh e.continuous.measurable hm];have tF:(e∘orbit)= orbit∘(λB=>A*B):=funext jP;rw[tF,<-Xh hm (by fun_prop),Y9]
  have mY {d:ℕ}(j:Q d)
    [Ϗ (Α (Q d) Y)][ϗ (Α (Q d) Y)]
    (μ:Measure (Α (Q d) Y))[μ.IsMulLeftInvariant][IsProbabilityMeasure μ]
@@ -9882,11 +7122,7 @@ lemma cq {n:ℕ}
    (w v:ο Y (Q d)):
    (∫A,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=
      Φ (t *‖w‖*‖v‖):=by
-  obtain⟨u,hu,Uo⟩:∃u:ο Y (Q d),‖u‖=1∧‖w‖•u=w:=by
-   by_cases hw:w=0
-   · refine⟨ϔ j 1, ?_,by simp[hw]⟩
-     simp[ϔ,YH]
-   · exact⟨NormedSpace.normalize w,NormedSpace.norm_normalize hw,NormedSpace.norm_smul_normalize w⟩
+  obtain⟨u,hu,Uo⟩:∃u:ο Y (Q d),‖u‖=1∧‖w‖•u=w:=by by_cases hw:w=0;(·refine⟨ϔ j 1, ?_,by simp[hw]⟩;simp[ϔ,YH]);· exact⟨NormedSpace.normalize w,NormedSpace.norm_normalize hw,NormedSpace.norm_smul_normalize w⟩
   let orbit (A:Α (Q d) Y):=ύ (𝕜:=Y) A.val u
   have hc:Ξ orbit:=
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
@@ -9912,9 +7148,7 @@ lemma cq {n:ℕ}
    (∫A,(∫s,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val (f s))) ∂ν) ∂μ)=c:=by
   let K (A:Α (Q d) Y)(s:S):=
    Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val (f s)))
-  have hc:Ξ (Function.uncurry K):=by
-   apply Real.continuous_cos.comp;apply continuous_const.mul;apply continuous_const.inner;apply(Eu 2 _).comp;exact(continuous_subtype_val.comp U7).matrix_mulVec
-     ((Wo 2 _).comp (f.continuous.comp PY))
+  have hc:Ξ (Function.uncurry K):=by apply Real.continuous_cos.comp;apply continuous_const.mul;apply continuous_const.inner;apply(Eu 2 _).comp;exact(continuous_subtype_val.comp U7).matrix_mulVec ((Wo 2 _).comp (f.continuous.comp PY))
   have Ra:Integrable (Function.uncurry K) (μ.prod ν):=by apply(o_ (1:Y)).mono' hc.aestronglyMeasurable;exact nw _ λ_=>by simp[K,Function.uncurry,Real.norm_eq_abs,abs_le,Real.neg_one_le_cos,Real.cos_le_one]
   change (∫A,∫s,K A s ∂ν ∂μ)=c
   rw[integral_integral_swap Ra]
@@ -9941,9 +7175,7 @@ lemma cq {n:ℕ}
   let f (A:Α (Q d) Y):=Real.sin (t *inner Y v (ύ (𝕜:=Y) A.val w))
   let g:=LinearIsometryEquiv.neg Y (E:=ο Y (Q d))
   let N:=eS d g
-  have hN (A:Α (Q d) Y):f (N*A)=-f A:=by
-   have h:ύ (𝕜:=Y) (N.val*A.val) w=-ύ (𝕜:=Y) A.val w:=by rw[KU];exact ka d g _
-   change Real.sin (t *inner Y v (ύ (𝕜:=Y) (N.val*A.val) w))=_;rw[h];simp[f]
+  have hN (A:Α (Q d) Y):f (N*A)=-f A:=by have h:ύ (𝕜:=Y) (N.val*A.val) w=-ύ (𝕜:=Y) A.val w:=(by rw[KU];exact ka d g _);change Real.sin (t *inner Y v (ύ (𝕜:=Y) (N.val*A.val) w))=_;rw[h];simp[f]
   have h:=integral_mul_left_eq_self (μ:=μ) f N
   simp_rw[hN]at h
   rw[integral_neg]at h
@@ -10014,10 +7246,7 @@ lemma cq {n:ℕ}
    apply(Eu 2 _).comp;apply W7;intro i;change Ξ (λR=>Sum.elim (aaT R).ofLp (λk=>((ko (R:=ℤ) w k:ℤ):Y)) (finSumFinEquiv.symm i));cases finSumFinEquiv.symm i with
    | inl k=>exact(VN k).comp ((Wo 2 _).comp hV)
    | inr k=>exact k_
-  have bB (R:Α (Q 4) Y):‖aaG R‖=eY w:=by
-   have hv:‖aaT R‖=‖yW‖:=by obtain⟨e,rfl⟩:=(eS 4).surjective R;change ‖ύ (𝕜:=Y) _ yW‖=_;rw[ka,e.norm_map]
-   rw[<- zF];apply(sq_eq_sq₀ (qv _) (qv _)).mp;rw[show ‖aaG R‖^2=_ from Fj _ _,<-fW,hv,
-     fW yW,fW,m1]
+  have bB (R:Α (Q 4) Y):‖aaG R‖=eY w:=by have hv:‖aaT R‖=‖yW‖:=(by obtain⟨e,rfl⟩:=(eS 4).surjective R;change ‖ύ (𝕜:=Y) _ yW‖=_;rw[ka,e.norm_map]);rw[<- zF];apply(sq_eq_sq₀ (qv _) (qv _)).mp;rw[show ‖aaG R‖^2=_ from Fj _ _,<-fW,hv, fW yW,fW,m1]
   let c:=eA (4+n) (eY w*Real.sqrt (eV u))
   let:Ϙ (Ζ (Q 4) (Q 4) Y):=
    inferInstanceAs (Ϙ (Q 4->Q 4->Y))
@@ -10263,10 +7492,7 @@ lemma iZ:
    (sparse:(B.card:Y)<=e*Fintype.card I): |avg f| <=2*e:=by
   classical
   have hp:0<(Fintype.card I:Y):=by positivity
-  have point (i:I): |f i| <=e+(if i∈B then 1 else 0):=by
-   by_cases h:i∈B
-   ·rw[VI h];linarith[all i]
-   ·simpa[h]using outside i h
+  have point (i:I): |f i| <=e+(if i∈B then 1 else 0):=by by_cases h:i∈B;(·rw[VI h];linarith[all i]);·simpa[h]using outside i h
   have sum:=kq (s:=univ) (λi _=>point i)
   simp only[Tr,XC,Xc,wk,sum_boole,
    filter_mem_eq_inter,Yt]at sum
@@ -10303,9 +7529,7 @@ lemma iZ:
   obtain⟨D,hD,v,hv⟩:=dr (λp:I×J=>L p.1 p.2)
   let B:Ζ I J ℤ:=Matrix.of (λi j=>v (i,j))
   have Ba (i:I)(j:J):(B i j:ℚ)=D*L i j:=hv (i,j)
-  have ident (i s:I):(∑j,(B i j:Y)*(A j s:Y))=if i=s then D else 0:=by
-   have e:=congrArg (λM:Ζ I I ℚ=>M i s) hL;change (∑j,L i j*(A j s:ℚ))=(1:Ζ I I ℚ) i s at e;have z:(∑j,(B i j:ℚ)*(A j s:ℚ))=(if i=s then (D:ℚ) else 0):=by simp_rw[Ba,eG];rw[<- N5,e,Matrix.one_apply];split_ifs<;>simp
-   exact_mod_cast z
+  have ident (i s:I):(∑j,(B i j:Y)*(A j s:Y))=if i=s then D else 0:=by have e:=congrArg (λM:Ζ I I ℚ=>M i s) hL;change (∑j,L i j*(A j s:ℚ))=(1:Ζ I I ℚ) i s at e;have z:(∑j,(B i j:ℚ)*(A j s:ℚ))=(if i=s then (D:ℚ) else 0):=(by simp_rw[Ba,eG];rw[<- N5,e,Matrix.one_apply];split_ifs<;>simp);exact_mod_cast z
   refine⟨D,hD,B,?_⟩
   intro θ i
   simp_rw[N5,<- eG]
@@ -10343,19 +7567,8 @@ lemma iZ:
   have Ba (k:J)(i j:I):(B k i j:Y)=D*(H k).val i j:=by rw[hq];exact_mod_cast hv (k,i,j)
   have Rd:(D:Y)≠0:=by exact_mod_cast hD.ne'
   refine⟨D,hD,B,Ba,?_,?_⟩
-  ·intro k w
-   have e (t:I):((B k*ᵥ w) t:Y)=D*((H k).val*ᵥ (λi=>(w i:Y))) t:=by simp only[Matrix.mulVec,dotProduct,VZ,J_,Ba,eG,ew]
-   simp only[e,wV,<- ew,Bb]
-  ·intro k u u' hu
-   have Lz (t:I):((H k).val.transpose *ᵥ (λi=>(u i:Y))) t=
-     ((H k).val.transpose *ᵥ (λi=>(u' i:Y))) t:=by
-    have eq:=IV hu t
-    change ∑j,(B k j t:ℚ)*u j=∑j,(B k j t:ℚ)*u' j at eq
-    have er:∑j,(B k j t:Y)*(u j:Y)=∑j,(B k j t:Y)*(u' j:Y):=by exact_mod_cast eq
-    simp only[Ba,eG,<- ew]at er
-    exact n8 Rd er
-   have eq:=congrArg ((H k).val.mulVec) (funext Lz);have ht:(H k).val*(H k).val.transpose=1:=by simpa[Matrix.star_eq_conjTranspose]using Matrix.mem_unitaryGroup_iff.mp (H k).property
-   simp only[Matrix.mulVec_mulVec,ht,Matrix.one_mulVec]at eq;funext j;exact_mod_cast IV eq j
+  ·intro k w;have e (t:I):((B k*ᵥ w) t:Y)=D*((H k).val*ᵥ (λi=>(w i:Y))) t:=(by simp only[Matrix.mulVec,dotProduct,VZ,J_,Ba,eG,ew]);simp only[e,wV,<- ew,Bb]
+  ·intro k u u' hu;have Lz (t:I):((H k).val.transpose *ᵥ (λi=>(u i:Y))) t= ((H k).val.transpose *ᵥ (λi=>(u' i:Y))) t:=(by have eq:=IV hu t;change ∑j,(B k j t:ℚ)*u j=∑j,(B k j t:ℚ)*u' j at eq;have er:∑j,(B k j t:Y)*(u j:Y)=∑j,(B k j t:Y)*(u' j:Y):=(by exact_mod_cast eq);simp only[Ba,eG,<- ew]at er;exact n8 Rd er);have eq:=congrArg ((H k).val.mulVec) (funext Lz);have ht:(H k).val*(H k).val.transpose=1:=(by simpa[Matrix.star_eq_conjTranspose]using Matrix.mem_unitaryGroup_iff.mp (H k).property);simp only[Matrix.mulVec_mulVec,ht,Matrix.one_mulVec]at eq;funext j;exact_mod_cast IV eq j
  have BS {I J:Type}[Fintype I][Fintype J][ϑ I][ϑ J]
    (S:Ε (I×J))(b:Y)(hb:(Fintype.card I:Y)*b<S.card):
    ∃i:I,b<((Finset.univ.filter (λj=>(i,j)∈S)).card:Y):=by
@@ -10442,14 +7655,8 @@ lemma iZ:
   let E:Q k×Q J≃Q (k*J):=finProdFinEquiv
   let R (t:Q (k*J)):=B (E.symm t).1*A (E.symm t).2
   refine⟨R,λt=>tL (hB _) (hA _),?_,?_⟩
-  ·intro S hS
-   let U:=S.map E.symm.toEmbedding;have n6:U.card=S.card:=XY _;have h:=Bc (0:Q d) e A B (by simpa using rank) hinv U
-    (by simpa only[BF,g_,n6]using hS)
-   intro w w' Re;apply h;funext j;obtain⟨t,ht,Pb⟩:=Finset.mem_map.mp j.property;have val:=IV Re ⟨t,ht⟩;change (∑i,((B j.val.1*A j.val.2) i 0:ℚ)*w i)=
-    ∑i,((B j.val.1*A j.val.2) i 0:ℚ)*w' i
-   change E.symm t=j.val at Pb;rw[<- Pb];exact val
-  ·intro f
-   rw[<- m4 (λt:Q k×Q J=>f (B t.1*A t.2))];simp only[avg,g_,BF];rw[E.symm.sum_comp (λt:Q k×Q J=>f (B t.1*A t.2))]
+  ·intro S hS;let U:=S.map E.symm.toEmbedding;have n6:U.card=S.card:=XY _;have h:=Bc (0:Q d) e A B (by simpa using rank) hinv U (by simpa only[BF,g_,n6]using hS);intro w w' Re;apply h;funext j;obtain⟨t,ht,Pb⟩:=Finset.mem_map.mp j.property;have val:=IV Re ⟨t,ht⟩;change (∑i,((B j.val.1*A j.val.2) i 0:ℚ)*w i)= ∑i,((B j.val.1*A j.val.2) i 0:ℚ)*w' i;change E.symm t=j.val at Pb;rw[<- Pb];exact val
+  ·intro f;rw[<- m4 (λt:Q k×Q J=>f (B t.1*A t.2))];simp only[avg,g_,BF];rw[E.symm.sum_comp (λt:Q k×Q J=>f (B t.1*A t.2))]
  have d8 {d:ℕ}[NeZero d](hd:2<=d)
    {ι:Type}[Fintype ι](t:ι->ℚ)(ht:Ο t)
    (n6:2*(d-1)<Fintype.card ι)(w:Q d->ℚ)
@@ -10462,33 +7669,21 @@ lemma iZ:
    Zf _ _ λi _=>(ZZ _).trans (by have:=i.isLt;omega)
   have Rg:B.natDegree<=d-1:=
    Zf _ _ λi _=>(ZZ _).trans (by have:=i.isLt;omega)
-  have Qa:A=B:=by
-   apply sub_eq_zero.mp;refine eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ ht ?_ ?_
-   ·intro j
-    simp only[eval_sub,A,B,aaX,eval_monomial,ew,eG]at hz ⊢;simpa[ew,eG]using hz j
-   ·exact SC ((natDegree_sub_le A B).trans (max_le Rf (by omega))) n6
+  have Qa:A=B:=by apply sub_eq_zero.mp;refine eq_zero_of_natDegree_lt_card_of_eval_eq_zero _ ht ?_ ?_;(·intro j;simp only[eval_sub,A,B,aaX,eval_monomial,ew,eG]at hz ⊢;simpa[ew,eG]using hz j);·exact SC ((natDegree_sub_le A B).trans (max_le Rf (by omega))) n6
   let last:Q d:=⟨d-1,by omega⟩
   have Fl:A.coeff (2*(d-1))=w 0:=
          by
    rw[show A=_ from rfl,Z7]
    rw[r_ last]
    ·simp[last]
-   ·intro i _ hi
-    exact coeff_monomial_of_ne _ (by
-         have:i.val≠last.val:=λh=>hi (WI h)
-         dsimp[last]at this;omega)
+   ·intro i _ hi;exact coeff_monomial_of_ne _ (by have:i.val≠last.val:=λh=>hi (WI h);dsimp[last]at this;omega)
    ·simp
   have NZ:w 0=0:=by rw[Qa,coeff_eq_zero_of_natDegree_lt (SC Rg (by omega))]at Fl;exact Fl.symm
   have hB:B=0:=by rw[<- Qa];simp[A,NZ]
   funext j
   have cj:=congrArg (λp:ℚ[X]=>p.coeff j.val) hB
   change B.coeff j.val=(0:ℚ[X]).coeff j.val at cj
-  have cB:B.coeff j.val=2*w j:=by
-   rw[show B=_ from rfl,Z7,r_ j]
-   ·simp
-   ·intro i _ e9
-    exact coeff_monomial_of_ne _ (λh=>e9 (WI h.symm))
-   ·simp
+  have cB:B.coeff j.val=2*w j:=by rw[show B=_ from rfl,Z7,r_ j];(·simp);(·intro i _ e9;exact coeff_monomial_of_ne _ (λh=>e9 (WI h.symm)));·simp
   rw[cB,coeff_zero]at cj
   change w j=0
   linarith
@@ -10510,9 +7705,7 @@ lemma iZ:
   calc
    _=∑i,(D^2*(w i)^2-(4*D*S)*(u i*w i)+(4*S^2)*(u i)^2):=by apply b_ rfl;intro i _;ring
    _=_:=by
-    rw[f_,wD,<-ew,<-ew,
-     <-ew]
-    change D^2*_-(4*D*S)*S+(4*S^2)*D=D^2*_;ring
+    rw[f_,wD,<-ew,<-ew, <-ew];change D^2*_-(4*D*S)*S+(4*S^2)*D=D^2*_;ring
  have i0 {d:ℕ}[NeZero d](hd:2<=d)
    {ι:Type}[Fintype ι](t:ι->ℤ)(ht:Ο t):
    ∃L:ℕ,0<L∧∃A:ι->Ζ (Q d) (Q d) ℤ,
@@ -10532,24 +7725,8 @@ lemma iZ:
    c s*((if i=j then D s else 0)-2*u s i*u s j)
   have rg:(Z.toNat:ℤ)=Z:=WD hZ.le
   refine⟨Z.toNat,by omega,A, ?_, ?_⟩
-  ·intro s w
-   have hh:=tM (u s) w;let A' :Ζ (Q d) (Q d) ℤ:=λi j=>(if i=j then D s else 0)-2*u s i*u s j
-   change ∑i,((A' *ᵥ w) i)^2=(D s)^2*∑i,(w i)^2 at hh;have mw (i:Q d):(A s*ᵥ w) i=c s*((A' *ᵥ w) i):=by simp only[A,A',Matrix.mulVec,dotProduct,Matrix.of_apply,ew,eG]
-   simp only[mw,wV];rw[<- ew,hh,rg,<-eG,<-wV,Uq]
-  ·intro S hS
-   let M:Ζ S (Q d) ℚ:=Matrix.of λs i=>(A s.val i 0:ℚ)
-   change Ο M.mulVec;change Ο M.toLin';apply LinearMap.ker_eq_bot.mp;rw[LinearMap.ker_eq_bot'];intro w hw;refine d8 hd (λs:S=>(t s.val:ℚ)) ?_ (by simpa using hS) w ?_
-   ·intro a b hab
-    change (t a.val:ℚ)=t b.val at hab;exact Sy (ht (by exact_mod_cast hab))
-   ·intro j
-    have e:=IV hw j;change (∑i,(A j.val i 0:ℚ)*w i)=0 at e;have Ur:(c j.val:ℚ)≠0:=by exact_mod_cast(hc j.val).ne'
-    have hr (i:Q d):(A j.val i 0:ℚ)=
-       (c j.val:ℚ)*((if i=0 then (D j.val:ℚ) else 0)-2*(t j.val:ℚ)^i.val):=by
-     by_cases he:i=0<;>simp[A,u,he]
-    simp_rw[hr,eG]at e;rw[<- ew]at e;have e' :=(mul_eq_zero.mp e).resolve_left Ur;have Us:(D j.val:ℚ)=∑i:Q d,(t j.val:ℚ)^(2*i.val):=by simp only[D,u,VZ,Int.cast_pow];apply b_ rfl;intro i _;rw[<- WL,Nat.mul_comm]
-    simp only[sub_mul,wD,ite_mul,zero_mul,aaf,
-     oI,if_true]at e'
-    rw[<- Us,j_ (w 0)];convert e' using 2;rw[ew];apply b_ rfl;intro i _;ring
+  ·intro s w;have hh:=tM (u s) w;let A' :Ζ (Q d) (Q d) ℤ:=λi j=>(if i=j then D s else 0)-2*u s i*u s j;change ∑i,((A' *ᵥ w) i)^2=(D s)^2*∑i,(w i)^2 at hh;have mw (i:Q d):(A s*ᵥ w) i=c s*((A' *ᵥ w) i):=(by simp only[A,A',Matrix.mulVec,dotProduct,Matrix.of_apply,ew,eG]);simp only[mw,wV];rw[<- ew,hh,rg,<-eG,<-wV,Uq]
+  ·intro S hS;let M:Ζ S (Q d) ℚ:=Matrix.of λs i=>(A s.val i 0:ℚ);change Ο M.mulVec;change Ο M.toLin';apply LinearMap.ker_eq_bot.mp;rw[LinearMap.ker_eq_bot'];intro w hw;refine d8 hd (λs:S=>(t s.val:ℚ)) ?_ (by simpa using hS) w ?_;(·intro a b hab;change (t a.val:ℚ)=t b.val at hab;exact Sy (ht (by exact_mod_cast hab)));·intro j;have e:=IV hw j;change (∑i,(A j.val i 0:ℚ)*w i)=0 at e;have Ur:(c j.val:ℚ)≠0:=(by exact_mod_cast(hc j.val).ne');have hr (i:Q d):(A j.val i 0:ℚ)= (c j.val:ℚ)*((if i=0 then (D j.val:ℚ) else 0)-2*(t j.val:ℚ)^i.val):=(by by_cases he:i=0<;>simp[A,u,he]);simp_rw[hr,eG]at e;rw[<- ew]at e;have e' :=(mul_eq_zero.mp e).resolve_left Ur;have Us:(D j.val:ℚ)=∑i:Q d,(t j.val:ℚ)^(2*i.val):=(by simp only[D,u,VZ,Int.cast_pow];apply b_ rfl;intro i _;rw[<- WL,Nat.mul_comm]);simp only[sub_mul,wD,ite_mul,zero_mul,aaf, oI,if_true]at e';rw[<- Us,j_ (w 0)];convert e' using 2;rw[ew];apply b_ rfl;intro i _;ring
  have BT {I J:Type}[Fintype I][Fintype J]
    [ϑ I][ϑ J](A:Ζ J I ℤ)
    (hinj:Ο (A.map (Int.castRingHom ℚ)).mulVec):
@@ -10597,32 +7774,20 @@ lemma iZ:
   have coef:C k*M⁻¹<1:=by rwa[<- Qi,ZI hM]
   linarith only[WG coef hu,show eV u<=(C k*M⁻¹)*eV u by simpa[eG]using lower]
  have wW (d:ℕ)(hd:3<=d)(t:Y): |eA d t| <=1:=by
-  let a:=((d:Y)-3)/2;let w (u:Y):=(1-u^2)^a;have ha:0<=a:=by
-   dsimp[a];have vj:(3:Y)<=d:=by exact_mod_cast hd
-   linarith
+  let a:=((d:Y)-3)/2;let w (u:Y):=(1-u^2)^a;have ha:0<=a:=by dsimp[a];have vj:(3:Y)<=d:=(by exact_mod_cast hd);linarith
   have wc:Ξ w:=(Real.continuous_rpow_const ha).comp (show Ξ (λu:Y=>1-u^2) by fun_prop);have cc:Ξ (λu=>Real.cos (2*V*t*u)*w u):=by fun_prop
-  have cF:0<∫u in (-1:Y)..1,w u:=by
-   apply B_ (wc.intervalIntegrable _ _)
-   ·intro u hu
-    apply Real.rpow_pos_of_pos;nlinarith[mul_pos (sub_pos.mpr hu.2) (show 0<u+1 by linarith[hu.1])]
-   ·norm_num
+  have cF:0<∫u in (-1:Y)..1,w u:=by apply B_ (wc.intervalIntegrable _ _);(·intro u hu;apply Real.rpow_pos_of_pos;nlinarith[mul_pos (sub_pos.mpr hu.2) (show 0<u+1 by linarith[hu.1])]);·norm_num
   have non (u:Y)(hu:u∈Χ (-1:Y) 1):0<=w u:=by apply Real.rpow_nonneg;nlinarith[e4 (sub_nonneg.mpr hu.2) (show 0<=u+1 by linarith[hu.1])]
   change |(∫u in (-1:Y)..1,Real.cos (2*V*t*u)*w u)/(∫u in (-1:Y)..1,w u)| <=1
   rw[VK,q_ cF,Rt cF,abs_le];constructor
-  ·rw[<- Ze]
-   apply vM (by norm_num) (wc.neg.intervalIntegrable _ _) (cc.intervalIntegrable _ _);intro u hu;change-w u<=_;nlinarith only[ez (Real.neg_one_le_cos (2*V*t*u)) (non u hu)]
-  ·apply vM (by norm_num) (cc.intervalIntegrable _ _) (wc.intervalIntegrable _ _)
-   intro u hu;exact Xv (non u hu) (Real.cos_le_one _)
+  ·rw[<- Ze];apply vM (by norm_num) (wc.neg.intervalIntegrable _ _) (cc.intervalIntegrable _ _);intro u hu;change-w u<=_;nlinarith only[ez (Real.neg_one_le_cos (2*V*t*u)) (non u hu)]
+  ·apply vM (by norm_num) (cc.intervalIntegrable _ _) (wc.intervalIntegrable _ _);intro u hu;exact Xv (non u hu) (Real.cos_le_one _)
  have fQ {ι:Type}(d:ℕ)(hd:3<=d)(W:Ε ι)
    (L:ι->Y)(hL:∀w∈W,0<L w)(e:Y)(he:0<e):
    ∃D:Y,0<=D∧∀t,D<=t->∀w∈W, |eA d (L w*t)| <=e:=by
-  have ha:0<=((d:Y)-3)/2:=by
-   have vj:(3:Y)<=d:=by exact_mod_cast hd
-   linarith
+  have ha:0<=((d:Y)-3)/2:=by have vj:(3:Y)<=d:=(by exact_mod_cast hd);linarith
   have hc:=(Real.continuous_rpow_const ha).comp (show Ξ (λu:Y=>1-u^2) by fun_prop)
-  have ht:Tendsto (eA d) atTop (𝓝 0):=by
-   delta eA;simpa using(OMA.ek.decay _ hc).div_const
-    (∫u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
+  have ht:Tendsto (eA d) atTop (𝓝 0):=by delta eA;simpa using(OMA.ek.decay _ hc).div_const (∫u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
   have each (w:ι)(hw:w∈W):∀ᶠ t:Y in atTop, |eA d (L w*t)| <=e:=by have h:=(ht.comp (tendsto_id.const_mul_atTop (hL w hw))).norm;simpa[Function.comp_def,Real.norm_eq_abs]using h.eventually_le_const (by simpa using he:‖(0:Y)‖<e)
   obtain⟨D,hD⟩:=Filter.eventually_atTop.1 ((Z6 W).mpr each)
   exact⟨max 0 D,w_ _ _,λt ht=>hD t ((uD _ _).trans ht)⟩
@@ -10638,11 +7803,7 @@ lemma iZ:
   classical
   let A:=Matrix.of (λ(j:Q J) i=>R j i (ϐ (Sum.inl (0:Q 4))))
   obtain⟨κ,Ut,Jy⟩:=j3 A (e*J) rank
-  have hL (w:Q (4+n)->ℤ)(hw:w∈W):0<eY (eU w):=by
-   apply Real.sqrt_pos.mpr;apply Xb
-   ·exact λi _=>eF _
-   ·obtain⟨i,hi⟩:=Function.ne_iff.mp (hW w hw)
-    exact⟨i,mem_univ _,Xr (by change ((eU w i:ℤ):Y)≠0;exact_mod_cast(show eU w i≠0 from hi))⟩
+  have hL (w:Q (4+n)->ℤ)(hw:w∈W):0<eY (eU w):=by apply Real.sqrt_pos.mpr;apply Xb;(·exact λi _=>eF _);·obtain⟨i,hi⟩:=Function.ne_iff.mp (hW w hw);exact⟨i,mem_univ _,Xr (by change ((eU w i:ℤ):Y)≠0;exact_mod_cast(show eU w i≠0 from hi))⟩
   obtain⟨D,hD,far⟩:=fQ 4 (by decide) W (λw=>eY (eU w)) hL e he
   refine⟨D^2/κ+1,by positivity,?_⟩
   intro u hu w hw
@@ -10651,19 +7812,8 @@ lemma iZ:
   have hb:(B.card:Y)<=e*J:=Jy u hq
   have:Nonempty (Q J):=⟨⟨0,hJ⟩⟩
   apply m5 B e he.le _ _ _ (by simpa using hb)
-  ·intro j
-   dsimp only[comparison];rw[oe];exact ZM (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩) (nR _)
-    (wW 4 (by decide) _)
-  ·intro j hj
-   have hp:κ*eV u<(∑i,(A j i:Y)*u i)^2:=by simpa only[B,VX,oI,Ws,not_le]using hj
-   have EI:(∑i,(A j i:Y)*u i)^2<=eV (eU (pull (R j) u)):=by
-    exact ZE (s:=univ) (f:=λr:Q 4=>(eU (pull (R j) u) r)^2)
-     (λr _=>eF _) (mem_univ 0)
-   have z7:D<=Real.sqrt (eV (eU (pull (R j) u))):=by
-    apply Real.le_sqrt_of_sq_le;have h1:D^2/κ<=eV u:=by linarith
-    have h2:=(kS Ut).mp h1;linarith
-   dsimp only[comparison];rw[oe];exact(Xv (nR _) (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩)).trans
-    (far _ z7 w hw)
+  ·intro j;dsimp only[comparison];rw[oe];exact ZM (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩) (nR _) (wW 4 (by decide) _)
+  ·intro j hj;have hp:κ*eV u<(∑i,(A j i:Y)*u i)^2:=(by simpa only[B,VX,oI,Ws,not_le]using hj);have EI:(∑i,(A j i:Y)*u i)^2<=eV (eU (pull (R j) u)):=(by exact ZE (s:=univ) (f:=λr:Q 4=>(eU (pull (R j) u) r)^2) (λr _=>eF _) (mem_univ 0));have z7:D<=Real.sqrt (eV (eU (pull (R j) u))):=(by apply Real.le_sqrt_of_sq_le;have h1:D^2/κ<=eV u:=(by linarith);have h2:=(kS Ut).mp h1;linarith);dsimp only[comparison];rw[oe];exact(Xv (nR _) (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩)).trans (far _ z7 w hw)
  let ct:Prop:=∀n:ℕ,0<n->∀L J:ℕ,0<L->0<J->
    ∀A:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ,(∀l,cP L (A l))->
    ∀W:Ε (Q (4+n)->ℤ),∀T e:Y,0<T->0<e->
@@ -10674,35 +7824,18 @@ lemma iZ:
       eA (4+n) (eY w*(L*Real.sqrt (eV u)))| <=e
  have sK (bounded:ct):gF:=by
   classical
-  intro n hn W hw ε hε;let e:=ε/4;have he:0<e:=by dsimp[e];positivity
-  obtain⟨J,hJ⟩:=Wd ((2*(4+n-1):ℕ)/e);have Rh:(0:Y)<((2*(4+n-1):ℕ):Y):=by exact_mod_cast(show 0<2*(4+n-1) by omega)
-  have jR:0<(J:Y):=(SV Rh he).trans hJ;have DI:0<J:=by exact_mod_cast jR
-  have:NeZero J:=⟨DI.ne'⟩;obtain⟨L,hL,A,n3,DJ⟩:=i0 (d:=4+n) (by omega)
-   (λi:Q J=>(i.val:ℤ)) (λi j h=>WI (by change (i.val:ℤ)=(j.val:ℤ)at h;exact_mod_cast h))
-  have H5 (l:Q J):cP L (A l):=λw=>by exact_mod_cast n3 l w
+  intro n hn W hw ε hε;let e:=ε/4;have he:0<e:=(by dsimp[e];positivity);obtain⟨J,hJ⟩:=Wd ((2*(4+n-1):ℕ)/e);have Rh:(0:Y)<((2*(4+n-1):ℕ):Y):=(by exact_mod_cast(show 0<2*(4+n-1) by omega));have jR:0<(J:Y):=(SV Rh he).trans hJ;have DI:0<J:=(by exact_mod_cast jR);have:NeZero J:=⟨DI.ne'⟩;obtain⟨L,hL,A,n3,DJ⟩:=i0 (d:=4+n) (by omega) (λi:Q J=>(i.val:ℤ)) (λi j h=>WI (by change (i.val:ℤ)=(j.val:ℤ)at h;exact_mod_cast h));have H5 (l:Q J):cP L (A l):=λw=>by exact_mod_cast n3 l w
   have rank (S:Ε (Q J))(hs:e*J<S.card):
     Ο (Matrix.of (λ(j:S) i=>
      ((A j.val i (0:Q (4+n))):ℚ))).mulVec:=by
    apply DJ
    have lo:=(TF he).mp hJ
    exact_mod_cast(show((2*(4+n-1):ℕ):Y)<S.card by linarith)
-  have f0:ϐ (Sum.inl (0:Q 4))=(0:Q (4+n)):=WI rfl;obtain⟨LA,N0,tail⟩:=j4 DI A W hw e he (by simpa only[f0]using rank);have Ri (w:Q (4+n)->ℤ) (h:w∈W):0<eY w:=by obtain⟨i,hi⟩:=Function.ne_iff.mp (hw w h);apply Real.sqrt_pos.mpr;apply Xb (λi _=>eF _);refine⟨ϐ (Sum.inl i),mem_univ _,Xr ?_⟩;change (w (ϐ (Sum.inl i)):Y)≠0;exact_mod_cast(show w (ϐ (Sum.inl i))≠0 from hi)
-  obtain⟨D,hD,decay⟩:=fQ (4+n) (by omega) W eY Ri e he;let T:=max LA (D^2);have Uv:0<T:=N0.trans_le (w_ _ _);obtain⟨k,H,hk,Rj,compact⟩:=bounded n hn L J hL DI A H5 W T e Uv he;have:NeZero k:=⟨hk.ne'⟩;obtain⟨M,hM,B,Rk,hB,hinv⟩:=bW H Rj;obtain⟨R,bB,LB,heq⟩:=vP L M e A B H5 hB rank hinv;refine⟨M*L,k*J,R,Sx hM hL,Sx hk DI,bB,?_,?_⟩
-  ·intro S hS
-   rw[f0];apply LB;have hp:0<=((k*J:ℕ):Y):=by positivity
-   have KC:e<=ε:=by dsimp[e];linarith
-   exact(ez KC hp).trans_lt hS
-  intro u w k5;let v (s:Q (4+n)):=(M:Y)*u s;have N1 (i:Q k):pull (B i) u=(H i).val.transpose *ᵥ v:=
-   j2 M _ _ (Rk i) u
-  have rad:(M*L:ℕ)*Real.sqrt (eV u)=(L:Y)*Real.sqrt (eV v):=by change ((M*L:ℕ):Y)*_=(L:Y)*Real.sqrt (eV (λs=>(M:Y)*u s));rw[Fk,Real.sqrt_mul (eF _),Real.sqrt_sq (nD _)];push_cast;ring
-  rw[heq (λC=>comparison w (pull C u)),rad];simp only[Bd,N1];by_cases hbound:eV v<=T
-  ·have h:=compact v hbound w k5
-   exact h.trans (by dsimp[e];linarith)
-  ·have Fm:T<=eV v:=eag hbound
-   have hq:LA<=eV v:=(w_ _ _).trans Fm;have Fn:=qQ (λi:Q k=>avg (λl=>comparison w (pull (A l) ((H i).val.transpose *ᵥ v)))) (2*e)
-    (λi=>tail _ (by rwa[rV]) w k5)
-   have Rl:D^2<=eV v:=(uD _ _).trans Fm;have CQ:D<=Real.sqrt (eV v):=Real.le_sqrt_of_sq_le Rl;have Uw:(1:Y)<=L:=by exact_mod_cast hL
-   have N2:=CQ.trans (Xw (Real.sqrt_nonneg _) Uw);have Fo:=decay _ N2 w k5;refine(abs_sub _ _).trans ?_;dsimp only[e]at Fn Fo;linarith only[Fn,Fo,hε]
+  have f0:ϐ (Sum.inl (0:Q 4))=(0:Q (4+n)):=WI rfl;obtain⟨LA,N0,tail⟩:=j4 DI A W hw e he (by simpa only[f0]using rank);have Ri (w:Q (4+n)->ℤ) (h:w∈W):0<eY w:=(by obtain⟨i,hi⟩:=Function.ne_iff.mp (hw w h);apply Real.sqrt_pos.mpr;apply Xb (λi _=>eF _);refine⟨ϐ (Sum.inl i),mem_univ _,Xr ?_⟩;change (w (ϐ (Sum.inl i)):Y)≠0;exact_mod_cast(show w (ϐ (Sum.inl i))≠0 from hi));obtain⟨D,hD,decay⟩:=fQ (4+n) (by omega) W eY Ri e he;let T:=max LA (D^2);have Uv:0<T:=N0.trans_le (w_ _ _);obtain⟨k,H,hk,Rj,compact⟩:=bounded n hn L J hL DI A H5 W T e Uv he;have:NeZero k:=⟨hk.ne'⟩;obtain⟨M,hM,B,Rk,hB,hinv⟩:=bW H Rj;obtain⟨R,bB,LB,heq⟩:=vP L M e A B H5 hB rank hinv;refine⟨M*L,k*J,R,Sx hM hL,Sx hk DI,bB,?_,?_⟩
+  ·intro S hS;rw[f0];apply LB;have hp:0<=((k*J:ℕ):Y):=(by positivity);have KC:e<=ε:=(by dsimp[e];linarith);exact(ez KC hp).trans_lt hS
+  intro u w k5;let v (s:Q (4+n)):=(M:Y)*u s;have N1 (i:Q k):pull (B i) u=(H i).val.transpose *ᵥ v:= j2 M _ _ (Rk i) u;have rad:(M*L:ℕ)*Real.sqrt (eV u)=(L:Y)*Real.sqrt (eV v):=(by change ((M*L:ℕ):Y)*_=(L:Y)*Real.sqrt (eV (λs=>(M:Y)*u s));rw[Fk,Real.sqrt_mul (eF _),Real.sqrt_sq (nD _)];push_cast;ring);rw[heq (λC=>comparison w (pull C u)),rad];simp only[Bd,N1];by_cases hbound:eV v<=T
+  ·have h:=compact v hbound w k5;exact h.trans (by dsimp[e];linarith)
+  ·have Fm:T<=eV v:=eag hbound;have hq:LA<=eV v:=(w_ _ _).trans Fm;have Fn:=qQ (λi:Q k=>avg (λl=>comparison w (pull (A l) ((H i).val.transpose *ᵥ v)))) (2*e) (λi=>tail _ (by rwa[rV]) w k5);have Rl:D^2<=eV v:=(uD _ _).trans Fm;have CQ:D<=Real.sqrt (eV v):=Real.le_sqrt_of_sq_le Rl;have Uw:(1:Y)<=L:=(by exact_mod_cast hL);have N2:=CQ.trans (Xw (Real.sqrt_nonneg _) Uw);have Fo:=decay _ N2 w k5;refine(abs_sub _ _).trans ?_;dsimp only[e]at Fn Fo;linarith only[Fn,Fo,hε]
  exact sK tK
 end
 open Finset Matrix MeasureTheory Set Filter
@@ -11752,9 +8885,7 @@ open MeasureTheory Matrix Set Filter TopologicalSpace WithLp
 open scoped InnerProductSpace
 namespace aE.Child
 def kJ (u:(Q 4->Y)):Y:=∑i,(u i)^2
-def cb (r:Y):Y:=
- (∫x in (-1:Y)..1,Real.cos (2*V*r*x)*(1-x^2)^(((4:Y)-3)/2))/
- (∫x in (-1:Y)..1,(1-x^2)^(((4:Y)-3)/2))
+def cb (r:Y):Y:= (∫x in (-1:Y)..1,Real.cos (2*V*r*x)*(1-x^2)^(((4:Y)-3)/2))/ (∫x in (-1:Y)..1,(1-x^2)^(((4:Y)-3)/2))
 abbrev E4:=ο Y (Q 4)
 abbrev O4:=Α (Q 4) Y
 def oJ:(E4≃ₗᵢ[Y] E4)≃*O4:=
@@ -11768,27 +8899,7 @@ lemma oF (e:E4≃ₗᵢ[Y] E4)(x:E4):
  change h (h.symm _) x=_
  rw[VF]
  rfl
-lemma sM [Ϗ O4][ϗ O4]
-  (μ:Measure O4)[μ.IsMulLeftInvariant][IsProbabilityMeasure μ]
-  (u v:E4)(hv:‖v‖=1):
-  (∫A,Real.cos (2*V*inner Y u (ύ (𝕜:=Y) A.val v)) ∂μ)=
-   cb ‖u‖:=by
- let orbit (A:O4):=ύ (𝕜:=Y) A.val v
- have hc:Ξ orbit:=
-  (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
- let ν:=μ.map orbit
- let:IsProbabilityMeasure ν:=P5 hc.measurable.aemeasurable
- have hs:∀ᵐ x ∂ν,‖x‖=1:=by apply(eae hc.measurable.aemeasurable (Vy (by fun_prop) (by fun_prop))).mpr;apply nw;intro A;obtain⟨e,rfl⟩:= oJ.surjective A;change ‖ύ (𝕜:=Y) _ v‖=1;rw[oF,e.norm_map,hv]
- have hi (e:E4≃ₗᵢ[Y] E4):MeasurePreserving e ν ν:=by
-  let H:= oJ e;have eq (A:O4):e (orbit A)= orbit (H*A):=by change e _=ύ (𝕜:=Y) (H.val*A.val) v;rw[KU];exact(oF e (orbit A)).symm
-  refine⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw[Xh e.continuous.measurable hc.measurable,show e∘orbit=
-    orbit∘(λA=>H*A) from funext eq,
-   <-Xh hc.measurable (by fun_prop),Y9]
- have h:=aY.a4 (0:Q 4) (by decide) ν hs hi
-  (2*V) u
- change (∫x,Real.cos (2*V*inner Y u x) ∂μ.map orbit)=_ at h
- rw[Y6 hc.measurable.aemeasurable (by fun_prop)]at h
- exact h
+lemma sM [Ϗ O4][ϗ O4] (μ:Measure O4)[μ.IsMulLeftInvariant][IsProbabilityMeasure μ] (u v:E4)(hv:‖v‖=1): (∫A,Real.cos (2*V*inner Y u (ύ (𝕜:=Y) A.val v)) ∂μ)= cb ‖u‖:=by let orbit (A:O4):=ύ (𝕜:=Y) A.val v;have hc:Ξ orbit:= (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_);let ν:=μ.map orbit;let:IsProbabilityMeasure ν:=P5 hc.measurable.aemeasurable;have hs:∀ᵐ x ∂ν,‖x‖=1:=(by apply(eae hc.measurable.aemeasurable (Vy (by fun_prop) (by fun_prop))).mpr;apply nw;intro A;obtain⟨e,rfl⟩:= oJ.surjective A;change ‖ύ (𝕜:=Y) _ v‖=1;rw[oF,e.norm_map,hv]);have hi (e:E4≃ₗᵢ[Y] E4):MeasurePreserving e ν ν:=(by let H:= oJ e;have eq (A:O4):e (orbit A)= orbit (H*A):=(by change e _=ύ (𝕜:=Y) (H.val*A.val) v;rw[KU];exact(oF e (orbit A)).symm);refine⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw[Xh e.continuous.measurable hc.measurable,show e∘orbit= orbit∘(λA=>H*A) from funext eq, <-Xh hc.measurable (by fun_prop),Y9]);have h:=aY.a4 (0:Q 4) (by decide) ν hs hi (2*V) u;change (∫x,Real.cos (2*V*inner Y u x) ∂μ.map orbit)=_ at h;rw[Y6 hc.measurable.aemeasurable (by fun_prop)]at h;exact h
 lemma j6 (T e:Y)(W3:0<T)(he:0<e):
   ∃n:ℕ,0<n∧∃aaO:Q n->Α (Q 4) Y,
    (∀i k j,∃q:ℚ,(aaO i).val k j=(q:Y))∧
@@ -11841,34 +8952,15 @@ end
 section
 section
 namespace OMA.af
-def kY (q:ℕ)[NeZero q](s:O q):ℂ:=
- ∑x:O q,ώ (s*x^2)
+def kY (q:ℕ)[NeZero q](s:O q):ℂ:= ∑x:O q,ώ (s*x^2)
 end OMA.af
 end
 section
 open Finset
 namespace OMA.au
-def cW (q:ℕ)[NeZero q](a b:O q):ℂ:=
- ∑u:(O q)ˣ,ώ (a*(u:O q)+b*((u⁻¹:(O q)ˣ):O q))
+def cW (q:ℕ)[NeZero q](a b:O q):ℂ:= ∑u:(O q)ˣ,ώ (a*(u:O q)+b*((u⁻¹:(O q)ˣ):O q))
 variable {m n:ℕ} [NeZero m] [NeZero n]
-lemma ch (h:m.Coprime n)(r s:ℤ)(oo:(m:ℤ)*r+(n:ℤ)*s=1)
-  (x:O (m*n)):
-  ώ x=ώ ((s:O m)*((ϓ h) x).1)*
-   ώ ((r:O n)*((ϓ h) x).2):=by
- obtain⟨z,rfl⟩:=ZMod.intCast_surjective x
- simp only[map_intCast]
- change ώ (z:O (m*n))=ώ ((s:O m)*(z:O m))*
-  ώ ((r:O n)*(z:O n))
- rw[<- J_,<-J_]
- rw[O_ z,O_ (s*z),O_ (r*z),
-  <-Complex.exp_add]
- congr 1
- push_cast
- have hb:(m:ℂ)*(r:ℂ)+(n:ℂ)*(s:ℂ)=1:=by exact_mod_cast oo
- have hm:(m:ℂ)≠0:=by exact_mod_cast NeZero.ne m
- have hn:(n:ℂ)≠0:=by exact_mod_cast NeZero.ne n
- field_simp
- linear_combination-(z:ℂ)*hb
+lemma ch (h:m.Coprime n)(r s:ℤ)(oo:(m:ℤ)*r+(n:ℤ)*s=1) (x:O (m*n)): ώ x=ώ ((s:O m)*((ϓ h) x).1)* ώ ((r:O n)*((ϓ h) x).2):=by obtain⟨z,rfl⟩:=ZMod.intCast_surjective x;simp only[map_intCast];change ώ (z:O (m*n))=ώ ((s:O m)*(z:O m))* ώ ((r:O n)*(z:O n));rw[<- J_,<-J_];rw[O_ z,O_ (s*z),O_ (r*z), <-Complex.exp_add];congr 1;push_cast;have hb:(m:ℂ)*(r:ℂ)+(n:ℂ)*(s:ℂ)=1:=(by exact_mod_cast oo);have hm:(m:ℂ)≠0:=(by exact_mod_cast NeZero.ne m);have hn:(n:ℂ)≠0:=(by exact_mod_cast NeZero.ne n);field_simp;linear_combination-(z:ℂ)*hb
 lemma BW (h:m.Coprime n)(r s:ℤ)(oo:(m:ℤ)*r+(n:ℤ)*s=1)
   (a b:O (m*n)):
   let e:=ϓ h
@@ -11909,10 +9001,8 @@ lemma f9 {a b c d:K}
  have prod:=n8 hn cross
  have roots:(a-c)*(a-d)=0:=by linear_combination a*hs+prod
  rcases mul_eq_zero.mp roots with hit | hit
- ·left
-  exact⟨sub_eq_zero.mp hit,by linear_combination hs-hit⟩
- ·right
-  exact⟨sub_eq_zero.mp hit,by linear_combination hs-hit⟩
+ ·left;exact⟨sub_eq_zero.mp hit,by linear_combination hs-hit⟩
+ ·right;exact⟨sub_eq_zero.mp hit,by linear_combination hs-hit⟩
 lemma r2 {G:Type*}[AddGroup G][ϑ G](S:Ε G)
   (h:∀a∈S,∀b∈S,∀c∈S,∀d∈S,a+b=c+d->
    (b=-a∧d=-c)∨(a=c∧b=d)∨(a=d∧b=c)):
@@ -11922,8 +9012,7 @@ lemma r2 {G:Type*}[AddGroup G][ϑ G](S:Ε G)
  let T:=P.image (λab=>((ab.1,ab.2),(ab.2,ab.1)))
  let Z:=P.image (λac=>(ac,(-ac.1,-ac.2)))
  have incl:((P×ˢ P).filter λx=>x.1.1+x.2.1=x.1.2+x.2.2)⊆(D∪T)∪Z:=by
-  rintro⟨⟨a,c⟩,b,d⟩ hx;simp only[P,VX,mem_product]at hx;rcases hx with⟨⟨⟨ha,hc⟩,hb,hd⟩,heq⟩
-  simp only[mem_union];rcases h a ha b hb c hc d hd heq with⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+  rintro⟨⟨a,c⟩,b,d⟩ hx;simp only[P,VX,mem_product]at hx;rcases hx with⟨⟨⟨ha,hc⟩,hb,hd⟩,heq⟩;simp only[mem_union];rcases h a ha b hb c hc d hd heq with⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
   ·exact Or.inr (mem_image.mpr ⟨(a,c),mem_product.mpr ⟨ha,hc⟩,rfl⟩)
   ·exact Or.inl (Or.inl (mem_image.mpr ⟨(_,_),mem_product.mpr ⟨ha,hb⟩,rfl⟩))
   ·exact Or.inl (Or.inr (mem_image.mpr ⟨(_,_),mem_product.mpr ⟨ha,hb⟩,rfl⟩))
@@ -11937,14 +9026,8 @@ lemma r2 {G:Type*}[AddGroup G][ϑ G](S:Ε G)
  exact(ZW incl).trans (by omega)
 def point (x:K):K×K:=(x,x⁻¹)
 lemma zk (x:K):point (-x)=-point x:=by simp[point]
-def k3 (K:Type*)[Field K][Fintype K][ϑ K]:Ε (K×K):=
- univ.image (λx:Kˣ =>point (x:K))
-lemma y0 [Fintype K][ϑ K]:(k3 K).card=Fintype.card Kˣ :=by
- classical
- change (univ.image (λx:Kˣ =>point (x:K))).card=_;rw[card_image_of_injective]
- ·simp
- ·intro x y uE
-  exact YU (congrArg Prod.fst uE)
+def k3 (K:Type*)[Field K][Fintype K][ϑ K]:Ε (K×K):= univ.image (λx:Kˣ =>point (x:K))
+lemma y0 [Fintype K][ϑ K]:(k3 K).card=Fintype.card Kˣ :=by classical change (univ.image (λx:Kˣ =>point (x:K))).card=_;rw[card_image_of_injective];(·simp);·intro x y uE;exact YU (congrArg Prod.fst uE)
 lemma j7 [Fintype K][ϑ K]:
   (k3 K).addEnergy (k3 K)<=3*(Fintype.card Kˣ)^2:=by
  classical
@@ -11958,10 +9041,7 @@ lemma j7 [Fintype K][ϑ K]:
  have hs:(a:K)+b=c+d:=congrArg Prod.fst eq
  have hr:(a:K)⁻¹+(b:K)⁻¹=(c:K)⁻¹+(d:K)⁻¹:=congrArg Prod.snd eq
  by_cases zero:(a:K)+b=0
- ·have zero' :=hs.symm.trans zero
-  obtain h₁ :(b:K)=-(a:K):=by linear_combination zero
-  obtain h₂ :(d:K)=-(c:K):=by linear_combination zero'
-  exact Or.inl ⟨(congrArg point h₁).trans (zk _),(congrArg point h₂).trans (zk _)⟩
+ ·have zero' :=hs.symm.trans zero;obtain h₁ :(b:K)=-(a:K):=(by linear_combination zero);obtain h₂ :(d:K)=-(c:K):=(by linear_combination zero');exact Or.inl ⟨(congrArg point h₁).trans (zk _),(congrArg point h₂).trans (zk _)⟩
  ·rcases f9 a.ne_zero b.ne_zero c.ne_zero d.ne_zero hs hr zero with
    ⟨h₁,h₂⟩ | ⟨h₁,h₂⟩
   ·exact Or.inr (Or.inl ⟨congrArg point h₁,congrArg point h₂⟩)
@@ -11972,36 +9052,12 @@ section
 open Finset ComplexConjugate
 namespace OMA.au
 variable {p:ℕ} [NeZero p]
-def char (a x:O p×O p):ℂ:=
- ώ (x.1*a.1+x.2*a.2)
-def kt (s:Ε (O p×O p))(a:O p×O p):ℂ:=
- ∑x∈s,char a x
-lemma Hh (a x y:O p×O p):
-  char a (x+y)=char a x*char a y:=by
- unfold char
- rw[<- x9]
- congr 1
- simp[aaP]
- ring
-lemma char_neg (a x:O p×O p):char a (-x)=conj (char a x):=by
- unfold char;simp only[Prod.fst_neg,Prod.snd_neg,neg_mul,<-neg_add,Qu,
-  aaH]
- exact aaI _
-lemma zL (x:O p×O p):
-  ∑a:O p×O p,char a x=if x=0 then (p:ℂ)^2 else 0:=by
- have single (t:O p):∑a:O p,ώ (t*a)=
-   if t=0 then (p:ℂ) else 0:=by
-  split_ifs with h
-  ·simp[h]
-  ·exact Oc (Ly p h)
- rw[kM]
- simp only[char,x9,<-ew,<-nA,single]
- rcases x with⟨x,y⟩
- by_cases hx:x=0<;>by_cases hy:y=0<;>simp[hx,hy,Prod.ext_iff,Qx]
-lemma r3 {I J:Type*}(s:Ε I)(t:Ε J)
-  (f:I->ℂ)(g:J->ℂ):
-  ∑z∈s×ˢ t,f z.1*g z.2=(∑i∈s,f i)*(∑j∈t,g j):=by
- rw[Finset.sum_product,Finset.sum_mul_sum]
+def char (a x:O p×O p):ℂ:= ώ (x.1*a.1+x.2*a.2)
+def kt (s:Ε (O p×O p))(a:O p×O p):ℂ:= ∑x∈s,char a x
+lemma Hh (a x y:O p×O p): char a (x+y)=char a x*char a y:=by unfold char;rw[<- x9];congr 1;simp[aaP];ring
+lemma char_neg (a x:O p×O p):char a (-x)=conj (char a x):=by unfold char;simp only[Prod.fst_neg,Prod.snd_neg,neg_mul,<-neg_add,Qu, aaH];exact aaI _
+lemma zL (x:O p×O p): ∑a:O p×O p,char a x=if x=0 then (p:ℂ)^2 else 0:=by (have single (t:O p):∑a:O p,ώ (t*a)= if t=0 then (p:ℂ) else 0:=by split_ifs with h;(·simp[h]);·exact Oc (Ly p h));rw[kM];simp only[char,x9,<-ew,<-nA,single];rcases x with⟨x,y⟩;by_cases hx:x=0<;>by_cases hy:y=0<;>simp[hx,hy,Prod.ext_iff,Qx]
+lemma r3 {I J:Type*}(s:Ε I)(t:Ε J) (f:I->ℂ)(g:J->ℂ): ∑z∈s×ˢ t,f z.1*g z.2=(∑i∈s,f i)*(∑j∈t,g j):=by rw[Finset.sum_product,Finset.sum_mul_sum]
 lemma m9 (s:Ε (O p×O p)):
   ∑a:O p×O p,‖kt s a‖^4=(p:Y)^2*s.addEnergy s:=by
  classical
@@ -12037,24 +9093,9 @@ namespace OMA.au
 open Finset
 open _root_.au
 variable {p:ℕ} [Fact p.Prime]
-def ox (a:O p×O p)(t:(O p)ˣ):O p×O p:=
- (a.1*(t:O p),a.2*((t⁻¹:(O p)ˣ):O p))
-lemma i3 {a:O p×O p}(ha:a≠0):
-  Ο (ox a):=by
- intro u v s4
- by_cases h:a.1=0
- ·have hn:a.2≠0:=λhz=>ha (Prod.ext h hz)
-  have e:((u⁻¹:(O p)ˣ):O p)=((v⁻¹:(O p)ˣ):O p):=
-   n8 hn (congrArg Prod.snd s4)
-  exact inv_injective (YU e)
- ·exact YU (n8 h (congrArg Prod.fst s4))
-lemma cX (a:O p×O p):
-  kt (k3 (O p)) a=
-   ∑u:(O p)ˣ,char a (point (u:O p)):=by
- unfold kt k3
- apply aar
- intro u _ v _ eq
- exact YU (congrArg Prod.fst eq)
+def ox (a:O p×O p)(t:(O p)ˣ):O p×O p:= (a.1*(t:O p),a.2*((t⁻¹:(O p)ˣ):O p))
+lemma i3 {a:O p×O p}(ha:a≠0): Ο (ox a):=by intro u v s4;by_cases h:a.1=0;(·have hn:a.2≠0:=λhz=>ha (Prod.ext h hz);have e:((u⁻¹:(O p)ˣ):O p)=((v⁻¹:(O p)ˣ):O p):= n8 hn (congrArg Prod.snd s4);exact inv_injective (YU e));·exact YU (n8 h (congrArg Prod.fst s4))
+lemma cX (a:O p×O p): kt (k3 (O p)) a= ∑u:(O p)ˣ,char a (point (u:O p)):=by unfold kt k3;apply aar;intro u _ v _ eq;exact YU (congrArg Prod.fst eq)
 lemma iw (a:O p×O p)(t:(O p)ˣ):
   kt (k3 (O p)) (ox a t)=
    kt (k3 (O p)) a:=by
@@ -12098,55 +9139,16 @@ lemma gW {a b:O p}(hab:(a,b)≠(0,0)):
   X=(X^4)^(1/4:Y):=by rw[<- Real.rpow_natCast X 4,<-Real.rpow_mul hX];norm_num
   _<=(3*(p:Y)^3)^(1/4:Y):=Real.rpow_le_rpow (by positivity) h (by norm_num)
   _=_:=by
-   rw[Real.mul_rpow (by norm_num) (by positivity),<-Real.rpow_natCast (p:Y) 3,
-    <-Real.rpow_mul (by positivity:(0:Y)<=p)]
-   norm_num
+   rw[Real.mul_rpow (by norm_num) (by positivity),<-Real.rpow_natCast (p:Y) 3, <-Real.rpow_mul (by positivity:(0:Y)<=p)];norm_num
 end OMA.au
 end
 section
 namespace OMA.au
-def aN (q:ℕ)(T:Y):Prop:=∀ [NeZero q],∀a b:O q,
- IsUnit a->‖cW q a b‖<=T
-lemma BY {p:ℕ}(hp:p.Prime):
-  aN p ((3:Y)^(1/4:Y)*(p:Y)^(3/4:Y)):=by
- let:Fact p.Prime:=⟨hp⟩
- intro _ a b ha
- have hab:(a,b)≠(0,0):=λh=>ha.ne_zero (congrArg Prod.fst h)
- simpa only[cW,ZX,j_ a,j_ b]using
-  gW hab
+def aN (q:ℕ)(T:Y):Prop:=∀ [NeZero q],∀a b:O q, IsUnit a->‖cW q a b‖<=T
+lemma BY {p:ℕ}(hp:p.Prime): aN p ((3:Y)^(1/4:Y)*(p:Y)^(3/4:Y)):=by let:Fact p.Prime:=⟨hp⟩;intro _ a b ha;have hab:(a,b)≠(0,0):=λh=>ha.ne_zero (congrArg Prod.fst h);simpa only[cW,ZX,j_ a,j_ b]using gW hab
 lemma Fu:aN 1 1:=by intro _ a b _;simp[cW,Subsingleton.elim a 0,Subsingleton.elim b 0]
-lemma zN {m n:ℕ}(hm:0< m)(hn:0<n)(cop:m.Coprime n)
-  {A B:Y}(hA:aN m A)(hB:aN n B):aN (m*n) (A*B):=by
- let:NeZero m:=⟨hm.ne'⟩
- let:NeZero n:=⟨hn.ne'⟩
- intro _ a b ha
- let r:=m.gcdA n
- let s:=m.gcdB n
- have oo:(m:ℤ)*r+(n:ℤ)*s=1:=by rw[<- ZH,cop.gcd_eq_one];rfl
- have sm:IsUnit (s:O m):=by
-  have eq:=congrArg (Int.castRingHom (O m)) oo;have inv:(n:O m)*(s:O m)=1:=by simpa using eq
-  exact(IsUnit.mul_iff.mp (inv▸Zb)).2
- have rn:IsUnit (r:O n):=by
-  have eq:=congrArg (Int.castRingHom (O n)) oo;have inv:(m:O n)*(r:O n)=1:=by simpa using eq
-  exact(IsUnit.mul_iff.mp (inv▸Zb)).2
- let e:=ϓ cop
- have im:=ha.map e.toMonoidHom
- have left:=im.map (MonoidHom.fst _ _)
- have right:=im.map (MonoidHom.snd _ _)
- rw[BW cop r s oo,JI]
- exact SE (hA _ _ (sm.mul left)) (hB _ _ (rn.mul right)) (qv _)
-  ((qv _).trans (hA _ 0 (sm.mul left)))
-lemma ju (F:ℕ->Y)(h1:1<=F 1)
-  (qc:∀a b:ℕ,1<a->1<b->a.Coprime b->F a*F b<=F (a*b))
-  (DN:∀p k:ℕ,p.Prime->0<k->aN (p^k) (F (p^k))):
-  ∀q:ℕ,aN q (F q):=by
- refine Nat.recOnPosPrimePosCoprime (motive:=λq=>aN q (F q)) DN ?_ ?_ ?_
- ·intro inst
-  exact(inst.out rfl).elim
- ·intro _ a b ha
-  exact(Fu a b ha).trans h1
- ·intro a b ha hb h ia ib inst x y hx
-  have m:=zN (by omega:0<a) (by omega:0<b) h ia ib;exact(m x y hx).trans (qc a b ha hb h)
+lemma zN {m n:ℕ}(hm:0< m)(hn:0<n)(cop:m.Coprime n) {A B:Y}(hA:aN m A)(hB:aN n B):aN (m*n) (A*B):=by let:NeZero m:=⟨hm.ne'⟩;let:NeZero n:=⟨hn.ne'⟩;intro _ a b ha;let r:=m.gcdA n;let s:=m.gcdB n;have oo:(m:ℤ)*r+(n:ℤ)*s=1:=(by rw[<- ZH,cop.gcd_eq_one];rfl);have sm:IsUnit (s:O m):=(by have eq:=congrArg (Int.castRingHom (O m)) oo;have inv:(n:O m)*(s:O m)=1:=(by simpa using eq);exact(IsUnit.mul_iff.mp (inv▸Zb)).2);have rn:IsUnit (r:O n):=(by have eq:=congrArg (Int.castRingHom (O n)) oo;have inv:(m:O n)*(r:O n)=1:=(by simpa using eq);exact(IsUnit.mul_iff.mp (inv▸Zb)).2);let e:=ϓ cop;have im:=ha.map e.toMonoidHom;have left:=im.map (MonoidHom.fst _ _);have right:=im.map (MonoidHom.snd _ _);rw[BW cop r s oo,JI];exact SE (hA _ _ (sm.mul left)) (hB _ _ (rn.mul right)) (qv _) ((qv _).trans (hA _ 0 (sm.mul left)))
+lemma ju (F:ℕ->Y)(h1:1<=F 1) (qc:∀a b:ℕ,1<a->1<b->a.Coprime b->F a*F b<=F (a*b)) (DN:∀p k:ℕ,p.Prime->0<k->aN (p^k) (F (p^k))): ∀q:ℕ,aN q (F q):=by refine Nat.recOnPosPrimePosCoprime (motive:=λq=>aN q (F q)) DN ?_ ?_ ?_;(·intro inst;exact(inst.out rfl).elim);(·intro _ a b ha;exact(Fu a b ha).trans h1);·intro a b ha hb h ia ib inst x y hx;have m:=zN (by omega:0<a) (by omega:0<b) h ia ib;exact(m x y hx).trans (qc a b ha hb h)
 end OMA.au
 end
 section
@@ -12157,8 +9159,7 @@ variable {q:ℕ} [NeZero q]
 def qb (h:Odd q):O q:=↑((ZMod.unitOfCoprime 2 h.coprime_two_left)⁻¹)
 omit [NeZero q] in
 lemma vY (h:Odd q):2*qb h=1:=by exact(ZMod.unitOfCoprime 2 h.coprime_two_left).val_inv
-def aH (q:ℕ)[NeZero q](s b:O q):ℂ:=
- ∑x:O q,ώ (s*x^2+b*x)
+def aH (q:ℕ)[NeZero q](s b:O q):ℂ:= ∑x:O q,ώ (s*x^2+b*x)
 lemma lT (h:Odd q)(s:(O q)ˣ)(b:O q):
   aH q s b=
    ώ (-(b^2*(qb h)^2*(↑(s⁻¹):O q)))*kY q s:=by
@@ -12181,22 +9182,8 @@ lemma lT (h:Odd q)(s:(O q)ˣ)(b:O q):
  simp only[aH,kY,phase,x9,<-N5]
  congr 1
  exact PU (Equiv.addRight t) (λx:O q=>ώ ((s:O q)*x^2))
-def wR (h:Odd q)(b:Q 4->O q):O q:=
- -(∑i,b i^2)*(qb h)^2
-lemma pZ (h:Odd q)
-  (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
-  (s:(O q)ˣ)(b:Q 4->O q):
-  ∏i:Q 4,aH q s (b i)=
-   (q:ℂ)^2*ώ (wR h b*(↑(s⁻¹):O q)):=by
- simp_rw[lT h s]
- rw[Qw]
- simp only[aal,N_,g_,fourth s]
- rw[j_]
- congr 1
- rw[V4,wR,Wm]
- simp only[<- x9]
- congr 1
- ring
+def wR (h:Odd q)(b:Q 4->O q):O q:= -(∑i,b i^2)*(qb h)^2
+lemma pZ (h:Odd q) (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2) (s:(O q)ˣ)(b:Q 4->O q): ∏i:Q 4,aH q s (b i)= (q:ℂ)^2*ώ (wR h b*(↑(s⁻¹):O q)):=by simp_rw[lT h s];rw[Qw];simp only[aal,N_,g_,fourth s];rw[j_];congr 1;rw[V4,wR,Wm];simp only[<- x9];congr 1;ring
 end OMA.af
 end
 section
@@ -12204,8 +9191,7 @@ namespace OMA.aP
 open Finset
 variable {R:Type*} [CommRing R]
 def phase (a b:R)(u:Rˣ):R:=a*(u:R)+b*((u⁻¹:Rˣ):R)
-def bj [Fintype Rˣ](ψ:AddChar R ℂ)(a b:R):ℂ:=
- ∑u:Rˣ,ψ (phase a b u)
+def bj [Fintype Rˣ](ψ:AddChar R ℂ)(a b:R):ℂ:= ∑u:Rˣ,ψ (phase a b u)
 def qH (t:R)(ht:t^2=0)(y:R):Rˣ where
  val:=1+t*y
  inv:=1-t*y
@@ -12245,24 +9231,16 @@ lemma tR [Fintype R][Fintype Rˣ][ϑ R](ψ:AddChar R ℂ)
   _=N*(∑u∈univ.filter (λu:Rˣ =>t*(a*(u:R)^2-b)=0),ψ (phase a b u)):=by
    rw[sum_filter,N5];apply fT rfl;intro u _;rw[Ru u];by_cases h:D u=0
    ·simp[h,(q8 t a b u).mp h,f,j_]
-   ·have hn:t*(a*(u:R)^2-b)≠0:=λhz=>h ((q8 t a b u).mpr hz)
-    simp[h,hn]
+   ·have hn:t*(a*(u:R)^2-b)≠0:=λhz=>h ((q8 t a b u).mpr hz);simp[h,hn]
 end OMA.aP
 end
 section
 namespace OMA.aP
 open Finset
 def reduce (H L:ℕ):O (H*L)→+*O L:=ZMod.castHom (dvd_mul_left L H) _
-lemma xI (H L:ℕ)[NeZero H][NeZero L](x:O (H*L)):
-  (H:O (H*L))*x=0↔reduce H L x=0:=by
- obtain⟨k,rfl⟩:=XA x
- rw[<- m_,E_,YB,E_]
- exact Nat.mul_dvd_mul_iff_left (Uy (NeZero.ne H))
-def oP (L:ℕ)[NeZero L](a b:O L):Ε (O L):=
- by classical exact univ.filter (λx=>IsUnit x∧a*x^2=b)
-def oS (H L:ℕ)[NeZero H][NeZero L](a b:O (H*L)):
-  Ε (O (H*L))ˣ :=
- by classical exact univ.filter (λu:(O (H*L))ˣ =>(H:O (H*L))*(a*(u:O (H*L))^2-b)=0)
+lemma xI (H L:ℕ)[NeZero H][NeZero L](x:O (H*L)): (H:O (H*L))*x=0↔reduce H L x=0:=by obtain⟨k,rfl⟩:=XA x;rw[<- m_,E_,YB,E_];exact Nat.mul_dvd_mul_iff_left (Uy (NeZero.ne H))
+def oP (L:ℕ)[NeZero L](a b:O L):Ε (O L):= by classical exact univ.filter (λx=>IsUnit x∧a*x^2=b)
+def oS (H L:ℕ)[NeZero H][NeZero L](a b:O (H*L)): Ε (O (H*L))ˣ := by classical exact univ.filter (λu:(O (H*L))ˣ =>(H:O (H*L))*(a*(u:O (H*L))^2-b)=0)
 lemma lU (H L:ℕ)[NeZero H][NeZero L](a b:O (H*L)):
   (oS H L a b).card<=(oP L (reduce H L a) (reduce H L b)).card*H:=by
  classical
@@ -12275,8 +9253,7 @@ lemma lU (H L:ℕ)[NeZero H][NeZero L](a b:O (H*L)):
   (⟨D (u.val:O (H*L)),UE u⟩,
    ⟨(u.val:O (H*L)).val/L,(Nat.div_lt_iff_lt_mul hL).mpr (VO _)⟩)
  have f_inj:Ο f:=by
-  intro u v h;have hc:=congrArg (λz:T×Q H=>z.1.val) h;have hd:(u.val:O (H*L)).val/L=(v.val:O (H*L)).val/L:=
-   congrArg (λz:T×Q H=>z.2.val) h
+  intro u v h;have hc:=congrArg (λz:T×Q H=>z.1.val) h;have hd:(u.val:O (H*L)).val/L=(v.val:O (H*L)).val/L:= congrArg (λz:T×Q H=>z.2.val) h
   have comp (x:O (H*L)):(D x).val=x.val % L:=by
    calc
     _=(D (x.val:O (H*L))).val:=by rw[U9]
@@ -12304,19 +9281,13 @@ end
 section
 namespace OMA.aP
 open Finset
-lemma oT {p l:ℕ}[Fact p.Prime](hl:0<l)(x:O (p^l)):
-  IsUnit x↔ZMod.castHom (Xy p hl.ne') (O p) x≠0:=by
- obtain⟨n,rfl⟩:=XA x
- rw[eab,Nat.coprime_pow_right_iff hl,Nat.coprime_comm,
-  (Wg:p.Prime).coprime_iff_not_dvd,YB,ne_eq,E_]
+lemma oT {p l:ℕ}[Fact p.Prime](hl:0<l)(x:O (p^l)): IsUnit x↔ZMod.castHom (Xy p hl.ne') (O p) x≠0:=by obtain⟨n,rfl⟩:=XA x;rw[eab,Nat.coprime_pow_right_iff hl,Nat.coprime_comm, (Wg:p.Prime).coprime_iff_not_dvd,YB,ne_eq,E_]
 lemma DP {p l:ℕ}[Fact p.Prime](ki:2<p)(hl:0<l)
   {x y:O (p^l)}(hx:IsUnit x)(uE:x^2=y^2):x=y∨x=-y:=by
  let D:=ZMod.castHom (Xy p hl.ne') (O p)
  have h2:(2:O p)≠0:=by change ((2:ℕ):O p)≠0;rw[ne_eq,E_];exact λh=>ki.not_ge (YF (by decide) h)
  have units:IsUnit (x-y)∨IsUnit (x+y):=by
-  by_contra! hn;have hm:D (x-y)=0:=by by_contra hz;exact hn.1 ((oT hl _).mpr hz)
-  have hp:D (x+y)=0:=by by_contra hz;exact hn.2 ((oT hl _).mpr hz)
-  have dx:D x≠0:=(oT hl _).mp hx;apply Yw h2 dx
+  by_contra! hn;have hm:D (x-y)=0:=(by by_contra hz;exact hn.1 ((oT hl _).mpr hz));have hp:D (x+y)=0:=(by by_contra hz;exact hn.2 ((oT hl _).mpr hz));have dx:D x≠0:=(oT hl _).mp hx;apply Yw h2 dx
   calc
    2*D x=D (x-y)+D (x+y):=by rw[aaY,map_add];ring
    _=0:=by rw[hm,hp,R_]
@@ -12324,25 +9295,8 @@ lemma DP {p l:ℕ}[Fact p.Prime](ki:2<p)(hl:0<l)
  rcases units with hm|hp
  ·exact Or.inr (eq_neg_of_add_eq_zero_left (hm.mul_right_eq_zero.mp prod))
  ·exact Or.inl (sub_eq_zero.mp (hp.mul_left_eq_zero.mp prod))
-lemma lV {p l:ℕ}[Fact p.Prime](ki:2<p)(hl:0<l)
-  {a b:O (p^l)}(ha:IsUnit a):(oP (p^l) a b).card<=2:=by
- classical
- let S:= oP (p^l) a b
- by_cases h:S.Nonempty
- ·obtain⟨y,hy⟩:=h
-  have sub:S⊆{y,-y}:=by intro x hx;obtain⟨UF,hex⟩:=(mem_filter.mp hx).2;have UG:=(mem_filter.mp hy).2.2;have sq:x^2=y^2:=ha.mul_right_inj.mp (hex.trans UG.symm);simpa using DP ki hl UF sq
-  exact(ZW sub).trans (by simpa using(card_insert_le y ({-y}:Ε (O (p^l)))))
- ·change S.card<=2
-  simp[not_nonempty_iff_eq_empty.mp h]
-lemma jH (p h l:ℕ)[Fact p.Prime](ki:2<p)(hl:0<l)(hle:l<=h)
-  (a b:O (p^h*p^l))(ha:IsUnit a):
-  ‖bj ώ a b‖<=2*(p:Y)^h:=by
- have bound:=ix (p^h) (p^l) (pow_dvd_pow p hle) a b
- have n:=lV (b:=reduce (p^h) (p^l) b) ki hl (ha.map (reduce (p^h) (p^l)))
- have nr:((oP (p^l) (reduce (p^h) (p^l) a) (reduce (p^h) (p^l) b)).card:Y)<=2:=
-  by exact_mod_cast n
- push_cast at bound
- exact bound.trans (ez nr (by positivity))
+lemma lV {p l:ℕ}[Fact p.Prime](ki:2<p)(hl:0<l) {a b:O (p^l)}(ha:IsUnit a):(oP (p^l) a b).card<=2:=by classical let S:= oP (p^l) a b;by_cases h:S.Nonempty;(·obtain⟨y,hy⟩:=h;have sub:S⊆{y,-y}:=(by intro x hx;obtain⟨UF,hex⟩:=(mem_filter.mp hx).2;have UG:=(mem_filter.mp hy).2.2;have sq:x^2=y^2:=ha.mul_right_inj.mp (hex.trans UG.symm);simpa using DP ki hl UF sq);exact(ZW sub).trans (by simpa using(card_insert_le y ({-y}:Ε (O (p^l))))));·change S.card<=2;simp[not_nonempty_iff_eq_empty.mp h]
+lemma jH (p h l:ℕ)[Fact p.Prime](ki:2<p)(hl:0<l)(hle:l<=h) (a b:O (p^h*p^l))(ha:IsUnit a): ‖bj ώ a b‖<=2*(p:Y)^h:=by have bound:=ix (p^h) (p^l) (pow_dvd_pow p hle) a b;have n:=lV (b:=reduce (p^h) (p^l) b) ki hl (ha.map (reduce (p^h) (p^l)));have nr:((oP (p^l) (reduce (p^h) (p^l) a) (reduce (p^h) (p^l) b)).card:Y)<=2:= (by exact_mod_cast n);push_cast at bound;exact bound.trans (ez nr (by positivity))
 end OMA.aP
 end
 section
@@ -12365,24 +9319,13 @@ lemma oK (p r:ℕ)[Fact p.Prime](ki:2<p)(hr:2<=r)
   subst N
   rcases hu with hx | hy
   ·exact jH p h l ki hl hle x y hx
-  ·rw[tS]
-   exact jH p h l ki hl hle y x hy
+  ·rw[tS];exact jH p h l ki hl hle y x hy
  apply general (p^r) _ a b hu
  rw[<- RJ]
  congr 1
  dsimp[h,l]
  omega
-lemma fD (p r:ℕ)[Fact p.Prime](ki:2<p)(hr:2<=r)
-  (a b:O (p^r))(hu:IsUnit a∨IsUnit b):
-  ‖bj ώ a b‖<=2*(((p^r:ℕ):Y)^(3/4:Y)):=by
- have ex:4*(r-r/2)<=3*r:=by omega
- have eR:(4:Y)*((r-r/2:ℕ):Y)<=3*(r:Y):=by exact_mod_cast ex
- have po:(1:Y)<=p:=by exact_mod_cast(VL (by decide:1<=2) ki.le)
- apply(oK p r ki hr a b hu).trans
- apply eu _ (by norm_num)
- rw[Yd,<-Real.rpow_natCast (p:Y) r,<-Real.rpow_mul (nD _),
-  <-Real.rpow_natCast (p:Y) (r-r/2)]
- exact Real.rpow_le_rpow_of_exponent_le po (by linarith)
+lemma fD (p r:ℕ)[Fact p.Prime](ki:2<p)(hr:2<=r) (a b:O (p^r))(hu:IsUnit a∨IsUnit b): ‖bj ώ a b‖<=2*(((p^r:ℕ):Y)^(3/4:Y)):=by have ex:4*(r-r/2)<=3*r:=(by omega);have eR:(4:Y)*((r-r/2:ℕ):Y)<=3*(r:Y):=(by exact_mod_cast ex);have po:(1:Y)<=p:=(by exact_mod_cast(VL (by decide:1<=2) ki.le));apply(oK p r ki hr a b hu).trans;apply eu _ (by norm_num);rw[Yd,<-Real.rpow_natCast (p:Y) r,<-Real.rpow_mul (nD _), <-Real.rpow_natCast (p:Y) (r-r/2)];exact Real.rpow_le_rpow_of_exponent_le po (by linarith)
 end OMA.aP
 end
 section
@@ -12403,8 +9346,7 @@ lemma sN (A ε:Y)(hA:1<=A)(hε:0<ε):
  have B0 (p:ℕ)(hp:p∈S):
    A<=(if p<T then A else 1)*(p:Y)^ε:=by
   by_cases h:p<T
-  ·have sY:(1:Y)<=p:=by exact_mod_cast(Nat.prime_of_mem_primeFactors hp).one_le
-   simpa[h]using(le_mul_of_one_le_right H9.le (Real.one_le_rpow sY hε.le))
+  ·have sY:(1:Y)<=p:=(by exact_mod_cast(Nat.prime_of_mem_primeFactors hp).one_le);simpa[h]using(le_mul_of_one_le_right H9.le (Real.one_le_rpow sY hε.le))
   ·simpa[h]using hT p (by omega)
  calc
   _=∏_p∈S,A:=by simp[S]
@@ -12413,25 +9355,14 @@ lemma sN (A ε:Y)(hA:1<=A)(hε:0<ε):
   _=A^(S.filter (λp=>p<T)).card*(∏p∈S,(p:Y))^ε:=by rw[WC,<-prod_filter,prod_const,Real.finsetProd_rpow S _ (λ_ _=>nD _) ε]
   _<=_:=SE (pow_le_pow_right₀ hA sc) (Real.rpow_le_rpow (by positivity) rad hε.le)
    (by positivity) (Y5 H9.le _)
-lemma dM (ε:Y)(hε:0<ε):
-  ∃C>(0:Y),∀q:ℕ,0<q->(2:Y)^q.primeFactors.card<=C*(q:Y)^ε:=
- sN 2 ε (by norm_num) hε
+lemma dM (ε:Y)(hε:0<ε): ∃C>(0:Y),∀q:ℕ,0<q->(2:Y)^q.primeFactors.card<=C*(q:Y)^ε:= sN 2 ε (by norm_num) hε
 end OMA.aP
 end
 section
 open Finset
 namespace OMA.au
-def h9 (q:ℕ):Y:=
- (2:Y)^q.primeFactors.card*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(3/4:Y)
-lemma xJ {a b:ℕ}(ha:a≠0)(hb:b≠0)(h:a.Coprime b):
-  h9 (a*b)=h9 a*h9 b:=by
- unfold h9
- rw[Nat.primeFactors_mul ha hb,Finset.card_union_of_disjoint h.disjoint_primeFactors,
-  Nat.ordProj_mul 2 ha hb,RJ]
- push_cast
- rw[Real.mul_rpow (by positivity:(0:Y)≤ordProj[2] a) (by positivity),
-  Real.mul_rpow (by positivity:(0:Y)<=a) (by positivity)]
- ring
+def h9 (q:ℕ):Y:= (2:Y)^q.primeFactors.card*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(3/4:Y)
+lemma xJ {a b:ℕ}(ha:a≠0)(hb:b≠0)(h:a.Coprime b): h9 (a*b)=h9 a*h9 b:=by unfold h9;rw[Nat.primeFactors_mul ha hb,Finset.card_union_of_disjoint h.disjoint_primeFactors, Nat.ordProj_mul 2 ha hb,RJ];push_cast;rw[Real.mul_rpow (by positivity:(0:Y)≤ordProj[2] a) (by positivity), Real.mul_rpow (by positivity:(0:Y)<=a) (by positivity)];ring
 lemma zO (q:ℕ):aN q q:=by
  intro _ a b _
  calc
@@ -12450,28 +9381,15 @@ lemma r4 {p:ℕ}(hp:p.Prime):
 lemma p0 {p k:ℕ}(hp:p.Prime)(hk:0<k):
   aN (p^k) (h9 (p^k)):=by
  by_cases DQ:p=2
- ·subst p
-  have eq:h9 (2^k)=2*(((2^k:ℕ):Y)):=by
-   unfold h9;rw[aai hk.ne' Uu,aa4,YO,
-    Nat.ordProj_self_pow Uu,eG,<-Real.rpow_add (by positivity)]
-   norm_num
-  rw[eq];intro a b ha;exact(zO _ _ _ ha).trans (by linarith[nD (2^k) (α:=Y)])
+ ·subst p;have eq:h9 (2^k)=2*(((2^k:ℕ):Y)):=(by unfold h9;rw[aai hk.ne' Uu,aa4,YO, Nat.ordProj_self_pow Uu,eG,<-Real.rpow_add (by positivity)];norm_num);rw[eq];intro a b ha;exact(zO _ _ _ ha).trans (by linarith[nD (2^k) (α:=Y)])
  ·have ki:2<p:=by have hh:=hp.two_le;omega
-  have two_le:2*((p^k:ℕ):Y)^(3/4:Y)<=h9 (p^k):=by
-   unfold h9;rw[aai hk.ne' hp,aa4,YO];have ke:1<=((ordProj[2] (p^k):ℕ):Y):=by exact_mod_cast Nat.ordProj_pos (p^k) 2
-   have hh:=Real.one_le_rpow ke (by norm_num:(0:Y)<=1/4);gcongr;linarith
+  have two_le:2*((p^k:ℕ):Y)^(3/4:Y)<=h9 (p^k):=by unfold h9;rw[aai hk.ne' hp,aa4,YO];have ke:1<=((ordProj[2] (p^k):ℕ):Y):=(by exact_mod_cast Nat.ordProj_pos (p^k) 2);have hh:=Real.one_le_rpow ke (by norm_num:(0:Y)<=1/4);gcongr;linarith
   by_cases one:k=1
   ·have UH:aN (p^k) (2*((p^k:ℕ):Y)^(3/4:Y)):=by
     rw[one,YO];intro _ x y hy;exact r4 hp x y hy
    intro a b ha;exact(UH a b ha).trans two_le
-  ·let:Fact p.Prime:=⟨hp⟩
-   intro a b ha;exact(OMA.aP.fD p k ki (by omega) a b (Or.inl ha)).trans two_le
-lemma xg (q:ℕ):aN q (h9 q):=by
- have qc (a b:ℕ)(ha:1<a)(hb:1<b)(h:a.Coprime b):
-   h9 a*h9 b<=h9 (a*b):=
-  (xJ (by omega) (by omega) h).ge
- intro inst a b ha;exact ju h9 (by simp[h9]) qc
-  (λ_ _ hp hk=>p0 hp hk) q a b ha
+  ·let:Fact p.Prime:=⟨hp⟩;intro a b ha;exact(OMA.aP.fD p k ki (by omega) a b (Or.inl ha)).trans two_le
+lemma xg (q:ℕ):aN q (h9 q):=by have qc (a b:ℕ)(ha:1<a)(hb:1<b)(h:a.Coprime b): h9 a*h9 b<=h9 (a*b):= (xJ (by omega) (by omega) h).ge;intro inst a b ha;exact ju h9 (by simp[h9]) qc (λ_ _ hp hk=>p0 hp hk) q a b ha
 lemma j9 (ε:Y)(hε:0<ε):
   ∃C>(0:Y),∀q:ℕ,0<q->aN q
    (C*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(3/4+ε:Y)):=by
@@ -12535,50 +9453,16 @@ lemma Bi {m n:ℕ}[NeZero m][NeZero n](h:m.Coprime n)
  rw[OMA.au.ch h r t oo]
  change _=f (e x).1*g (e x).2
  simp only[f,g,e,Qx,KU,ZU,ZV,eG]
-def a8 (q:ℕ):Prop:=∀ [NeZero q],∀s:O q,IsUnit s->
- kY q s^4=(q:ℂ)^2
+def a8 (q:ℕ):Prop:=∀ [NeZero q],∀s:O q,IsUnit s-> kY q s^4=(q:ℂ)^2
 lemma g7:a8 1:=by intro _ s _;simp[kY,Subsingleton.elim s 0]
-lemma lW {m n:ℕ}(hm:0< m)(hn:0<n)
-  (cop:m.Coprime n)(gm:a8 m)(gn:a8 n):
-  a8 (m*n):=by
- let:NeZero m:=⟨hm.ne'⟩
- let:NeZero n:=⟨hn.ne'⟩
- intro _ s hs
- let r:=m.gcdA n
- let t:=m.gcdB n
- have oo:(m:ℤ)*r+(n:ℤ)*t=1:=by rw[<- ZH,cop.gcd_eq_one];rfl
- have ht:IsUnit (t:O m):=by
-  have eq:=congrArg (Int.castRingHom (O m)) oo;have inv:(n:O m)*(t:O m)=1:=by simpa using eq
-  exact(IsUnit.mul_iff.mp (inv▸Zb)).2
- have hr:IsUnit (r:O n):=by
-  have eq:=congrArg (Int.castRingHom (O n)) oo;have inv:(m:O n)*(r:O n)=1:=by simpa using eq
-  exact(IsUnit.mul_iff.mp (inv▸Zb)).2
- let e:=ϓ cop
- have im:IsUnit (e s):=hs.map e.toMonoidHom
- have left:IsUnit (e s).1:=im.map (MonoidHom.fst _ _)
- have right:IsUnit (e s).2:=im.map (MonoidHom.snd _ _)
- rw[Bi cop r t oo,wV,gm _ (ht.mul left),gn _ (hr.mul right)]
- simp[wV]
-lemma dN
-  (B1:∀p k:ℕ,p.Prime->p≠2->0<k->a8 (p^k)):
-  ∀q:ℕ,Odd q->a8 q:=by
- apply Nat.recOnPosPrimePosCoprime (motive:=λq=>Odd q->a8 q)
- ·intro p k hp hk ho
-  have hn:p≠2:=by intro heq;subst p;exact ho.not_two_dvd_nat (Xy 2 hk.ne')
-  intro inst s hs;exact B1 p k hp hn hk s hs
- ·intro h
-  simp at h
- ·intro _
-  exact g7
- ·intro a b ha hb cop ia ib ki
-  obtain⟨UI,UJ⟩:=Nat.odd_mul.mp ki;exact lW (by omega) (by omega) cop (ia UI) (ib UJ)
+lemma lW {m n:ℕ}(hm:0< m)(hn:0<n) (cop:m.Coprime n)(gm:a8 m)(gn:a8 n): a8 (m*n):=by let:NeZero m:=⟨hm.ne'⟩;let:NeZero n:=⟨hn.ne'⟩;intro _ s hs;let r:=m.gcdA n;let t:=m.gcdB n;have oo:(m:ℤ)*r+(n:ℤ)*t=1:=(by rw[<- ZH,cop.gcd_eq_one];rfl);have ht:IsUnit (t:O m):=(by have eq:=congrArg (Int.castRingHom (O m)) oo;have inv:(n:O m)*(t:O m)=1:=(by simpa using eq);exact(IsUnit.mul_iff.mp (inv▸Zb)).2);have hr:IsUnit (r:O n):=(by have eq:=congrArg (Int.castRingHom (O n)) oo;have inv:(m:O n)*(r:O n)=1:=(by simpa using eq);exact(IsUnit.mul_iff.mp (inv▸Zb)).2);let e:=ϓ cop;have im:IsUnit (e s):=hs.map e.toMonoidHom;have left:IsUnit (e s).1:=im.map (MonoidHom.fst _ _);have right:IsUnit (e s).2:=im.map (MonoidHom.snd _ _);rw[Bi cop r t oo,wV,gm _ (ht.mul left),gn _ (hr.mul right)];simp[wV]
+lemma dN (B1:∀p k:ℕ,p.Prime->p≠2->0<k->a8 (p^k)): ∀q:ℕ,Odd q->a8 q:=by apply Nat.recOnPosPrimePosCoprime (motive:=λq=>Odd q->a8 q);(·intro p k hp hk ho;have hn:p≠2:=(by intro heq;subst p;exact ho.not_two_dvd_nat (Xy 2 hk.ne'));intro inst s hs;exact B1 p k hp hn hk s hs);(·intro h;simp at h);(·intro _;exact g7);·intro a b ha hb cop ia ib ki;obtain⟨UI,UJ⟩:=Nat.odd_mul.mp ki;exact lW (by omega) (by omega) cop (ia UI) (ib UJ)
 end OMA.af
 end
 section
 namespace OMA.af
 open Finset
-def bq (q:ℕ)[NeZero q](n:ℕ):ℂ:=
- ώ (n:O q)
+def bq (q:ℕ)[NeZero q](n:ℕ):ℂ:= ώ (n:O q)
 def oU (n:ℕ)[NeZero n]:Q n≃O n where
  toFun i:=(i.val:O n)
  invFun x:=⟨x.val,VO x⟩
@@ -12591,23 +9475,8 @@ lemma pI (q c:ℕ)[NeZero q]:
  apply fT rfl
  intro i _
  simp[bq,oU]
-lemma lX (m n:ℕ)(f:ℕ->ℂ):
-  ∑x:Q (m*n),f x.val=∑i:Q m,∑j:Q n,f (j.val+n*i.val):=by
- rw[<- PU finProdFinEquiv,kM]
- rfl
-lemma lY {q n:ℕ}[NeZero q][NeZero n](m x:ℕ)(hn:n=q*m):
-  bq n (m*x)=bq q x:=by
- have Av:(n:ℂ)=(q:ℂ)*(m:ℂ):=by exact_mod_cast hn
- have hm:(m:ℂ)≠0:=by
-  have hh:m≠0:=by rintro rfl;simp[NeZero.ne n]at hn
-  exact_mod_cast hh
- unfold bq
- rw[<- Dg (R:=O n) (m*x),<-Dg (R:=O q) x]
- rw[O_,O_]
- congr 1
- push_cast
- rw[Av]
- field_simp
+lemma lX (m n:ℕ)(f:ℕ->ℂ): ∑x:Q (m*n),f x.val=∑i:Q m,∑j:Q n,f (j.val+n*i.val):=by rw[<- PU finProdFinEquiv,kM];rfl
+lemma lY {q n:ℕ}[NeZero q][NeZero n](m x:ℕ)(hn:n=q*m): bq n (m*x)=bq q x:=by have Av:(n:ℂ)=(q:ℂ)*(m:ℂ):=(by exact_mod_cast hn);have hm:(m:ℂ)≠0:=(by have hh:m≠0:=(by rintro rfl;simp[NeZero.ne n]at hn);exact_mod_cast hh);unfold bq;rw[<- Dg (R:=O n) (m*x),<-Dg (R:=O q) x];rw[O_,O_];congr 1;push_cast;rw[Av];field_simp
 lemma y3 (q d:ℕ)[NeZero q]:∑i:Q q,bq q (d*i.val)=
   if (d:O q)=0 then (q:ℂ) else 0:=by
  have eq:∑i:Q q,bq q (d*i.val)=
@@ -12620,58 +9489,21 @@ lemma y3 (q d:ℕ)[NeZero q]:∑i:Q q,bq q (d*i.val)=
  split_ifs with h
  ·simp[h]
  ·exact Oc (Ly q h)
-lemma DR (p r:ℕ)[NeZero p][NeZero r](c a b t:ℕ):
-  bq (p*(r*p)) (c*(a+p*b+(r*p)*t)^2)=
-   bq (p*(r*p)) (c*(a+p*b)^2)*bq p (2*c*a*t):=by
- rw[<- lY (n:=p*(r*p)) (r*p) (2*c*a*t) rfl]
- unfold bq
- rw[<- x9]
- congr 1
- push_cast
- have hz:(p:O (p*(r*p)))*((r:O (p*(r*p)))*p)=0:=by simpa only[m_]using Yu (p*(r*p))
- linear_combination (2*c*b*t+c*r*t^2)*hz
+lemma DR (p r:ℕ)[NeZero p][NeZero r](c a b t:ℕ): bq (p*(r*p)) (c*(a+p*b+(r*p)*t)^2)= bq (p*(r*p)) (c*(a+p*b)^2)*bq p (2*c*a*t):=by rw[<- lY (n:=p*(r*p)) (r*p) (2*c*a*t) rfl];unfold bq;rw[<- x9];congr 1;push_cast;have hz:(p:O (p*(r*p)))*((r:O (p*(r*p)))*p)=0:=(by simpa only[m_]using Yu (p*(r*p)));linear_combination (2*c*b*t+c*r*t^2)*hz
 end OMA.af
 end
 section
 namespace OMA.af
 open Finset
-lemma tT (p r c:ℕ)[Fact p.Prime][NeZero r](ho:2<p)
-  (hc:(c:O p)≠0):kY (p*(r*p)) (c:O (p*(r*p)))=
-   (p:ℂ)*kY r (c:O r):=by
- have h2:(2:O p)≠0:=by
-  exact_mod_cast(E_ 2 p).not.mpr
-   (Ye (by decide) ho)
- have Hg (a:Q p):(↑(2*c*a.val):O p)=0↔a=0:=by
-  simp only[m_,Xu,mul_eq_zero,hc,h2,false_or];rw[E_];constructor
-  ·intro hd
-   apply WI;exact Nat.eq_zero_of_dvd_of_lt hd a.isLt
-  ·rintro rfl
-   simp
- have UK (b:Q r):bq (p*(r*p)) (c*(p*b.val)^2)=bq r (c*b.val^2):=by rw[show c*(p*b.val)^2=(p*p)*(c*b.val^2) by ring];exact lY (p*p) _ (by ring)
- rw[pI,pI,lX p (r*p) (λx=>bq (p*(r*p)) (c*x^2))]
- have split (t:Q p):=lX r p
-  (λx=>bq (p*(r*p)) (c*(x+(r*p)*t.val)^2))
- simp_rw[split]
- change (∑t:Q p,∑b:Q r,∑a:Q p,
-  bq (p*(r*p)) (c*(a.val+p*b.val+(r*p)*t.val)^2))=_
- rw[iP,ew]
- apply fT rfl
- intro b _
- rw[iP]
- simp_rw[DR,<-N5,y3]
- simp only[Hg]
- simp[UK]
- ring
+lemma tT (p r c:ℕ)[Fact p.Prime][NeZero r](ho:2<p) (hc:(c:O p)≠0):kY (p*(r*p)) (c:O (p*(r*p)))= (p:ℂ)*kY r (c:O r):=by have h2:(2:O p)≠0:=(by exact_mod_cast(E_ 2 p).not.mpr (Ye (by decide) ho));have Hg (a:Q p):(↑(2*c*a.val):O p)=0↔a=0:=(by simp only[m_,Xu,mul_eq_zero,hc,h2,false_or];rw[E_];constructor;(·intro hd;apply WI;exact Nat.eq_zero_of_dvd_of_lt hd a.isLt);·rintro rfl;simp);have UK (b:Q r):bq (p*(r*p)) (c*(p*b.val)^2)=bq r (c*b.val^2):=(by rw[show c*(p*b.val)^2=(p*p)*(c*b.val^2) by ring];exact lY (p*p) _ (by ring));rw[pI,pI,lX p (r*p) (λx=>bq (p*(r*p)) (c*x^2))];have split (t:Q p):=lX r p (λx=>bq (p*(r*p)) (c*(x+(r*p)*t.val)^2));simp_rw[split];change (∑t:Q p,∑b:Q r,∑a:Q p, bq (p*(r*p)) (c*(a.val+p*b.val+(r*p)*t.val)^2))=_;rw[iP,ew];apply fT rfl;intro b _;rw[iP];simp_rw[DR,<-N5,y3];simp only[Hg];simp[UK];ring
 end OMA.af
 end
 section
 namespace OMA.af
 open Finset
 variable {F:Type*} [Field F] [Fintype F] [ϑ F]
-def qr (ψ:AddChar F ℂ)(s b:F):ℂ:=
- ∑x:F,ψ (s*x^2+b*x)
-def nj (F:Type*)[Field F][Fintype F][ϑ F]:MulChar F ℂ:=
- (quadraticChar F).ringHomComp (Int.castRingHom ℂ)
+def qr (ψ:AddChar F ℂ)(s b:F):ℂ:= ∑x:F,ψ (s*x^2+b*x)
+def nj (F:Type*)[Field F][Fintype F][ϑ F]:MulChar F ℂ:= (quadraticChar F).ringHomComp (Int.castRingHom ℂ)
 lemma p3 (hF:ringChar F≠2)(ψ:AddChar F ℂ)(LS:ψ≠1):
   ∑x:F,ψ (x^2)=gaussSum (nj F) ψ:=by
  have count (a:F):((univ.filter (λx:F=>x^2=a)).card:ℂ)=
@@ -12686,27 +9518,12 @@ lemma p3 (hF:ringChar F≠2)(ψ:AddChar F ℂ)(LS:ψ≠1):
   _=∑a:F,((quadraticChar F a:ℂ)+1)*ψ a:=by simp only[XC,wk,count]
   _=_:=by simp[aaP,Tr,Oc LS,
    gaussSum,nj]
-lemma jv (hF:ringChar F≠2)(ψ:AddChar F ℂ)
-  (hp:ψ.IsPrimitive)(s:F)(hs:s≠0):
-  (qr ψ s 0)^4=(Fintype.card F:ℂ)^2:=by
- have he:=hp hs
- have hq:=gaussSum_sq
-  ((MulChar.ringHomComp_ne_one_iff (show Ο (Int.castRingHom ℂ) from
-   Int.cast_injective)).mpr (quadraticChar_ne_one hF))
-  ((quadraticChar_isQuadratic F).comp (Int.castRingHom ℂ)) (AddChar.IsPrimitive.of_ne_one he)
- have UL:qr ψ s 0=gaussSum (nj F) (ψ.mulShift s):=by simpa[qr,AddChar.mulShift_apply]using p3 hF (ψ.mulShift s) he
- change gaussSum (nj F) (ψ.mulShift s)^2=
-  nj F (-1)*Fintype.card F at hq
- have mC:(nj F (-1))^2=1:=by change ((quadraticChar F (-1):ℤ):ℂ)^2=1;exact_mod_cast quadraticChar_sq_one (F:=F) (neg_ne_zero.mpr one_ne_zero)
- rw[UL,show 4=2*2 by rfl,WL,hq,wV,mC,A_]
+lemma jv (hF:ringChar F≠2)(ψ:AddChar F ℂ) (hp:ψ.IsPrimitive)(s:F)(hs:s≠0): (qr ψ s 0)^4=(Fintype.card F:ℂ)^2:=by have he:=hp hs;have hq:=gaussSum_sq ((MulChar.ringHomComp_ne_one_iff (show Ο (Int.castRingHom ℂ) from Int.cast_injective)).mpr (quadraticChar_ne_one hF)) ((quadraticChar_isQuadratic F).comp (Int.castRingHom ℂ)) (AddChar.IsPrimitive.of_ne_one he);have UL:qr ψ s 0=gaussSum (nj F) (ψ.mulShift s):=(by simpa[qr,AddChar.mulShift_apply]using p3 hF (ψ.mulShift s) he);change gaussSum (nj F) (ψ.mulShift s)^2= nj F (-1)*Fintype.card F at hq;have mC:(nj F (-1))^2=1:=(by change ((quadraticChar F (-1):ℤ):ℂ)^2=1;exact_mod_cast quadraticChar_sq_one (F:=F) (neg_ne_zero.mpr one_ne_zero));rw[UL,show 4=2*2 by rfl,WL,hq,wV,mC,A_]
 end OMA.af
 end
 section
 namespace OMA.af
-lemma p4 (p:ℕ)[Fact p.Prime](ho:2<p):a8 p:=by
- intro _ s hs;have h:=jv ((ZMod.ringChar_zmod_n p).trans_ne (by omega)) _
-  (Ly p) s hs.ne_zero
- simpa only[qr,kY,zero_mul,R_,ZMod.card]using h
+lemma p4 (p:ℕ)[Fact p.Prime](ho:2<p):a8 p:=by intro _ s hs;have h:=jv ((ZMod.ringChar_zmod_n p).trans_ne (by omega)) _ (Ly p) s hs.ne_zero;simpa only[qr,kY,zero_mul,R_,ZMod.card]using h
 lemma i4 (p k:ℕ)[Fact p.Prime](ho:2<p):a8 (p^k):=by
  induction k using Nat.twoStepInduction with
  | zero=>
@@ -12729,27 +9546,21 @@ lemma i4 (p k:ℕ)[Fact p.Prime](ho:2<p):a8 (p^k):=by
   rw[tT p (p^k) c ho Fv.ne_zero,wV,ih _ Fw]
   push_cast
   ring
-lemma g8 {q:ℕ}(h:Odd q):a8 q:=
- dN (λp k hp q0 _=>by let:Fact p.Prime:=⟨hp⟩;intro _ s hs;exact i4 p k (by have:=hp.two_le;omega) s hs) q h
+lemma g8 {q:ℕ}(h:Odd q):a8 q:= dN (λp k hp q0 _=>by let:Fact p.Prime:=⟨hp⟩;intro _ s hs;exact i4 p k (by have:=hp.two_le;omega) s hs) q h
 end OMA.af
 end
 section
 open Finset ComplexConjugate
 namespace OMA.af
 variable {q:ℕ} [NeZero q]
-lemma Bj (k:O q):∑y:O q,ώ (k*y)=
-  if k=0 then (q:ℂ) else 0:=by
- split_ifs with h
- ·simp[h]
- ·exact Oc (Ly q h)
+lemma Bj (k:O q):∑y:O q,ώ (k*y)= if k=0 then (q:ℂ) else 0:=by split_ifs with h;(·simp[h]);·exact Oc (Ly q h)
 lemma Fx (t:O q):conj (ώ t)=ώ (-t):=by change conj (ZMod.toCircle t:ℂ)=((ZMod.toCircle (-t):Circle):ℂ);rw[aaH,aaI]
 lemma u7:(#(univ.filter λx:O q=>2*x=0))<=2:=by
  classical
  have subset:(univ.filter λx:O q=>2*x=0)⊆{0,((q/2:ℕ):O q)}:=by
   intro x hx;have eq:=neg_eq_iff_add_eq_zero.mpr (by simpa[two_mul]using(mem_filter.mp hx).2);rcases (ZMod.neg_eq_self_iff x).mp eq with hz | hh
   ·simp[hz]
-  ·have val:q/2=x.val:=by omega
-   simp[val]
+  ·have val:q/2=x.val:=(by omega);simp[val]
  exact(ZW subset).trans (by simpa using card_insert_le (0:O q) {((q/2:ℕ):O q)})
 lemma wZ (s:(O q)ˣ)(b:O q):‖aH q s b‖^2<=2*q:=by
  classical
@@ -12763,8 +9574,7 @@ lemma wZ (s:(O q)ˣ)(b:O q):‖aH q s b‖^2<=2*q:=by
   calc
    _=∑y:O q,∑h:O q,g (h+y)*conj (g y):=by apply b_ rfl;intro y _;exact(PU (Equiv.addRight y) (λh=>g h*conj (g y))).symm
    _=_:=by
-    rw[iP];simp only[pair,<-ew,ψ,Bj];apply b_ rfl;intro h _;have hk:2*(s:O q)*h=0↔2*h=0:=by rw[show 2*(s:O q)*h=(s:O q)*(2*h) by ring];exact s.isUnit.mul_right_eq_zero
-    simp[hk]
+    rw[iP];simp only[pair,<-ew,ψ,Bj];apply b_ rfl;intro h _;have hk:2*(s:O q)*h=0↔2*h=0:=(by rw[show 2*(s:O q)*h=(s:O q)*(2*h) by ring];exact s.isUnit.mul_right_eq_zero);simp[hk]
  have hn:=congrArg norm eq;simp only[aaw,Complex.norm_real,Real.norm_eq_abs,abs_norm]at hn;rw[hn,<-Yq]
  calc
   _<=∑h∈univ.filter (λx:O q=>2*x=0),‖g h*(q:ℂ)‖:=XP _ _
@@ -12776,13 +9586,10 @@ section
 namespace OMA.aB
 open Filter
 open scoped Topology
-def q9 (s b:Y)(q:ℕ):Y:=
- (q:Y)^(-s)*(2:Y)^((q.factorization 2:Y)*b)
+def q9 (s b:Y)(q:ℕ):Y:= (q:Y)^(-s)*(2:Y)^((q.factorization 2:Y)*b)
 def nH (q:ℕ):ℕ×ℕ:=(q.factorization 2,ordCompl[2] q)
-lemma wb (q:ℕ):2^(nH q).1*(nH q).2=q:=
- YN q 2
-lemma v3:Ο nH:=
- (show Function.LeftInverse (λp:ℕ×ℕ=>2^p.1*p.2) nH from wb).injective
+lemma wb (q:ℕ):2^(nH q).1*(nH q).2=q:= YN q 2
+lemma v3:Ο nH:= (show Function.LeftInverse (λp:ℕ×ℕ=>2^p.1*p.2) nH from wb).injective
 lemma zP (s b:Y)(q:ℕ):
   q9 s b q=((2:Y)^(b-s))^(nH q).1*((nH q).2:Y)^(-s):=by
  let j:=(nH q).1
@@ -12794,39 +9601,19 @@ lemma zP (s b:Y)(q:ℕ):
  calc
   _=((2:Y)^((j:Y)*(-s))*(2:Y)^((j:Y)*b))*(m:Y)^(-s):=by ring
   _=_:=by rw[<- Real.rpow_add (by norm_num)];ring_nf
-lemma uO (s b:Y)(hs:1<s)(hb:b<s):
-  Τ (q9 s b):=by
- have UM:Τ (λj:ℕ=>((2:Y)^(b-s))^j):=
-  summable_geometric_of_lt_one (by positivity)
-   (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith))
- have JE:Τ (λm:ℕ=>(m:Y)^(-s)):=Real.summable_nat_rpow.mpr (by linarith)
- have prod:=UM.mul_of_nonneg JE (λj=>by positivity) (λm=>by positivity)
- exact(prod.comp_injective v3).congr (λq=>(zP s b q).symm)
+lemma uO (s b:Y)(hs:1<s)(hb:b<s): Τ (q9 s b):=by have UM:Τ (λj:ℕ=>((2:Y)^(b-s))^j):= summable_geometric_of_lt_one (by positivity) (Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith));have JE:Τ (λm:ℕ=>(m:Y)^(-s)):=Real.summable_nat_rpow.mpr (by linarith);have prod:=UM.mul_of_nonneg JE (λj=>by positivity) (λm=>by positivity);exact(prod.comp_injective v3).congr (λq=>(zP s b q).symm)
 end OMA.aB
 end
 section
 namespace OMA.af
 open OMA.aB
-lemma gg (ε:Y)(hε:ε<1/4):
-  Τ (λq:ℕ=>((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+ε)):=by
- apply(uO (5/4-ε) (1/4) (by linarith) (by linarith)).congr
- intro q
- unfold q9
- rw[Yd,Xu,<-Real.rpow_natCast (2:Y) (q.factorization 2),
-  <-Real.rpow_mul (by norm_num:(0:Y)<=2)]
- rw[show-(5/4-ε)=(-5/4+ε:Y) by ring,j_]
+lemma gg (ε:Y)(hε:ε<1/4): Τ (λq:ℕ=>((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+ε)):=by apply(uO (5/4-ε) (1/4) (by linarith) (by linarith)).congr;intro q;unfold q9;rw[Yd,Xu,<-Real.rpow_natCast (2:Y) (q.factorization 2), <-Real.rpow_mul (by norm_num:(0:Y)<=2)];rw[show-(5/4-ε)=(-5/4+ε:Y) by ring,j_]
 end OMA.af
 end
 section
 namespace OMA.af
-def bg (q:ℕ):Y:=
- (1+Real.log q)*(((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+1/16:Y))
-lemma wd {q:ℕ}(hq:0<q):
-  1+Real.log q<=17*(q:Y)^(1/16:Y):=by
- have h1:1<=(q:Y):=by exact_mod_cast hq
- have hpow:=Real.one_le_rpow h1 (by norm_num:(0:Y)<=1/16)
- have iF:=Real.log_natCast_le_rpow_div q (by norm_num:(0:Y)<1/16)
- linarith
+def bg (q:ℕ):Y:= (1+Real.log q)*(((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+1/16:Y))
+lemma wd {q:ℕ}(hq:0<q): 1+Real.log q<=17*(q:Y)^(1/16:Y):=by have h1:1<=(q:Y):=(by exact_mod_cast hq);have hpow:=Real.one_le_rpow h1 (by norm_num:(0:Y)<=1/16);have iF:=Real.log_natCast_le_rpow_div q (by norm_num:(0:Y)<1/16);linarith
 lemma qz:Τ bg:=by
  have base:=gg (1/8:Y) (by norm_num);apply Wv (λq=>by unfold bg;positivity) _ (base.mul_left 17);intro q;rcases q.eq_zero_or_pos with rfl | hq
  ·norm_num[bg,Real.zero_rpow]
@@ -12858,61 +9645,28 @@ end
 section
 namespace OMA.af
 open Finset OMA.au
-def ao (q:ℕ)[NeZero q](t n:O q)(b:Q 4->O q):ℂ:=
- ∑s:(O q)ˣ,ώ (t*(↑(s⁻¹):O q))*
-  (ώ (-(s:O q)*n)*∏i:Q 4,aH q s (b i))
+def ao (q:ℕ)[NeZero q](t n:O q)(b:Q 4->O q):ℂ:= ∑s:(O q)ˣ,ώ (t*(↑(s⁻¹):O q))* (ώ (-(s:O q)*n)*∏i:Q 4,aH q s (b i))
 variable {q:ℕ} [NeZero q]
-lemma cu (h:Odd q)
-  (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
-  (t n:O q)(b:Q 4->O q):
-  ao q t n b=(q:ℂ)^2*cW q (-n) (wR h b+t):=by
- unfold ao cW
- rw[ew]
- apply b_ rfl
- intro s _
- rw[pZ h fourth s b]
- rw[QD (ώ (-(s:O q)*n)),QD _ ((q:ℂ)^2)]
- simp only[<- x9]
- congr 2
- ring
-lemma iy (h:Odd q)
-  (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
-  {T:Y}(bound:aN q T)
-  (t n:O q)(hn:IsUnit n)(b:Q 4->O q):
-  ‖ao q t n b‖<=(q:Y)^2*T:=by
- rw[cu h fourth,JI,aaw,Complex.norm_natCast]
- exact eu (bound _ _ hn.neg) (eF _)
+lemma cu (h:Odd q) (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2) (t n:O q)(b:Q 4->O q): ao q t n b=(q:ℂ)^2*cW q (-n) (wR h b+t):=by unfold ao cW;rw[ew];apply b_ rfl;intro s _;rw[pZ h fourth s b];rw[QD (ώ (-(s:O q)*n)),QD _ ((q:ℂ)^2)];simp only[<- x9];congr 2;ring
+lemma iy (h:Odd q) (fourth:∀s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2) {T:Y}(bound:aN q T) (t n:O q)(hn:IsUnit n)(b:Q 4->O q): ‖ao q t n b‖<=(q:Y)^2*T:=by rw[cu h fourth,JI,aaw,Complex.norm_natCast];exact eu (bound _ _ hn.neg) (eF _)
 end OMA.af
 end
 section
 namespace OMA.af
 open Finset OMA.au
-lemma w0 {p q:ℕ}(hp:p.Prime)(hq:0<q)(uP:q<p):
-  IsUnit ((p:O q)^2):=
- ((eab p q).mpr (hp.coprime_iff_not_dvd.mpr
-  (Ye hq uP))).pow 2
+lemma w0 {p q:ℕ}(hp:p.Prime)(hq:0<q)(uP:q<p): IsUnit ((p:O q)^2):= ((eab p q).mpr (hp.coprime_iff_not_dvd.mpr (Ye hq uP))).pow 2
 lemma r5 {p:ℕ}[Fact p.Prime](d:O p):
   cW p 0 d=(if d=0 then (p:ℂ) else 0)-1:=by
  let f:=λx:O p=>ώ (d*x)
  let e:(O p)ˣ ↪ O p:=⟨Units.val,Zh⟩
- have er:univ.map e=univ \ {(0:O p)}:=by
-  ext x;simpa only[mem_map,mem_univ,XD,Ws,mem_sdiff,
-   abq,e]using! (isUnit_iff_ne_zero:IsUnit x↔x≠0)
- have tot:∑x:O p,f x=if d=0 then (p:ℂ) else 0:=by
-  split_ifs with h
-  ·simp[f,h]
-  ·exact Oc (Ly p h)
+ have er:univ.map e=univ \ {(0:O p)}:=by ext x;simpa only[mem_map,mem_univ,XD,Ws,mem_sdiff, abq,e]using! (isUnit_iff_ne_zero:IsUnit x↔x≠0)
+ have tot:∑x:O p,f x=if d=0 then (p:ℂ) else 0:=by split_ifs with h;(·simp[f,h]);·exact Oc (Ly p h)
  calc
   _=∑u:(O p)ˣ,f ((u⁻¹:(O p)ˣ):O p):=by simp only[cW,f,zero_mul,Wt]
   _=∑u:(O p)ˣ,f (u:O p):=PU (Equiv.inv (O p)ˣ) (λu=>f (u:O p))
   _=∑x∈univ \ {(0:O p)},f x:=by rw[<- er,Finset.sum_map];rfl
   _=_:=by have eq:=Finset.sum_sdiff ({(0:O p)}:Ε (O p)).subset_univ (f:=f);rw[sum_singleton,tot]at eq;simpa only[f,mul_zero,Z3]using eq_sub_of_add_eq eq
-lemma c9 (p:ℕ)[Fact p.Prime](ki:Odd p)
-  (t:O p)(b:Q 4->O p):
-  ao p t ((p:O p)^2) b=
-   (p:ℂ)^2*((if wR ki b+t=0 then (p:ℂ) else 0)-1):=by
- rw[cu ki (λs=>g8 ki _ s.isUnit)]
- simp only[Yu,zero_pow (by decide:2≠0),neg_zero,r5]
+lemma c9 (p:ℕ)[Fact p.Prime](ki:Odd p) (t:O p)(b:Q 4->O p): ao p t ((p:O p)^2) b= (p:ℂ)^2*((if wR ki b+t=0 then (p:ℂ) else 0)-1):=by rw[cu ki (λs=>g8 ki _ s.isUnit)];simp only[Yu,zero_pow (by decide:2≠0),neg_zero,r5]
 lemma oq (p:ℕ)[Fact p.Prime](ki:Odd p)
   (t:O p)(b:Q 4->O p):
   ‖ao p t ((p:O p)^2) b‖/(p:Y)^4<=(p:Y)⁻¹:=by
@@ -12949,9 +9703,7 @@ lemma da (ε:Y)(hε:0<ε):
   _<=_:=iy h (λs=>g8 h _ s.isUnit) bound t n hn b
   _=C*((q:Y)^2*(q:Y)^(3/4+ε)):=by ring
   _=C*((q:Y)^(-5/4+ε)*(q:Y)^4):=by
-   rw[<- Real.rpow_natCast (q:Y) 2,<-Real.rpow_natCast (q:Y) 4,
-    <-Real.rpow_add hq,<-Real.rpow_add hq]
-   congr 2;ring
+   rw[<- Real.rpow_natCast (q:Y) 2,<-Real.rpow_natCast (q:Y) 4, <-Real.rpow_add hq,<-Real.rpow_add hq];congr 2;ring
   _=_:=by ring
 end OMA.af
 end
@@ -13047,38 +9799,8 @@ lemma gG {m k:ℕ}[NeZero m][NeZero k]
   _<=(4*(m:Y)^(-1:Y))*(C*(k:Y)^(-5/4+ε)):=SE small right (by positivity) (by positivity)
   _<=(4*((m:Y)^(1/4:Y)*(m:Y)^(-5/4+ε)))*(C*(k:Y)^(-5/4+ε)):=by gcongr
   _=_:=by rw[m_,Real.mul_rpow hm.le hk.le];ring
-lemma l2 {m k:ℕ}[NeZero m][NeZero k]
-  (cop:m.Coprime k){C ε:Y}(hC:0<=C)(hε:0<=ε)
-  (Hi:∀t n:O k,IsUnit n->∀b:Q 4->O k,
-   ‖ao k t n b‖/(k:Y)^4<=C*(k:Y)^(-5/4+ε))
-  (w n:O (m*k))(hn:IsUnit n)(b:Q 4->O (m*k)):
-  ‖ao (m*k) w n b‖/(((m*k:ℕ):Y)^4)≤
-   (4*C)*(m:Y)^(1/4:Y)*((m*k:ℕ):Y)^(-5/4+ε):=by
- let r:=m.gcdA k
- let t:=m.gcdB k
- have oo:(m:ℤ)*r+(k:ℤ)*t=1:=by rw[<- ZH,cop.gcd_eq_one];rfl
- let e:=ϓ cop
- have UN:IsUnit (e n).2:=(hn.map e.toMonoidHom).map (MonoidHom.snd _ _)
- rw[l1 cop r t oo]
- exact gG hC hε (uc _ _ _) (Hi _ _ UN _)
-lemma dY (ε:Y)(hε:0<ε):
-  ∃C>(0:Y),∀q:ℕ,∀ [NeZero q] (t n:O q),IsUnit n->∀b:Q 4->O q,
-   ‖ao q t n b‖/(q:Y)^4<=C*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+ε):=by
- obtain⟨C,hC,bounds⟩:=da ε hε
- refine⟨4*C,by positivity, ?_⟩
- intro q inst t n hn b
- let m:= ordProj[2] q
- let k:= ordCompl[2] q
- let:NeZero m:=⟨(Nat.ordProj_pos q 2).ne'⟩
- let:NeZero k:=⟨(Nat.ordCompl_pos 2 (NeZero.ne q)).ne'⟩
- have hk:Nat.Coprime 2 k:=Nat.coprime_ordCompl Uu (NeZero.ne q)
- have cop:Nat.Coprime m k:=hk.pow_left _
- have combined (q' :ℕ)[NeZero q'](eq:q' =m*k)(T N:O q')(hN:IsUnit N)
-   (B:Q 4->O q'):
-   ‖ao q' T N B‖/(q':Y)^4<=(4*C)*(m:Y)^(1/4:Y)*(q':Y)^(-5/4+ε):=by
-  subst q'
-  exact l2 cop hC.le hε.le (bounds k hk.odd_of_left) T N hN B
- exact combined q (YN q 2).symm t n hn b
+lemma l2 {m k:ℕ}[NeZero m][NeZero k] (cop:m.Coprime k){C ε:Y}(hC:0<=C)(hε:0<=ε) (Hi:∀t n:O k,IsUnit n->∀b:Q 4->O k, ‖ao k t n b‖/(k:Y)^4<=C*(k:Y)^(-5/4+ε)) (w n:O (m*k))(hn:IsUnit n)(b:Q 4->O (m*k)): ‖ao (m*k) w n b‖/(((m*k:ℕ):Y)^4)≤ (4*C)*(m:Y)^(1/4:Y)*((m*k:ℕ):Y)^(-5/4+ε):=by let r:=m.gcdA k;let t:=m.gcdB k;have oo:(m:ℤ)*r+(k:ℤ)*t=1:=(by rw[<- ZH,cop.gcd_eq_one];rfl);let e:=ϓ cop;have UN:IsUnit (e n).2:=(hn.map e.toMonoidHom).map (MonoidHom.snd _ _);rw[l1 cop r t oo];exact gG hC hε (uc _ _ _) (Hi _ _ UN _)
+lemma dY (ε:Y)(hε:0<ε): ∃C>(0:Y),∀q:ℕ,∀ [NeZero q] (t n:O q),IsUnit n->∀b:Q 4->O q, ‖ao q t n b‖/(q:Y)^4<=C*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+ε):=by obtain⟨C,hC,bounds⟩:=da ε hε;refine⟨4*C,by positivity, ?_⟩;intro q inst t n hn b;let m:= ordProj[2] q;let k:= ordCompl[2] q;let:NeZero m:=⟨(Nat.ordProj_pos q 2).ne'⟩;let:NeZero k:=⟨(Nat.ordCompl_pos 2 (NeZero.ne q)).ne'⟩;have hk:Nat.Coprime 2 k:=Nat.coprime_ordCompl Uu (NeZero.ne q);have cop:Nat.Coprime m k:=hk.pow_left _;have combined (q' :ℕ)[NeZero q'](eq:q' =m*k)(T N:O q')(hN:IsUnit N) (B:Q 4->O q'): ‖ao q' T N B‖/(q':Y)^4<=(4*C)*(m:Y)^(1/4:Y)*(q':Y)^(-5/4+ε):=(by subst q';exact l2 cop hC.le hε.le (bounds k hk.odd_of_left) T N hN B);exact combined q (YN q 2).symm t n hn b
 end OMA.af
 end
 section
@@ -13101,96 +9823,50 @@ lemma i5:∃C>(0:Y),∀(p:ℕ) [Fact p.Prime],
  have hE:0<=E:=by dsimp[E];positivity
  calc
   _<=∑q∈S,(C*bg q+if q=p then E else 0):=by
-   apply VT;intro q hq;obtain⟨t6,uP⟩:=hS q hq;let:NeZero q:=⟨t6.ne'⟩;rw[bH,V9 t6.ne'];have iF:0<=1+Real.log q:=by positivity
-   by_cases e:q=p
-   ·subst q
-    rw[VI rfl];have h:=eu (oq p ki (t p) (b p)) iF;rw[<- Qi]at h;have hW:0<=C*bg p:=by unfold bg;positivity
-    exact(h.trans (xK p t6)).trans (le_add_of_nonneg_left hW)
-   ·rw[Qz e,R_]
-    have h:=coeff q (t q) ((p:O q)^2)
-     (w0 Wg t6 (PX uP e)) (b q)
-    exact(eu h iF).trans_eq (by unfold bg;ring)
+   apply VT;intro q hq;obtain⟨t6,uP⟩:=hS q hq;let:NeZero q:=⟨t6.ne'⟩;rw[bH,V9 t6.ne'];have iF:0<=1+Real.log q:=(by positivity);by_cases e:q=p
+   ·subst q;rw[VI rfl];have h:=eu (oq p ki (t p) (b p)) iF;rw[<- Qi]at h;have hW:0<=C*bg p:=(by unfold bg;positivity);exact(h.trans (xK p t6)).trans (le_add_of_nonneg_left hW)
+   ·rw[Qz e,R_];have h:=coeff q (t q) ((p:O q)^2) (w0 Wg t6 (PX uP e)) (b q);exact(eu h iF).trans_eq (by unfold bg;ring)
   _<=_:=by rw[Tr];refine Y0 GO ?_;change (∑q∈S,if q=p then E else 0)<=E;by_cases UO:p∈S<;>simp[UO,hE]
-lemma iz (δ:Y)(kQ:0<δ):
-  ∃aa2:ℕ,0<aa2∧∀(p:ℕ) [Fact p.Prime],Odd p->aa2<=p->
-   ∀(S:Ε ℕ),(∀q∈S,aa2<=q∧q<=p)->
-   ∀(t:∀q:ℕ,O q) (b:∀q:ℕ,Q 4->O q),
-    (∑q∈S,bH p q (t q) (b q))<δ:=by
- obtain⟨C,_,bound⟩:=i5
- obtain⟨aa2,hQ,tail⟩:=lZ C (δ/2) (by linarith)
- have van:Tendsto (λp:ℕ=>17*(p:Y)^(-15/16:Y)) atTop (𝓝 0):=by have h:=(tendsto_rpow_neg_atTop (by norm_num:(0:Y)<15/16)).comp SU;convert(EO (x:=(17:Y))).mul h using 1<;>norm_num
- obtain⟨P,hP⟩:=eventually_atTop.mp (van.eventually_lt_const (show 0<δ/2 by linarith))
- refine⟨max aa2 P,yl hQ (w_ _ _), ?_⟩
- intro p _ ho hp S hs t b
- have qs (q)(hq:q∈S):=(w_ aa2 P).trans (hs q hq).1
- have H:=bound p ho S (λq hq=>⟨hQ.trans_le (qs q hq),(hs q hq).2⟩) t b
- exact H.trans_lt (by linarith[tail S qs,hP p ((uD aa2 P).trans hp)])
+lemma iz (δ:Y)(kQ:0<δ): ∃aa2:ℕ,0<aa2∧∀(p:ℕ) [Fact p.Prime],Odd p->aa2<=p-> ∀(S:Ε ℕ),(∀q∈S,aa2<=q∧q<=p)-> ∀(t:∀q:ℕ,O q) (b:∀q:ℕ,Q 4->O q), (∑q∈S,bH p q (t q) (b q))<δ:=by obtain⟨C,_,bound⟩:=i5;obtain⟨aa2,hQ,tail⟩:=lZ C (δ/2) (by linarith);have van:Tendsto (λp:ℕ=>17*(p:Y)^(-15/16:Y)) atTop (𝓝 0):=(by have h:=(tendsto_rpow_neg_atTop (by norm_num:(0:Y)<15/16)).comp SU;convert(EO (x:=(17:Y))).mul h using 1<;>norm_num);obtain⟨P,hP⟩:=eventually_atTop.mp (van.eventually_lt_const (show 0<δ/2 by linarith));refine⟨max aa2 P,yl hQ (w_ _ _), ?_⟩;intro p _ ho hp S hs t b;have qs (q)(hq:q∈S):=(w_ aa2 P).trans (hs q hq).1;have H:=bound p ho S (λq hq=>⟨hQ.trans_le (qs q hq),(hs q hq).2⟩) t b;exact H.trans_lt (by linarith[tail S qs,hP p ((uD aa2 P).trans hp)])
 end OMA.af
 end
 section
 namespace OMA.af
 open Finset
-def qt {q:ℕ}(k:O q):Bool×ℕ:=
- (decide (k.valMinAbs<0),k.valMinAbs.natAbs)
+def qt {q:ℕ}(k:O q):Bool×ℕ:= (decide (k.valMinAbs<0),k.valMinAbs.natAbs)
 lemma l3 (q:ℕ):Ο (qt (q:=q)):=by
  intro k l eq;have mC:decide (k.valMinAbs<0)=decide (l.valMinAbs<0):=congrArg Prod.fst eq;have Rw:k.valMinAbs.natAbs=l.valMinAbs.natAbs:=congrArg Prod.snd eq;apply ZMod.valMinAbs_inj.mp;rcases Int.natAbs_eq_natAbs_iff.mp Rw with same | opposite
  ·exact same
- ·have Wz:k.valMinAbs<0↔l.valMinAbs<0:=by simpa using mC
-  omega
+ ·have Wz:k.valMinAbs<0↔l.valMinAbs<0:=(by simpa using mC);omega
 lemma wG (q M:ℕ)[NeZero q](hM:q/2<=M):
   (∑k∈univ.erase (0:O q),(2*(k.valMinAbs.natAbs:Y))⁻¹)<=(harmonic M:Y):=by
  let S:=univ.erase (0:O q)
  let R:=(univ:Ε Bool)×ˢ Icc 1 M
  let w (z:Bool×ℕ):Y:=(2*(z.2:Y))⁻¹
- have subset:S.image qt⊆R:=by
-  rintro z hz;obtain⟨k,hk,rfl⟩:=mem_image.mp hz;have hn:k.valMinAbs≠0:=(ZMod.valMinAbs_eq_zero k).not.mpr (mem_erase.mp hk).1;exact mem_product.mpr ⟨mem_univ _,mem_Icc.mpr
-   ⟨Nat.one_le_iff_ne_zero.mpr (Int.natAbs_ne_zero.mpr hn),k.natAbs_valMinAbs_le.trans hM⟩⟩
+ have subset:S.image qt⊆R:=by rintro z hz;obtain⟨k,hk,rfl⟩:=mem_image.mp hz;have hn:k.valMinAbs≠0:=(ZMod.valMinAbs_eq_zero k).not.mpr (mem_erase.mp hk).1;exact mem_product.mpr ⟨mem_univ _,mem_Icc.mpr ⟨Nat.one_le_iff_ne_zero.mpr (Int.natAbs_ne_zero.mpr hn),k.natAbs_valMinAbs_le.trans hM⟩⟩
  change ∑k∈S,w (qt k)<=_
  calc
   _=∑z∈S.image qt,w z:=(YS (λ_ _ _ _ h=>l3 q h)).symm
   _<=∑z∈R,w z:=sum_le_sum_of_subset_of_nonneg subset (λ_ _ _=>by dsimp[w];positivity)
   _=(harmonic M:Y):=by
-   rw[Finset.sum_product];simp only[w,XC,Xc,aak,wk,Xu,
-    harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast]
-   rw[ew];apply fT rfl;intro i _;rw[aae];ring
-lemma wx (q:ℕ)[NeZero q]:
-  (∑k∈univ.erase (0:O q),(2*(k.valMinAbs.natAbs:Y))⁻¹)<=1+Real.log q:=
- (wG q q (Nat.div_le_self _ _)).trans (harmonic_le_one_add_log q)
+   rw[Finset.sum_product];simp only[w,XC,Xc,aak,wk,Xu, harmonic_eq_sum_Icc,Rat.cast_sum,Rat.cast_inv,Rat.cast_natCast];rw[ew];apply fT rfl;intro i _;rw[aae];ring
+lemma wx (q:ℕ)[NeZero q]: (∑k∈univ.erase (0:O q),(2*(k.valMinAbs.natAbs:Y))⁻¹)<=1+Real.log q:= (wG q q (Nat.div_le_self _ _)).trans (harmonic_le_one_add_log q)
 end OMA.af
 end
 section
 open Finset
 namespace OMA.a6
 variable {q:ℕ} [NeZero q]
-def aT (a:O q)(L:ℕ)(y:O q):ℂ:=
- ∑j∈range L,if y=a+j then 1 else 0
-def aU (a:O q)(L:ℕ)(k:O q):ℂ:=
- (q:ℂ)⁻¹*∑j∈range L,ώ (k*(a+(j:O q)))
-lemma Bj (t:O q):∑k:O q,ώ (t*k)=
-  if t=0 then (q:ℂ) else 0:=by
- split_ifs with h
- ·simp[h]
- ·exact Oc (Ly q h)
-lemma v5 (a:O q)(L:ℕ)(y:O q):
-  aT a L y=∑k,aU a L k*ώ (-k*y):=by
- simp only[aT,aU,eG,<-ew]
- simp only[nA,<-x9]
- rw[iP,ew]
- apply b_ rfl
- intro j _
- simp_rw[show ∀k:O q,k*(a+(j:O q))+-k*y=(a+(j:O q)-y)*k by intro k;ring]
- rw[Bj]
- by_cases eq:y=a+j
- ·simp[eq,NeZero.ne q]
- ·simp[eq,sub_ne_zero.mpr (Zi eq)]
+def aT (a:O q)(L:ℕ)(y:O q):ℂ:= ∑j∈range L,if y=a+j then 1 else 0
+def aU (a:O q)(L:ℕ)(k:O q):ℂ:= (q:ℂ)⁻¹*∑j∈range L,ώ (k*(a+(j:O q)))
+lemma Bj (t:O q):∑k:O q,ώ (t*k)= if t=0 then (q:ℂ) else 0:=by split_ifs with h;(·simp[h]);·exact Oc (Ly q h)
+lemma v5 (a:O q)(L:ℕ)(y:O q): aT a L y=∑k,aU a L k*ώ (-k*y):=by simp only[aT,aU,eG,<-ew];simp only[nA,<-x9];rw[iP,ew];apply b_ rfl;intro j _;simp_rw[show ∀k:O q,k*(a+(j:O q))+-k*y=(a+(j:O q)-y)*k by intro k;ring];rw[Bj];by_cases eq:y=a+j;(·simp[eq,NeZero.ne q]);·simp[eq,sub_ne_zero.mpr (Zi eq)]
 lemma B2 (k:O q):
   4*(k.valMinAbs.natAbs:Y)/q<=‖ώ k-1‖:=by
  let z:=k.valMinAbs
  have hq:0<(q:Y):=by exact_mod_cast NeZero.pos q
  have Ia: |(z:Y)|=(z.natAbs:Y):=by rw[<- Int.cast_abs];rw[<- Int.natCast_natAbs,Dg]
- have hz: |(z:Y)| <=(q:Y)/2:=by
-  rw[Ia];have h:=k.natAbs_valMinAbs_le;have hn:2*z.natAbs<=q:=by dsimp[z];omega
-  exact(u_ (by norm_num)).2 (by exact_mod_cast(by omega:z.natAbs*2<=q))
+ have hz: |(z:Y)| <=(q:Y)/2:=by rw[Ia];have h:=k.natAbs_valMinAbs_le;have hn:2*z.natAbs<=q:=(by dsimp[z];omega);exact(u_ (by norm_num)).2 (by exact_mod_cast(by omega:z.natAbs*2<=q))
  let x:Y:=V*(z:Y)/q
  have HQ: |x| =V* |(z:Y)| /q:=by simp[x,VK,oe,q_ Real.pi_pos]
  have Rx: |x| <=V/2:=by rw[HQ,kS hq];nlinarith[eu hz Real.pi_pos.le]
@@ -13207,73 +9883,19 @@ lemma B2 (k:O q):
  calc
    _=2*(2*(z.natAbs:Y)/q):=by ring
    _<=_:=by linarith
-lemma l4 (a:O q)(L:ℕ){k:O q}(hk:k≠0):
-  ‖aU a L k‖<=(2*(k.valMinAbs.natAbs:Y))⁻¹:=by
- have hq:0<(q:Y):=by exact_mod_cast NeZero.pos q
- have hn:0<(k.valMinAbs.natAbs:Y):=by
-  have hn:k.valMinAbs≠0:=by simpa using hk
-  exact_mod_cast Int.natAbs_pos.mpr hn
- let w:=ώ k
- have hw:‖w‖=1:=JR _
- have repr:aU a L k=(q:ℂ)⁻¹*ώ (k*a)*∑j∈range L,w^j:=by rw[aU,eG];apply congrArg ((q:ℂ)⁻¹* ·);rw[ew];apply b_ rfl;intro j _;rw[V7,x9];congr 1;simpa[w,wk,j_]using(ώ (N:=q)).map_nsmul_eq_pow j k
- have dist:=B2 k
- have pos:0<‖w-1‖:=(SV (by positivity) hq).trans_le dist
- have Ry:‖∑j∈range L,w^j‖*‖w-1‖<=2:=by rw[<- JI,geom_sum_mul];have bound:=norm_sub_le (w^L) (1:ℂ);simpa[aaw,hw,one_add_one_eq_two]using bound
- have small:(4*(k.valMinAbs.natAbs:Y)/q)*‖∑j∈range L,w^j‖<=2:=
-  (ez dist (qv _)).trans (by simpa[j_]using Ry)
- rw[repr,JI,JI,norm_inv,Complex.norm_natCast,Qu,JR,x4]
- rw[<- Q_,inv_eq_one_div,W8 hq (by positivity)]
- field_simp at small
- nlinarith
-lemma r6 (a:O q)(L:ℕ)(hL:L<=q):
-  ‖aU a L 0‖<=1:=by
- simp only[aU,zero_mul,Z3,t_,
-  Finset.card_range,wk,x4,JI,norm_inv,Complex.norm_natCast]
- rw[<- Q_,Rt (by exact_mod_cast NeZero.pos q)]
- exact_mod_cast hL
-lemma d6 (a:O q)(L:ℕ)(hL:L<=q)(y:O q):
-  aT a L y=if (y-a).val<L then 1 else 0:=by
- classical
- let j:=(y-a).val
- have vk:y=a+(j:O q):=by rw[show(j:O q)=y-a by exact U9 _];ring
- have unique (i:ℕ)(hi:i<L)(eq:y=a+(i:O q)):i=j:=by
-  have e:=add_left_cancel (eq.symm.trans vk);have h:=congrArg ZMod.val e;simpa[YL,YM (hi.trans_le hL),
-   YM (show j<q from(y-a).val_lt)]using h
- rw[aT]
- by_cases hj:j<L
- ·rw[VI hj,r_ j]
-  ·simp[vk]
-  ·intro i hi hij
-   exact Qz (λe=>hij (unique i (mem_range.mp hi) e))
-  ·exact λnh=>(nh (mem_range.mpr hj)).elim
- ·rw[Qz hj]
-  apply X1;intro i hi;apply Qz;intro e;apply hj;simpa[<- unique i (mem_range.mp hi) e]using mem_range.mp hi
-lemma l5 {ι:Type*}(s:Ε ι)(a:O q)(L:ℕ)
-  (v:ι->O q)(f:ι->ℂ):
-  ∑u∈s,aT a L (v u)*f u=
-  ∑k,aU a L k*∑u∈s,ώ (-k*v u)*f u:=by
- simp_rw[v5,nA,ew,eG]
- exact iP
+lemma l4 (a:O q)(L:ℕ){k:O q}(hk:k≠0): ‖aU a L k‖<=(2*(k.valMinAbs.natAbs:Y))⁻¹:=by have hq:0<(q:Y):=(by exact_mod_cast NeZero.pos q);have hn:0<(k.valMinAbs.natAbs:Y):=(by have hn:k.valMinAbs≠0:=(by simpa using hk);exact_mod_cast Int.natAbs_pos.mpr hn);let w:=ώ k;have hw:‖w‖=1:=JR _;have repr:aU a L k=(q:ℂ)⁻¹*ώ (k*a)*∑j∈range L,w^j:=(by rw[aU,eG];apply congrArg ((q:ℂ)⁻¹* ·);rw[ew];apply b_ rfl;intro j _;rw[V7,x9];congr 1;simpa[w,wk,j_]using(ώ (N:=q)).map_nsmul_eq_pow j k);have dist:=B2 k;have pos:0<‖w-1‖:=(SV (by positivity) hq).trans_le dist;have Ry:‖∑j∈range L,w^j‖*‖w-1‖<=2:=(by rw[<- JI,geom_sum_mul];have bound:=norm_sub_le (w^L) (1:ℂ);simpa[aaw,hw,one_add_one_eq_two]using bound);have small:(4*(k.valMinAbs.natAbs:Y)/q)*‖∑j∈range L,w^j‖<=2:= (ez dist (qv _)).trans (by simpa[j_]using Ry);rw[repr,JI,JI,norm_inv,Complex.norm_natCast,Qu,JR,x4];rw[<- Q_,inv_eq_one_div,W8 hq (by positivity)];field_simp at small;nlinarith
+lemma r6 (a:O q)(L:ℕ)(hL:L<=q): ‖aU a L 0‖<=1:=by simp only[aU,zero_mul,Z3,t_, Finset.card_range,wk,x4,JI,norm_inv,Complex.norm_natCast];rw[<- Q_,Rt (by exact_mod_cast NeZero.pos q)];exact_mod_cast hL
+lemma d6 (a:O q)(L:ℕ)(hL:L<=q)(y:O q): aT a L y=if (y-a).val<L then 1 else 0:=by classical let j:=(y-a).val;have vk:y=a+(j:O q):=(by rw[show(j:O q)=y-a by exact U9 _];ring);have unique (i:ℕ)(hi:i<L)(eq:y=a+(i:O q)):i=j:=(by have e:=add_left_cancel (eq.symm.trans vk);have h:=congrArg ZMod.val e;simpa[YL,YM (hi.trans_le hL), YM (show j<q from(y-a).val_lt)]using h);rw[aT];by_cases hj:j<L;(·rw[VI hj,r_ j];(·simp[vk]);(·intro i hi hij;exact Qz (λe=>hij (unique i (mem_range.mp hi) e)));·exact λnh=>(nh (mem_range.mpr hj)).elim);·rw[Qz hj];apply X1;intro i hi;apply Qz;intro e;apply hj;simpa[<- unique i (mem_range.mp hi) e]using mem_range.mp hi
+lemma l5 {ι:Type*}(s:Ε ι)(a:O q)(L:ℕ) (v:ι->O q)(f:ι->ℂ): ∑u∈s,aT a L (v u)*f u= ∑k,aU a L k*∑u∈s,ώ (-k*v u)*f u:=by simp_rw[v5,nA,ew,eG];exact iP
 end OMA.a6
 end
 section
 namespace OMA.af
 open Finset OMA.a6
 variable {q:ℕ} [NeZero q]
-lemma tU (a:O q)(L:ℕ)(hL:L<=q):
-  ∑k:O q,‖aU a L k‖<=2+Real.log q:=by
- rw[<- Finset.sum_erase_add univ _ (mem_univ (0:O q))]
- have nonzero:=kq (s:=univ.erase (0:O q))
-  (λk hk=>l4 a L (mem_erase.mp hk).1)
- linarith[nonzero.trans (wx q),r6 a L hL]
-def aW (q:ℕ)[NeZero q](a:O q)(L:ℕ)
-  (n:O q)(b:Q 4->O q):ℂ:=
- ∑s:(O q)ˣ,aT a L (↑(s⁻¹):O q)*
-  (ώ (-(s:O q)*n)*∏i:Q 4,aH q s (b i))
-lemma gj (a:O q)(L:ℕ)(n:O q)(b:Q 4->O q):
-  aW q a L n b=
-   ∑k:O q,aU a L k*ao q (-k) n b:=
- l5 univ a L (λs:(O q)ˣ =>(↑(s⁻¹):O q)) _
+lemma tU (a:O q)(L:ℕ)(hL:L<=q): ∑k:O q,‖aU a L k‖<=2+Real.log q:=by rw[<- Finset.sum_erase_add univ _ (mem_univ (0:O q))];have nonzero:=kq (s:=univ.erase (0:O q)) (λk hk=>l4 a L (mem_erase.mp hk).1);linarith[nonzero.trans (wx q),r6 a L hL]
+def aW (q:ℕ)[NeZero q](a:O q)(L:ℕ) (n:O q)(b:Q 4->O q):ℂ:= ∑s:(O q)ˣ,aT a L (↑(s⁻¹):O q)* (ώ (-(s:O q)*n)*∏i:Q 4,aH q s (b i))
+lemma gj (a:O q)(L:ℕ)(n:O q)(b:Q 4->O q): aW q a L n b= ∑k:O q,aU a L k*ao q (-k) n b:= l5 univ a L (λs:(O q)ˣ =>(↑(s⁻¹):O q)) _
 lemma cD (a:O q)(L:ℕ)(hL:L<=q)
   (n:O q)(b:Q 4->O q):∃t:O q,‖aW q a L n b‖≤
    2*(1+Real.log q)*‖ao q t n b‖:=by
@@ -13399,30 +10021,14 @@ end
 section
 namespace OMA.ah
 open Finset AddCircle MeasureTheory
-def pa {I:Type*}[Fintype I](deg:I->ℤ)(w:I->ℂ)
- (α:ς):ℂ:=∑t:I,w t*fourier (deg t) α
+def pa {I:Type*}[Fintype I](deg:I->ℤ)(w:I->ℂ) (α:ς):ℂ:=∑t:I,w t*fourier (deg t) α
 lemma zQ {I:Type*}(s:Ε I)(k:I->ℤ)(α:ς):
   ∏i∈s,fourier (k i) α=fourier (∑i∈s,k i) α:=by
  classical
  induction s using XS with
  | empty=>simp only[prod_empty,sum_empty,fourier_zero]
  | insert a s ha ih=>rw[prod_insert ha,sum_insert ha,ih,fourier_add]
-lemma c0 {J I:Type*}[Fintype J][ϑ J][Fintype I](deg:I->ℤ)
-  (w:J->I->ℂ)(N:ℤ):
-  fourierCoeff (λα:ς=>∏i:J,pa deg (w i) α) N=
-   ∑x∈univ.filter (λx:J->I=>∑i,deg (x i)=N),∏i,w i (x i):=by
- classical
- let E (x:J->I)(α:ς):=(∏i,w i (x i))*fourier (∑i,deg (x i)) α
- have expand:(λα:ς=>∏i:J,pa deg (w i) α)=∑x:J->I,E x:=by funext α;simp only[pa,YJ];rw[Fintype.prod_sum];apply fT rfl;intro x _;rw[WC,zQ]
- have integrable (x:J->I):Integrable (E x) haarAddCircle:=
-  (continuous_const.mul (fourier (∑i,deg (x i))).continuous).integrable_of_hasCompactSupport
-   (kC _)
- rw[expand,fourierCoeff.sum univ E (λx _=>integrable x),YJ,sum_filter]
- apply fT rfl
- intro x _
- dsimp only[E]
- rw[aaJ,fourierCoeff_fourier]
- by_cases h:∑i,deg (x i)=N<;>simp[Pi.single_apply,h,eq_comm]
+lemma c0 {J I:Type*}[Fintype J][ϑ J][Fintype I](deg:I->ℤ) (w:J->I->ℂ)(N:ℤ): fourierCoeff (λα:ς=>∏i:J,pa deg (w i) α) N= ∑x∈univ.filter (λx:J->I=>∑i,deg (x i)=N),∏i,w i (x i):=by classical let E (x:J->I)(α:ς):=(∏i,w i (x i))*fourier (∑i,deg (x i)) α;have expand:(λα:ς=>∏i:J,pa deg (w i) α)=∑x:J->I,E x:=(by funext α;simp only[pa,YJ];rw[Fintype.prod_sum];apply fT rfl;intro x _;rw[WC,zQ]);have integrable (x:J->I):Integrable (E x) haarAddCircle:= (continuous_const.mul (fourier (∑i,deg (x i))).continuous).integrable_of_hasCompactSupport (kC _);rw[expand,fourierCoeff.sum univ E (λx _=>integrable x),YJ,sum_filter];apply fT rfl;intro x _;dsimp only[E];rw[aaJ,fourierCoeff_fourier];by_cases h:∑i,deg (x i)=N<;>simp[Pi.single_apply,h,eq_comm]
 end OMA.ah
 end
 section
@@ -13435,28 +10041,14 @@ abbrev j5:=Quaternion.equivProd ℤ
 def eM (N:ℕ):Ε c7:=
  let I:=Icc (-(N:ℤ)) (N:ℤ)
  ((I×ˢ (I×ˢ (I×ˢ I))).map j5.symm.toEmbedding).filter (λq=>Quaternion.normSq q=N)
-@[simp] lemma aC {q:c7}{N:ℕ}:q∈eM N↔Quaternion.normSq q=N:=by
- simp only[eM,VX,mem_map_equiv];refine⟨And.right,λhn=>⟨?_,hn⟩⟩;rw[Quaternion.normSq_def']at hn;obtain⟨a,b,c,d⟩:=q;change a^2+b^2+c^2+d^2=(N:ℤ)at hn;simp only[mem_product,mem_Icc];change (-(N:ℤ)<=a∧a<=N)∧(-(N:ℤ)<=b∧b<=N)∧
-  (-(N:ℤ)<=c∧c<=N)∧-(N:ℤ)<=d∧d<=N
- have hb (x:ℤ)(h:x^2<=N):-(N:ℤ)<=x∧x<=N:=by
-  constructor<;>by_contra! he
-  ·have:=mul_nonneg_of_nonpos_of_nonpos (by omega:x≤0) (by omega:x+1≤0)
-   nlinarith
-  ·have:=e4 (by omega:0<=x) (by omega:0<=x-1)
-   nlinarith
- exact⟨hb _ (by nlinarith[eF b,eF c,eF d]),
-  hb _ (by nlinarith[eF a,eF c,eF d]),
-  hb _ (by nlinarith[eF a,eF b,eF d]),
-  hb _ (by nlinarith[eF a,eF b,eF c])⟩
+@[simp] lemma aC {q:c7}{N:ℕ}:q∈eM N↔Quaternion.normSq q=N:=by simp only[eM,VX,mem_map_equiv];refine⟨And.right,λhn=>⟨?_,hn⟩⟩;rw[Quaternion.normSq_def']at hn;obtain⟨a,b,c,d⟩:=q;change a^2+b^2+c^2+d^2=(N:ℤ)at hn;simp only[mem_product,mem_Icc];change (-(N:ℤ)<=a∧a<=N)∧(-(N:ℤ)<=b∧b<=N)∧ (-(N:ℤ)<=c∧c<=N)∧-(N:ℤ)<=d∧d<=N;have hb (x:ℤ)(h:x^2<=N):-(N:ℤ)<=x∧x<=N:=(by constructor<;>by_contra! he;(·have:=mul_nonneg_of_nonpos_of_nonpos (by omega:x≤0) (by omega:x+1≤0);nlinarith);·have:=e4 (by omega:0<=x) (by omega:0<=x-1);nlinarith);exact⟨hb _ (by nlinarith[eF b,eF c,eF d]), hb _ (by nlinarith[eF a,eF c,eF d]), hb _ (by nlinarith[eF a,eF b,eF d]), hb _ (by nlinarith[eF a,eF b,eF c])⟩
 end el
 end
 section
 namespace el
 open Matrix Quaternion
 variable {K:Type*} [Field K]
-def matrixOf (a b:K)(x:Κ K):Ζ (Q 2) (Q 2) K:=
- !![x.re+a*x.imJ+b*x.imK,x.imI+b*x.imJ-a*x.imK;
-  -x.imI+b*x.imJ-a*x.imK,x.re-a*x.imJ-b*x.imK]
+def matrixOf (a b:K)(x:Κ K):Ζ (Q 2) (Q 2) K:= !![x.re+a*x.imJ+b*x.imK,x.imI+b*x.imJ-a*x.imK; -x.imI+b*x.imJ-a*x.imK,x.re-a*x.imJ-b*x.imK]
 def os (a b:K)(hab:a^2+b^2=-1):Κ K→+*Ζ (Q 2) (Q 2) K where
  toFun:=matrixOf a b
  map_zero' :=by ext i j;fin_cases i<;>fin_cases j<;>simp[matrixOf]
@@ -13482,23 +10074,14 @@ lemma DS (a b:K)(hab:a^2+b^2=-1)(x:Κ K):
  rw[Matrix.adjugate_fin_two]
  ext i j
  fin_cases i<;>fin_cases j<;>simp[matrixOf]<;>ring
-def n5 (a b:K)(m:Ζ (Q 2) (Q 2) K):Κ K:=
- ⟨(m 0 0+m 1 1)/2,(m 0 1-m 1 0)/2,
-  -(a*(m 0 0-m 1 1)+b*(m 0 1+m 1 0))/2,
-  -(b*(m 0 0-m 1 1)-a*(m 0 1+m 1 0))/2⟩
+def n5 (a b:K)(m:Ζ (Q 2) (Q 2) K):Κ K:= ⟨(m 0 0+m 1 1)/2,(m 0 1-m 1 0)/2, -(a*(m 0 0-m 1 1)+b*(m 0 1+m 1 0))/2, -(b*(m 0 0-m 1 1)-a*(m 0 1+m 1 0))/2⟩
 lemma FB (a b:K)(hab:a^2+b^2=-1)(DQ:(2:K)≠0):
   Function.Bijective (os a b hab):=by
  have hb:b^2=-1-a^2:=by linear_combination hab
  have left:Function.LeftInverse (n5 a b) (os a b hab):=by intro x;change n5 a b (matrixOf a b x)=x;ext<;>dsimp[matrixOf,n5]<;>field_simp<;>ring_nf<;>rw[hb]<;>ring
  have right:Function.RightInverse (n5 a b) (os a b hab):=by intro M;change matrixOf a b (n5 a b M)=M;ext i j;fin_cases i<;>fin_cases j<;>dsimp[matrixOf,n5]<;>field_simp<;>ring_nf<;>rw[hb]<;>ring
  exact⟨left.injective,right.surjective⟩
-lemma tV (p:ℕ)[Fact p.Prime](hp:p≠2):
-  ∃a b:O p,a^2+b^2=-1∧(2:O p)≠0:=by
- obtain⟨a,b,ha,hb,h⟩:=Nat.sq_add_sq_zmodEq p (-1)
- refine⟨a,b,?_,?_⟩
- ·exact_mod_cast((ZMod.intCast_eq_intCast_iff _ _ _).mpr h)
- ·intro he
-  have hh:=(E_ 2 p).mp (by simpa using he);have:=(Nat.dvd_prime Uu).mp hh;have:=(Wg:p.Prime).ne_one;tauto
+lemma tV (p:ℕ)[Fact p.Prime](hp:p≠2): ∃a b:O p,a^2+b^2=-1∧(2:O p)≠0:=by obtain⟨a,b,ha,hb,h⟩:=Nat.sq_add_sq_zmodEq p (-1);refine⟨a,b,?_,?_⟩;(·exact_mod_cast((ZMod.intCast_eq_intCast_iff _ _ _).mpr h));·intro he;have hh:=(E_ 2 p).mp (by simpa using he);have:=(Nat.dvd_prime Uu).mp hh;have:=(Wg:p.Prime).ne_one;tauto
 end el
 end
 section
@@ -13507,10 +10090,7 @@ open Matrix
 variable {K:Type*} [Field K]
 abbrev M2 (K:Type*):=Ζ (Q 2) (Q 2) K
 abbrev V2 (K:Type*):=Q 2->K
-def a7 (l:Option K)(M:M2 K):Prop:=
- match l with
- | none=>∀j,M 0 j=0
- | some r=>∀j,M 1 j=r*M 0 j
+def a7 (l:Option K)(M:M2 K):Prop:= match l with | none=>∀j,M 0 j=0 | some r=>∀j,M 1 j=r*M 0 j
 def direction (l:Option K):V2 K:=match l with
  | none=> ![0,1]
  | some r=> ![1,r]
@@ -13535,29 +10115,11 @@ lemma FC {l:Option K}{M:M2 K}(h:a7 l M)(t:K):
  | none=>change ∀j,M 0 j=0 at h;intro j;simp[h]
  | some r=>intro j;change ∀j,M 1 j=r*M 0 j at h;simp[h,QD]
 lemma Hj {l:Option K}{M:M2 K}(h:a7 l M):M.det=0:=by cases l<;>simp_all[a7,Matrix.det_fin_two]<;>ring
-lemma line_unique (M:M2 K)(h:M≠0)(hd:M.det=0):∃! l,a7 l M:=by
- by_cases h0:∀j,M 0 j=0
- ·refine⟨none,h0,?_⟩
-  rintro(_|r) he
-  ·rfl
-  ·change ∀j,M 1 j=r*M 0 j at he;exfalso;apply h;ext i j;fin_cases i<;>simp[h0,he]
- ·obtain⟨j,hj⟩:=not_forall.mp h0
-  refine⟨some (M 1 j/M 0 j),?_,?_⟩
-  ·intro k
-   rw[Xe,ZP hj];rw[Matrix.det_fin_two]at hd;fin_cases j<;>fin_cases k
-   ·rfl
-   ·change M 1 1*M 0 0=M 1 0*M 0 1;linear_combination hd
-   ·change M 1 0*M 0 1=M 1 1*M 0 0;linear_combination-hd
-   ·rfl
-  ·rintro(_|r) he
-   ·exact False.elim (hj (he j))
-   ·congr 1
-    exact(ZP hj).mpr (he j).symm
+lemma line_unique (M:M2 K)(h:M≠0)(hd:M.det=0):∃! l,a7 l M:=by by_cases h0:∀j,M 0 j=0;(·refine⟨none,h0,?_⟩;rintro(_|r) he;(·rfl);·change ∀j,M 1 j=r*M 0 j at he;exfalso;apply h;ext i j;fin_cases i<;>simp[h0,he]);·obtain⟨j,hj⟩:=not_forall.mp h0;refine⟨some (M 1 j/M 0 j),?_,?_⟩;(·intro k;rw[Xe,ZP hj];rw[Matrix.det_fin_two]at hd;fin_cases j<;>fin_cases k;(·rfl);(·change M 1 1*M 0 0=M 1 0*M 0 1;linear_combination hd);(·change M 1 0*M 0 1=M 1 1*M 0 0;linear_combination-hd);·rfl);·rintro(_|r) he;(·exact False.elim (hj (he j)));·congr 1;exact(ZP hj).mpr (he j).symm
 lemma xh {l:Option K}{A:M2 K}(hA:A≠0)
   (Bk:a7 l A)(B:M2 K):A.adjugate *B=0↔a7 l B:=by
  by_cases hr:DT l A=0
- ·have:=zR Bk
-  rw[hr,Matrix.vecMulVec_zero]at this;exact False.elim (hA this.symm)
+ ·have:=zR Bk;rw[hr,Matrix.vecMulVec_zero]at this;exact False.elim (hA this.symm)
  obtain⟨i,hi⟩:=Function.ne_iff.mp hr
  rw[Matrix.adjugate_fin_two]
  cases l with
@@ -13565,21 +10127,14 @@ lemma xh {l:Option K}{A:M2 K}(hA:A≠0)
   change ∀j,A 0 j=0 at Bk
   change A 1 i≠0 at hi
   constructor
-  ·intro h j
-   have h₀ :=congrArg (λM:M2 K=>M 0 j) h;have h₁ :=congrArg (λM:M2 K=>M 1 j) h;simp[Matrix.mul_apply,XK,Bk]at h₀ h₁;fin_cases i<;>grind
+  ·intro h j;have h₀ :=congrArg (λM:M2 K=>M 0 j) h;have h₁ :=congrArg (λM:M2 K=>M 1 j) h;simp[Matrix.mul_apply,XK,Bk]at h₀ h₁;fin_cases i<;>grind
   ·intro h;change ∀j,B 0 j=0 at h;ext i j;fin_cases i<;>simp[Matrix.mul_apply,XK,Bk,h]
  | some r=>
   change ∀j,A 1 j=r*A 0 j at Bk
   change A 0 i≠0 at hi
   constructor
-  ·intro h j
-   have h₀ :=congrArg (λM:M2 K=>M 0 j) h;have h₁ :=congrArg (λM:M2 K=>M 1 j) h;simp[Matrix.mul_apply,XK,Bk]at h₀ h₁;fin_cases i
-   ·apply n8 hi
-    change A 0 0*B 1 j=A 0 0*(r*B 0 j);linear_combination h₁
-   ·apply n8 hi
-    change A 0 1*B 1 j=A 0 1*(r*B 0 j);linear_combination-h₀
-  ·intro h;change ∀j,B 1 j=r*B 0 j at h
-   ext i j;fin_cases i<;>simp[Matrix.mul_apply,XK,Bk,h]<;>ring
+  ·intro h j;have h₀ :=congrArg (λM:M2 K=>M 0 j) h;have h₁ :=congrArg (λM:M2 K=>M 1 j) h;simp[Matrix.mul_apply,XK,Bk]at h₀ h₁;fin_cases i;(·apply n8 hi;change A 0 0*B 1 j=A 0 0*(r*B 0 j);linear_combination h₁);·apply n8 hi;change A 0 1*B 1 j=A 0 1*(r*B 0 j);linear_combination-h₀
+  ·intro h;change ∀j,B 1 j=r*B 0 j at h;ext i j;fin_cases i<;>simp[Matrix.mul_apply,XK,Bk,h]<;>ring
 end el
 end
 section
@@ -13610,19 +10165,9 @@ lemma qj (m:ℕ)(q:Κ ℤ):red m q=0↔∃v:Κ ℤ,q=(m:ℤ)•v:=by
     (hd c (congrArg (λq:Κ (O m)=>q.imJ) h)) (hd d (congrArg (λq:Κ (O m)=>q.imK) h))
  ·rintro⟨v,rfl⟩
   rw[tW];simp
-def lift (m:ℕ)(x:Κ (O m)):Κ ℤ:=
- ⟨x.re.valMinAbs,x.imI.valMinAbs,x.imJ.valMinAbs,x.imK.valMinAbs⟩
+def lift (m:ℕ)(x:Κ (O m)):Κ ℤ:= ⟨x.re.valMinAbs,x.imI.valMinAbs,x.imJ.valMinAbs,x.imK.valMinAbs⟩
 @[simp] lemma Bm (m:ℕ)(x:Κ (O m)):red m (lift m x)=x:=by change nK m (lift m x)=x;apply RW<;>dsimp only[nK,lift]<;>simp
-lemma r8 {m:ℕ}[NeZero m](hm:Odd m)(x:Κ (O m)):
-  normSq (lift m x)<(m:ℤ)^2:=by
- have hn:0<(m:ℤ):=Nat.cast_pos.mpr (Uy (NeZero.ne m))
- have h (a:O m):4*a.valMinAbs^2<(m:ℤ)^2:=by
-  obtain⟨hl,hu⟩:=a.valMinAbs_mem_Ioc;have Ca:=hm;rcases Ca with⟨k,hk⟩
-  have UR:a.valMinAbs*2<(m:ℤ):=by omega
-  nlinarith[mul_pos (sub_pos.mpr UR) (by linarith[hl]:0<(m:ℤ)+a.valMinAbs*2)]
- rw[aaK]
- dsimp only[lift]
- linarith[h x.re,h x.imI,h x.imJ,h x.imK]
+lemma r8 {m:ℕ}[NeZero m](hm:Odd m)(x:Κ (O m)): normSq (lift m x)<(m:ℤ)^2:=by have hn:0<(m:ℤ):=Nat.cast_pos.mpr (Uy (NeZero.ne m));have h (a:O m):4*a.valMinAbs^2<(m:ℤ)^2:=(by obtain⟨hl,hu⟩:=a.valMinAbs_mem_Ioc;have Ca:=hm;rcases Ca with⟨k,hk⟩;have UR:a.valMinAbs*2<(m:ℤ):=(by omega);nlinarith[mul_pos (sub_pos.mpr UR) (by linarith[hl]:0<(m:ℤ)+a.valMinAbs*2)]);rw[aaK];dsimp only[lift];linarith[h x.re,h x.imI,h x.imJ,h x.imK]
 lemma Bn (x:Κ ℤ)(h:Even (normSq x)):
   ∃r:Κ ℤ,normSq r=2∧red 2 (x*r)=0:=by
  let i:Κ ℤ:=⟨1,1,0,0⟩
@@ -13695,9 +10240,7 @@ section
 namespace sQ
 open Matrix
 abbrev Mat (p:ℕ):=Ζ (Q 2) (Q 2) (O p)
-def invariant {p:ℕ}(W:Mat p):Option (O p)->Prop
- | none=>W 0 1=0
- | some r=>W 1 0+W 1 1*r=r*(W 0 0+W 0 1*r)
+def invariant {p:ℕ}(W:Mat p):Option (O p)->Prop | none=>W 0 1=0 | some r=>W 1 0+W 1 1*r=r*(W 0 0+W 0 1*r)
 instance {p:ℕ}[NeZero p](W:Mat p)(l:Option (O p)):Decidable (invariant W l):=by cases l<;>unfold invariant<;>infer_instance
 end sQ
 end
@@ -13717,16 +10260,10 @@ def xM (hp:p≠2):Model p:=Classical.choice<| by
   B3 a b hab,DS a b hab,λt x=>by change matrixOf a b (t•x)=t•matrixOf a b x;ext i j;fin_cases i<;>fin_cases j<;>simp[matrixOf]<;>ring⟩
 variable (M:Model p)
 def residue:Κ ℤ→+*M2 (O p):=M.f.toRingHom.comp (red p)
-lemma oW (x:Κ ℤ):residue M x=0↔red p x=0:=
- M.f.map_eq_zero_iff
+lemma oW (x:Κ ℤ):residue M x=0↔red p x=0:= M.f.map_eq_zero_iff
 lemma Bo (x:Κ ℤ):residue M (star x)=(residue M x).adjugate:=by change M.f (red p (star x))=_;rw[Bl,M.bar];rfl
-lemma s9 (x:Κ ℤ):(residue M x).det=(normSq x:ℤ):=
- (M.det _).trans (qi p x).symm
-lemma qA {x:Κ ℤ}(hx:normSq x=p):residue M x≠0:=by
- intro h;obtain⟨v,hv⟩:=(qj p x).mp ((oW M x).mp h);have pp:=Wg (p:=p.Prime);have hh:=congrArg normSq hv;rw[hx,norm_smul,Qx,eG]at hh;have eq:=n8 (by exact_mod_cast pp.ne_zero:(p:ℤ)≠0)
-  (show(p:ℤ)*1=p*((p:ℤ)*normSq v) by simpa using hh)
- have hd:(p:ℤ)∣1:=⟨_,eq⟩;have OS:p∣1:=by exact_mod_cast hd
- exact pp.not_dvd_one OS
+lemma s9 (x:Κ ℤ):(residue M x).det=(normSq x:ℤ):= (M.det _).trans (qi p x).symm
+lemma qA {x:Κ ℤ}(hx:normSq x=p):residue M x≠0:=by intro h;obtain⟨v,hv⟩:=(qj p x).mp ((oW M x).mp h);have pp:=Wg (p:=p.Prime);have hh:=congrArg normSq hv;rw[hx,norm_smul,Qx,eG]at hh;have eq:=n8 (by exact_mod_cast pp.ne_zero:(p:ℤ)≠0) (show(p:ℤ)*1=p*((p:ℤ)*normSq v) by simpa using hh);have hd:(p:ℤ)∣1:=⟨_,eq⟩;have OS:p∣1:=(by exact_mod_cast hd);exact pp.not_dvd_one OS
 lemma y5 (hp:p≠2)(l:Option (O p)):
   ∃x:Κ ℤ,normSq x=p∧a7 l (residue M x):=by
  let S:={a:Κ (O p) | a7 l (M.f a)}
@@ -13736,36 +10273,14 @@ lemma y5 (hp:p≠2)(l:Option (O p)):
  ·intro a ha;rw[<-M.det];exact Hj ha
  ·let B:M2 (O p):=vecMulVec (direction l) ![1,0]
   refine⟨M.f.symm B,?_,?_⟩
-  ·change a7 l (M.f (M.f.symm B))
-   rw[M.f.apply_symm_apply];cases l<;>intro j<;>fin_cases j<;>simp[B,vecMulVec,direction]
+  ·change a7 l (M.f (M.f.symm B));rw[M.f.apply_symm_apply];cases l<;>intro j<;>fin_cases j<;>simp[B,vecMulVec,direction]
   ·intro h
    have:=congrArg M.f h;rw[M.f.apply_symm_apply,abg]at this;cases l with
    | none=>simpa[B,vecMulVec,direction]using congrArg (λm:M2 (O p)=>m 1 0) this
    | some r=>simpa[B,vecMulVec,direction]using congrArg (λm:M2 (O p)=>m 0 0) this
-lemma dQ (d:ℤ)(hd:d≠0){x y:Κ ℤ}(h:d•x=d•y):x=y:=by
- apply RW;all_goals
-  first
-  | exact n8 hd (congrArg (λx:Κ ℤ=>x.re) h)
-  | exact n8 hd (congrArg (λx:Κ ℤ=>x.imI) h)
-  | exact n8 hd (congrArg (λx:Κ ℤ=>x.imJ) h)
-  | exact n8 hd (congrArg (λx:Κ ℤ=>x.imK) h)
-lemma lb {q w:Κ ℤ}(hq:normSq q=p){l:Option (O p)}
-  (hl:a7 l (residue M q))(hw:a7 l (residue M w)):
-  ∃x,w=q*x:=by
- have hz:=(xh (qA M hq) hl (residue M w)).mpr hw
- rw[<-Bo,<-KU,oW]at hz
- obtain⟨x,hx⟩:=(qj p _).mp hz
- refine⟨x,?_⟩
- apply dQ (p:ℤ) (by exact_mod_cast(Wg:p.Prime).ne_zero)
- have he:=congrArg (q*·) hx
- simpa only[<-eG,self_mul_star,hq,Zc,Algebra.mul_smul_comm]using he
-lemma zS {q w:Κ ℤ}(hq:normSq q=p)(hw:normSq w=p)
-  {l:Option (O p)}(hl:a7 l (residue M q)):
-  a7 l (residue M w)↔∃u:Κ ℤ,normSq u=1∧w=q*u:=by
- constructor
- ·intro hh
-  obtain⟨u,hu⟩:=lb M hq hl hh;have h:=hw;rw[hu,KU,hq]at h;refine⟨u,?_,hu⟩;apply n8 (by exact_mod_cast(Wg:p.Prime).ne_zero:(p:ℤ)≠0);simpa using h
- ·rintro⟨u,_,rfl⟩;rw[KU];exact pb hl _
+lemma dQ (d:ℤ)(hd:d≠0){x y:Κ ℤ}(h:d•x=d•y):x=y:=by apply RW;all_goals first | exact n8 hd (congrArg (λx:Κ ℤ=>x.re) h) | exact n8 hd (congrArg (λx:Κ ℤ=>x.imI) h) | exact n8 hd (congrArg (λx:Κ ℤ=>x.imJ) h) | exact n8 hd (congrArg (λx:Κ ℤ=>x.imK) h)
+lemma lb {q w:Κ ℤ}(hq:normSq q=p){l:Option (O p)} (hl:a7 l (residue M q))(hw:a7 l (residue M w)): ∃x,w=q*x:=by have hz:=(xh (qA M hq) hl (residue M w)).mpr hw;rw[<-Bo,<-KU,oW]at hz;obtain⟨x,hx⟩:=(qj p _).mp hz;refine⟨x,?_⟩;apply dQ (p:ℤ) (by exact_mod_cast(Wg:p.Prime).ne_zero);have he:=congrArg (q*·) hx;simpa only[<-eG,self_mul_star,hq,Zc,Algebra.mul_smul_comm]using he
+lemma zS {q w:Κ ℤ}(hq:normSq q=p)(hw:normSq w=p) {l:Option (O p)}(hl:a7 l (residue M q)): a7 l (residue M w)↔∃u:Κ ℤ,normSq u=1∧w=q*u:=by constructor;(·intro hh;obtain⟨u,hu⟩:=lb M hq hl hh;have h:=hw;rw[hu,KU,hq]at h;refine⟨u,?_,hu⟩;apply n8 (by exact_mod_cast(Wg:p.Prime).ne_zero:(p:ℤ)≠0);simpa using h);·rintro⟨u,_,rfl⟩;rw[KU];exact pb hl _
 end el
 end
 section
@@ -13773,37 +10288,11 @@ namespace el
 open Finset Quaternion
 variable {p:ℕ} [Fact p.Prime] (M:Model p)
 lemma ua {q:c7}(hq:normSq q=p):∃! l,a7 l (residue M q):=by apply line_unique _ (qA M hq);rw[s9,hq];simp
-def qV (q:c7):Option (O p):=
- if h:normSq q=p then (ua M h).exists.choose else none
-lemma class_eq_iff {q:c7}(hq:normSq q=p)(l:Option (O p)):
-  qV M q=l↔a7 l (residue M q):=by
- rw[qV,Yk hq]
- have h:=(ua M hq).exists.choose_spec
- constructor
- ·rintro rfl
-  exact h
- ·exact λh' =>(ua M hq).unique h h'
+def qV (q:c7):Option (O p):= if h:normSq q=p then (ua M h).exists.choose else none
+lemma class_eq_iff {q:c7}(hq:normSq q=p)(l:Option (O p)): qV M q=l↔a7 l (residue M q):=by rw[qV,Yk hq];have h:=(ua M hq).exists.choose_spec;constructor;(·rintro rfl;exact h);·exact λh' =>(ua M hq).unique h h'
 lemma gH:(eM 1).card=8:=by decide
-lemma i6 (hp:p≠2)(l:Option (O p)):
-  ((eM p).filter (λq=>qV M q=l)).card=8:=by
- classical
- obtain⟨q,hq,hl⟩:=y5 M hp l
- rw[<-gH]
- symm
- apply card_nbij (λu=>q*u)
- ·intro u hu
-  have lz:=aC.mp hu;have Pe:normSq (q*u)=p:=by rw[KU,hq,lz];simp
-  refine mem_filter.mpr ⟨aC.mpr Pe,(class_eq_iff M Pe l).mpr ?_⟩;rw[KU];exact pb hl _
- ·intro u hu v hv h
-  apply dQ (p:ℤ) (by exact_mod_cast(Wg:p.Prime).ne_zero);have he:=congrArg (star q* ·) h;simpa only[<-eG,star_mul_self,hq,Zc]using he
- ·intro w hw
-  obtain⟨hn,he⟩:=mem_filter.mp hw;have Av:=aC.mp hn;obtain⟨u,hu,hw⟩:=(zS M hq Av hl).mp ((class_eq_iff M Av l).mp he);exact⟨u,aC.mpr hu,hw.symm⟩
-lemma y6 (hp:p≠2)(L:Ε (Option (O p))):
-  ((eM p).filter (λq=>qV M q∈L)).card=8*L.card:=by
- classical
- have h:=Finset.sum_fiberwise_eq_sum_filter (eM p) L (qV M) (λ_=>(1:ℕ))
- simp only[XC,wk,x4]at h
- simpa[i6 M hp,j_]using h.symm
+lemma i6 (hp:p≠2)(l:Option (O p)): ((eM p).filter (λq=>qV M q=l)).card=8:=by classical obtain⟨q,hq,hl⟩:=y5 M hp l;rw[<-gH];symm;apply card_nbij (λu=>q*u);(·intro u hu;have lz:=aC.mp hu;have Pe:normSq (q*u)=p:=(by rw[KU,hq,lz];simp);refine mem_filter.mpr ⟨aC.mpr Pe,(class_eq_iff M Pe l).mpr ?_⟩;rw[KU];exact pb hl _);(·intro u hu v hv h;apply dQ (p:ℤ) (by exact_mod_cast(Wg:p.Prime).ne_zero);have he:=congrArg (star q* ·) h;simpa only[<-eG,star_mul_self,hq,Zc]using he);·intro w hw;obtain⟨hn,he⟩:=mem_filter.mp hw;have Av:=aC.mp hn;obtain⟨u,hu,hw⟩:=(zS M hq Av hl).mp ((class_eq_iff M Av l).mp he);exact⟨u,aC.mpr hu,hw.symm⟩
+lemma y6 (hp:p≠2)(L:Ε (Option (O p))): ((eM p).filter (λq=>qV M q∈L)).card=8*L.card:=by classical have h:=Finset.sum_fiberwise_eq_sum_filter (eM p) L (qV M) (λ_=>(1:ℕ));simp only[XC,wk,x4]at h;simpa[i6 M hp,j_]using h.symm
 end el
 end
 section
@@ -13812,104 +10301,24 @@ open Finset Quaternion
 open scoped Classical
 section
 lemma xj {q u v:c7}(hq:normSq q≠0)(h:q*u=q*v):u=v:=by apply dQ (normSq q) hq;have he:=congrArg (star q* ·) h;simpa only[<-eG,star_mul_self,Zc]using he
-lemma r9 {α:Type*}[ϑ α](D:Ε α)(q:α->c7){d:ℕ}
-  (hd:d≠0)(hq:∀a∈D,normSq (q a)=d)(n:ℕ):
-  D.card*(eM n).card=∑w∈eM (d*n),
-   (D.filter (λa=>∃u:c7,w=q a*u)).card:=by
- classical
- let S:=D×ˢ eM n
- let f (a:α×c7):=q a.1*a.2
- have h:(S:Set _).MapsTo f (eM (d*n)):=by rintro⟨a,u⟩ h;obtain⟨ha,hu⟩:=mem_product.mp h;exact aC.mpr (by simp[f,hq a ha,aC.mp hu])
- rw[<-card_product,card_eq_sum_card_fiberwise h]
- apply fT rfl
- intro w hw
- apply card_nbij Prod.fst
- ·rintro⟨a,u⟩ h
-  obtain⟨hu,hf⟩:=mem_filter.mp h;exact mem_filter.mpr ⟨(mem_product.mp hu).1,u,hf.symm⟩
- ·rintro⟨a,u⟩ hu ⟨b,v⟩ hv he
-  change a=b at he;subst b;obtain⟨U0,B4⟩:=mem_filter.mp hu;have ha:=(mem_product.mp U0).1;exact Prod.ext rfl (xj (by rw[hq a ha];exact_mod_cast hd) (B4.trans (mem_filter.mp hv).2.symm))
- ·intro a ha
-  obtain⟨KH,u,rfl⟩:=mem_filter.mp ha;have B4:=aC.mp hw;rw[KU,hq a KH,m_]at B4;have hu:=n8 (by exact_mod_cast hd:(d:ℤ)≠0) B4;exact⟨(a,u),mem_filter.mpr ⟨mem_product.mpr ⟨KH,aC.mpr hu⟩,rfl⟩,rfl⟩
+lemma r9 {α:Type*}[ϑ α](D:Ε α)(q:α->c7){d:ℕ} (hd:d≠0)(hq:∀a∈D,normSq (q a)=d)(n:ℕ): D.card*(eM n).card=∑w∈eM (d*n), (D.filter (λa=>∃u:c7,w=q a*u)).card:=by classical let S:=D×ˢ eM n;let f (a:α×c7):=q a.1*a.2;have h:(S:Set _).MapsTo f (eM (d*n)):=(by rintro⟨a,u⟩ h;obtain⟨ha,hu⟩:=mem_product.mp h;exact aC.mpr (by simp[f,hq a ha,aC.mp hu]));rw[<-card_product,card_eq_sum_card_fiberwise h];apply fT rfl;intro w hw;apply card_nbij Prod.fst;(·rintro⟨a,u⟩ h;obtain⟨hu,hf⟩:=mem_filter.mp h;exact mem_filter.mpr ⟨(mem_product.mp hu).1,u,hf.symm⟩);(·rintro⟨a,u⟩ hu ⟨b,v⟩ hv he;change a=b at he;subst b;obtain⟨U0,B4⟩:=mem_filter.mp hu;have ha:=(mem_product.mp U0).1;exact Prod.ext rfl (xj (by rw[hq a ha];exact_mod_cast hd) (B4.trans (mem_filter.mp hv).2.symm)));·intro a ha;obtain⟨KH,u,rfl⟩:=mem_filter.mp ha;have B4:=aC.mp hw;rw[KU,hq a KH,m_]at B4;have hu:=n8 (by exact_mod_cast hd:(d:ℤ)≠0) B4;exact⟨(a,u),mem_filter.mpr ⟨mem_product.mpr ⟨KH,aC.mpr hu⟩,rfl⟩,rfl⟩
 lemma cJ {p:ℕ}[Fact p.Prime](hp:p≠2):(eM p).card=8*(p+1):=by simpa using y6 (xM hp) hp univ
-lemma xk {p:ℕ}[Fact p.Prime](hp:p≠2)(n:ℕ)(w:c7)
-  (hw:w∈eM (p*n)):
-  ((eM p).filter (λq=>∃u:c7,w=q*u)).card=
-   if red p w=0 then 8*(p+1) else 8:=by
- classical
- let M:=xM hp
- have Rz:(residue M w).det=0:=by rw[s9,aC.mp hw];simp
- split_ifs with h
- ·have LL:=(oW M w).mpr h
-  have Cv:∀q∈eM p,∃u:c7,w=q*u:=by intro q hq;have ze:=aC.mp hq;apply lb M ze ((class_eq_iff M ze _).mp rfl);rw[LL];cases qV M q<;>simp[a7]
-  simpa[filter_eq_self.mpr Cv]using cJ hp
- ·obtain⟨l,hl,hu⟩:=line_unique _ (λhe=>h ((oW M w).mp he)) Rz
-  rw[<-i6 M hp l];congr 1;apply filter_congr;intro q hq;have ze:=aC.mp hq;constructor
-  ·rintro⟨u,rfl⟩
-   apply hu;rw[KU];exact pb ((class_eq_iff M ze _).mp rfl) _
-  ·intro iI
-   exact lb M ze ((class_eq_iff M ze l).mp iI) hl
-lemma l6 {p:ℕ}(hp:p≠0)(n:ℕ):
-  ((eM (p*n)).filter (λw=>red p w=0)).card=
-   if p∣n then (eM (n/p)).card else 0:=by
- classical
- split_ifs with h
- ·symm
-  apply card_nbij (λu=>(p:ℤ)•u)
-  ·intro u hu
-   apply mem_filter.mpr ⟨aC.mpr ?_,by rw[tW];simp⟩;rw[norm_smul,aC.mp hu,Qx,eG,<-m_,Zg h];simp
-  ·intro u _ v _ s4
-   exact dQ p (by exact_mod_cast hp) s4
-  ·intro w hw
-   obtain⟨hn,Hk⟩:=mem_filter.mp hw;obtain⟨u,rfl⟩:=(qj p w).mp Hk;refine⟨u,aC.mpr ?_,rfl⟩;have hh:=aC.mp hn;rw[norm_smul,m_,<-Zg h]at hh;simp only[m_]at hh;apply n8 (L3 2 (by exact_mod_cast hp:(p:ℤ)≠0));simpa[Qx,eG]using hh
- ·apply card_eq_zero.mpr
-  apply eq_empty_iff_forall_notMem.mpr;intro w hw;obtain⟨hn,Hk⟩:=mem_filter.mp hw;obtain⟨u,rfl⟩:=(qj p w).mp Hk;have hh:=aC.mp hn;rw[norm_smul,Qx,eG,m_]at hh;have e:=n8 (by exact_mod_cast hp:(p:ℤ)≠0) hh;exact h (by exact_mod_cast(show(p:ℤ)∣(n:ℤ) from⟨_,e.symm⟩))
-lemma i7 {p:ℕ}[Fact p.Prime](hp:p≠2)(n:ℕ):
-  (p+1)*(eM n).card=(eM (p*n)).card+
-   (if p∣n then p*(eM (n/p)).card else 0):=by
- classical
- have h:=r9 (eM p) id (Wg:p.Prime).ne_zero (λq hq=>aC.mp hq) n
- change _=∑w∈eM (p*n),((eM p).filter (λq=>∃u:c7,w=q*u)).card at h
- rw[fT rfl (xk hp n),cJ hp]at h
- have split (w:c7):(if red p w=0 then 8*(p+1) else 8)=8+(if red p w=0 then 8*p else 0):=by split_ifs<;>omega
- simp_rw[split]at h
- rw[Tr,<-sum_filter,XC,XC,l6 (Wg:p.Prime).ne_zero]at h
- simp only[wk]at h
- split_ifs at h ⊢<;>nlinarith
+lemma xk {p:ℕ}[Fact p.Prime](hp:p≠2)(n:ℕ)(w:c7) (hw:w∈eM (p*n)): ((eM p).filter (λq=>∃u:c7,w=q*u)).card= if red p w=0 then 8*(p+1) else 8:=by classical let M:=xM hp;have Rz:(residue M w).det=0:=(by rw[s9,aC.mp hw];simp);split_ifs with h;(·have LL:=(oW M w).mpr h;have Cv:∀q∈eM p,∃u:c7,w=q*u:=(by intro q hq;have ze:=aC.mp hq;apply lb M ze ((class_eq_iff M ze _).mp rfl);rw[LL];cases qV M q<;>simp[a7]);simpa[filter_eq_self.mpr Cv]using cJ hp);·obtain⟨l,hl,hu⟩:=line_unique _ (λhe=>h ((oW M w).mp he)) Rz;rw[<-i6 M hp l];congr 1;apply filter_congr;intro q hq;have ze:=aC.mp hq;constructor;(·rintro⟨u,rfl⟩;apply hu;rw[KU];exact pb ((class_eq_iff M ze _).mp rfl) _);·intro iI;exact lb M ze ((class_eq_iff M ze l).mp iI) hl
+lemma l6 {p:ℕ}(hp:p≠0)(n:ℕ): ((eM (p*n)).filter (λw=>red p w=0)).card= if p∣n then (eM (n/p)).card else 0:=by classical split_ifs with h;(·symm;apply card_nbij (λu=>(p:ℤ)•u);(·intro u hu;apply mem_filter.mpr ⟨aC.mpr ?_,by rw[tW];simp⟩;rw[norm_smul,aC.mp hu,Qx,eG,<-m_,Zg h];simp);(·intro u _ v _ s4;exact dQ p (by exact_mod_cast hp) s4);·intro w hw;obtain⟨hn,Hk⟩:=mem_filter.mp hw;obtain⟨u,rfl⟩:=(qj p w).mp Hk;refine⟨u,aC.mpr ?_,rfl⟩;have hh:=aC.mp hn;rw[norm_smul,m_,<-Zg h]at hh;simp only[m_]at hh;apply n8 (L3 2 (by exact_mod_cast hp:(p:ℤ)≠0));simpa[Qx,eG]using hh);·apply card_eq_zero.mpr;apply eq_empty_iff_forall_notMem.mpr;intro w hw;obtain⟨hn,Hk⟩:=mem_filter.mp hw;obtain⟨u,rfl⟩:=(qj p w).mp Hk;have hh:=aC.mp hn;rw[norm_smul,Qx,eG,m_]at hh;have e:=n8 (by exact_mod_cast hp:(p:ℤ)≠0) hh;exact h (by exact_mod_cast(show(p:ℤ)∣(n:ℤ) from⟨_,e.symm⟩))
+lemma i7 {p:ℕ}[Fact p.Prime](hp:p≠2)(n:ℕ): (p+1)*(eM n).card=(eM (p*n)).card+ (if p∣n then p*(eM (n/p)).card else 0):=by classical have h:=r9 (eM p) id (Wg:p.Prime).ne_zero (λq hq=>aC.mp hq) n;change _=∑w∈eM (p*n),((eM p).filter (λq=>∃u:c7,w=q*u)).card at h;rw[fT rfl (xk hp n),cJ hp]at h;have split (w:c7):(if red p w=0 then 8*(p+1) else 8)=8+(if red p w=0 then 8*p else 0):=(by split_ifs<;>omega);simp_rw[split]at h;rw[Tr,<-sum_filter,XC,XC,l6 (Wg:p.Prime).ne_zero]at h;simp only[wk]at h;split_ifs at h ⊢<;>nlinarith
 end
 end el
 end
 namespace el
-lemma l7 {p:ℕ}(hp:p.Prime)(ki:2<p):
-  Fintype.card ↥(eM (p^2))=8*(1+p+p^2):=by
- letI:Fact p.Prime:=⟨hp⟩
- have DQ:p≠2:=by omega
- have h:=i7 DQ p
- rw[cJ DQ,VI (dvd_refl p),Nat.div_self hp.pos,
-  gH,<-Qx]at h
- rw[aao]
- nlinarith
+lemma l7 {p:ℕ}(hp:p.Prime)(ki:2<p): Fintype.card ↥(eM (p^2))=8*(1+p+p^2):=by letI:Fact p.Prime:=⟨hp⟩;have DQ:p≠2:=(by omega);have h:=i7 DQ p;rw[cJ DQ,VI (dvd_refl p),Nat.div_self hp.pos, gH,<-Qx]at h;rw[aao];nlinarith
 end el
 end
 section
 namespace OMA.aB
 open Finset
-def e6 (k:ℕ)(θ:Q 4->Y):Y:=
- sInf (Set.range λz:Q 4->ℤ=>Real.sqrt (∑i,(θ i-(z i:Y)/k)^2))
-lemma o3 (k:ℕ)(θ:Q 4->Y):0<=e6 k θ:=
- le_csInf (Set.range_nonempty _) (λ_ ⟨_,h⟩=>h▸Real.sqrt_nonneg _)
-lemma gJ {k q:ℕ}(hk:0<k)(hq:0<q)(hdiv:k∣q)
-  {R:Y}{θ:Q 4->Y}(Ha:∀z:Q 4->ℤ,R^2<=∑i,(θ i-(z i:Y)/q)^2):
-  R<=e6 k θ:=by
- apply le_csInf (Set.range_nonempty _)
- rintro _ ⟨z,rfl⟩
- obtain⟨m,hm⟩:=hdiv
- have W5:(k:Y)≠0:=by exact_mod_cast hk.ne'
- have iI:(q:Y)≠0:=by exact_mod_cast hq.ne'
- have Ca:(q:Y)=(k:Y)*m:=by exact_mod_cast hm
- have same (i:Q 4):(((z i*(m:ℤ):ℤ):Y)/q)=(z i:Y)/k:=by push_cast;field_simp;rw[Ca];ring
- have H:=Ha (λi=>z i*(m:ℤ))
- simp_rw[same]at H
- exact Real.le_sqrt_of_sq_le H
+def e6 (k:ℕ)(θ:Q 4->Y):Y:= sInf (Set.range λz:Q 4->ℤ=>Real.sqrt (∑i,(θ i-(z i:Y)/k)^2))
+lemma o3 (k:ℕ)(θ:Q 4->Y):0<=e6 k θ:= le_csInf (Set.range_nonempty _) (λ_ ⟨_,h⟩=>h▸Real.sqrt_nonneg _)
+lemma gJ {k q:ℕ}(hk:0<k)(hq:0<q)(hdiv:k∣q) {R:Y}{θ:Q 4->Y}(Ha:∀z:Q 4->ℤ,R^2<=∑i,(θ i-(z i:Y)/q)^2): R<=e6 k θ:=by apply le_csInf (Set.range_nonempty _);rintro _ ⟨z,rfl⟩;obtain⟨m,hm⟩:=hdiv;have W5:(k:Y)≠0:=(by exact_mod_cast hk.ne');have iI:(q:Y)≠0:=(by exact_mod_cast hq.ne');have Ca:(q:Y)=(k:Y)*m:=(by exact_mod_cast hm);have same (i:Q 4):(((z i*(m:ℤ):ℤ):Y)/q)=(z i:Y)/k:=(by push_cast;field_simp;rw[Ca];ring);have H:=Ha (λi=>z i*(m:ℤ));simp_rw[same]at H;exact Real.le_sqrt_of_sq_le H
 def decay (p:ℕ)(r:Y):Y:=(1+(p:Y)*r)^(-(3/2:Y))
 end OMA.aB
 end
@@ -13919,31 +10328,23 @@ open Finset
 open scoped BigOperators
 abbrev kG (p:ℕ):=↥(el.eM (p^2))
 def coordinates (z:Κ ℤ):Q 4->ℤ:= ![z.re,z.imI,z.imJ,z.imK]
-def u9 (p:ℕ)(θ:Q 4->Y)(z:kG p):Y:=
- 2*V*∑i,(coordinates z.val i:Y)*θ i
-def i8 (p:ℕ)(θ:Q 4->Y):Y:=
- (1/(Fintype.card (kG p):Y))*∑z,Real.cos (u9 p θ z)
-def o4 (p:ℕ)(θ:Q 4->Y):ℂ:=
- ∑z,Complex.exp (((u9 p θ z:Y):ℂ)*ό)
+def u9 (p:ℕ)(θ:Q 4->Y)(z:kG p):Y:= 2*V*∑i,(coordinates z.val i:Y)*θ i
+def i8 (p:ℕ)(θ:Q 4->Y):Y:= (1/(Fintype.card (kG p):Y))*∑z,Real.cos (u9 p θ z)
+def o4 (p:ℕ)(θ:Q 4->Y):ℂ:= ∑z,Complex.exp (((u9 p θ z:Y):ℂ)*ό)
 end OMA.aB
 end
 section
 namespace OMA.aB
 open Finset Filter
 open scoped Topology
-def se (M:ℕ->(Q 4->Y)->Y):Prop:=
- ∀e:Y,0<e->∃(q:ℕ) (C:Y),0<q∧0<C∧
-  ∃P:ℕ,∀p:ℕ,P<=p->p.Prime->2<p->∀θ:Q 4->Y,
-   (∀z:Q 4->ℤ,(C/p)^2<=∑i,(θ i-(z i:Y)/q)^2)-> |M p θ| <=e
+def se (M:ℕ->(Q 4->Y)->Y):Prop:= ∀e:Y,0<e->∃(q:ℕ) (C:Y),0<q∧0<C∧ ∃P:ℕ,∀p:ℕ,P<=p->p.Prime->2<p->∀θ:Q 4->Y, (∀z:Q 4->ℤ,(C/p)^2<=∑i,(θ i-(z i:Y)/q)^2)-> |M p θ| <=e
 end OMA.aB
 end
 section
 end
 section
 namespace OMA.aB
-def nq (N:ℕ)(θ:Q 4->Y):ℂ:=
- ∑z:↥(el.eM N),Complex.exp
-  (((2*V*∑i,(coordinates z.val i:Y)*θ i:Y):ℂ)*ό)
+def nq (N:ℕ)(θ:Q 4->Y):ℂ:= ∑z:↥(el.eM N),Complex.exp (((2*V*∑i,(coordinates z.val i:Y)*θ i:Y):ℂ)*ό)
 end OMA.aB
 end
 section
@@ -13951,8 +10352,7 @@ namespace OMA.ah
 open Finset
 open OMA.aB
 def box (N:ℕ):Ε ℤ:=Icc (-(N:ℤ)) (N:ℤ)
-def nL (N:ℕ):Ε (Q 4->↥(box N)):=
- univ.filter (λx=>∑i,(x i).val^2=(N:ℤ))
+def nL (N:ℕ):Ε (Q 4->↥(box N)):= univ.filter (λx=>∑i,(x i).val^2=(N:ℤ))
 lemma sg {N:ℕ}(z:↥(el.eM N))(i:Q 4):
   coordinates z.val i∈box N:=by
  have h:=z.property
@@ -13963,11 +10363,7 @@ lemma sg {N:ℕ}(z:↥(el.eM N))(i:Q 4):
  ·exact h1
  ·exact h2
  ·exact h3
-lemma y7 (z:Κ ℤ):
-  ∑i,(coordinates z i)^2=Quaternion.normSq z:=by
- rw[Quaternion.normSq_def']
- simp[Xq,coordinates]
- ring
+lemma y7 (z:Κ ℤ): ∑i,(coordinates z i)^2=Quaternion.normSq z:=by rw[Quaternion.normSq_def'];simp[Xq,coordinates];ring
 def qI (N:ℕ):↥(el.eM N)≃↥(nL N) where
  toFun z:=⟨λi=>⟨coordinates z.val i,sg z i⟩,by
   apply mem_filter.mpr
@@ -13993,39 +10389,17 @@ end
 section
 namespace OMA.ah
 open Finset AddCircle MeasureTheory
-def bP (θ:Y)(k:ℤ):ℂ:=
- Complex.exp (((2*V*((k:Y)*θ):Y):ℂ)*ό)
-def pe (N:ℕ)(c:ℂ)(θ:Y)(α:ς):ℂ:=
- pa (λk:↥(box N)=>k.val^2)
-  (λk=>Complex.exp (c*(k.val:ℂ)^2)*bP θ k.val) α
-lemma pg (N:ℕ)(θ:Q 4->Y)(x:Q 4->↥(box N)):
-  ∏i,bP (θ i) (x i).val=
-   Complex.exp (((2*V*∑i,((x i).val:Y)*θ i:Y):ℂ)*ό):=by
- unfold bP
- rw[<- Complex.exp_sum,<-nA,<-Complex.ofReal_sum,<-ew]
-lemma tX {N:ℕ}(c:ℂ){x:Q 4->↥(box N)}(hx:x∈nL N):
-  ∏i,Complex.exp (c*((x i).val:ℂ)^2)=Complex.exp (c*(N:ℂ)):=by
- have deg:∑i,(x i).val^2=(N:ℤ):=(mem_filter.mp hx).2
- have RA:∑i,((x i).val:ℂ)^2=(N:ℂ):=by exact_mod_cast deg
- rw[<- Complex.exp_sum,<-ew,RA]
-lemma ld (N:ℕ)(c:ℂ)(θ:Q 4->Y):
-  fourierCoeff (λα:ς=>∏i,pe N c (θ i) α) (N:ℤ)=
-   Complex.exp (c*(N:ℂ))*OMA.aB.nq N θ:=by
- classical
- unfold pe
- rw[c0]
- rw[<- gY,ew]
- change ∑x∈nL N,_=_
- apply fT rfl
- intro x hx
- rw[WC,tX c hx,pg]
+def bP (θ:Y)(k:ℤ):ℂ:= Complex.exp (((2*V*((k:Y)*θ):Y):ℂ)*ό)
+def pe (N:ℕ)(c:ℂ)(θ:Y)(α:ς):ℂ:= pa (λk:↥(box N)=>k.val^2) (λk=>Complex.exp (c*(k.val:ℂ)^2)*bP θ k.val) α
+lemma pg (N:ℕ)(θ:Q 4->Y)(x:Q 4->↥(box N)): ∏i,bP (θ i) (x i).val= Complex.exp (((2*V*∑i,((x i).val:Y)*θ i:Y):ℂ)*ό):=by unfold bP;rw[<- Complex.exp_sum,<-nA,<-Complex.ofReal_sum,<-ew]
+lemma tX {N:ℕ}(c:ℂ){x:Q 4->↥(box N)}(hx:x∈nL N): ∏i,Complex.exp (c*((x i).val:ℂ)^2)=Complex.exp (c*(N:ℂ)):=by have deg:∑i,(x i).val^2=(N:ℤ):=(mem_filter.mp hx).2;have RA:∑i,((x i).val:ℂ)^2=(N:ℂ):=(by exact_mod_cast deg);rw[<- Complex.exp_sum,<-ew,RA]
+lemma ld (N:ℕ)(c:ℂ)(θ:Q 4->Y): fourierCoeff (λα:ς=>∏i,pe N c (θ i) α) (N:ℤ)= Complex.exp (c*(N:ℂ))*OMA.aB.nq N θ:=by classical unfold pe;rw[c0];rw[<- gY,ew];change ∑x∈nL N,_=_;apply fT rfl;intro x hx;rw[WC,tX c hx,pg]
 end OMA.ah
 end
 section
 namespace OMA.ah
 def kj (ρ:Y)(n:ℤ):Y:=Real.exp (-ρ*(n:Y)^2)
-lemma e5 (ρ:Y)(n:ℤ):0<=kj ρ n:=
- (Real.exp_pos _).le
+lemma e5 (ρ:Y)(n:ℤ):0<=kj ρ n:= (Real.exp_pos _).le
 lemma kR (ρ:Y)(k1:0<ρ):Τ (kj ρ):=by have hs:=summable_pow_mul_jacobiTheta₂_term_bound 0 (T:=ρ/V) (SV k1 Real.pi_pos) 0;apply hs.congr;intro n;simp only[X5,A_,mul_zero,zero_mul,Ge,kj];congr 1;field_simp<;>ring
 def zl (I:Type*):(Q 4->I)≃(((I×I)×I)×I) where
  toFun x:=(((x 0,x 1),x 2),x 3)
@@ -14060,22 +10434,7 @@ end
 section
 namespace OMA.ah
 open AddCircle MeasureTheory
-lemma jw {I:Type*}[Countable I](k:I->ℤ)(w:I->ℂ)
-  (hw:Τ (λx=>‖w x‖))(N:ℤ):
-  fourierCoeff (λα:ς=>∑' x:I,w x*fourier (k x) α) N=
-   ∑' x:I,if k x=N then w x else 0:=by
- let F (x:I)(α:ς):=fourier (-N) α*(w x*fourier (k x) α)
- have vl (x:I):Integrable (F x) haarAddCircle:=
-  ((fourier (-N)).continuous.mul (continuous_const.mul (fourier (k x)).continuous)).integrable_of_hasCompactSupport
-   (kC _)
- have Om (x:I):∫α:ς,‖F x α‖ ∂haarAddCircle=‖w x‖:=by simp[F,JI,abt,JR]
- have Hl:Τ (λx:I=>∫α:ς,‖F x α‖ ∂haarAddCircle):=by simpa only[Om]using hw
- have each (x:I):(∫α:ς,F x α ∂haarAddCircle)=if k x=N then w x else 0:=by change fourierCoeff (λα:ς=>w x*fourier (k x) α) N=_;rw[aaJ,fourierCoeff_fourier];by_cases h:k x=N<;>simp[h]
- unfold fourierCoeff
- simp only[c_,<-Nq]
- change (∫α:ς,∑' x:I,F x α ∂haarAddCircle)=_
- rw[<- integral_tsum_of_summable_integral_norm vl Hl]
- simp only[each]
+lemma jw {I:Type*}[Countable I](k:I->ℤ)(w:I->ℂ) (hw:Τ (λx=>‖w x‖))(N:ℤ): fourierCoeff (λα:ς=>∑' x:I,w x*fourier (k x) α) N= ∑' x:I,if k x=N then w x else 0:=by let F (x:I)(α:ς):=fourier (-N) α*(w x*fourier (k x) α);have vl (x:I):Integrable (F x) haarAddCircle:= ((fourier (-N)).continuous.mul (continuous_const.mul (fourier (k x)).continuous)).integrable_of_hasCompactSupport (kC _);have Om (x:I):∫α:ς,‖F x α‖ ∂haarAddCircle=‖w x‖:=(by simp[F,JI,abt,JR]);have Hl:Τ (λx:I=>∫α:ς,‖F x α‖ ∂haarAddCircle):=(by simpa only[Om]using hw);(have each (x:I):(∫α:ς,F x α ∂haarAddCircle)=if k x=N then w x else 0:=by change fourierCoeff (λα:ς=>w x*fourier (k x) α) N=_;rw[aaJ,fourierCoeff_fourier];by_cases h:k x=N<;>simp[h]);unfold fourierCoeff;simp only[c_,<-Nq];change (∫α:ς,∑' x:I,F x α ∂haarAddCircle)=_;rw[<- integral_tsum_of_summable_integral_norm vl Hl];simp only[each]
 end OMA.ah
 end
 section
@@ -14084,15 +10443,7 @@ open Finset
 def energy (x:Q 4->ℤ):ℤ:=∑i,(x i)^2
 def unbox {N:ℕ}(v:Q 4->↥(box N)):Q 4->ℤ:=λi=>(v i).val
 lemma v7 (N:ℕ):Ο (@unbox N):=by intro x y eq;funext i;exact Sy (IV eq i)
-lemma wh (N:ℕ)(x:Q 4->ℤ):
-  energy x=(N:ℤ)↔x∈(nL N).image unbox:=by
- classical
- constructor
- ·intro hx
-  let z:Κ ℤ:=⟨x 0,x 1,x 2,x 3⟩;have hz:z∈el.eM N:=by apply el.aC.mpr;rw[el.normSq_mk];simpa[energy,Xq,aah]using hx
-  let v:=qI N ⟨z,hz⟩;refine mem_image.mpr ⟨v.val,v.property,?_⟩;funext i;fin_cases i<;>rfl
- ·rintro hx
-  obtain⟨y,hy,rfl⟩:=mem_image.mp hx;exact(mem_filter.mp hy).2
+lemma wh (N:ℕ)(x:Q 4->ℤ): energy x=(N:ℤ)↔x∈(nL N).image unbox:=by classical constructor;(·intro hx;let z:Κ ℤ:=⟨x 0,x 1,x 2,x 3⟩;have hz:z∈el.eM N:=(by apply el.aC.mpr;rw[el.normSq_mk];simpa[energy,Xq,aah]using hx);let v:=qI N ⟨z,hz⟩;refine mem_image.mpr ⟨v.val,v.property,?_⟩;funext i;fin_cases i<;>rfl);·rintro hx;obtain⟨y,hy,rfl⟩:=mem_image.mp hx;exact(mem_filter.mp hy).2
 lemma DW (N:ℕ)(a:(Q 4->ℤ)->ℂ):
   (∑' x:Q 4->ℤ,if energy x=(N:ℤ) then a x else 0)=∑y∈nL N,a (unbox y):=by
  classical
@@ -14106,77 +10457,23 @@ end
 section
 namespace OMA.ah
 open Finset AddCircle MeasureTheory
-def aR (ρ θ:Y)(k:ℤ):ℂ:=
- (kj ρ k:ℂ)*bP θ k
-def kA (ρ θ:Y)(α:ς):ℂ:=
- ∑' k:ℤ,aR ρ θ k*fourier (k^2) α
-lemma dO (ρ θ:Y)(k:ℤ):
-  ‖aR ρ θ k‖=kj ρ k:=by
- simp[aR,bP,Complex.norm_exp,Complex.mul_re,e5]
-lemma nO (ρ θ:Y)(k:ℤ)(α:ς):
-  ‖aR ρ θ k*fourier (k^2) α‖=kj ρ k:=by
- rw[JI,dO,abt,JR,x4]
-lemma tY (ρ θ:Y)(k:ℤ):aR ρ θ k=
-  Complex.exp (-(ρ:ℂ)*(k:ℂ)^2)*bP θ k:=by
- simp[aR,kj,Complex.ofReal_exp]
-lemma d9 (N:ℕ)(ρ:Y)(k1:0<ρ)(θ:Q 4->Y):
-  fourierCoeff (λα:ς=>∏i,kA ρ (θ i) α) (N:ℤ)=
-   Complex.exp (-(ρ:ℂ)*(N:ℂ))*OMA.aB.nq N θ:=by
- classical
- let A (x:Q 4->ℤ):=∏i,aR ρ (θ i) (x i)
- have hA:Τ (λx:Q 4->ℤ=>‖A x‖):=by simpa only[A,norm_prod,dO]using ot ρ k1
- have expand:(λα:ς=>∏i,kA ρ (θ i) α)=
-   λα:ς=>∑' x:Q 4->ℤ,A x*fourier (energy x) α:=by
-  funext α
-  unfold kA
-  rw[l8 _ (λi=>by simpa only[nO]using kR ρ k1)]
-  apply Jx
-  intro x
-  rw[WC]
-  congr 1
-  simp only[energy,V4,Wm,fourier_add]
- rw[expand,jw _ _ hA,DW]
- rw[<- ld N (-(ρ:ℂ)) θ]
- unfold pe
- rw[c0]
- change ∑y∈nL N,A (unbox y)=∑y∈nL N,_
- apply fT rfl
- intro y _
- simp only[A,unbox,tY]
+def aR (ρ θ:Y)(k:ℤ):ℂ:= (kj ρ k:ℂ)*bP θ k
+def kA (ρ θ:Y)(α:ς):ℂ:= ∑' k:ℤ,aR ρ θ k*fourier (k^2) α
+lemma dO (ρ θ:Y)(k:ℤ): ‖aR ρ θ k‖=kj ρ k:=by simp[aR,bP,Complex.norm_exp,Complex.mul_re,e5]
+lemma nO (ρ θ:Y)(k:ℤ)(α:ς): ‖aR ρ θ k*fourier (k^2) α‖=kj ρ k:=by rw[JI,dO,abt,JR,x4]
+lemma tY (ρ θ:Y)(k:ℤ):aR ρ θ k= Complex.exp (-(ρ:ℂ)*(k:ℂ)^2)*bP θ k:=by simp[aR,kj,Complex.ofReal_exp]
+lemma d9 (N:ℕ)(ρ:Y)(k1:0<ρ)(θ:Q 4->Y): fourierCoeff (λα:ς=>∏i,kA ρ (θ i) α) (N:ℤ)= Complex.exp (-(ρ:ℂ)*(N:ℂ))*OMA.aB.nq N θ:=by classical let A (x:Q 4->ℤ):=∏i,aR ρ (θ i) (x i);have hA:Τ (λx:Q 4->ℤ=>‖A x‖):=(by simpa only[A,norm_prod,dO]using ot ρ k1);have expand:(λα:ς=>∏i,kA ρ (θ i) α)= λα:ς=>∑' x:Q 4->ℤ,A x*fourier (energy x) α:=(by funext α;unfold kA;rw[l8 _ (λi=>by simpa only[nO]using kR ρ k1)];apply Jx;intro x;rw[WC];congr 1;simp only[energy,V4,Wm,fourier_add]);rw[expand,jw _ _ hA,DW];rw[<- ld N (-(ρ:ℂ)) θ];unfold pe;rw[c0];change ∑y∈nL N,A (unbox y)=∑y∈nL N,_;apply fT rfl;intro y _;simp only[A,unbox,tY]
 end OMA.ah
 end
 section
 namespace OMA.aI
 open OMA.ah OMA.aB AddCircle MeasureTheory Finset
 open scoped Interval
-def kP (p:ℕ)(θ:Q 4->Y)(x:Y):ℂ:=
- fourier (-((p^2:ℕ):ℤ)) (x:ς)*
-  ∏i:Q 4,kA (1/(p:Y)^2) (θ i) (x:ς)
-lemma ub (ρ θ:Y)(k1:0<ρ):
-  Ξ (kA ρ θ):=
- continuous_tsum (λk=>continuous_const.mul (map_continuous (fourier (k^2))))
-  (kR ρ k1) (λk x=>(nO ρ θ k x).le)
-lemma qT {p:ℕ}(hp:0<p)(θ:Q 4->Y):
-  Ξ (kP p θ):=by
- have hc:=AddCircle.continuous_mk' (1:Y)
- apply((map_continuous (fourier (-((p^2:ℕ):ℤ)))).comp hc).mul
- apply aaZ
- intro i _
- exact(ub _ _ (by positivity)).comp hc
-lemma uf (p:ℕ)(θ:Q 4->Y):
-  Function.Periodic (kP p θ) 1:=by
- intro x
- simp only[kP,AddCircle.coe_add_period]
-lemma oX {p:ℕ}(hp:0<p)(θ:Q 4->Y):
-  (∫x in (0:Y)..1,kP p θ x)=
-   Complex.exp (-1)*nq (p^2) θ:=by
- have h:=d9 (p^2) (1/(p:Y)^2) (by positivity) θ
- rw[fourierCoeff_eq_intervalIntegral _ _ 0]at h
- have hc:-(((1/(p:Y)^2:Y):ℂ))*((p^2:ℕ):ℂ)=-1:=by
-  have hn:(p:ℂ)≠0:=by exact_mod_cast hp.ne'
-  push_cast;field_simp
- rw[hc]at h
- simpa only[kP,Wt,div_one,one_smul,c_]using h
+def kP (p:ℕ)(θ:Q 4->Y)(x:Y):ℂ:= fourier (-((p^2:ℕ):ℤ)) (x:ς)* ∏i:Q 4,kA (1/(p:Y)^2) (θ i) (x:ς)
+lemma ub (ρ θ:Y)(k1:0<ρ): Ξ (kA ρ θ):= continuous_tsum (λk=>continuous_const.mul (map_continuous (fourier (k^2)))) (kR ρ k1) (λk x=>(nO ρ θ k x).le)
+lemma qT {p:ℕ}(hp:0<p)(θ:Q 4->Y): Ξ (kP p θ):=by have hc:=AddCircle.continuous_mk' (1:Y);apply((map_continuous (fourier (-((p^2:ℕ):ℤ)))).comp hc).mul;apply aaZ;intro i _;exact(ub _ _ (by positivity)).comp hc
+lemma uf (p:ℕ)(θ:Q 4->Y): Function.Periodic (kP p θ) 1:=by intro x;simp only[kP,AddCircle.coe_add_period]
+lemma oX {p:ℕ}(hp:0<p)(θ:Q 4->Y): (∫x in (0:Y)..1,kP p θ x)= Complex.exp (-1)*nq (p^2) θ:=by have h:=d9 (p^2) (1/(p:Y)^2) (by positivity) θ;rw[fourierCoeff_eq_intervalIntegral _ _ 0]at h;have hc:-(((1/(p:Y)^2:Y):ℂ))*((p^2:ℕ):ℂ)=-1:=(by have hn:(p:ℂ)≠0:=(by exact_mod_cast hp.ne');push_cast;field_simp);rw[hc]at h;simpa only[kP,Wt,div_one,one_smul,c_]using h
 end OMA.aI
 end
 section
@@ -14192,50 +10489,15 @@ lemma ph (q:ℕ)[NeZero q](f:ℤ->ℂ)(hf:Τ f):
   _=_:=by rw[hg.tsum_prod,tsum_fintype];apply fT rfl;intro r _;apply Jx;intro m;change f (m*(q:ℤ)+(r.val:ℤ))=_;congr 1;ring
 def eB (ρ β:Y):ℂ:=(ρ:ℂ)/V-2*(β:ℂ)*ό
 lemma nc {ρ:Y}(k1:0<ρ)(β:Y):0<(eB ρ β).re:=by simpa[eB,<-Complex.ofReal_div,Complex.mul_re]using SV k1 Real.pi_pos
-def gk (t:ℂ)(θ:Y)(k:ℤ):ℂ:=
- Complex.exp (-(V:ℂ)*t*(k:ℂ)^2+2*V*ό*(θ:ℂ)*(k:ℂ))
-lemma zT (q:ℕ)[NeZero q](a k:ℤ)(ρ θ β:Y):
-  aR ρ θ k*fourier (k^2) ((((a:Y)/q+β:Y)):ς)=
-   ώ ((a*k^2:ℤ):O q)*gk (eB ρ β) θ k:=by
- rw[aR,kj,bP,Complex.ofReal_exp,
-  Ys,O_,gk,<-Complex.exp_add,<-Complex.exp_add,<-Complex.exp_add]
- congr 1
- push_cast
- have hq:(q:ℂ)≠0:=by exact_mod_cast(NeZero.ne q)
- have hπ:(V:ℂ)≠0:=by exact_mod_cast Real.pi_ne_zero
- unfold eB
- field_simp
- ring
-lemma lf (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ):
-  kA ρ θ ((((a:Y)/q+β:Y)):ς)=
-   ∑r:Q q,ώ ((a*(r.val:ℤ)^2:ℤ):O q)*
-    (∑' m:ℤ,gk (eB ρ β) θ ((r.val:ℤ)+(q:ℤ)*m)):=by
- let α:ς:=(((a:Y)/q+β:Y):ς)
- let f (k:ℤ):=aR ρ θ k*fourier (k^2) α
- have hf:Τ f:=Summable.of_norm (by simpa only[f,nO]using kR ρ k1)
- rw[kA,ph q f hf]
- apply fT rfl
- intro r _
- rw[<- Nq]
- apply Jx
- intro m
- dsimp only[f,α]
- rw[zT]
- push_cast
- simp
+def gk (t:ℂ)(θ:Y)(k:ℤ):ℂ:= Complex.exp (-(V:ℂ)*t*(k:ℂ)^2+2*V*ό*(θ:ℂ)*(k:ℂ))
+lemma zT (q:ℕ)[NeZero q](a k:ℤ)(ρ θ β:Y): aR ρ θ k*fourier (k^2) ((((a:Y)/q+β:Y)):ς)= ώ ((a*k^2:ℤ):O q)*gk (eB ρ β) θ k:=by rw[aR,kj,bP,Complex.ofReal_exp, Ys,O_,gk,<-Complex.exp_add,<-Complex.exp_add,<-Complex.exp_add];congr 1;push_cast;have hq:(q:ℂ)≠0:=(by exact_mod_cast(NeZero.ne q));have hπ:(V:ℂ)≠0:=(by exact_mod_cast Real.pi_ne_zero);unfold eB;field_simp;ring
+lemma lf (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ): kA ρ θ ((((a:Y)/q+β:Y)):ς)= ∑r:Q q,ώ ((a*(r.val:ℤ)^2:ℤ):O q)* (∑' m:ℤ,gk (eB ρ β) θ ((r.val:ℤ)+(q:ℤ)*m)):=by let α:ς:=(((a:Y)/q+β:Y):ς);let f (k:ℤ):=aR ρ θ k*fourier (k^2) α;have hf:Τ f:=Summable.of_norm (by simpa only[f,nO]using kR ρ k1);rw[kA,ph q f hf];apply fT rfl;intro r _;rw[<- Nq];apply Jx;intro m;dsimp only[f,α];rw[zT];push_cast;simp
 end OMA.ah
 end
 section
 namespace OMA.ah
 open Complex
-lemma zU (P t q r θ k:ℂ)(hq:q≠0)(ht:t≠0):
-  (-P*t*r^2+2*P*I*θ*r)+(-P/(q^2*t)*(k+I*(I*q*θ-q*r*t))^2)=
-   2*P*I*k*r/q+-P/t*(k/q-θ)^2:=by
- have shift:k+I*(I*q*θ-q*r*t)=k-q*θ-I*q*r*t:=by rw[Yg];simp only[<- eG,I_mul_I];ring
- rw[shift]
- field_simp
- ring_nf
- simp[I_sq]<;>ring
+lemma zU (P t q r θ k:ℂ)(hq:q≠0)(ht:t≠0): (-P*t*r^2+2*P*I*θ*r)+(-P/(q^2*t)*(k+I*(I*q*θ-q*r*t))^2)= 2*P*I*k*r/q+-P/t*(k/q-θ)^2:=by have shift:k+I*(I*q*θ-q*r*t)=k-q*θ-I*q*r*t:=(by rw[Yg];simp only[<- eG,I_mul_I];ring);rw[shift];field_simp;ring_nf;simp[I_sq]<;>ring
 lemma v8 (q:ℕ)(hq:0<q)(r:ℤ)(θ:Y)(t:ℂ)(ht:0<t.re):
   (∑' m:ℤ,exp (-(V:ℂ)*t*((r:ℂ)+(q:ℂ)*(m:ℂ))^2
    +2*(V:ℂ)*I*(θ:ℂ)*((r:ℂ)+(q:ℂ)*(m:ℂ))))=
@@ -14247,9 +10509,7 @@ lemma v8 (q:ℕ)(hq:0<q)(r:ℤ)(θ:Y)(t:ℂ)(ht:0<t.re):
  let c:=-(V:ℂ)*t*(r:ℂ)^2+2*(V:ℂ)*I*(θ:ℂ)*(r:ℂ)
  have iI:(q:ℂ)≠0:=by exact_mod_cast hq.ne'
  have rJ:t≠0:=by rintro rfl;simpa using ht
- have hA:0<A.re:=by
-  have ar:A.re=(q:Y)^2*t.re:=by simp[A,Qx,mul_re,mul_im]
-  rw[ar];positivity
+ have hA:0<A.re:=by have ar:A.re=(q:Y)^2*t.re:=(by simp[A,Qx,mul_re,mul_im]);rw[ar];positivity
  let F (m:ℤ):=exp (-(V:ℂ)*A*m^2+2*(V:ℂ)*B*m)
  let G (k:ℤ):=exp (-(V:ℂ)/A*(k+I*B)^2)
  have ps:=Complex.tsum_exp_neg_quadratic hA B
@@ -14262,64 +10522,16 @@ end
 section
 namespace OMA.ah
 open Finset
-def aK (q:ℕ)(t:ℂ)(θ:Y)(k:ℤ):ℂ:=
- Complex.exp (-(V:ℂ)/t*((k:ℂ)/(q:ℂ)-(θ:ℂ))^2)
+def aK (q:ℕ)(t:ℂ)(θ:Y)(k:ℤ):ℂ:= Complex.exp (-(V:ℂ)/t*((k:ℂ)/(q:ℂ)-(θ:ℂ))^2)
 def eZ (q:ℕ)(t:ℂ):ℂ:=1/((q:ℂ)^2*t)^(1/2:ℂ)
-lemma fE (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ):
-  kA ρ θ ((((a:Y)/q+β:Y)):ς)=
-   eZ q (eB ρ β)*∑r:Q q,∑' k:ℤ,
-    ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)*aK q (eB ρ β) θ k:=by
- let t:=eB ρ β
- have hq:=Uy (NeZero.ne q)
- have ht:=nc k1 β
- rw[lf q a ρ θ β k1,N5]
- apply fT rfl
- intro r _
- have single:=v8 q hq (r.val:ℤ) θ t ht
- have FE (k:ℤ):ώ ((k*(r.val:ℤ):ℤ):O q)=
-   Complex.exp (2*(V:ℂ)*ό*(k:ℂ)*(r.val:ℂ)/(q:ℂ)):=by
-  rw[O_]
-  push_cast
-  ring_nf
- have qw:(∑' m:ℤ,gk t θ ((r.val:ℤ)+(q:ℤ)*m))=
-   eZ q t *∑' k:ℤ,ώ ((k*(r.val:ℤ):ℤ):O q)*aK q t θ k:=by
-  simp_rw[FE]
-  simpa only[gk,eZ,aK,
-   aas,J_,Dg,eG]using single
- change _*(∑' m:ℤ,gk t θ _)=eZ q t*_
- rw[qw,QD]
- congr 1
- rw[<- Nq]
- apply Jx
- intro k
- rw[aas,x9,eG]
+lemma fE (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ): kA ρ θ ((((a:Y)/q+β:Y)):ς)= eZ q (eB ρ β)*∑r:Q q,∑' k:ℤ, ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)*aK q (eB ρ β) θ k:=by let t:=eB ρ β;have hq:=Uy (NeZero.ne q);have ht:=nc k1 β;rw[lf q a ρ θ β k1,N5];apply fT rfl;intro r _;have single:=v8 q hq (r.val:ℤ) θ t ht;have FE (k:ℤ):ώ ((k*(r.val:ℤ):ℤ):O q)= Complex.exp (2*(V:ℂ)*ό*(k:ℂ)*(r.val:ℂ)/(q:ℂ)):=(by rw[O_];push_cast;ring_nf);have qw:(∑' m:ℤ,gk t θ ((r.val:ℤ)+(q:ℤ)*m))= eZ q t *∑' k:ℤ,ώ ((k*(r.val:ℤ):ℤ):O q)*aK q t θ k:=(by simp_rw[FE];simpa only[gk,eZ,aK, aas,J_,Dg,eG]using single);change _*(∑' m:ℤ,gk t θ _)=eZ q t*_;rw[qw,QD];congr 1;rw[<- Nq];apply Jx;intro k;rw[aas,x9,eG]
 end OMA.ah
 end
 section
 namespace OMA.ah
 open Complex
-lemma jI (q:ℕ)(t:ℂ)(θ:Y)(k:ℤ):
-  ‖aK q t θ k‖=Real.exp (-(V*t⁻¹.re)*((k:Y)/(q:Y)-θ)^2):=by
- rw[aK,Complex.norm_exp]
- congr 1
- have eq:((k:ℂ)/(q:ℂ)-(θ:ℂ))^2=((((k:Y)/(q:Y)-θ)^2:Y):ℂ):=by push_cast;rfl
- have JG (w:ℂ)(x:Y):(w*(x:ℂ)).re=w.re*x:=by simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,Ge]
- rw[eq,JG,Qi,Complex.mul_re]
- simp only[Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,neg_zero,zero_mul,Ge]
- ring
-lemma k6 (q:ℕ)[NeZero q](t:ℂ)(ht:0<t.re)(θ:Y):
-  Τ (λk:ℤ=>‖aK q t θ k‖):=by
- let δ:=V*t⁻¹.re
- have q2:t≠0:=by intro h;simp[h]at ht
- have kQ:0<δ:=mul_pos Real.pi_pos (by rw[Complex.inv_re];exact SV ht (Complex.normSq_pos.mpr q2))
- have hq:(0:Y)<q:=by exact_mod_cast(Uy (NeZero.ne q))
- let si:=δ/(2*(q:Y)^2)
- have Oo:0<si:=by dsimp[si];positivity
- have major (k:ℤ):‖aK q t θ k‖<=Real.exp (δ*θ^2)*kj si k:=by
-  rw[jI,kj,<- Real.exp_add];apply Real.exp_le_exp.mpr;change-δ*((k:Y)/q-θ)^2<=δ*θ^2+-si*(k:Y)^2;have norm:si*(k:Y)^2=(δ/2)*((k:Y)/q)^2:=by dsimp[si];field_simp
-  rw[neg_mul si,norm];nlinarith[e4 kQ.le (eF ((k:Y)/q-2*θ))]
- exact((kR si Oo).mul_left (Real.exp (δ*θ^2))).of_nonneg_of_le
-  (λk=>qv _) major
+lemma jI (q:ℕ)(t:ℂ)(θ:Y)(k:ℤ): ‖aK q t θ k‖=Real.exp (-(V*t⁻¹.re)*((k:Y)/(q:Y)-θ)^2):=by rw[aK,Complex.norm_exp];congr 1;have eq:((k:ℂ)/(q:ℂ)-(θ:ℂ))^2=((((k:Y)/(q:Y)-θ)^2:Y):ℂ):=(by push_cast;rfl);have JG (w:ℂ)(x:Y):(w*(x:ℂ)).re=w.re*x:=(by simp only[Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,mul_zero,Ge]);rw[eq,JG,Qi,Complex.mul_re];simp only[Complex.neg_re,Complex.neg_im,Complex.ofReal_re,Complex.ofReal_im,neg_zero,zero_mul,Ge];ring
+lemma k6 (q:ℕ)[NeZero q](t:ℂ)(ht:0<t.re)(θ:Y): Τ (λk:ℤ=>‖aK q t θ k‖):=by let δ:=V*t⁻¹.re;have q2:t≠0:=(by intro h;simp[h]at ht);have kQ:0<δ:=mul_pos Real.pi_pos (by rw[Complex.inv_re];exact SV ht (Complex.normSq_pos.mpr q2));have hq:(0:Y)<q:=(by exact_mod_cast(Uy (NeZero.ne q)));let si:=δ/(2*(q:Y)^2);have Oo:0<si:=(by dsimp[si];positivity);have major (k:ℤ):‖aK q t θ k‖<=Real.exp (δ*θ^2)*kj si k:=(by rw[jI,kj,<- Real.exp_add];apply Real.exp_le_exp.mpr;change-δ*((k:Y)/q-θ)^2<=δ*θ^2+-si*(k:Y)^2;have norm:si*(k:Y)^2=(δ/2)*((k:Y)/q)^2:=(by dsimp[si];field_simp);rw[neg_mul si,norm];nlinarith[e4 kQ.le (eF ((k:Y)/q-2*θ))]);exact((kR si Oo).mul_left (Real.exp (δ*θ^2))).of_nonneg_of_le (λk=>qv _) major
 end OMA.ah
 end
 section
@@ -14345,78 +10557,21 @@ lemma wy (q:ℕ)[NeZero q](a k:O q):
  calc
   _<=∑r:O q,‖ώ (a*r^2+k*r)‖:=XP _ _
   _=_:=by simp[Qu,JR,ZMod.card]
-lemma fF (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ):
-  kA ρ θ ((((a:Y)/q+β:Y)):ς)=
-   eZ q (eB ρ β)*∑' k:ℤ,
-    aH q (a:O q) (k:O q)*aK q (eB ρ β) θ k:=by
- let t:=eB ρ β
- let χ (r:Q q)(k:ℤ):=ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)
- have Oq:=k6 q t (nc k1 β) θ
- have mw (r:Q q):Τ (λk:ℤ=>χ r k*aK q t θ k):=by apply Summable.of_norm;simpa only[χ,JI,Qu,JR,A_]using Oq
- rw[fE q a ρ θ β k1]
- congr 1
- change (∑r:Q q,∑' k:ℤ,χ r k*aK q t θ k)=_
- rw[<- WH (s:=univ) (λr _=>mw r)]
- apply Jx
- intro k
- rw[<- Wr]
- exact congrArg (· *aK q t θ k) (Bp q a k)
+lemma fF (q:ℕ)[NeZero q](a:ℤ)(ρ θ β:Y)(k1:0<ρ): kA ρ θ ((((a:Y)/q+β:Y)):ς)= eZ q (eB ρ β)*∑' k:ℤ, aH q (a:O q) (k:O q)*aK q (eB ρ β) θ k:=by let t:=eB ρ β;let χ (r:Q q)(k:ℤ):=ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q);have Oq:=k6 q t (nc k1 β) θ;have mw (r:Q q):Τ (λk:ℤ=>χ r k*aK q t θ k):=(by apply Summable.of_norm;simpa only[χ,JI,Qu,JR,A_]using Oq);rw[fE q a ρ θ β k1];congr 1;change (∑r:Q q,∑' k:ℤ,χ r k*aK q t θ k)=_;rw[<- WH (s:=univ) (λr _=>mw r)];apply Jx;intro k;rw[<- Wr];exact congrArg (· *aK q t θ k) (Bp q a k)
 end OMA.ah
 end
 section
 namespace OMA.ah
 open Finset OMA.af
-lemma dC (q:ℕ)[NeZero q](a:ℤ)(ρ β:Y)(k1:0<ρ)
-  (θ:Q 4->Y):
-  (∏i,kA ρ (θ i) ((((a:Y)/q+β:Y)):ς))=
-   eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,
-    (∏i,aH q (a:O q) (k i:O q))*(∏i,aK q (eB ρ β) (θ i) (k i)):=by
- let t:=eB ρ β
- let f (i:Q 4)(k:ℤ):=aH q a k*aK q t (θ i) k
- have row (i:Q 4):Τ (λk=>‖f i k‖):=by
-  apply((k6 q t (nc k1 β) (θ i)).mul_left (q:Y)).of_nonneg_of_le
-   (λk=>qv _)
-  intro k;change ‖aH q a k*aK q t (θ i) k‖<=_;rw[JI];exact ez (wy q _ _) (qv _)
- simp_rw[fF q a ρ _ β k1]
- rw[WC]
- simp only[prod_const,Xc,g_]
- congr 1
- change (∏i,∑' k:ℤ,f i k)=_
- rw[l8 f row]
- apply Jx
- intro k
- exact WC
+lemma dC (q:ℕ)[NeZero q](a:ℤ)(ρ β:Y)(k1:0<ρ) (θ:Q 4->Y): (∏i,kA ρ (θ i) ((((a:Y)/q+β:Y)):ς))= eZ q (eB ρ β)^4*∑' k:Q 4->ℤ, (∏i,aH q (a:O q) (k i:O q))*(∏i,aK q (eB ρ β) (θ i) (k i)):=by let t:=eB ρ β;let f (i:Q 4)(k:ℤ):=aH q a k*aK q t (θ i) k;have row (i:Q 4):Τ (λk=>‖f i k‖):=(by apply((k6 q t (nc k1 β) (θ i)).mul_left (q:Y)).of_nonneg_of_le (λk=>qv _);intro k;change ‖aH q a k*aK q t (θ i) k‖<=_;rw[JI];exact ez (wy q _ _) (qv _));simp_rw[fF q a ρ _ β k1];rw[WC];simp only[prod_const,Xc,g_];congr 1;change (∏i,∑' k:ℤ,f i k)=_;rw[l8 f row];apply Jx;intro k;exact WC
 end OMA.ah
 end
 section
 namespace OMA.ah
 open Finset OMA.af
-def bu (q:ℕ)[NeZero q](a:(O q)ˣ)(ρ β:Y)
-  (θ:Q 4->Y):ℂ:=
- ∏i,kA ρ (θ i) ((((a:O q).val:Y)/q+β:Y):ς)
-lemma cS (w:Q 4->ℤ->ℂ)(hw:∀i,Τ (λk=>‖w i k‖)):
-  Τ (λk:Q 4->ℤ=>‖∏i,w i (k i)‖):=by
- let pair (k:Q 4->ℤ):=(((k 0,k 1),k 2),k 3)
- have inj:Ο pair:=by
-  intro x y h;funext i;fin_cases i
-  ·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.1.1) h
-  ·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.1.2) h
-  ·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.2) h
-  ·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.2) h
- have hp:=(((hw 0).mul_norm (hw 1)).mul_norm (hw 2)).mul_norm (hw 3)
- exact(hp.comp_injective inj).congr (λk=>congrArg norm (V4 (λi=>w i (k i))).symm)
-lemma qJ (q:ℕ)[NeZero q](A:(Q 4->O q)->ℂ)
-  (t:ℂ)(ht:0<t.re)(θ:Q 4->Y):
-  Τ (λk:Q 4->ℤ=>‖A (λi=>(k i:O q))*
-   (∏i,aK q t (θ i) (k i))‖):=by
- let B:=∑s:Q 4->O q,‖A s‖
- have bounded (s:Q 4->O q):‖A s‖<=B:=
-  ZE (λz _=>qv (A z)) (mem_univ s)
- have h:=cS _ (λi=>k6 q t ht (θ i))
- apply(h.mul_left B).of_nonneg_of_le (λk=>qv _)
- intro k
- rw[JI]
- exact ez (bounded _) (qv _)
+def bu (q:ℕ)[NeZero q](a:(O q)ˣ)(ρ β:Y) (θ:Q 4->Y):ℂ:= ∏i,kA ρ (θ i) ((((a:O q).val:Y)/q+β:Y):ς)
+lemma cS (w:Q 4->ℤ->ℂ)(hw:∀i,Τ (λk=>‖w i k‖)): Τ (λk:Q 4->ℤ=>‖∏i,w i (k i)‖):=by let pair (k:Q 4->ℤ):=(((k 0,k 1),k 2),k 3);have inj:Ο pair:=(by intro x y h;funext i;fin_cases i;(·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.1.1) h);(·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.1.2) h);(·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.1.2) h);·exact congrArg (λz:((ℤ×ℤ)×ℤ)×ℤ=>z.2) h);have hp:=(((hw 0).mul_norm (hw 1)).mul_norm (hw 2)).mul_norm (hw 3);exact(hp.comp_injective inj).congr (λk=>congrArg norm (V4 (λi=>w i (k i))).symm)
+lemma qJ (q:ℕ)[NeZero q](A:(Q 4->O q)->ℂ) (t:ℂ)(ht:0<t.re)(θ:Q 4->Y): Τ (λk:Q 4->ℤ=>‖A (λi=>(k i:O q))* (∏i,aK q t (θ i) (k i))‖):=by let B:=∑s:Q 4->O q,‖A s‖;have bounded (s:Q 4->O q):‖A s‖<=B:= ZE (λz _=>qv (A z)) (mem_univ s);have h:=cS _ (λi=>k6 q t ht (θ i));apply(h.mul_left B).of_nonneg_of_le (λk=>qv _);intro k;rw[JI];exact ez (bounded _) (qv _)
 lemma fa (q:ℕ)[NeZero q](S:Ε (O q)ˣ)
   (W:(O q)ˣ ->ℂ)(ρ β:Y)(k1:0<ρ)(θ:Q 4->Y):
   (∑a∈S,W a*bu q a ρ β θ)=
@@ -14427,12 +10582,8 @@ lemma fa (q:ℕ)[NeZero q](S:Ε (O q)ˣ)
  let C (a:(O q)ˣ)(k:Q 4->ℤ):=∏i,aH q a (k i:O q)
  let D (k:Q 4->ℤ):=∏i,aK q t (θ i) (k i)
  let P:=eZ q t^4
- have row (a:(O q)ˣ):bu q a ρ β θ=P*(∑' k,C a k*D k):=by
-  simpa only[bu,P,C,D,t,Dg,U9]using
-   dC q (((a:O q).val:ℕ):ℤ) ρ β k1 θ
- have AU (a:(O q)ˣ):Τ (λk=>W a*(C a k*D k)):=by
-  exact((qJ q (λy=>∏i,aH q a (y i))
-   t (nc k1 β) θ).of_norm).mul_left (W a)
+ have row (a:(O q)ˣ):bu q a ρ β θ=P*(∑' k,C a k*D k):=by simpa only[bu,P,C,D,t,Dg,U9]using dC q (((a:O q).val:ℕ):ℤ) ρ β k1 θ
+ have AU (a:(O q)ˣ):Τ (λk=>W a*(C a k*D k)):=by exact((qJ q (λy=>∏i,aH q a (y i)) t (nc k1 β) θ).of_norm).mul_left (W a)
  change _=P*(∑' k,(∑a∈S,W a*C a k)*D k)
  calc
   _=∑a∈S,P*(∑' k,W a*(C a k*D k)):=by apply fT rfl;intro a _;rw[row,Nq];ring
@@ -14443,118 +10594,40 @@ end
 section
 namespace OMA.ah
 open Finset OMA.af OMA.a6
-lemma lg (q:ℕ)[NeZero q](a:(O q)ˣ)(N:ℤ)(β:Y):
-  fourier (-N) ((((a:O q).val:Y)/q+β:Y):ς)=
-   fourier (-N) ((β:Y):ς)*ώ (-(a:O q)*(N:O q)):=by
- have rep:((-((a:O q).val:ℤ)*N:ℤ):O q)=-(a:O q)*(N:O q):=by simp
- rw[<- rep,O_,Ys,Ys,<- Complex.exp_add]
- congr 1
- push_cast
- ring
-lemma fb (q:ℕ)[NeZero q](start:O q)(L:ℕ)
-  (n:O q)(ρ β:Y)(k1:0<ρ)(θ:Q 4->Y):
-  (∑a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)*
-   (ώ (-(a:O q)*n)*bu q a ρ β θ))=
-   eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,
-    aW q start L n (λi=>(k i:O q))*
-     (∏i,aK q (eB ρ β) (θ i) (k i)):=by
- simpa only[aW,eG]using fa q univ
-  (λa=>aT start L ((a⁻¹:(O q)ˣ):O q)*
-   ώ (-(a:O q)*n)) ρ β k1 θ
-lemma cT (q:ℕ)[NeZero q](start:O q)(L:ℕ)
-  (N:ℤ)(ρ β:Y)(k1:0<ρ)(θ:Q 4->Y):
-  (∑a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)*
-   (fourier (-N) ((((a:O q).val:Y)/q+β:Y):ς)*bu q a ρ β θ))=
-   fourier (-N) ((β:Y):ς)*(eZ q (eB ρ β)^4*
-    ∑' k:Q 4->ℤ,aW q start L (N:O q) (λi=>(k i:O q))*
-     (∏i,aK q (eB ρ β) (θ i) (k i))):=by
- rw[<- fb q start L (N:O q) ρ β k1 θ,N5]
- apply fT rfl
- intro a _
- rw[lg]
- ring
+lemma lg (q:ℕ)[NeZero q](a:(O q)ˣ)(N:ℤ)(β:Y): fourier (-N) ((((a:O q).val:Y)/q+β:Y):ς)= fourier (-N) ((β:Y):ς)*ώ (-(a:O q)*(N:O q)):=by have rep:((-((a:O q).val:ℤ)*N:ℤ):O q)=-(a:O q)*(N:O q):=(by simp);rw[<- rep,O_,Ys,Ys,<- Complex.exp_add];congr 1;push_cast;ring
+lemma fb (q:ℕ)[NeZero q](start:O q)(L:ℕ) (n:O q)(ρ β:Y)(k1:0<ρ)(θ:Q 4->Y): (∑a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)* (ώ (-(a:O q)*n)*bu q a ρ β θ))= eZ q (eB ρ β)^4*∑' k:Q 4->ℤ, aW q start L n (λi=>(k i:O q))* (∏i,aK q (eB ρ β) (θ i) (k i)):=by simpa only[aW,eG]using fa q univ (λa=>aT start L ((a⁻¹:(O q)ˣ):O q)* ώ (-(a:O q)*n)) ρ β k1 θ
+lemma cT (q:ℕ)[NeZero q](start:O q)(L:ℕ) (N:ℤ)(ρ β:Y)(k1:0<ρ)(θ:Q 4->Y): (∑a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)* (fourier (-N) ((((a:O q).val:Y)/q+β:Y):ς)*bu q a ρ β θ))= fourier (-N) ((β:Y):ς)*(eZ q (eB ρ β)^4* ∑' k:Q 4->ℤ,aW q start L (N:O q) (λi=>(k i:O q))* (∏i,aK q (eB ρ β) (θ i) (k i))):=by rw[<- fb q start L (N:O q) ρ β k1 θ,N5];apply fT rfl;intro a _;rw[lg];ring
 end OMA.ah
 end
 section
 open MeasureTheory Filter
 open scoped Topology
 namespace OMA.bE
-def kg (a b c R u:Y):Y:=
- (a+b*u^2)⁻¹*Real.exp ((-c/(a+b*u^2))*R^2)
-lemma o5 {a b:Y}(ha:0<a)(hb:0<b)(c R u:Y):
- 0<=kg a b c R u:=by unfold kg;positivity
-lemma oy {a b:Y}(ha:0<a)(hb:0<b)(c R:Y):
-  Ξ (kg a b c R):=by
- unfold kg
- have h:∀u:Y,a+b*u^2≠0:=λu=>(by positivity:0<a+b*u^2).ne'
- fun_prop (disch:=assumption)
+def kg (a b c R u:Y):Y:= (a+b*u^2)⁻¹*Real.exp ((-c/(a+b*u^2))*R^2)
+lemma o5 {a b:Y}(ha:0<a)(hb:0<b)(c R u:Y): 0<=kg a b c R u:=by unfold kg;positivity
+lemma oy {a b:Y}(ha:0<a)(hb:0<b)(c R:Y): Ξ (kg a b c R):=by unfold kg;have h:∀u:Y,a+b*u^2≠0:=λu=>(by positivity:0<a+b*u^2).ne';fun_prop (disch:=assumption)
 lemma qB {a b c:Y}(ha:0<a)(hb:0<b)(hc:0<=c)(R u:Y):
   ‖kg a b c R u‖<=(min a b)⁻¹*(1+u^2)⁻¹:=by
  have hm:=lt_min ha hb
  have den:(min a b)*(1+u^2)<=a+b*u^2:=by nlinarith[XN a b,ez (Wu a b) (eF u)]
  rw[Real.norm_of_nonneg (o5 ha hb _ _ _)]
  calc
-  kg a b c R u<=(a+b*u^2)⁻¹*1:=by
-   apply eu _ (by positivity);exact Real.exp_le_one_iff.mpr (Xd
-    (Zd (by linarith) (by positivity)) (eF _))
+  kg a b c R u<=(a+b*u^2)⁻¹*1:=by apply eu _ (by positivity);exact Real.exp_le_one_iff.mpr (Xd (Zd (by linarith) (by positivity)) (eF _))
   _=(a+b*u^2)⁻¹:=x4 _
   _<=((min a b)*(1+u^2))⁻¹:=inv_anti₀ (by positivity) den
   _=_:=by rw[aae,j_]
-lemma nP {a b c:Y}(ha:0<a)(hb:0<b)(hc:0<=c)(R:Y):
-  Integrable (kg a b c R):=
- (integrable_inv_one_add_sq.const_mul ((min a b)⁻¹)).mono'
-  (oy ha hb c R).aestronglyMeasurable
-  (nw _ (qB ha hb hc R))
-lemma fN {a b c:Y}(ha:0<a)(hb:0<b)(hc:0<c):
-  Tendsto (λR:Y=>∫u:Y,kg a b c R u) atTop (𝓝 0):=by
- have qW (u:Y):Tendsto (λR=>kg a b c R u) atTop (𝓝 0):=by
-  have U1:-c/(a+b*u^2)<0:=div_neg_of_neg_of_pos (neg_neg_of_pos hc) (by positivity);have h:=Real.tendsto_exp_atBot.comp
-   ((tendsto_pow_atTop (by decide:(2:ℕ)≠0)).const_mul_atTop_of_neg U1)
-  simpa only[kg,Tv,mul_zero]using h.const_mul ((a+b*u^2)⁻¹)
- simpa only[integral_zero]using
-  (KQ (μ:=volume)
-   (F:=λR:Y=>kg a b c R) (f:=λ_:Y=>(0:Y))
-   (λu=>(min a b)⁻¹*(1+u^2)⁻¹)
-   (Mw λR=>(oy ha hb c R).aestronglyMeasurable)
-   (Mw λR=>nw _ (qB ha hb hc.le R))
-   (integrable_inv_one_add_sq.const_mul _) (nw _ qW))
+lemma nP {a b c:Y}(ha:0<a)(hb:0<b)(hc:0<=c)(R:Y): Integrable (kg a b c R):= (integrable_inv_one_add_sq.const_mul ((min a b)⁻¹)).mono' (oy ha hb c R).aestronglyMeasurable (nw _ (qB ha hb hc R))
+lemma fN {a b c:Y}(ha:0<a)(hb:0<b)(hc:0<c): Tendsto (λR:Y=>∫u:Y,kg a b c R u) atTop (𝓝 0):=by have qW (u:Y):Tendsto (λR=>kg a b c R u) atTop (𝓝 0):=(by have U1:-c/(a+b*u^2)<0:=div_neg_of_neg_of_pos (neg_neg_of_pos hc) (by positivity);have h:=Real.tendsto_exp_atBot.comp ((tendsto_pow_atTop (by decide:(2:ℕ)≠0)).const_mul_atTop_of_neg U1);simpa only[kg,Tv,mul_zero]using h.const_mul ((a+b*u^2)⁻¹));simpa only[integral_zero]using (KQ (μ:=volume) (F:=λR:Y=>kg a b c R) (f:=λ_:Y=>(0:Y)) (λu=>(min a b)⁻¹*(1+u^2)⁻¹) (Mw λR=>(oy ha hb c R).aestronglyMeasurable) (Mw λR=>nw _ (qB ha hb hc.le R)) (integrable_inv_one_add_sq.const_mul _) (nw _ qW))
 end OMA.bE
 end
 section
 namespace OMA.ah
 open Complex
 def nN (ρ β:Y):ℂ:=((ρ/V:Y):ℂ)-2*(β:ℂ)*I
-def a3 (ρ β q:Y):Y:=
- V*((nN ρ β)⁻¹).re/q^2
-lemma cU (ρ β q:Y)(k1:0<ρ)(hq:0<q):
-  a3 ρ β q=
-   ρ/(q^2*((ρ/V)^2+4*β^2)):=by
- let t:ℂ:=((ρ/V:Y):ℂ)-2*(β:ℂ)*I
- have tr:t.re=ρ/V:=by simp[t,mul_re,mul_im]
- have ti:t.im=-2*β:=by simp[t,mul_re,mul_im]
- have ns:normSq t=(ρ/V)^2+4*β^2:=by rw[normSq_apply,tr,ti];ring
- change V*(t⁻¹).re/q^2=_
- rw[inv_re,tr,ns]
- have hp:=Real.pi_pos.ne'
- field_simp
-lemma fO {ρ β q:Y}(k1:0<ρ)(hq:0<q)
-  (DX:q^2*ρ<=1)(uV:q^2*β^2<=ρ):
-  1/5<=a3 ρ β q:=by
- rw[cU ρ β q k1 hq]
- have hπ:1<=V:=by linarith[Real.pi_gt_three]
- have hb:=div_le_self k1.le hπ
- have hs:=(Zt (SV k1 Real.pi_pos).le k1.le).mpr hb
- have Ad:0<q^2*((ρ/V)^2+4*β^2):=by positivity
- apply(u_ Ad).mpr
- nlinarith[eu hs (eF q),ez DX k1.le]
-lemma fG {N q β:Y}(hN:0<N)(hq:0<q)
-  (DX:q^2<=N)(uV: |β| <=1/(q*Real.sqrt N)):
-  1/5<=a3 (1/N) β q:=by
- apply fO (one_div_pos.mpr hN) hq
- ·rw[mul_one_div]
-  exact(Rt hN).mpr DX
- ·have hi:=(u_ (mul_pos hq (Real.sqrt_pos.mpr hN))).mp uV
-  have hs:=(Zt (by positivity) (by norm_num:(0:Y)<=1)).mpr hi;rw[wV,wV,aaM,Real.sq_sqrt hN.le,one_pow]at hs;exact(u_ hN).mpr (by linarith only[hs,show q^2*β^2*N=β^2*(q^2*N) by ring])
+def a3 (ρ β q:Y):Y:= V*((nN ρ β)⁻¹).re/q^2
+lemma cU (ρ β q:Y)(k1:0<ρ)(hq:0<q): a3 ρ β q= ρ/(q^2*((ρ/V)^2+4*β^2)):=by let t:ℂ:=((ρ/V:Y):ℂ)-2*(β:ℂ)*I;have tr:t.re=ρ/V:=(by simp[t,mul_re,mul_im]);have ti:t.im=-2*β:=(by simp[t,mul_re,mul_im]);have ns:normSq t=(ρ/V)^2+4*β^2:=(by rw[normSq_apply,tr,ti];ring);change V*(t⁻¹).re/q^2=_;rw[inv_re,tr,ns];have hp:=Real.pi_pos.ne';field_simp
+lemma fO {ρ β q:Y}(k1:0<ρ)(hq:0<q) (DX:q^2*ρ<=1)(uV:q^2*β^2<=ρ): 1/5<=a3 ρ β q:=by rw[cU ρ β q k1 hq];have hπ:1<=V:=(by linarith[Real.pi_gt_three]);have hb:=div_le_self k1.le hπ;have hs:=(Zt (SV k1 Real.pi_pos).le k1.le).mpr hb;have Ad:0<q^2*((ρ/V)^2+4*β^2):=(by positivity);apply(u_ Ad).mpr;nlinarith[eu hs (eF q),ez DX k1.le]
+lemma fG {N q β:Y}(hN:0<N)(hq:0<q) (DX:q^2<=N)(uV: |β| <=1/(q*Real.sqrt N)): 1/5<=a3 (1/N) β q:=by apply fO (one_div_pos.mpr hN) hq;(·rw[mul_one_div];exact(Rt hN).mpr DX);·have hi:=(u_ (mul_pos hq (Real.sqrt_pos.mpr hN))).mp uV;have hs:=(Zt (by positivity) (by norm_num:(0:Y)<=1)).mpr hi;rw[wV,wV,aaM,Real.sq_sqrt hN.le,one_pow]at hs;exact(u_ hN).mpr (by linarith only[hs,show q^2*β^2*N=β^2*(q^2*N) by ring])
 end OMA.ah
 end
 section
@@ -14565,8 +10638,7 @@ def k9 (p d β:Y):Y:=
  let ρ:=1/p^2
  let D:=(ρ/V)^2+4*β^2
  D⁻¹*Real.exp (-(ρ/2)*d^2/D)
-def a9 (R:Y):Y:=
- ∫u:Y,kg (V⁻¹^2) 4 (1/2) R u
+def a9 (R:Y):Y:= ∫u:Y,kg (V⁻¹^2) 4 (1/2) R u
 lemma i9 {p q:Y}(hp:0<p)(hq:0<q)(d β:Y):
   ((((1/p^2)/V)^2+4*β^2)⁻¹)*
    Real.exp (-(OMA.ah.a3 (1/p^2) β q/2)*(q*d)^2)=
@@ -14575,72 +10647,36 @@ lemma i9 {p q:Y}(hp:0<p)(hq:0<q)(d β:Y):
  unfold k9
  congr 2
  field_simp
-lemma qM {p:Y}(hp:0<p)(d β:Y):
-  k9 p d β=p^4*kg (V⁻¹^2) 4 (1/2) (p*d) (p^2*β):=by
- have hπ:=Real.pi_pos.ne'
- have UT:=hp.ne'
- have den:((1/p^2)/V)^2+4*β^2=
-   ((V⁻¹)^2+4*(p^2*β)^2)/p^4:=by field_simp
- unfold k9 kg
- dsimp only
- rw[den]
- have exp_eq:-(1/p^2/2)*d^2/(((V⁻¹)^2+4*(p^2*β)^2)/p^4)=
-   (-(1/2)/((V⁻¹)^2+4*(p^2*β)^2))*(p*d)^2:=by
-  field_simp
- rw[exp_eq,inv_div]
- ring
-lemma oY {p:Y}(hp:0<p)(d:Y):Integrable (k9 p d):=by
- simp_rw[funext (qM hp d)];exact((nP (by positivity:0<V⁻¹^2) (by norm_num:(0:Y)<4)
-  (by norm_num:(0:Y)<=1/2) (p*d)).comp_mul_left' (L3 2 hp.ne')).const_mul _
-lemma v9 {p:Y}(hp:0<p)(d:Y):
-  (∫β:Y,k9 p d β)/p^2=a9 (p*d):=by
- simp_rw[qM hp]
- rw[xu,Measure.integral_comp_mul_left,q_ (by positivity),
-  c_,a9]
- field_simp
+lemma qM {p:Y}(hp:0<p)(d β:Y): k9 p d β=p^4*kg (V⁻¹^2) 4 (1/2) (p*d) (p^2*β):=by have hπ:=Real.pi_pos.ne';have UT:=hp.ne';have den:((1/p^2)/V)^2+4*β^2= ((V⁻¹)^2+4*(p^2*β)^2)/p^4:=(by field_simp);unfold k9 kg;dsimp only;rw[den];have exp_eq:-(1/p^2/2)*d^2/(((V⁻¹)^2+4*(p^2*β)^2)/p^4)= (-(1/2)/((V⁻¹)^2+4*(p^2*β)^2))*(p*d)^2:=(by field_simp);rw[exp_eq,inv_div];ring
+lemma oY {p:Y}(hp:0<p)(d:Y):Integrable (k9 p d):=by simp_rw[funext (qM hp d)];exact((nP (by positivity:0<V⁻¹^2) (by norm_num:(0:Y)<4) (by norm_num:(0:Y)<=1/2) (p*d)).comp_mul_left' (L3 2 hp.ne')).const_mul _
+lemma v9 {p:Y}(hp:0<p)(d:Y): (∫β:Y,k9 p d β)/p^2=a9 (p*d):=by simp_rw[qM hp];rw[xu,Measure.integral_comp_mul_left,q_ (by positivity), c_,a9];field_simp
 lemma xm {p:Y}(hp:0<p)(d:Y)(s:Set Y):
   (∫β in s,k9 p d β)/p^2<=a9 (p*d):=by
  rw[<- v9 hp d]
  apply kI _ (eF p)
  apply setIntegral_le_integral (oY hp d)
  exact nw _ λβ=>by unfold k9;positivity
-lemma xN:Tendsto a9 atTop (𝓝 0):=
- fN (by positivity) (by norm_num) (by norm_num)
+lemma xN:Tendsto a9 atTop (𝓝 0):= fN (by positivity) (by norm_num) (by norm_num)
 end OMA.bE
 end
 section
 open MeasureTheory
 namespace OMA.bE
 open OMA.ah
-def lh (p:Y)(q:ℕ)(θ:Q 4->Y)(β:Y):Y:=
- (‖eB (1/p^2) β‖^2)⁻¹*
- ∑' k:Q 4->ℤ,‖∏i,aK q (eB (1/p^2) β) (θ i) (k i)‖
+def lh (p:Y)(q:ℕ)(θ:Q 4->Y)(β:Y):Y:= (‖eB (1/p^2) β‖^2)⁻¹* ∑' k:Q 4->ℤ,‖∏i,aK q (eB (1/p^2) β) (θ i) (k i)‖
 end OMA.bE
 end
 section
 namespace OMA.ah
-lemma lj (q:ℕ)(t:ℂ):
-  eZ q t^4=(((q:ℂ)^2*t)^2)⁻¹:=by
- let z:=(q:ℂ)^2*t
- have half:(z^(1/2:ℂ))^2=z:=by rw[UC];exact Complex.cpow_nat_inv_pow z (by decide:(2:ℕ)≠0)
- change (1/z^(1/2:ℂ))^4=_
- rw[UC,inv_pow,show(4:ℕ)=2*2 by decide,WL,half]
-lemma gL (q:ℕ)(t:ℂ):
-  ‖eZ q t^4‖=((q:Y)^4*‖t‖^2)⁻¹:=by
- rw[lj,norm_inv,aaw,JI,aaw,Complex.norm_natCast,wV,<-WL]
+lemma lj (q:ℕ)(t:ℂ): eZ q t^4=(((q:ℂ)^2*t)^2)⁻¹:=by let z:=(q:ℂ)^2*t;have half:(z^(1/2:ℂ))^2=z:=(by rw[UC];exact Complex.cpow_nat_inv_pow z (by decide:(2:ℕ)≠0));change (1/z^(1/2:ℂ))^4=_;rw[UC,inv_pow,show(4:ℕ)=2*2 by decide,WL,half]
+lemma gL (q:ℕ)(t:ℂ): ‖eZ q t^4‖=((q:Y)^4*‖t‖^2)⁻¹:=by rw[lj,norm_inv,aaw,JI,aaw,Complex.norm_natCast,wV,<-WL]
 end OMA.ah
 end
 section
 namespace OMA.ah
 open Finset OMA.aB
-def cv (w:Q 4->Y)(k:Q 4->ℤ):Y:=
- ∑i,((k i:Y)-w i)^2
-lemma sR (a:Y)(ha:0<a):
-  Τ (λk:Q 4->ℤ=>Real.exp (-a*∑i,(k i:Y)^2)):=by
- apply(ot a ha).congr
- intro k
- change (∏i,Real.exp (-a*(k i:Y)^2))=_
- rw[ew,Real.exp_sum]
+def cv (w:Q 4->Y)(k:Q 4->ℤ):Y:= ∑i,((k i:Y)-w i)^2
+lemma sR (a:Y)(ha:0<a): Τ (λk:Q 4->ℤ=>Real.exp (-a*∑i,(k i:Y)^2)):=by apply(ot a ha).congr;intro k;change (∏i,Real.exp (-a*(k i:Y)^2))=_;rw[ew,Real.exp_sum]
 lemma l9 (a:Y)(ha:0<a):
   ∃C>(0:Y),∀w:Q 4->Y,
    Τ (λk:Q 4->ℤ=>Real.exp (-a*∑i,((k i:Y)-w i)^2))∧
@@ -14697,9 +10733,7 @@ lemma gZ (z3:Y)(LY:0<z3):
  let G (k:Q 4->ℤ):=Real.exp (-(z3/2)*D k)
  let F (k:Q 4->ℤ):=Real.exp (-η*D k)
  obtain⟨hg,hbound⟩:=uniform w
- have major (k:Q 4->ℤ):F k<=A*G k:=by
-  have h₁ :δ^2<=D k:=DY q hq θ k;have h₂ :0<=D k:=XH λi _=>eF _
-  have hp:0<=η:=LY.le.trans hη;dsimp only[F,A,G];rw[<- Real.exp_add];apply Real.exp_le_exp.mpr;nlinarith[eu h₁ hp,ez hη h₂]
+ have major (k:Q 4->ℤ):F k<=A*G k:=by have h₁ :δ^2<=D k:=DY q hq θ k;have h₂ :0<=D k:=XH λi _=>eF _;have hp:0<=η:=LY.le.trans hη;dsimp only[F,A,G];rw[<- Real.exp_add];apply Real.exp_le_exp.mpr;nlinarith[eu h₁ hp,ez hη h₂]
  have hG:Τ G:=hg
  have mg:Τ (λk=>A*G k):=hG.mul_left _
  have hF:Τ F:=Wv (λk=>(Real.exp_pos _).le) major mg
@@ -14714,23 +10748,8 @@ section
 namespace OMA.ah
 open Finset OMA.aB
 lemma fH (ρ β:Y):eB ρ β=nN ρ β:=by simp[eB,nN]
-lemma pj (q:ℕ)[NeZero q](ρ β:Y)(θ:Q 4->Y)(k:Q 4->ℤ):
-  ‖∏i,aK q (eB ρ β) (θ i) (k i)‖=
-   Real.exp (-a3 ρ β (q:Y)*∑i,((k i:Y)-(q:Y)*θ i)^2):=by
- rw[norm_prod]
- simp_rw[jI]
- rw[<- Real.exp_sum]
- congr 1
- rw[ew]
- apply fT rfl
- intro i _
- rw[fH,a3]
- have hq:(q:Y)≠0:=by exact_mod_cast(NeZero.ne q)
- field_simp
-lemma pk (ρ β:Y):
-  ‖eB ρ β‖^2=(ρ/V)^2+4*β^2:=by
- rw[Complex.sq_norm,Complex.normSq_apply,fH]
- simp[nN,Complex.mul_re,Complex.mul_im]<;>ring
+lemma pj (q:ℕ)[NeZero q](ρ β:Y)(θ:Q 4->Y)(k:Q 4->ℤ): ‖∏i,aK q (eB ρ β) (θ i) (k i)‖= Real.exp (-a3 ρ β (q:Y)*∑i,((k i:Y)-(q:Y)*θ i)^2):=by rw[norm_prod];simp_rw[jI];rw[<- Real.exp_sum];congr 1;rw[ew];apply fT rfl;intro i _;rw[fH,a3];have hq:(q:Y)≠0:=(by exact_mod_cast(NeZero.ne q));field_simp
+lemma pk (ρ β:Y): ‖eB ρ β‖^2=(ρ/V)^2+4*β^2:=by rw[Complex.sq_norm,Complex.normSq_apply,fH];simp[nN,Complex.mul_re,Complex.mul_im]<;>ring
 end OMA.ah
 end
 section
@@ -14762,24 +10781,11 @@ section
 namespace OMA.aD
 variable {q:ℕ} [NeZero q]
 def kD (P q:ℕ):ℕ:=P+1-q
-def eC (P:ℕ)(r:O q):ℕ:=
- kD P q+(r-(kD P q:O q)).val
-lemma ou {P:ℕ}(hq:q<=P)(r:O q):
-  P-q<eC P r∧eC P r<=P:=by
- have hl:=VO (r-(kD P q:O q))
- unfold eC kD at *
- omega
+def eC (P:ℕ)(r:O q):ℕ:= kD P q+(r-(kD P q:O q)).val
+lemma ou {P:ℕ}(hq:q<=P)(r:O q): P-q<eC P r∧eC P r<=P:=by have hl:=VO (r-(kD P q:O q));unfold eC kD at *;omega
 omit [NeZero q] in
-lemma gM {P d:ℕ}(hq:q<=P)(r:O q)
-  (lo:P-q<d)(hi:d<=P)(hd:(d:O q)=r):
-  eC P r=d:=by
- have Os:kD P q<=d:=by unfold kD;omega
- have Ot:d-kD P q<q:=by unfold kD;omega
- have e:r-(kD P q:O q)=((d-kD P q:ℕ):O q):=by rw[Nat.cast_sub Os,hd]
- rw[eC,e,Xl Ot]
- omega
-def eP (left:Bool)(a:(O q)ˣ):O q:=
- if left then ↑(a⁻¹) else-↑(a⁻¹)
+lemma gM {P d:ℕ}(hq:q<=P)(r:O q) (lo:P-q<d)(hi:d<=P)(hd:(d:O q)=r): eC P r=d:=by have Os:kD P q<=d:=(by unfold kD;omega);have Ot:d-kD P q<q:=(by unfold kD;omega);have e:r-(kD P q:O q)=((d-kD P q:ℕ):O q):=(by rw[Nat.cast_sub Os,hd]);rw[eC,e,Xl Ot];omega
+def eP (left:Bool)(a:(O q)ˣ):O q:= if left then ↑(a⁻¹) else-↑(a⁻¹)
 omit [NeZero q] in
 lemma g9 (left:Bool)(a:(O q)ˣ):
   (a:O q)*eP left a=if left then 1 else-1:=by
@@ -14788,32 +10794,12 @@ lemma g9 (left:Bool)(a:(O q)ˣ):
 lemma xO {P:ℕ}(r:O 1):eC P r=P:=by have hval:=VO (r-(kD P 1:O 1));unfold eC kD at *;omega
 def k7 (P q K:ℕ):ℕ:=min q (K+1-kD P q)
 lemma nU (P q K:ℕ):k7 P q K<=q:=Nat.min_le_left _ _
-lemma wH (P K:ℕ)(r:O q):
-  eC P r<=K↔(r-(kD P q:O q)).val<k7 P q K:=by
- have hl:=VO (r-(kD P q:O q))
- unfold eC k7
- omega
-lemma wj {L:ℕ}(hL:L<=q)(r a:O q):
-  (r-a).val<L↔∃j:ℕ,j<L∧r=a+j:=by
- constructor
- ·intro hl
-  refine⟨(r-a).val,hl, ?_⟩;rw[U9];abel
- ·rintro⟨j,hj,rfl⟩
-  rw[add_sub_cancel_left,Xl (hj.trans_le hL)];exact hj
-lemma uu (P K:ℕ)(r:O q):
-  eC P r<=K↔∃j:ℕ,j<k7 P q K∧r=(kD P q:O q)+j:=
- (wH P K r).trans (wj (nU P q K) _ _)
+lemma wH (P K:ℕ)(r:O q): eC P r<=K↔(r-(kD P q:O q)).val<k7 P q K:=by have hl:=VO (r-(kD P q:O q));unfold eC k7;omega
+lemma wj {L:ℕ}(hL:L<=q)(r a:O q): (r-a).val<L↔∃j:ℕ,j<L∧r=a+j:=by constructor;(·intro hl;refine⟨(r-a).val,hl, ?_⟩;rw[U9];abel);·rintro⟨j,hj,rfl⟩;rw[add_sub_cancel_left,Xl (hj.trans_le hL)];exact hj
+lemma uu (P K:ℕ)(r:O q): eC P r<=K↔∃j:ℕ,j<k7 P q K∧r=(kD P q:O q)+j:= (wH P K r).trans (wj (nU P q K) _ _)
 omit [NeZero q] in
-lemma wI (a y:O q)(L:ℕ):
-  (∃j:ℕ,j<L∧-y=a+j)↔
-  (∃k:ℕ,k<L∧y=(-a-((L-1:ℕ):O q))+k):=by
- constructor
- ·rintro⟨j,hj,he⟩
-  refine⟨L-1-j,by omega, ?_⟩;rw[Nat.cast_sub (by omega:j<=L-1)];linear_combination-he
- ·rintro⟨k,hk,he⟩
-  refine⟨L-1-k,by omega, ?_⟩;rw[Nat.cast_sub (by omega:k<=L-1)];linear_combination-he
-def oZ (left:Bool)(P q K:ℕ):O q:=
- if left then kD P q else-(kD P q:O q)-((k7 P q K-1:ℕ):O q)
+lemma wI (a y:O q)(L:ℕ): (∃j:ℕ,j<L∧-y=a+j)↔ (∃k:ℕ,k<L∧y=(-a-((L-1:ℕ):O q))+k):=by constructor;(·rintro⟨j,hj,he⟩;refine⟨L-1-j,by omega, ?_⟩;rw[Nat.cast_sub (by omega:j<=L-1)];linear_combination-he);·rintro⟨k,hk,he⟩;refine⟨L-1-k,by omega, ?_⟩;rw[Nat.cast_sub (by omega:k<=L-1)];linear_combination-he
+def oZ (left:Bool)(P q K:ℕ):O q:= if left then kD P q else-(kD P q:O q)-((k7 P q K-1:ℕ):O q)
 lemma uA (left:Bool)(P K:ℕ)(a:(O q)ˣ):
   eC P (eP left a)<=K↔
    ∃j:ℕ,j<k7 P q K∧(↑(a⁻¹):O q)= oZ left P q K+j:=by
@@ -14822,39 +10808,12 @@ lemma uA (left:Bool)(P K:ℕ)(a:(O q)ˣ):
  ·exact uu P K _
 def ov (q:ℕ)(β:Y):ℕ:=⌊(1:Y)/(q*|β|)-q⌋₊
 def ay (q d:ℕ):Y:=1/((q:Y)*(q+d))
-lemma mh {β:Y}(Cr:β≠0){d:ℕ}(hd:0<d):
-  |β| <=ay q d↔d≤ov q β:=by
- have hq:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have vj:(0:Y)<d:=by exact_mod_cast hd
- have hb:=abs_pos.mpr Cr
- rw[ov,Nat.le_floor_iff' hd.ne',le_sub_iff_add_le,u_ (mul_pos hq hb),
-  ay,u_ (mul_pos hq (add_pos hq vj))]
- rw[show((d:Y)+q)*(q*|β|)= |β| *(q*(q+d)) by ring]
+lemma mh {β:Y}(Cr:β≠0){d:ℕ}(hd:0<d): |β| <=ay q d↔d≤ov q β:=by have hq:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);have vj:(0:Y)<d:=(by exact_mod_cast hd);have hb:=abs_pos.mpr Cr;rw[ov,Nat.le_floor_iff' hd.ne',le_sub_iff_add_le,u_ (mul_pos hq hb), ay,u_ (mul_pos hq (add_pos hq vj))];rw[show((d:Y)+q)*(q*|β|)= |β| *(q*(q+d)) by ring]
 def ow (q:ℕ)(β:Y):ℕ:=⌈(1:Y)/(q*|β|)-q⌉₊-1
-lemma mj {β:Y}(Cr:β≠0){d:ℕ}(hd:0<d):
-  |β| <ay q d↔d≤ow q β:=by
- have hq:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have vj:(0:Y)<d:=by exact_mod_cast hd
- have hb:=abs_pos.mpr Cr
- rw[ow,show ∀c:ℕ,d<=c-1↔d<c by intro c;omega,
-  Nat.lt_ceil,lt_sub_iff_add_lt,Yv (mul_pos hq hb),
-  ay,Yv (mul_pos hq (add_pos hq vj))]
- rw[show((d:Y)+q)*(q*|β|)= |β| *(q*(q+d)) by ring]
-lemma ja (left:Bool)(P K:ℕ)(a:(O q)ˣ):
-  (if eC P (eP left a)<=K then (1:ℂ) else 0)=
-   OMA.a6.aT (oZ left P q K) (k7 P q K)
-    (↑(a⁻¹):O q):=by
- rw[OMA.a6.d6 _ _ (nU P q K)]
- have iff:=(uA left P K a).trans
-  (wj (nU P q K) _ _).symm
- simp only[iff]
-lemma k8 (d:ℕ):0<ay q d:=by
- have hq:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- unfold ay;positivity
-def nt (P q:ℕ)(β:Y):O q×ℕ:=
- if β<0 then (oZ true P q (ow q β),k7 P q (ow q β))
- else if β=0 then (0,q)
- else (oZ false P q (ov q β),k7 P q (ov q β))
+lemma mj {β:Y}(Cr:β≠0){d:ℕ}(hd:0<d): |β| <ay q d↔d≤ow q β:=by have hq:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);have vj:(0:Y)<d:=(by exact_mod_cast hd);have hb:=abs_pos.mpr Cr;rw[ow,show ∀c:ℕ,d<=c-1↔d<c by intro c;omega, Nat.lt_ceil,lt_sub_iff_add_lt,Yv (mul_pos hq hb), ay,Yv (mul_pos hq (add_pos hq vj))];rw[show((d:Y)+q)*(q*|β|)= |β| *(q*(q+d)) by ring]
+lemma ja (left:Bool)(P K:ℕ)(a:(O q)ˣ): (if eC P (eP left a)<=K then (1:ℂ) else 0)= OMA.a6.aT (oZ left P q K) (k7 P q K) (↑(a⁻¹):O q):=by rw[OMA.a6.d6 _ _ (nU P q K)];have iff:=(uA left P K a).trans (wj (nU P q K) _ _).symm;simp only[iff]
+lemma k8 (d:ℕ):0<ay q d:=by have hq:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);unfold ay;positivity
+def nt (P q:ℕ)(β:Y):O q×ℕ:= if β<0 then (oZ true P q (ow q β),k7 P q (ow q β)) else if β=0 then (0,q) else (oZ false P q (ov q β),k7 P q (ov q β))
 lemma uw {P:ℕ}(hq:q<=P)(β:Y):
   (nt P q β).2<=q∧∀a:(O q)ˣ,
    (if-ay q (eC P (eP true a))<β∧
@@ -14862,89 +10821,26 @@ lemma uw {P:ℕ}(hq:q<=P)(β:Y):
      OMA.a6.aT (nt P q β).1 (nt P q β).2
       (↑(a⁻¹):O q):=by
  rcases YE β 0 with neg | rfl | pos
- ·let K:= ow q β
-  simp only[nt,VI neg];refine⟨nU _ _ _,?_⟩;intro a;rw[<- ja];have hd:=(U_ _).trans_lt (ou hq (eP true a)).1;have hr:β<=ay q (eC P (eP false a)):=
-   neg.le.trans (k8 _).le
-  have xP:eC P (eP true a)<=K↔
-    -ay q (eC P (eP true a))<β:=by
-   dsimp only[K]
-   rw[<- mj neg.ne hd,abs_of_neg neg]
-   constructor<;>intro bound<;>linarith
-  dsimp only[K]at xP;simp only[xP,hr,and_true]
- ·simp only[nt,lt_self_iff_false,if_false,if_true]
-  refine⟨GO,?_⟩;intro a;rw[OMA.a6.d6 _ _ GO];simp only[neg_lt_zero,k8,(k8 _).le,and_self,if_true,
-   Ge,VO]
- ·let K:= ov q β
-  simp only[nt,Qz pos.not_gt,Qz pos.ne'];refine⟨nU _ _ _,?_⟩;intro a;rw[<- ja];have hd:=(U_ _).trans_lt (ou hq (eP false a)).1;have hl:-ay q (eC P (eP true a))<β:=
-   (neg_lt_zero.mpr (k8 _)).trans pos
-  have xP:eC P (eP false a)<=K↔
-    β<=ay q (eC P (eP false a)):=by
-   dsimp only[K]
-   rw[<- mh pos.ne' hd,q_ pos]
-  dsimp only[K]at xP;simp only[xP,hl,Ws]
-lemma uQ {P:ℕ}(hq:q<=P)(r:O q):
-  1/((q:Y)*(q+P))<=ay q (eC P r)∧
-   ay q (eC P r)<=1/((q:Y)*(P+1)):=by
- obtain⟨HB,H4⟩:= ou hq r
- have iI:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have hu:(eC P r:Y)<=P:=by exact_mod_cast H4
- have Hc:((P:Y)+1)<=q+eC P r:=by exact_mod_cast(show P+1<=q+eC P r by omega)
- unfold ay
- constructor<;>apply X6 (by positivity)<;>gcongr
+ ·let K:= ow q β;simp only[nt,VI neg];refine⟨nU _ _ _,?_⟩;intro a;rw[<- ja];have hd:=(U_ _).trans_lt (ou hq (eP true a)).1;have hr:β<=ay q (eC P (eP false a)):= neg.le.trans (k8 _).le;have xP:eC P (eP true a)<=K↔ -ay q (eC P (eP true a))<β:=(by dsimp only[K];rw[<- mj neg.ne hd,abs_of_neg neg];constructor<;>intro bound<;>linarith);dsimp only[K]at xP;simp only[xP,hr,and_true]
+ ·simp only[nt,lt_self_iff_false,if_false,if_true];refine⟨GO,?_⟩;intro a;rw[OMA.a6.d6 _ _ GO];simp only[neg_lt_zero,k8,(k8 _).le,and_self,if_true, Ge,VO]
+ ·let K:= ov q β;simp only[nt,Qz pos.not_gt,Qz pos.ne'];refine⟨nU _ _ _,?_⟩;intro a;rw[<- ja];have hd:=(U_ _).trans_lt (ou hq (eP false a)).1;have hl:-ay q (eC P (eP true a))<β:= (neg_lt_zero.mpr (k8 _)).trans pos;have xP:eC P (eP false a)<=K↔ β<=ay q (eC P (eP false a)):=(by dsimp only[K];rw[<- mh pos.ne' hd,q_ pos]);dsimp only[K]at xP;simp only[xP,hl,Ws]
+lemma uQ {P:ℕ}(hq:q<=P)(r:O q): 1/((q:Y)*(q+P))<=ay q (eC P r)∧ ay q (eC P r)<=1/((q:Y)*(P+1)):=by obtain⟨HB,H4⟩:= ou hq r;have iI:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);have hu:(eC P r:Y)<=P:=(by exact_mod_cast H4);have Hc:((P:Y)+1)<=q+eC P r:=(by exact_mod_cast(show P+1<=q+eC P r by omega));unfold ay;constructor<;>apply X6 (by positivity)<;>gcongr
 end OMA.aD
 end
 section
 namespace OMA.aD
 open MeasureTheory Set Finset OMA.a6
 variable {q P:ℕ} [NeZero q]
-def kT (P:ℕ)(a:(O q)ˣ):Y:=
- -ay q (eC P (eP true a))
-def kK (P:ℕ)(a:(O q)ˣ):Y:=
- ay q (eC P (eP false a))
+def kT (P:ℕ)(a:(O q)ˣ):Y:= -ay q (eC P (eP true a))
+def kK (P:ℕ)(a:(O q)ˣ):Y:= ay q (eC P (eP false a))
 def eT (P q:ℕ):Y:=1/((q:Y)*P)
-def cK (P:ℕ)(β:Y)(a:(O q)ˣ):ℂ:=
- aT (nt P q β).1 (nt P q β).2 (↑(a⁻¹):O q)
-lemma xQ (hq:q<=P)(β:Y)(a:(O q)ˣ):
-  cK P β a=if β∈Ioc (kT P a) (kK P a) then 1 else 0:=
- ((uw hq β).2 a).symm
-lemma wJ (hq:q<=P)(a:(O q)ˣ):
-  Ioc (kT P a) (kK P a)⊆Ioc (-eT P q) (eT P q):=by
- have h1:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have h2:(0:Y)<P:=by exact_mod_cast(NeZero.pos q).trans_le hq
- have small (r:O q):ay q (eC P r)<=eT P q:=by apply(uQ hq r).2.trans;unfold eT;apply X6 (by positivity);gcongr;linarith
- exact Ioc_subset_Ioc (neg_le_neg (small _)) (small _)
-lemma dZ (hq:q<=P):0<eT P q:=by
- have h1:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have h2:(0:Y)<P:=by exact_mod_cast(NeZero.pos q).trans_le hq
- unfold eT;positivity
-lemma cE (hq:q<=P)(a:(O q)ˣ)(f:Y->ℂ):
-  (λβ=>cK P β a*f β)=(Ioc (kT P a) (kK P a)).indicator f:=by
- funext β
- rw[xQ hq]
- by_cases m:β∈Ioc (kT P a) (kK P a)<;>simp[m]
-lemma jb (hq:q<=P)(a:(O q)ˣ){f:Y->ℂ}
-  (hf:Ξ f):
-  IntervalIntegrable (λβ=>cK P β a*f β) volume (-eT P q)
-   (eT P q):=by
- rw[cE hq]
- have hC:=dZ hq
- apply(intervalIntegrable_iff_integrableOn_Ioc_of_le (by linarith)).mpr
- exact(hf.integrableOn_Icc.mono_set Ioc_subset_Icc_self).indicator yf
-lemma sj (hq:q<=P)(f:(O q)ˣ ->Y->ℂ)
-  (hf:∀a,Ξ (f a)):
-  (∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),f a β)=
-   ∫β in (-eT P q)..(eT P q),∑a:(O q)ˣ,
-    cK P β a*f a β:=by
- rw[intervalIntegral.integral_finsetSum (λa _=>jb hq a (hf a))]
- apply b_ rfl
- intro a _
- rw[cE hq]
- have hC:=dZ hq
- have hl:0< -kT P a:=by simp only[kT,neg_neg];exact k8 _
- have hr:0<kK P a:=k8 _
- rw[p_ (by linarith:kT P a<=kK P a),
-  p_ (by linarith:-eT P q<=eT P q),
-  setIntegral_indicator yf,inter_eq_right.mpr (wJ hq a)]
+def cK (P:ℕ)(β:Y)(a:(O q)ˣ):ℂ:= aT (nt P q β).1 (nt P q β).2 (↑(a⁻¹):O q)
+lemma xQ (hq:q<=P)(β:Y)(a:(O q)ˣ): cK P β a=if β∈Ioc (kT P a) (kK P a) then 1 else 0:= ((uw hq β).2 a).symm
+lemma wJ (hq:q<=P)(a:(O q)ˣ): Ioc (kT P a) (kK P a)⊆Ioc (-eT P q) (eT P q):=by have h1:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);have h2:(0:Y)<P:=(by exact_mod_cast(NeZero.pos q).trans_le hq);have small (r:O q):ay q (eC P r)<=eT P q:=(by apply(uQ hq r).2.trans;unfold eT;apply X6 (by positivity);gcongr;linarith);exact Ioc_subset_Ioc (neg_le_neg (small _)) (small _)
+lemma dZ (hq:q<=P):0<eT P q:=by have h1:(0:Y)<q:=(by exact_mod_cast NeZero.pos q);have h2:(0:Y)<P:=(by exact_mod_cast(NeZero.pos q).trans_le hq);unfold eT;positivity
+lemma cE (hq:q<=P)(a:(O q)ˣ)(f:Y->ℂ): (λβ=>cK P β a*f β)=(Ioc (kT P a) (kK P a)).indicator f:=by funext β;rw[xQ hq];by_cases m:β∈Ioc (kT P a) (kK P a)<;>simp[m]
+lemma jb (hq:q<=P)(a:(O q)ˣ){f:Y->ℂ} (hf:Ξ f): IntervalIntegrable (λβ=>cK P β a*f β) volume (-eT P q) (eT P q):=by rw[cE hq];have hC:=dZ hq;apply(intervalIntegrable_iff_integrableOn_Ioc_of_le (by linarith)).mpr;exact(hf.integrableOn_Icc.mono_set Ioc_subset_Icc_self).indicator yf
+lemma sj (hq:q<=P)(f:(O q)ˣ ->Y->ℂ) (hf:∀a,Ξ (f a)): (∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),f a β)= ∫β in (-eT P q)..(eT P q),∑a:(O q)ˣ, cK P β a*f a β:=by rw[intervalIntegral.integral_finsetSum (λa _=>jb hq a (hf a))];apply b_ rfl;intro a _;rw[cE hq];have hC:=dZ hq;have hl:0< -kT P a:=(by simp only[kT,neg_neg];exact k8 _);have hr:0<kK P a:=k8 _;rw[p_ (by linarith:kT P a<=kK P a), p_ (by linarith:-eT P q<=eT P q), setIntegral_indicator yf,inter_eq_right.mpr (wJ hq a)]
 end OMA.aD
 end
 section
@@ -14952,8 +10848,7 @@ namespace OMA.aI
 open OMA.ah OMA.bE OMA.af OMA.aD OMA.aB
 open Finset MeasureTheory AddCircle Set
 open scoped Interval
-def gN (p q:ℕ)[NeZero q](θ:Q 4->Y)(β:Y):ℂ:=
- ∑s:(O q)ˣ,cK p β s*kP p θ (β+((s:O q).val:Y)/q)
+def gN (p q:ℕ)[NeZero q](θ:Q 4->Y)(β:Y):ℂ:= ∑s:(O q)ˣ,cK p β s*kP p θ (β+((s:O q).val:Y)/q)
 lemma w1 {p q:ℕ}[NeZero q](hp:0<p)(uP:q<=p)(θ:Q 4->Y)(β:Y):
   ‖gN p q θ β‖<=eL p q*lh p q θ β:=by
  let ρ:=1/(p:Y)^2
@@ -14982,8 +10877,7 @@ lemma w1 {p q:ℕ}[NeZero q](hp:0<p)(uP:q<=p)(θ:Q 4->Y)(β:Y):
     ((eL p q*(q:Y)^4)*∑' k,‖D k‖):=
    eu hsum (by positivity)
   _=_:=by change _=eL p q*((‖eB ρ β‖^2)⁻¹*∑' k,‖D k‖);rw[aae];field_simp
-def ta (p q:ℕ)[NeZero q](θ:Q 4->Y):ℂ:=
- ∫β in (-eT p q)..eT p q,gN p q θ β
+def ta (p q:ℕ)[NeZero q](θ:Q 4->Y):ℂ:= ∫β in (-eT p q)..eT p q,gN p q θ β
 lemma sV:∃K>(0:Y),∀(p q:ℕ) [NeZero q],0<p->q<=p->
   ∀θ:Q 4->Y,‖ta p q θ‖/(p:Y)^2≤
    K*eL p q*a9 ((p:Y)*e6 q θ):=by
@@ -14996,11 +10890,7 @@ lemma sV:∃K>(0:Y),∀(p q:ℕ) [NeZero q],0<p->q<=p->
  let d:=e6 q θ
  have hr:=dZ uP
  have vl:=((oY zh d).const_mul (K*eL p q)).restrict (s:=I)
- have estimate:‖∫β in I,gN p q θ β‖<=∫β in I,(K*eL p q)*k9 p d β:=by
-  apply norm_integral_le_of_norm_le vl;filter_upwards[Xf (μ:=volume) (yf:MeasurableSet I)]with β Cr
-  have RG:=abs_le.mpr ⟨Cr.1.le,Cr.2⟩
-  exact(w1 hp uP θ β).trans
-   ((eu (major p q θ β zh RF RG) (nM p q)).trans_eq (by ring))
+ have estimate:‖∫β in I,gN p q θ β‖<=∫β in I,(K*eL p q)*k9 p d β:=by apply norm_integral_le_of_norm_le vl;filter_upwards[Xf (μ:=volume) (yf:MeasurableSet I)]with β Cr;have RG:=abs_le.mpr ⟨Cr.1.le,Cr.2⟩;exact(w1 hp uP θ β).trans ((eu (major p q θ β zh RF RG) (nM p q)).trans_eq (by ring))
  rw[ta,p_ (by linarith:-eT p q<=eT p q)]
  calc
   _<=(∫β in I,(K*eL p q)*k9 p d β)/(p:Y)^2:=
@@ -15025,18 +10915,8 @@ lemma oB {p:ℕ}(hp:p.Prime)(ki:2<p)
  rw[i8,<-Ou,one_div_mul_eq_div,VK,RH]
  exact(kI (Complex.abs_re_le_norm _) (nD _)).trans
   (P7 (qv _) (W6 Hm) LZ)
-lemma p5 (E:Y->Y)(anti:AntitoneOn E (Set.Ici 0))
-  (S:Ε ℕ)(w radius:ℕ->Y){R:Y}(hR:0<=R)
-  (hw:∀q∈S,0<=w q)(far:∀q∈S,R<=radius q):
-  (∑q∈S,w q*E (radius q))<=(∑q∈S,w q)*E R:=by
- rw[nA]
- exact VT λq hq=>eu
-  (anti hR (hR.trans (far q hq)) (far q hq)) (hw q hq)
-def xR (E:Y->Y):Prop:=
- ∀δ:Y,0<δ->∃aa2:ℕ,0<aa2∧∃A:Y,∃P:ℕ,
-  ∀p:ℕ,P<=p->p.Prime->2<p->∀R:Y,0<R->∀θ:Q 4->Y,
-   (∀k:ℕ,0<k->k<=aa2->R<=(p:Y)*e6 k θ)->
-   ‖nq (p^2) θ‖/(p:Y)^2<=A*E R+δ
+lemma p5 (E:Y->Y)(anti:AntitoneOn E (Set.Ici 0)) (S:Ε ℕ)(w radius:ℕ->Y){R:Y}(hR:0<=R) (hw:∀q∈S,0<=w q)(far:∀q∈S,R<=radius q): (∑q∈S,w q*E (radius q))<=(∑q∈S,w q)*E R:=by rw[nA];exact VT λq hq=>eu (anti hR (hR.trans (far q hq)) (far q hq)) (hw q hq)
+def xR (E:Y->Y):Prop:= ∀δ:Y,0<δ->∃aa2:ℕ,0<aa2∧∃A:Y,∃P:ℕ, ∀p:ℕ,P<=p->p.Prime->2<p->∀R:Y,0<R->∀θ:Q 4->Y, (∀k:ℕ,0<k->k<=aa2->R<=(p:Y)*e6 k θ)-> ‖nq (p^2) θ‖/(p:Y)^2<=A*E R+δ
 lemma pl (E:Y->Y)(hE:Tendsto E atTop (𝓝 0))
   (split:xR E):OMA.aV.H1:=by
  change se i8
@@ -15058,19 +10938,11 @@ end
 section
 namespace OMA.aI
 open Finset MeasureTheory OMA.aB OMA.bE
-lemma uR (R:Y):0<=a9 R:=
- V8 λu=>o5 (by positivity) (by norm_num) _ _ u
-lemma gO:AntitoneOn a9 (Set.Ici 0):=by
- intro R hR T hT U5;have nZ:R^2<=T^2:=(Zt hR hT).mpr U5;apply VD (nP (by positivity) (by norm_num) (by norm_num) T)
-  (nP (by positivity) (by norm_num) (by norm_num) R)
- intro u;unfold kg;apply eu _ (by positivity);apply Real.exp_le_exp.mpr;exact mul_le_mul_of_nonpos_left nZ (Zd (by norm_num) (by positivity))
-def lk:Prop:=
- ∃K>(0:Y),∀p:ℕ,p.Prime->2<p->∀θ:Q 4->Y,
-  ‖nq (p^2) θ‖/(p:Y)^2≤
-   K*∑q∈Icc 1 p,eL p q*a9 ((p:Y)*e6 q θ)
+lemma uR (R:Y):0<=a9 R:= V8 λu=>o5 (by positivity) (by norm_num) _ _ u
+lemma gO:AntitoneOn a9 (Set.Ici 0):=by intro R hR T hT U5;have nZ:R^2<=T^2:=(Zt hR hT).mpr U5;apply VD (nP (by positivity) (by norm_num) (by norm_num) T) (nP (by positivity) (by norm_num) (by norm_num) R);intro u;unfold kg;apply eu _ (by positivity);apply Real.exp_le_exp.mpr;exact mul_le_mul_of_nonpos_left nZ (Zd (by norm_num) (by positivity))
+def lk:Prop:= ∃K>(0:Y),∀p:ℕ,p.Prime->2<p->∀θ:Q 4->Y, ‖nq (p^2) θ‖/(p:Y)^2≤ K*∑q∈Icc 1 p,eL p q*a9 ((p:Y)*e6 q θ)
 lemma o0 (bound:lk):xR a9:=by
- obtain⟨K,hK,bound⟩:=bound;obtain⟨B,hB,total⟩:=r7;let M:=a9 0+1;have hM:0<M:=by dsimp[M];linarith[uR 0]
- intro δ kQ;let τ:=δ/(K*M);have p8:0<τ:=SV kQ (mul_pos hK hM);obtain⟨aa2,hQ,tail⟩:=sO τ p8;refine⟨aa2,hQ,K*B,aa2,?_⟩;intro p U6 hp ki R hR θ far;let:Fact p.Prime:=⟨hp⟩;have L0:=hp.odd_of_ne_two (by omega);let S:=Icc 1 p;let H:=S.filter (λq=>q<=aa2);let T:=S.filter (λq=>¬q<=aa2);let r (q:ℕ):=(p:Y)*e6 q θ;let w:=eL p;let f (q:ℕ):=w q*a9 (r q);have bounds {q:ℕ} (hq:q∈S):0<q∧q<=p:=mem_Icc.mp hq;have JH (q:ℕ) (hq:q∈H):R<=r q:=by obtain⟨hs,hle⟩:=mem_filter.mp hq;exact far q (bounds hs).1 hle
+ obtain⟨K,hK,bound⟩:=bound;obtain⟨B,hB,total⟩:=r7;let M:=a9 0+1;have hM:0<M:=(by dsimp[M];linarith[uR 0]);intro δ kQ;let τ:=δ/(K*M);have p8:0<τ:=SV kQ (mul_pos hK hM);obtain⟨aa2,hQ,tail⟩:=sO τ p8;refine⟨aa2,hQ,K*B,aa2,?_⟩;intro p U6 hp ki R hR θ far;let:Fact p.Prime:=⟨hp⟩;have L0:=hp.odd_of_ne_two (by omega);let S:=Icc 1 p;let H:=S.filter (λq=>q<=aa2);let T:=S.filter (λq=>¬q<=aa2);let r (q:ℕ):=(p:Y)*e6 q θ;let w:=eL p;let f (q:ℕ):=w q*a9 (r q);have bounds {q:ℕ} (hq:q∈S):0<q∧q<=p:=mem_Icc.mp hq;have JH (q:ℕ) (hq:q∈H):R<=r q:=by obtain⟨hs,hle⟩:=mem_filter.mp hq;exact far q (bounds hs).1 hle
  have head:∑q∈H,f q<=B*a9 R:=by
   calc
    _<=(∑q∈H,w q)*a9 R:=p5 a9 gO
@@ -15087,24 +10959,15 @@ lemma o0 (bound:lk):xR a9:=by
  calc
   _<=K*(B*a9 R+τ*M):=major.trans (eu (Y0 head FF) hK.le)
   _=_:=by dsimp[τ];field_simp
-lemma gq (bound:lk):
-  OMA.aV.H1:=
- pl a9 xN (o0 bound)
+lemma gq (bound:lk): OMA.aV.H1:= pl a9 xN (o0 bound)
 end OMA.aI
 end
 section
 namespace OMA.aI
 open Finset MeasureTheory OMA.aB OMA.bE
-def dH:Prop:=
- ∃K>(0:Y),∀p:ℕ,p.Prime->2<p->∀θ:Q 4->Y,
-  ∃I:ℕ->ℂ,
-   (∫x in (0:Y)..1,kP p θ x)=∑q∈Icc 1 p,I q∧
-   ∀q∈Icc 1 p,‖I q‖/(p:Y)^2≤
-    K*eL p q*a9 ((p:Y)*e6 q θ)
+def dH:Prop:= ∃K>(0:Y),∀p:ℕ,p.Prime->2<p->∀θ:Q 4->Y, ∃I:ℕ->ℂ, (∫x in (0:Y)..1,kP p θ x)=∑q∈Icc 1 p,I q∧ ∀q∈Icc 1 p,‖I q‖/(p:Y)^2≤ K*eL p q*a9 ((p:Y)*e6 q θ)
 lemma o1 (cells:dH):lk:=by
- obtain⟨K,hK,cells⟩:=cells;refine⟨Real.exp 1*K,mul_pos (Real.exp_pos _) hK,?_⟩;intro p hp ki θ;obtain⟨I,hI,Fz⟩:=cells p hp ki θ;have shell:=(oX hp.pos θ).symm.trans hI;have sn:=congrArg norm shell;rw[JI,Complex.norm_exp]at sn;simp only[Complex.neg_re,Complex.one_re]at sn;have cancel:Real.exp 1*Real.exp (-1)=1:=by rw[<- Real.exp_add];norm_num
- have remove:‖nq (p^2) θ‖=Real.exp 1*‖∑q∈Icc 1 p,I q‖:=by rw[<- sn,<-eG,cancel,A_]
- rw[remove,Tm,eG];apply eu _ (Real.exp_pos _).le
+ obtain⟨K,hK,cells⟩:=cells;refine⟨Real.exp 1*K,mul_pos (Real.exp_pos _) hK,?_⟩;intro p hp ki θ;obtain⟨I,hI,Fz⟩:=cells p hp ki θ;have shell:=(oX hp.pos θ).symm.trans hI;have sn:=congrArg norm shell;rw[JI,Complex.norm_exp]at sn;simp only[Complex.neg_re,Complex.one_re]at sn;have cancel:Real.exp 1*Real.exp (-1)=1:=(by rw[<- Real.exp_add];norm_num);have remove:‖nq (p^2) θ‖=Real.exp 1*‖∑q∈Icc 1 p,I q‖:=(by rw[<- sn,<-eG,cancel,A_]);rw[remove,Tm,eG];apply eu _ (Real.exp_pos _).le
  calc
   ‖∑q∈Icc 1 p,I q‖/(p:Y)^2<=(∑q∈Icc 1 p,‖I q‖)/(p:Y)^2:=
    kI (XP _ _) (eF _)
@@ -15112,46 +10975,15 @@ lemma o1 (cells:dH):lk:=by
   _<=∑q∈Icc 1 p,K*eL p q*a9 ((p:Y)*e6 q θ):=
    VT Fz
   _=K*∑q∈Icc 1 p,eL p q*a9 ((p:Y)*e6 q θ):=by simp only[ew,eG]
-lemma fI (cells:dH):
-  OMA.aV.H1:=
- gq (o1 cells)
+lemma fI (cells:dH): OMA.aV.H1:= gq (o1 cells)
 end OMA.aI
 end
 section
 namespace OMA.aD
 def kl (a:ℤ)(q:ℕ):Y:=(a:Y)/(q:Y)
-lemma uB {a b c:ℤ}{q r s:ℕ}
-  (hq:0<q)(hr:0<r)(hs:0<s)
-  (det:b*q-a*r=1)
-  (left:kl a q<kl c s)(right:kl c s<kl b r):
-  q+r<= s:=by
- have iI:(0:Y)<q:=by exact_mod_cast hq
- have H7:(0:Y)<r:=by exact_mod_cast hr
- have Pg:(0:Y)<s:=by exact_mod_cast hs
- have left' :a*(s:ℤ)<c*(q:ℤ):=by exact_mod_cast(div_lt_div_iff₀ iI Pg).mp left
- have right' :c*(r:ℤ)<b*(s:ℤ):=by exact_mod_cast(div_lt_div_iff₀ Pg H7).mp right
- have l:1<=c*(q:ℤ)-a*s:=by omega
- have u:1<=b*(s:ℤ)-c*r:=by omega
- have L:=eu l (show(0:ℤ)<=r by positivity)
- have U:=eu u (show(0:ℤ)<=q by positivity)
- have eq:(q:ℤ)*(b*s-c*r)+(r:ℤ)*(c*q-a*s)=s:=by linear_combination (s:ℤ)*det
- exact_mod_cast(show(q:ℤ)+(r:ℤ)<= s by linarith[U,L,eq])
-lemma Br {a b:ℤ}{q r:ℕ}(hq:0<q)(hr:0<r)
-  (det:b*q-a*r=1):
-  kl b r-kl a q=1/((q:Y)*r):=by
- have h:(b:Y)*q-a*r=1:=by exact_mod_cast det
- unfold kl
- field_simp
- linear_combination h
-lemma jJ {a b:ℤ}{q r:ℕ}(hq:0<q)(hr:0<r)
-  (det:b*q-a*r=1):
-  kl (a+b) (q+r)-kl a q=1/((q:Y)*(q+r))∧
-  kl b r-kl (a+b) (q+r)=1/((r:Y)*(q+r)):=by
- have h₁ :(a+b)*(q:ℤ)-a*((q+r:ℕ):ℤ)=1:=by push_cast;linear_combination det
- have h₂ :b*((q+r:ℕ):ℤ)-(a+b)*r=1:=by push_cast;linear_combination det
- constructor
- ·simpa only[QH]using Br hq (by omega:0<q+r) h₁
- ·simpa only[QH,j_ (r:Y)]using Br (by omega:0<q+r) hr h₂
+lemma uB {a b c:ℤ}{q r s:ℕ} (hq:0<q)(hr:0<r)(hs:0<s) (det:b*q-a*r=1) (left:kl a q<kl c s)(right:kl c s<kl b r): q+r<= s:=by have iI:(0:Y)<q:=(by exact_mod_cast hq);have H7:(0:Y)<r:=(by exact_mod_cast hr);have Pg:(0:Y)<s:=(by exact_mod_cast hs);have left' :a*(s:ℤ)<c*(q:ℤ):=(by exact_mod_cast(div_lt_div_iff₀ iI Pg).mp left);have right' :c*(r:ℤ)<b*(s:ℤ):=(by exact_mod_cast(div_lt_div_iff₀ Pg H7).mp right);have l:1<=c*(q:ℤ)-a*s:=(by omega);have u:1<=b*(s:ℤ)-c*r:=(by omega);have L:=eu l (show(0:ℤ)<=r by positivity);have U:=eu u (show(0:ℤ)<=q by positivity);have eq:(q:ℤ)*(b*s-c*r)+(r:ℤ)*(c*q-a*s)=s:=(by linear_combination (s:ℤ)*det);exact_mod_cast(show(q:ℤ)+(r:ℤ)<= s by linarith[U,L,eq])
+lemma Br {a b:ℤ}{q r:ℕ}(hq:0<q)(hr:0<r) (det:b*q-a*r=1): kl b r-kl a q=1/((q:Y)*r):=by have h:(b:Y)*q-a*r=1:=(by exact_mod_cast det);unfold kl;field_simp;linear_combination h
+lemma jJ {a b:ℤ}{q r:ℕ}(hq:0<q)(hr:0<r) (det:b*q-a*r=1): kl (a+b) (q+r)-kl a q=1/((q:Y)*(q+r))∧ kl b r-kl (a+b) (q+r)=1/((r:Y)*(q+r)):=by have h₁ :(a+b)*(q:ℤ)-a*((q+r:ℕ):ℤ)=1:=(by push_cast;linear_combination det);have h₂ :b*((q+r:ℕ):ℤ)-(a+b)*r=1:=(by push_cast;linear_combination det);constructor;(·simpa only[QH]using Br hq (by omega:0<q+r) h₁);·simpa only[QH,j_ (r:Y)]using Br (by omega:0<q+r) hr h₂
 structure jc (P:ℕ) where
  a:ℤ
  q:ℕ
@@ -15163,49 +10995,20 @@ structure jc (P:ℕ) where
  r_le:r<=P
  det:b*q-a*r=1
  maximal:P<q+r
-lemma jc.D0 {P:ℕ}(g:jc P){c:ℤ}{s:ℕ}
-  (hs:0<s)(hP:s<=P):
-  ¬(kl g.a g.q<kl c s∧kl c s<kl g.b g.r):=by
- intro⟨hl,hr⟩
- exact(Nat.not_lt_of_ge ((uB g.hq g.hr hs g.det hl hr).trans hP)) g.maximal
-lemma g0 (P:ℕ)(x:Y)(a b:ℤ)(q r:ℕ)
-  (hq:0<q)(hr:0<r)(Ph:q<=P)(Pj:r<=P)(det:b*q-a*r=1)
-  (xl:kl a q<=x)(xr:x<=kl b r):
-  ∃g:jc P,kl a q<=kl g.a g.q∧
-   kl g.a g.q<=x∧x<=kl g.b g.r∧kl g.b g.r<=kl b r:=by
- by_cases last:P<q+r
- ·exact⟨⟨a,q,b,r,hq,hr,Ph,Pj,det,last⟩,GO,xl,xr,GO⟩
- ·have hsum:q+r<=P:=by omega
-  have hm:0<q+r:=by omega
-  obtain⟨lower,upper⟩:=jJ hq hr det;have hl:kl a q<=kl (a+b) (q+r):=by linarith[show 0<=1/((q:Y)*(q+r)) by positivity]
-  have hu:kl (a+b) (q+r)<=kl b r:=by linarith[show 0<=1/((r:Y)*(q+r)) by positivity]
-  by_cases hit:x<=kl (a+b) (q+r)
-  ·have d:(a+b)*(q:ℤ)-a*((q+r:ℕ):ℤ)=1:=by push_cast;linear_combination det
-   obtain⟨g,ha,hx,hy,hb⟩:=g0 P x a (a+b) q (q+r) hq hm Ph hsum d xl hit;exact⟨g,ha,hx,hy,hb.trans hu⟩
-  ·have d:b*((q+r:ℕ):ℤ)-(a+b)*r=1:=by push_cast;linear_combination det
-   obtain⟨g,ha,hx,hy,hb⟩:=g0 P x (a+b) b (q+r) r hm hr hsum Pj d (eag hit) xr;exact⟨g,hl.trans ha,hx,hy,hb⟩
+lemma jc.D0 {P:ℕ}(g:jc P){c:ℤ}{s:ℕ} (hs:0<s)(hP:s<=P): ¬(kl g.a g.q<kl c s∧kl c s<kl g.b g.r):=by intro⟨hl,hr⟩;exact(Nat.not_lt_of_ge ((uB g.hq g.hr hs g.det hl hr).trans hP)) g.maximal
+lemma g0 (P:ℕ)(x:Y)(a b:ℤ)(q r:ℕ) (hq:0<q)(hr:0<r)(Ph:q<=P)(Pj:r<=P)(det:b*q-a*r=1) (xl:kl a q<=x)(xr:x<=kl b r): ∃g:jc P,kl a q<=kl g.a g.q∧ kl g.a g.q<=x∧x<=kl g.b g.r∧kl g.b g.r<=kl b r:=by by_cases last:P<q+r;(·exact⟨⟨a,q,b,r,hq,hr,Ph,Pj,det,last⟩,GO,xl,xr,GO⟩);·have hsum:q+r<=P:=(by omega);have hm:0<q+r:=(by omega);obtain⟨lower,upper⟩:=jJ hq hr det;have hl:kl a q<=kl (a+b) (q+r):=(by linarith[show 0<=1/((q:Y)*(q+r)) by positivity]);have hu:kl (a+b) (q+r)<=kl b r:=(by linarith[show 0<=1/((r:Y)*(q+r)) by positivity]);by_cases hit:x<=kl (a+b) (q+r);(·have d:(a+b)*(q:ℤ)-a*((q+r:ℕ):ℤ)=1:=(by push_cast;linear_combination det);obtain⟨g,ha,hx,hy,hb⟩:=g0 P x a (a+b) q (q+r) hq hm Ph hsum d xl hit;exact⟨g,ha,hx,hy,hb.trans hu⟩);·have d:b*((q+r:ℕ):ℤ)-(a+b)*r=1:=(by push_cast;linear_combination det);obtain⟨g,ha,hx,hy,hb⟩:=g0 P x (a+b) b (q+r) r hm hr hsum Pj d (eag hit) xr;exact⟨g,hl.trans ha,hx,hy,hb⟩
 termination_by P+1-(q+r)
 decreasing_by all_goals omega
-lemma xS {P:ℕ}(hP:0<P){x:Y}(hx:x∈Χ (0:Y) 1):
-  ∃g:jc P,0<=kl g.a g.q∧kl g.a g.q<=x∧
-   x<=kl g.b g.r∧kl g.b g.r<=1:=by
- simpa[kl]using g0 P x 0 1 1 1 (by decide) (by decide) hP hP (by decide)
-  (by simpa[kl]using hx.1) (by simpa[kl]using hx.2)
+lemma xS {P:ℕ}(hP:0<P){x:Y}(hx:x∈Χ (0:Y) 1): ∃g:jc P,0<=kl g.a g.q∧kl g.a g.q<=x∧ x<=kl g.b g.r∧kl g.b g.r<=1:=by simpa[kl]using g0 P x 0 1 1 1 (by decide) (by decide) hP hP (by decide) (by simpa[kl]using hx.1) (by simpa[kl]using hx.2)
 end OMA.aD
 end
 section
 namespace OMA.aD
 open Finset MeasureTheory
 open scoped Interval
-def fractions (P:ℕ):Ε ℚ:=
- (Icc 1 P).biUnion λq=>(range (q+1)).image λa:ℕ=>(a:ℚ)/q
-lemma aZ {P:ℕ}{x:ℚ}:
-  x∈fractions P↔∃q:ℕ,0<q∧q<=P∧∃a:ℕ,a<=q∧(a:ℚ)/q=x:=by
- simp only[fractions,mem_biUnion,mem_Icc,mem_image,mem_range,Nat.lt_succ_iff]
- grind
-lemma kL {P:ℕ}{x:ℚ}(hx:x∈fractions P):0<=x∧x<=1:=by
- obtain⟨q,hq,_,a,ha,rfl⟩:=aZ.mp hx;have iI:(0:ℚ)<q:=by exact_mod_cast hq
- exact⟨by positivity,(kS iI).mpr (by simpa using(show(a:ℚ)<=q by exact_mod_cast ha))⟩
+def fractions (P:ℕ):Ε ℚ:= (Icc 1 P).biUnion λq=>(range (q+1)).image λa:ℕ=>(a:ℚ)/q
+lemma aZ {P:ℕ}{x:ℚ}: x∈fractions P↔∃q:ℕ,0<q∧q<=P∧∃a:ℕ,a<=q∧(a:ℚ)/q=x:=by simp only[fractions,mem_biUnion,mem_Icc,mem_image,mem_range,Nat.lt_succ_iff];grind
+lemma kL {P:ℕ}{x:ℚ}(hx:x∈fractions P):0<=x∧x<=1:=by obtain⟨q,hq,_,a,ha,rfl⟩:=aZ.mp hx;have iI:(0:ℚ)<q:=(by exact_mod_cast hq);exact⟨by positivity,(kS iI).mpr (by simpa using(show(a:ℚ)<=q by exact_mod_cast ha))⟩
 structure Order (P:ℕ) where
  last:ℕ
  positive:0<last
@@ -15215,20 +11018,7 @@ structure Order (P:ℕ) where
  strict:∀ {i j},i<j->j<=last->center i<center j
  bounded:∀i,center i∈fractions P
  exhaustive:∀x∈fractions P,∃i≤last,center i=x
-def order (P:ℕ)(hP:0<P):Order P:=by
- let s:=fractions P;have hz:(0:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,0,by decide,by norm_num⟩;have hu:(1:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,1,by decide,by norm_num⟩;have hn:1<s.card:=Finset.one_lt_card.mpr ⟨0,hz,1,hu,by norm_num⟩;let N:=s.card-1;have n6:s.card=N+1:=by dsimp[N];omega
- let e:=s.orderEmbOfFin n6;let idx (i:ℕ):Q (N+1):=⟨min i N,by omega⟩;let f (i:ℕ):ℚ:=e (idx i);have all (x:ℚ) (h:x∈s):∃i≤N,f i=x:=by
-  have h' :x∈Set.range e:=by rw[show Set.range e=(s:Set ℚ) from s.range_orderEmbOfFin n6];exact h
-  obtain⟨j,hj⟩:=h';have Pk:j.val<=N:=by have:=j.isLt;omega
-  refine⟨j.val,Pk,?_⟩;have eq:idx j.val=j:=WI (XO Pk);exact(congrArg e eq).trans hj
- have mem (i:ℕ):f i∈s:=s.orderEmbOfFin_mem n6 _;have mono:Monotone f:=by intro i j hij;exact e.monotone (show(idx i).val<=(idx j).val from min_le_min_right N hij)
- refine⟨N,by dsimp[N];omega,f,?_,?_,?_,mem,all⟩
- ·obtain⟨j,_,hj⟩:=all 0 hz
-  exact VQ ((mono (U_ j)).trans hj.le) (kL (mem _)).1
- ·obtain⟨j,hj,he⟩:=all 1 hu
-  exact VQ (kL (mem _)).2 (he.ge.trans (mono hj))
- ·intro i j hij hj
-  apply e.strictMono;change min i N< min j N;simpa only[XO hj,XO (VL hij.le hj)]using hij
+def order (P:ℕ)(hP:0<P):Order P:=by let s:=fractions P;have hz:(0:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,0,by decide,by norm_num⟩;have hu:(1:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,1,by decide,by norm_num⟩;have hn:1<s.card:=Finset.one_lt_card.mpr ⟨0,hz,1,hu,by norm_num⟩;let N:=s.card-1;have n6:s.card=N+1:=(by dsimp[N];omega);let e:=s.orderEmbOfFin n6;let idx (i:ℕ):Q (N+1):=⟨min i N,by omega⟩;let f (i:ℕ):ℚ:=e (idx i);have all (x:ℚ) (h:x∈s):∃i≤N,f i=x:=(by have h' :x∈Set.range e:=(by rw[show Set.range e=(s:Set ℚ) from s.range_orderEmbOfFin n6];exact h);obtain⟨j,hj⟩:=h';have Pk:j.val<=N:=(by have:=j.isLt;omega);refine⟨j.val,Pk,?_⟩;have eq:idx j.val=j:=WI (XO Pk);exact(congrArg e eq).trans hj);have mem (i:ℕ):f i∈s:=s.orderEmbOfFin_mem n6 _;have mono:Monotone f:=(by intro i j hij;exact e.monotone (show(idx i).val<=(idx j).val from min_le_min_right N hij));refine⟨N,by dsimp[N];omega,f,?_,?_,?_,mem,all⟩;(·obtain⟨j,_,hj⟩:=all 0 hz;exact VQ ((mono (U_ j)).trans hj.le) (kL (mem _)).1);(·obtain⟨j,hj,he⟩:=all 1 hu;exact VQ (kL (mem _)).2 (he.ge.trans (mono hj)));·intro i j hij hj;apply e.strictMono;change min i N< min j N;simpa only[XO hj,XO (VL hij.le hj)]using hij
 lemma Order.xT {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last)
   {x:ℚ}(hx:x∈fractions P):¬(o.center i<x∧x<o.center (i+1)):=by
  obtain⟨j,hj,rfl⟩:= o.exhaustive _ hx
@@ -15239,44 +11029,22 @@ lemma Order.xT {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last)
  ·rcases lt_or_eq_of_le (show i+1<=j by omega)with hl|rfl
   ·exact(o.strict hl hj).not_gt h.2
   ·exact h.2.false
-def mediant (x y:ℚ):Y:=
- ((x:Y)*x.den+(y:Y)*y.den)/((x.den:Y)+y.den)
-lemma xU (x y:ℚ):
-  mediant x y=((x.num:Y)+y.num)/((x.den:Y)+y.den):=by
- have hx:(x.den:Y)≠0:=by exact_mod_cast x.den_nz
- have hy:(y.den:Y)≠0:=by exact_mod_cast y.den_nz
- simp[mediant,ab2,hx,hy]
-lemma xV {x y:ℚ}(h:x<y):(x:Y)< mediant x y∧mediant x y<(y:Y):=by
- have h' :(x:Y)<(y:Y):=by exact_mod_cast h
- have hx:(0:Y)<x.den:=by exact_mod_cast x.den_pos
- have hy:(0:Y)<y.den:=by exact_mod_cast y.den_pos
- rw[mediant,Yv (add_pos hx hy),TF (add_pos hx hy)];constructor
- ·nlinarith[WG h' hy]
- ·nlinarith[WG h' hx]
-def Order.cut {P:ℕ}(o:Order P)(i:ℕ):Y:=
- if i=0 then 0 else if i≤o.last then mediant (o.center (i-1)) (o.center i) else 1
+def mediant (x y:ℚ):Y:= ((x:Y)*x.den+(y:Y)*y.den)/((x.den:Y)+y.den)
+lemma xU (x y:ℚ): mediant x y=((x.num:Y)+y.num)/((x.den:Y)+y.den):=by have hx:(x.den:Y)≠0:=(by exact_mod_cast x.den_nz);have hy:(y.den:Y)≠0:=(by exact_mod_cast y.den_nz);simp[mediant,ab2,hx,hy]
+lemma xV {x y:ℚ}(h:x<y):(x:Y)< mediant x y∧mediant x y<(y:Y):=by have h' :(x:Y)<(y:Y):=(by exact_mod_cast h);have hx:(0:Y)<x.den:=(by exact_mod_cast x.den_pos);have hy:(0:Y)<y.den:=(by exact_mod_cast y.den_pos);rw[mediant,Yv (add_pos hx hy),TF (add_pos hx hy)];constructor;(·nlinarith[WG h' hy]);·nlinarith[WG h' hx]
+def Order.cut {P:ℕ}(o:Order P)(i:ℕ):Y:= if i=0 then 0 else if i≤o.last then mediant (o.center (i-1)) (o.center i) else 1
 @[simp] theorem Order.Ho {P:ℕ}(o:Order P):o.cut 0=0:=by simp[Order.cut]
 @[simp] theorem Order.Ct {P:ℕ}(o:Order P):o.cut (o.last+1)=1:=by simp[Order.cut]
-lemma Order.Bs {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last):
- o.cut (i+1)=mediant (o.center i) (o.center (i+1)):=by simp[Order.cut,hi]
+lemma Order.Bs {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last): o.cut (i+1)=mediant (o.center i) (o.center (i+1)):=by simp[Order.cut,hi]
 lemma Order.Cu {P:ℕ}(o:Order P)(i:ℕ):o.cut i∈Χ (0:Y) 1:=by
  cases i with
  | zero=>simp
  | succ j=>
   by_cases h:j<o.last
-  ·have ht:=xV (o.strict (Nat.lt_succ_self j) h)
-   rw[o.Bs h];have h1:=(kL (o.bounded j)).1;have h2:=(kL (o.bounded (j+1))).2;exact⟨(show(0:Y)≤o.center j by exact_mod_cast h1).trans ht.1.le,
-    ht.2.le.trans (by exact_mod_cast h2)⟩
+  ·have ht:=xV (o.strict (Nat.lt_succ_self j) h);rw[o.Bs h];have h1:=(kL (o.bounded j)).1;have h2:=(kL (o.bounded (j+1))).2;exact⟨(show(0:Y)≤o.center j by exact_mod_cast h1).trans ht.1.le, ht.2.le.trans (by exact_mod_cast h2)⟩
   ·simp[Order.cut,show ¬(j+1≤o.last) by omega]
 variable {E:Type*} [NormedAddCommGroup E] [NormedSpace Y E]
-lemma Order.integral_eq_sum {P:ℕ}(o:Order P){f:Y->E}
-  (hf:IntervalIntegrable f volume 0 1):
-  (∫x in (0:Y)..1,f x)=
-  ∑i∈range (o.last+1),∫β in (o.cut i-(o.center i:Y))..(o.cut (i+1)-(o.center i:Y)),
-   f (β+(o.center i:Y)):=by
- simp only[XG,Yf]
- have hint (i:ℕ)(_:i<o.last+1):IntervalIntegrable f volume (o.cut i) (o.cut (i+1)):=by apply hf.mono_set;rw[Set.uIcc_of_le (by norm_num:(0:Y)<=1)];exact Set.uIcc_subset_Icc (o.Cu _) (o.Cu _)
- simpa only[o.Ho,o.Ct]using(intervalIntegral.sum_integral_adjacent_intervals hint).symm
+lemma Order.integral_eq_sum {P:ℕ}(o:Order P){f:Y->E} (hf:IntervalIntegrable f volume 0 1): (∫x in (0:Y)..1,f x)= ∑i∈range (o.last+1),∫β in (o.cut i-(o.center i:Y))..(o.cut (i+1)-(o.center i:Y)), f (β+(o.center i:Y)):=by simp only[XG,Yf];have hint (i:ℕ)(_:i<o.last+1):IntervalIntegrable f volume (o.cut i) (o.cut (i+1)):=(by apply hf.mono_set;rw[Set.uIcc_of_le (by norm_num:(0:Y)<=1)];exact Set.uIcc_subset_Icc (o.Cu _) (o.Cu _));simpa only[o.Ho,o.Ct]using(intervalIntegral.sum_integral_adjacent_intervals hint).symm
 end OMA.aD
 end
 section
@@ -15284,71 +11052,9 @@ namespace OMA.aD
 open Finset MeasureTheory
 def nQ (a:ℤ)(q:ℕ):ℚ:=(a:ℚ)/q
 lemma tf (a:ℤ)(q:ℕ):kl a q=(nQ a q:Y):=by simp[kl,nQ]
-lemma tg {P q:ℕ}{a:ℤ}(hq:0<q)(hp:q<=P)
-  (h0:0<=kl a q)(h1:kl a q<=1):nQ a q∈fractions P:=by
- have p:(0:Y)<q:=by exact_mod_cast hq
- have a0:0<=a:=by exact_mod_cast(nonneg_of_mul_nonneg_left (show(0:Y)<=a*(q:Y)⁻¹ by simpa[kl,Qi]using h0) (inv_pos.mpr p))
- have aq:a<=q:=by exact_mod_cast(show(a:Y)<=q by simpa using(kS p).mp h1)
- have ca:=WD a0
- refine aZ.mpr ⟨q,hq,hp,a.toNat,by omega,?_⟩
- unfold nQ
- congr 1
- exact_mod_cast ca
-lemma pJ {a:ℤ}{q:ℕ}(hq:0<q)
-  (h:IsCoprime a (q:ℤ)):
-  (nQ a q).num=a∧(nQ a q).den=q:=by
- have hc:=Int.isCoprime_iff_nat_coprime.mp h
- have hp:(0:ℤ)<q:=by exact_mod_cast hq
- constructor
- ·simpa[nQ]using Rat.num_div_eq_of_coprime hp hc
- ·have e:((nQ a q).den:ℤ)=q:=by simpa[nQ]using Rat.den_div_eq_of_coprime hp hc
-  exact_mod_cast e
-lemma Order.c3 {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last):
-  ∃g:jc P,g.a=(o.center i).num∧g.q=(o.center i).den∧
-   g.b=(o.center (i+1)).num∧g.r=(o.center (i+1)).den:=by
- let l:= o.center i
- let r:= o.center (i+1)
- let x:=((l:Y)+(r:Y))/2
- have hp:0<P:=by obtain⟨q,hq,hle,_⟩:=aZ.mp (o.bounded 0);omega
- have lr:(l:Y)<(r:Y):=by exact_mod_cast o.strict (Nat.lt_succ_self i) hi
- have lx:(l:Y)<x:=by dsimp[x];linarith
- have xr:x<(r:Y):=by dsimp[x];linarith
- have l0:(0:Y)<=l:=by exact_mod_cast(kL (o.bounded i)).1
- have r1:(r:Y)<=1:=by exact_mod_cast(kL (o.bounded (i+1))).2
- obtain⟨g,ga,gl,gr,gb⟩:=xS hp (show x∈Χ 0 1 from⟨l0.trans lx.le,xr.le.trans r1⟩)
- let A:=nQ g.a g.q
- let B:=nQ g.b g.r
- have am:A∈fractions P:=tg g.hq g.Hn ga (gl.trans (gr.trans gb))
- have bm:B∈fractions P:=tg g.hr g.r_le (ga.trans (gl.trans gr)) gb
- rw[tf]at gl
- rw[tf]at gr
- change (A:Y)<=x at gl
- change x<=(B:Y)at gr
- have gn (v:ℚ)(hv:v∈fractions P):¬((A:Y)<(v:Y)∧(v:Y)<(B:Y)):=by obtain⟨d,hd,hp,c,_,rfl⟩:=aZ.mp hv;simpa[A,B,nQ,kl]using g.D0 (c:=(c:ℤ)) hd hp
- have on (v:ℚ)(hv:v∈fractions P):¬((l:Y)<(v:Y)∧(v:Y)<(r:Y)):=by exact_mod_cast o.xT hi hv
- have al:(A:Y)=(l:Y):=by
-  apply VQ
-  ·by_contra! h
-   exact on A am ⟨h,gl.trans_lt xr⟩
-  ·by_contra! h
-   exact gn l (o.bounded _) ⟨h,lx.trans_le gr⟩
- have br:(B:Y)=(r:Y):=by
-  apply VQ
-  ·by_contra! h
-   exact gn r (o.bounded _) ⟨gl.trans_lt xr,h⟩
-  ·by_contra! h
-   exact on B bm ⟨lx.trans_le gr,h⟩
- have Er:A=l:=by exact_mod_cast al
- have KF:B=r:=by exact_mod_cast br
- have hA:=pJ g.hq (show IsCoprime g.a (g.q:ℤ) from
-  ⟨-(g.r:ℤ),g.b,by linear_combination g.det⟩)
- have hB:=pJ g.hr (show IsCoprime g.b (g.r:ℤ) from
-  ⟨(g.q:ℤ),-g.a,by linear_combination g.det⟩)
- change A.num=g.a∧A.den=g.q at hA
- change B.num=g.b∧B.den=g.r at hB
- rw[Er]at hA
- rw[KF]at hB
- exact⟨g,hA.1.symm,hA.2.symm,hB.1.symm,hB.2.symm⟩
+lemma tg {P q:ℕ}{a:ℤ}(hq:0<q)(hp:q<=P) (h0:0<=kl a q)(h1:kl a q<=1):nQ a q∈fractions P:=by have p:(0:Y)<q:=(by exact_mod_cast hq);have a0:0<=a:=(by exact_mod_cast(nonneg_of_mul_nonneg_left (show(0:Y)<=a*(q:Y)⁻¹ by simpa[kl,Qi]using h0) (inv_pos.mpr p)));have aq:a<=q:=(by exact_mod_cast(show(a:Y)<=q by simpa using(kS p).mp h1));have ca:=WD a0;refine aZ.mpr ⟨q,hq,hp,a.toNat,by omega,?_⟩;unfold nQ;congr 1;exact_mod_cast ca
+lemma pJ {a:ℤ}{q:ℕ}(hq:0<q) (h:IsCoprime a (q:ℤ)): (nQ a q).num=a∧(nQ a q).den=q:=by have hc:=Int.isCoprime_iff_nat_coprime.mp h;have hp:(0:ℤ)<q:=(by exact_mod_cast hq);constructor;(·simpa[nQ]using Rat.num_div_eq_of_coprime hp hc);·have e:((nQ a q).den:ℤ)=q:=(by simpa[nQ]using Rat.den_div_eq_of_coprime hp hc);exact_mod_cast e
+lemma Order.c3 {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last): ∃g:jc P,g.a=(o.center i).num∧g.q=(o.center i).den∧ g.b=(o.center (i+1)).num∧g.r=(o.center (i+1)).den:=by let l:= o.center i;let r:= o.center (i+1);let x:=((l:Y)+(r:Y))/2;have hp:0<P:=(by obtain⟨q,hq,hle,_⟩:=aZ.mp (o.bounded 0);omega);have lr:(l:Y)<(r:Y):=(by exact_mod_cast o.strict (Nat.lt_succ_self i) hi);have lx:(l:Y)<x:=(by dsimp[x];linarith);have xr:x<(r:Y):=(by dsimp[x];linarith);have l0:(0:Y)<=l:=(by exact_mod_cast(kL (o.bounded i)).1);have r1:(r:Y)<=1:=(by exact_mod_cast(kL (o.bounded (i+1))).2);obtain⟨g,ga,gl,gr,gb⟩:=xS hp (show x∈Χ 0 1 from⟨l0.trans lx.le,xr.le.trans r1⟩);let A:=nQ g.a g.q;let B:=nQ g.b g.r;have am:A∈fractions P:=tg g.hq g.Hn ga (gl.trans (gr.trans gb));have bm:B∈fractions P:=tg g.hr g.r_le (ga.trans (gl.trans gr)) gb;rw[tf]at gl;rw[tf]at gr;change (A:Y)<=x at gl;change x<=(B:Y)at gr;have gn (v:ℚ)(hv:v∈fractions P):¬((A:Y)<(v:Y)∧(v:Y)<(B:Y)):=(by obtain⟨d,hd,hp,c,_,rfl⟩:=aZ.mp hv;simpa[A,B,nQ,kl]using g.D0 (c:=(c:ℤ)) hd hp);have on (v:ℚ)(hv:v∈fractions P):¬((l:Y)<(v:Y)∧(v:Y)<(r:Y)):=(by exact_mod_cast o.xT hi hv);have al:(A:Y)=(l:Y):=(by apply VQ;(·by_contra! h;exact on A am ⟨h,gl.trans_lt xr⟩);·by_contra! h;exact gn l (o.bounded _) ⟨h,lx.trans_le gr⟩);have br:(B:Y)=(r:Y):=(by apply VQ;(·by_contra! h;exact gn r (o.bounded _) ⟨gl.trans_lt xr,h⟩);·by_contra! h;exact on B bm ⟨lx.trans_le gr,h⟩);have Er:A=l:=(by exact_mod_cast al);have KF:B=r:=(by exact_mod_cast br);have hA:=pJ g.hq (show IsCoprime g.a (g.q:ℤ) from ⟨-(g.r:ℤ),g.b,by linear_combination g.det⟩);have hB:=pJ g.hr (show IsCoprime g.b (g.r:ℤ) from ⟨(g.q:ℤ),-g.a,by linear_combination g.det⟩);change A.num=g.a∧A.den=g.q at hA;change B.num=g.b∧B.den=g.r at hB;rw[Er]at hA;rw[KF]at hB;exact⟨g,hA.1.symm,hA.2.symm,hB.1.symm,hB.2.symm⟩
 lemma Order.dS {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last):
   let q:=(o.center i).den
   let r:=(o.center (i+1)).den
@@ -15384,9 +11090,7 @@ lemma Order.sW {P:ℕ}(o:Order P){f:Y->E}
  let A (i:ℕ):=∫β in (o.cut i-(o.center i:Y))..(o.cut (i+1)-(o.center i:Y)),
    f (β+(o.center i:Y))
  have z:A 0=∫β in (0:Y)..kU P,f β:=by simp[A,o.FH]
- have top:A o.last=∫β in-kU P..(0:Y),f β:=by
-  have neg:o.cut o.last-1=-kU P:=by linarith[o.Hp]
-  have shift:∀β,f (β+1)=f β:=uz;simp only[A,o.mn,Rat.cast_one,o.Ct,X0,neg,shift]
+ have top:A o.last=∫β in-kU P..(0:Y),f β:=by have neg:o.cut o.last-1=-kU P:=(by linarith[o.Hp]);have shift:∀β,f (β+1)=f β:=uz;simp only[A,o.mn,Rat.cast_one,o.Ct,X0,neg,shift]
  have bound (a b:Y):=uz.intervalIntegrable₀ (by norm_num:(1:Y)≠0) hf a b
  have joined:=z_
   (bound (-kU P) 0) (bound 0 (kU P))
@@ -15402,8 +11106,7 @@ section
 namespace OMA.aD
 def numeratorUnit (x:ℚ):(O x.den)ˣ :=ZMod.unitOfCoprime x.num.natAbs x.reduced
 lemma ic {x:ℚ}(h:0<=x):(numeratorUnit x:O x.den)=(x.num:O x.den):=by have hn:=Int.natAbs_of_nonneg (Rat.num_nonneg.mpr h);rw[numeratorUnit,aaL,<-Dg,hn]
-def bJ (P:ℕ)(x:ℚ)(left:Bool):Y:=
- ay x.den (eC P (eP left (numeratorUnit x)))
+def bJ (P:ℕ)(x:ℚ)(left:Bool):Y:= ay x.den (eC P (eP left (numeratorUnit x)))
 lemma Order.pK {P:ℕ}(o:Order P){i:ℕ}(hi:i<o.last):
   let x:= o.center i
   let y:= o.center (i+1)
@@ -15451,43 +11154,21 @@ section
 namespace OMA.aD
 open Finset
 abbrev dj (P:ℕ):=↥(Icc 2 P)
-instance {P:ℕ}(q:dj P):NeZero q.val:=
- ⟨by have h:=(mem_Icc.mp q.property).1;omega⟩
+instance {P:ℕ}(q:dj P):NeZero q.val:= ⟨by have h:=(mem_Icc.mp q.property).1;omega⟩
 abbrev su (P:ℕ):=(q:dj P)×(O q.val)ˣ
 abbrev g3 (P:ℕ):=↥((fractions P).filter (λx=>0<x∧x<1))
-def kV {P:ℕ}(q:dj P)(u:(O q.val)ˣ):ℚ:=
- ⟨Int.ofNat (u:O q.val).val,q.val,NeZero.ne _,ZL u⟩
+def kV {P:ℕ}(q:dj P)(u:(O q.val)ˣ):ℚ:= ⟨Int.ofNat (u:O q.val).val,q.val,NeZero.ne _,ZL u⟩
 lemma nY {P:ℕ}(q:dj P)(u:(O q.val)ˣ):
   kV q u=((u:O q.val).val:ℚ)/(q.val:ℚ):=by
  calc
   _=((kV q u).num:ℚ)/(kV q u).den:=(XX _).symm
   _=_:=by exact congrArg (λz:ℚ=>z/(q.val:ℚ)) (Dg (R:=ℚ) (u:O q.val).val)
-@[simp] theorem jK {P:ℕ}(q:dj P)(u:(O q.val)ˣ):
-  ZMod.unitOfCoprime (kV q u).num.natAbs (kV q u).reduced=u:=
- YU (U9 _)
-def wK {P:ℕ}(v:su P):g3 P:=by
- let q:=v.1;let u:=v.2;let a:=(u:O q.val).val;have qa:=mem_Icc.mp q.property;have aq:a<q.val:=VO _;have az:0<a:=by have H:=ZL u;change a.Coprime q.val at H;by_contra! h;rw[Nat.le_zero.mp h,Nat.coprime_zero_left]at H;omega
- have qp:(0:ℚ)<q.val:=by exact_mod_cast(by omega:0<q.val)
- refine⟨kV q u,mem_filter.mpr ⟨?_,?_,?_⟩⟩
- ·exact aZ.mpr ⟨q.val,by omega,qa.2,a,aq.le,(nY q u).symm⟩
- ·rw[nY]
-  exact SV (by exact_mod_cast az) qp
- ·rw[nY,ZI qp]
-  exact_mod_cast aq
+@[simp] theorem jK {P:ℕ}(q:dj P)(u:(O q.val)ˣ): ZMod.unitOfCoprime (kV q u).num.natAbs (kV q u).reduced=u:= YU (U9 _)
+def wK {P:ℕ}(v:su P):g3 P:=by let q:=v.1;let u:=v.2;let a:=(u:O q.val).val;have qa:=mem_Icc.mp q.property;have aq:a<q.val:=VO _;have az:0<a:=(by have H:=ZL u;change a.Coprime q.val at H;by_contra! h;rw[Nat.le_zero.mp h,Nat.coprime_zero_left]at H;omega);have qp:(0:ℚ)<q.val:=(by exact_mod_cast(by omega:0<q.val));refine⟨kV q u,mem_filter.mpr ⟨?_,?_,?_⟩⟩;(·exact aZ.mpr ⟨q.val,by omega,qa.2,a,aq.le,(nY q u).symm⟩);(·rw[nY];exact SV (by exact_mod_cast az) qp);·rw[nY,ZI qp];exact_mod_cast aq
 lemma p6 {P:ℕ}:Ο (wK (P:=P)):=by rintro⟨⟨q,hq⟩,u⟩ ⟨⟨r,hr⟩,v⟩ h;have eq:=congrArg Subtype.val h;have den:q=r:=congrArg Rat.den eq;subst r;let:NeZero q:=⟨by have h:=(mem_Icc.mp hq).1;omega⟩;have num:(((u:O q).val):ℤ)=(v:O q).val:=congrArg Rat.num eq;have uv:u=v:=YU (XZ q (by exact_mod_cast num));subst v;rfl
 lemma tZ {P:ℕ}{x:ℚ}(hx:x∈fractions P):x.den<=P:=by obtain⟨d,hd,Vc,a,_,rfl⟩:=aZ.mp hx;have D:=Rat.den_dvd (a:ℤ) (d:ℤ);rw[Rat.divInt_eq_div,Dg,Dg]at D;exact(YF hd (Int.natCast_dvd_natCast.mp D)).trans Vc
-lemma pq {P:ℕ}:Function.Surjective (wK (P:=P)):=by
- rintro⟨x,hx⟩;obtain⟨mem,lo,hi⟩:=mem_filter.mp hx;have RK:0<x.num:=Rat.num_pos.mpr lo;have RL:(0:ℚ)<x.den:=by exact_mod_cast x.den_pos
- have small:x.num<(x.den:ℤ):=by
-  have H:(x.num:ℚ)/(x.den:ℚ)<1:=by simpa only[XX]using hi
-  exact_mod_cast(ZI RL).mp H
- have L5:(x.num.natAbs:ℤ)=x.num:=Int.natAbs_of_nonneg RK.le;have aq:x.num.natAbs<x.den:=by exact_mod_cast(L5.trans_lt small)
- let q:dj P:=⟨x.den,mem_Icc.mpr ⟨by omega,tZ mem⟩⟩;let u:(O q.val)ˣ :=ZMod.unitOfCoprime x.num.natAbs x.reduced;refine⟨⟨q,u⟩,Sy ?_⟩;change kV q u=x;apply Rat.ext
- ·change ((ZMod.unitOfCoprime x.num.natAbs x.reduced:O x.den).val:ℤ)=x.num
-  rw[aaL,Xl aq,L5]
- ·rfl
-def xX (P:ℕ):su P≃ g3 P:=
- Equiv.ofBijective wK ⟨p6,pq⟩
+lemma pq {P:ℕ}:Function.Surjective (wK (P:=P)):=by rintro⟨x,hx⟩;obtain⟨mem,lo,hi⟩:=mem_filter.mp hx;have RK:0<x.num:=Rat.num_pos.mpr lo;have RL:(0:ℚ)<x.den:=(by exact_mod_cast x.den_pos);have small:x.num<(x.den:ℤ):=(by have H:(x.num:ℚ)/(x.den:ℚ)<1:=(by simpa only[XX]using hi);exact_mod_cast(ZI RL).mp H);have L5:(x.num.natAbs:ℤ)=x.num:=Int.natAbs_of_nonneg RK.le;have aq:x.num.natAbs<x.den:=(by exact_mod_cast(L5.trans_lt small));let q:dj P:=⟨x.den,mem_Icc.mpr ⟨by omega,tZ mem⟩⟩;let u:(O q.val)ˣ :=ZMod.unitOfCoprime x.num.natAbs x.reduced;refine⟨⟨q,u⟩,Sy ?_⟩;change kV q u=x;apply Rat.ext;(·change ((ZMod.unitOfCoprime x.num.natAbs x.reduced:O x.den).val:ℤ)=x.num;rw[aaL,Xl aq,L5]);·rfl
+def xX (P:ℕ):su P≃ g3 P:= Equiv.ofBijective wK ⟨p6,pq⟩
 abbrev pv {P:ℕ}(o:Order P):=↥(Ioo 0 o.last)
 def Order.px {P:ℕ}(o:Order P)(i:pv o):g3 P:=
  ⟨o.center i.val,by
@@ -15502,56 +11183,26 @@ lemma Order.pz {P:ℕ}(o:Order P):
   ·exact False.elim ((o.strict hl (mem_Ioo.mp b.property).2.le).ne he)
   ·exact heq
   ·exact False.elim ((o.strict hr (mem_Ioo.mp a.property).2.le).ne he.symm)
- ·rintro⟨x,hx⟩
-  obtain⟨hm,hl,hr⟩:=mem_filter.mp hx;obtain⟨i,hi,ei⟩:= o.exhaustive x hm;have nz:i≠0:=by rintro rfl;rw[o.pn]at ei;linarith
-  have ne:i≠o.last:=by rintro rfl;rw[o.mn]at ei;linarith
-  exact⟨⟨i,mem_Ioo.mpr ⟨Uy nz,PX hi ne⟩⟩,Sy ei⟩
-def Order.g4 {P:ℕ}(o:Order P):pv o≃su P:=
- (Equiv.ofBijective o.px o.pz).trans (xX P).symm
-lemma Order.pA {P:ℕ}(o:Order P)(i:pv o):
-  kV (o.g4 i).1 (o.g4 i).2= o.center i.val:=by
- have eq:=(xX P).apply_symm_apply (o.px i)
- exact congrArg Subtype.val eq
-lemma Order.sv {P:ℕ}(o:Order P){E:Type*}[AddCommMonoid E](f:ℚ->E):
-  ∑i∈Ioo 0 o.last,f (o.center i)=∑q:dj P,∑u:(O q.val)ˣ,f (kV q u):=by
- classical
- rw[<- Finset.sum_attach (f:=λi=>f (o.center i)),<-Fintype.sum_sigma']
- exact Ds o.g4 _ _ (λi=>congrArg f (o.pA i).symm)
+ ·rintro⟨x,hx⟩;obtain⟨hm,hl,hr⟩:=mem_filter.mp hx;obtain⟨i,hi,ei⟩:= o.exhaustive x hm;have nz:i≠0:=(by rintro rfl;rw[o.pn]at ei;linarith);have ne:i≠o.last:=(by rintro rfl;rw[o.mn]at ei;linarith);exact⟨⟨i,mem_Ioo.mpr ⟨Uy nz,PX hi ne⟩⟩,Sy ei⟩
+def Order.g4 {P:ℕ}(o:Order P):pv o≃su P:= (Equiv.ofBijective o.px o.pz).trans (xX P).symm
+lemma Order.pA {P:ℕ}(o:Order P)(i:pv o): kV (o.g4 i).1 (o.g4 i).2= o.center i.val:=by have eq:=(xX P).apply_symm_apply (o.px i);exact congrArg Subtype.val eq
+lemma Order.sv {P:ℕ}(o:Order P){E:Type*}[AddCommMonoid E](f:ℚ->E): ∑i∈Ioo 0 o.last,f (o.center i)=∑q:dj P,∑u:(O q.val)ˣ,f (kV q u):=by classical rw[<- Finset.sum_attach (f:=λi=>f (o.center i)),<-Fintype.sum_sigma'];exact Ds o.g4 _ _ (λi=>congrArg f (o.pA i).symm)
 end OMA.aD
 end
 section
 namespace OMA.aD
 open Finset MeasureTheory
 abbrev ll (P:ℕ):=↥(Icc 1 P)
-instance {P:ℕ}(q:ll P):NeZero q.val:=
- ⟨by have h:=(mem_Icc.mp q.property).1;omega⟩
+instance {P:ℕ}(q:ll P):NeZero q.val:= ⟨by have h:=(mem_Icc.mp q.property).1;omega⟩
 variable {E:Type*} [NormedAddCommGroup E] [NormedSpace Y E]
-def mo (P:ℕ)(f:Y->E)(x:ℚ):E:=
- ∫β in-bJ P x true..bJ P x false,f (β+(x:Y))
+def mo (P:ℕ)(f:Y->E)(x:ℚ):E:= ∫β in-bJ P x true..bJ P x false,f (β+(x:Y))
 def k4 (P:ℕ)(f:Y->E)(q:ℕ):E:=
  if hz:q=0 then 0 else
   letI:NeZero q:=⟨hz⟩
   ∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),f (β+((a:O q).val:Y)/q)
-lemma fJ {q:ℕ}[NeZero q](P:ℕ)(f:Y->E):
-  k4 P f q=
-  ∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),f (β+((a:O q).val:Y)/q):=by
- simp only[k4,NeZero.ne q,↓reduceDIte]
-lemma xY (P:ℕ)(f:Y->E):
-  k4 P f 1=∫β in-kU P..kU P,f β:=by
- rw[fJ]
- let:Unique (O 1)ˣ :=Unique.mk' _
- rw[Fintype.sum_unique]
- have hv:((default:(O 1)ˣ):O 1).val=0:=by have:=VO ((default:(O 1)ˣ):O 1);omega
- rw[hv]
- simp[kT,kK,xO,ay,kU,add_comm]
-lemma Bt {P:ℕ}(q:dj P)(a:(O q.val)ˣ)(f:Y->E):
-  mo P f (kV q a)=
-  ∫β in (kT P a)..(kK P a),f (β+((a:O q.val).val:Y)/q.val):=by
- have left:-bJ P (kV q a) true=kT P a:=by simp only[bJ,kT,numeratorUnit,jK];rfl
- have right:bJ P (kV q a) false=kK P a:=by simp only[bJ,kK,numeratorUnit,jK];rfl
- rw[mo,left,right,nY]
- push_cast
- rfl
+lemma fJ {q:ℕ}[NeZero q](P:ℕ)(f:Y->E): k4 P f q= ∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),f (β+((a:O q).val:Y)/q):=by simp only[k4,NeZero.ne q,↓reduceDIte]
+lemma xY (P:ℕ)(f:Y->E): k4 P f 1=∫β in-kU P..kU P,f β:=by rw[fJ];let:Unique (O 1)ˣ :=Unique.mk' _;rw[Fintype.sum_unique];have hv:((default:(O 1)ˣ):O 1).val=0:=(by have:=VO ((default:(O 1)ˣ):O 1);omega);rw[hv];simp[kT,kK,xO,ay,kU,add_comm]
+lemma Bt {P:ℕ}(q:dj P)(a:(O q.val)ˣ)(f:Y->E): mo P f (kV q a)= ∫β in (kT P a)..(kK P a),f (β+((a:O q.val).val:Y)/q.val):=by have left:-bJ P (kV q a) true=kT P a:=(by simp only[bJ,kT,numeratorUnit,jK];rfl);have right:bJ P (kV q a) false=kK P a:=(by simp only[bJ,kK,numeratorUnit,jK];rfl);rw[mo,left,right,nY];push_cast;rfl
 lemma p7 (P:ℕ)(hP:0<P){f:Y->E}
   (uz:Function.Periodic f 1)(hf:IntervalIntegrable f volume 0 1):
   (∫x in (0:Y)..1,f x)=
@@ -15584,21 +11235,13 @@ end
 section
 namespace OMA.aD
 open Finset MeasureTheory
-def je (P q:ℕ)[NeZero q](f:Y->ℂ)(β:Y):ℂ:=
- ∑a:(O q)ˣ,cK P β a*f (β+((a:O q).val:Y)/q)
+def je (P q:ℕ)[NeZero q](f:Y->ℂ)(β:Y):ℂ:= ∑a:(O q)ˣ,cK P β a*f (β+((a:O q).val:Y)/q)
 def bK (P q:ℕ)(f:Y->ℂ):ℂ:=
  if h:q=0 then 0 else
   letI:NeZero q:=⟨h⟩
   ∫β in (-eT P q)..(eT P q),je P q f β
-lemma mq {q:ℕ}[NeZero q](P:ℕ)(f:Y->ℂ):
-  bK P q f=
-   ∫β in (-eT P q)..(eT P q),je P q f β:=by
- simp only[bK,NeZero.ne q,↓reduceDIte]
-lemma iA {P q:ℕ}[NeZero q](hq:q<=P){f:Y->ℂ}(hf:Ξ f):
-  (∑a:(O q)ˣ,∫β in (kT P a)..(kK P a),
-   f (β+((a:O q).val:Y)/q))=bK P q f:=by
- rw[mq]
- exact sj hq _ (λ_=>hf.comp (continuous_id.add k_))
+lemma mq {q:ℕ}[NeZero q](P:ℕ)(f:Y->ℂ): bK P q f= ∫β in (-eT P q)..(eT P q),je P q f β:=by simp only[bK,NeZero.ne q,↓reduceDIte]
+lemma iA {P q:ℕ}[NeZero q](hq:q<=P){f:Y->ℂ}(hf:Ξ f): (∑a:(O q)ˣ,∫β in (kT P a)..(kK P a), f (β+((a:O q).val:Y)/q))=bK P q f:=by rw[mq];exact sj hq _ (λ_=>hf.comp (continuous_id.add k_))
 end OMA.aD
 end
 section
@@ -15616,19 +11259,12 @@ end
 section
 namespace OMA.aI
 open Finset MeasureTheory OMA.aD
-lemma jf:dH:=by
- obtain⟨K,hK,bounds⟩:=sV;refine⟨K,hK,?_⟩;intro p hp _ θ;let f:=kP p θ;refine⟨λq=>bK p q f,iB p hp.pos
-  (uf p θ) (qT hp.pos θ), ?_⟩
- intro q hq;obtain⟨t6,uP⟩:=Finset.mem_Icc.mp hq;let:NeZero q:=⟨by omega⟩;change ‖bK p q f‖/(p:Y)^2<=_;rw[mq (q:=q) p f];exact bounds p q hp.pos uP θ
-lemma gu:
-  OMA.aV.H1:=
- fI jf
+lemma jf:dH:=by obtain⟨K,hK,bounds⟩:=sV;refine⟨K,hK,?_⟩;intro p hp _ θ;let f:=kP p θ;refine⟨λq=>bK p q f,iB p hp.pos (uf p θ) (qT hp.pos θ), ?_⟩;intro q hq;obtain⟨t6,uP⟩:=Finset.mem_Icc.mp hq;let:NeZero q:=⟨by omega⟩;change ‖bK p q f‖/(p:Y)^2<=_;rw[mq (q:=q) p f];exact bounds p q hp.pos uP θ
+lemma gu: OMA.aV.H1:= fI jf
 end OMA.aI
 end
 end
-lemma dn.JJ:OMA.ek.H2:=
- _root_.OMA.aV.main _root_.OMA.aI.gu
-  _root_.aE.Child.j6
+lemma dn.JJ:OMA.ek.H2:= _root_.OMA.aV.main _root_.OMA.aI.gu _root_.aE.Child.j6
 end
 open OMA in
 theorem OMA.solution : type_of% @Erdos704.erdos_704.variants.davies_lower :=
