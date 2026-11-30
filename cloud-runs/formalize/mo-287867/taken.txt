@@ -1,0 +1,3 @@
+$ curl raw .../statements/mo-287867.lean -> 404  (2026-11-30T11:31:17Z)
+$ GitHub search repo:lefttosolve2/open-math-agents is:pr "mo-287867" in:title, titles matching mo-287867:
+287867 titles=[]

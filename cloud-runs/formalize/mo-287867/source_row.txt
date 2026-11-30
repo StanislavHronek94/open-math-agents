@@ -1,0 +1,5 @@
+===== 287867 | Variety of locally residually nilpotent groups | ['gr.group-theory'] | score 4 | ans 1 | 2017-12-06 | Giles Gardam | len 666
+Does there exist a variety of groups in which all finitely generated groups are residually nilpotent, and which contains some finitely generated group that is not nilpotent? That is, can a variety be locally residually nilpotent but not locally nilpotent?
+
+Note that a consequence of Theorem 4.5 of [Traustason, Gunnar. Milnor groups and (virtual) nilpotence. J. Group Theory 8 (2005), no. 2, 203–221. MR2126730] is that no such variety can be metabelian (since the varieties $\mathcal{A}_p \mathcal{A}$ and $\mathcal{A} \mathcal{A}_p$ contain finite non-nilpotent groups). It appears the difficulty is that residual nilpotence does not pass to quotients in general.
+

@@ -1,0 +1,11 @@
+===== 304388 | Higher degree of Hilbert's irreducibility theorem | ['ac.commutative-algebra'] | score 2 | ans 1 | 2018-07-06 | Adam Przeździecki | len 791
+A basic form of Hilbert's irreducibility theorem can be formulated as follows:
+
+Let $f(t,x)\in\mathbb{Q}[t,x]\setminus\mathbb{Q}[t]$ be an irreducible polynomial. There exist infinitely many linear polynomials $p(t)\in\mathbb{Q}[t]$, $p(t)=t-t_0$ such that $(p(t),f(t,x))$ is a maximal ideal of $\mathbb{Q}[t,x]$.
+
+My question is: can we drop the "linear" assumption above and have polynomials $p(t)$ of arbitrarily high degree? More precisely, is the following true:
+
+ Let $f(t,x)\in\mathbb{Q}[t,x]\setminus\mathbb{Q}[t]$ be an irreducible polynomial. Let $n$ be a positive integer. There exists a polynomial $p(t)\in\mathbb{Q}[t]$ such that $\deg p(t)>n$ and $(p(t),f(t,x))$ is a maximal ideal of $\mathbb{Q}[t,x]$.
+
+Of course $p(t)$ must be irreducible itself, but that's far from enough.
+

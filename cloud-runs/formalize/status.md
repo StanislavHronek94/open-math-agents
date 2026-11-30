@@ -81,3 +81,8 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-163210: DONE
 - mo-364189: DONE
 - mo-323537: DONE
+- mo-304388: DONE
+- mo-287867: DONE
+- mo-120742: DONE
+- mo-300429: DONE
+- mo-246936: DONE (bijection version; 2 ≤ n assumed)
