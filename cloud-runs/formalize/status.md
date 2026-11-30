@@ -74,4 +74,5 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-322332: DONE (states Question 1 of two)
 - mo-474516: DONE
 - mo-133791: DONE (states the first of three chained questions)
-- mo-269413: taken? no; unfaithful for a single theorem (warm-up question is definite, but the post's main questions are open-ended classifications; skipped)
+- mo-269413: open-ended (the main questions ask for classifications; only a side warm-up question is definite)
+- mo-359854: DONE
