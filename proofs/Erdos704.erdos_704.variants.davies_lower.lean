@@ -489,6 +489,7 @@ abbrev ab2:=@Rat.cast_def
 abbrev eah:=@pow_le_one₀
 abbrev Y:=ℝ
 noncomputable section
+abbrev Q:=@Fin
 abbrev ύ:=@Matrix.toEuclideanCLM
 abbrev ώ:=@ZMod.stdAddChar
 abbrev Ϗ:=@MeasurableSpace
@@ -541,35 +542,35 @@ def H2:Prop:=
   ∀ (P:Polynomial Y) (B:Y),
    P.eval 0=1->0<B->(∀ s:Y,0≤ s->-B≤P.eval (s^2)*Ω (s/(2*V)))→
    ∀ ε:Y,0<ε→
-    ∃ (m:ℕ) (ℓ:ℕ) (U:Fin ℓ->Ε (Fin d->ℤ))
-     (Z:Fin ℓ->(Fin d->ℤ)->(Fin d->ℤ)->Y) (o6 a:Y),
+    ∃ (m:ℕ) (ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℤ))
+     (Z:Q ℓ->(Q d->ℤ)->(Q d->ℤ)->Y) (o6 a:Y),
      0< m∧o6<B/(1+B)+ε∧
-     (∀ q (S:Ε (Fin d->ℤ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
-     1≤o6+a-∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,Z q u v∧
+     (∀ q (S:Ε (Q d->ℤ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
+     1≤o6+a-∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,Z q u v∧
      ∀ τ:Y,0≤τ→
-      0≤o6-∑ q:Fin ℓ,∑ u∈U q,Z q u u+a*Ω ((m:Y)*τ)-
-       ∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,
-        Z q u v*Ω (Real.sqrt (∑ i:Fin d,((v i-u i:ℤ):Y)^2)*τ)
+      0≤o6-∑ q:Q ℓ,∑ u∈U q,Z q u u+a*Ω ((m:Y)*τ)-
+       ∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,
+        Z q u v*Ω (Real.sqrt (∑ i:Q d,((v i-u i:ℤ):Y)^2)*τ)
 def H3:Prop:=
  ∀ (d:ℕ),5≤d→
   let Ω:Y->Y:=fun t=>
    (∫ u in (-1:Y)..1,Real.cos (2*V*t *u)*(1-u^2)^(((d:Y)-3)/2))/
    (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
-  ∀ (W:Ε (Fin d->ℤ)) (og:Y) (cw:(Fin d->ℤ)->Y),
+  ∀ (W:Ε (Q d->ℤ)) (og:Y) (cw:(Q d->ℤ)->Y),
    (∀ w∈W,w≠0)→
    (∀ τ:Y,0≤τ→
-    0≤og+∑ w∈W,cw w*Ω (Real.sqrt (∑ i:Fin d,((w i:ℤ):Y)^2)*τ))→
+    0≤og+∑ w∈W,cw w*Ω (Real.sqrt (∑ i:Q d,((w i:ℤ):Y)^2)*τ))→
    ∀ ε:Y,0<ε→
-    ∃ (L:ℕ) (ι:ℕ) (Γ:Fin ι->Ζ (Fin d) (Fin d) ℤ) (neg:Fin ι->Fin ι),
+    ∃ (L:ℕ) (ι:ℕ) (Γ:Q ι->Ζ (Q d) (Q d) ℤ) (neg:Q ι->Q ι),
      0<L∧0<ι∧Function.Involutive neg∧
      (∀ t,Γ (neg t)=-(Γ t))∧
-     (∀ t (w:Fin d->ℤ),
-      ∑ i:Fin d,(((Γ t).mulVec w i:ℤ):Y)^2=
-       (L:Y)^2*∑ i:Fin d,((w i:ℤ):Y)^2)∧
-     ∀ θ:Fin d->Y,
+     (∀ t (w:Q d->ℤ),
+      ∑ i:Q d,(((Γ t).mulVec w i:ℤ):Y)^2=
+       (L:Y)^2*∑ i:Q d,((w i:ℤ):Y)^2)∧
+     ∀ θ:Q d->Y,
       0<og+ε+(1/(ι:Y))*
-       ∑ t:Fin ι,∑ w∈W,
-        cw w*Real.cos (2*V*∑ i:Fin d,(((Γ t).mulVec w i:ℤ):Y)*θ i)
+       ∑ t:Q ι,∑ w∈W,
+        cw w*Real.cos (2*V*∑ i:Q d,(((Γ t).mulVec w i:ℤ):Y)*θ i)
 lemma ln {M:ℕ} [NeZero M] (a b c:O M):
   Complex.exp (2*V*ό*(((a+b).val:Y)*(c.val:Y)/(M:Y)))=
   Complex.exp (2*V*ό*((a.val:Y)*(c.val:Y)/(M:Y)))*
@@ -665,17 +666,17 @@ lemma zn {M:ℕ} [NeZero M] (x:O M):
     push_cast;field_simp [D3]
    rw [this,Complex.exp_int_mul_two_pi_mul_I]
   rw [Qb,X0,zero_div]
-lemma tj {d M:ℕ} [NeZero M] (x:Fin d->O M):
-  (∑ w:Fin d->O M,
+lemma tj {d M:ℕ} [NeZero M] (x:Q d->O M):
+  (∑ w:Q d->O M,
    Complex.exp (2*V*ό*
-    ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y)))=
+    ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y)))=
    if x=0 then ((M:ℂ)^d) else 0:=by
- set g:Fin d->O M->ℂ:=fun i a=>
+ set g:Q d->O M->ℂ:=fun i a=>
   Complex.exp (2*V*ό*(((x i).val:Y)*(a.val:Y)/(M:Y)))
- have oG:∀ w:Fin d->O M,
+ have oG:∀ w:Q d->O M,
    Complex.exp (2*V*ό*
-    ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))=
-   ∏ i:Fin d,g i (w i):=by
+    ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))=
+   ∏ i:Q d,g i (w i):=by
   intro w
   dsimp only [g]
   simp only [Complex.ofReal_sum]
@@ -684,32 +685,32 @@ lemma tj {d M:ℕ} [NeZero M] (x:Fin d->O M):
   congr 1;push_cast;ring
  simp_rw [oG]
  rw [← Fintype.prod_sum g]
- have mw:∀ i:Fin d,(∑ a:O M,g i a)=if x i=0 then (M:ℂ) else 0:=fun i=>
+ have mw:∀ i:Q d,(∑ a:O M,g i a)=if x i=0 then (M:ℂ) else 0:=fun i=>
   zn (x i)
  simp_rw [mw]
  by_cases hx:x=0
  ·subst hx
   simp
  ·simp only [hx,↓reduceIte]
-  have e9:∃ i:Fin d,x i≠0:=by by_contra Cv;push Not at Cv;exact hx (funext Cv)
+  have e9:∃ i:Q d,x i≠0:=by by_contra Cv;push Not at Cv;exact hx (funext Cv)
   obtain ⟨i₀,ig⟩:=e9;exact XQ (oI i₀) (by simp [ig])
-lemma z5 {d M:ℕ} [NeZero M] (w x y:Fin d->O M):
+lemma z5 {d M:ℕ} [NeZero M] (w x y:Q d->O M):
   Complex.exp (2*V*ό*
-   ∑ i:Fin d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))=
+   ∑ i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))=
   Complex.exp (2*V*ό*
-   ∑ i:Fin d,((y i).val:Y)*((w i).val:Y)/(M:Y))*
+   ∑ i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y))*
   ϙ ℂ (Complex.exp (2*V*ό*
-   ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
+   ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
  have Na:
    ϙ ℂ (Complex.exp (2*V*ό*
-    ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y)))=
+    ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y)))=
    Complex.exp (-(2*V*ό*
-    ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
+    ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):=by
   rw [← Complex.exp_conj]
   congr 1
   simp [KU,map_ofNat,Complex.conj_ofReal,Complex.conj_I]
  rw [Na,<-Complex.exp_add]
- have tk:∀ i:Fin d,
+ have tk:∀ i:Q d,
    Complex.exp (2*V*ό*(((y i-x i).val:Y)*((w i).val:Y)/(M:Y)))*
    Complex.exp (2*V*ό*(((x i).val:Y)*((w i).val:Y)/(M:Y)))=
    Complex.exp (2*V*ό*(((y i).val:Y)*((w i).val:Y)/(M:Y))):=by
@@ -717,40 +718,40 @@ lemma z5 {d M:ℕ} [NeZero M] (w x y:Fin d->O M):
   rw [← ln,Yf]
  have oG:
    Complex.exp (2*V*ό*
-    ∑ i:Fin d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))*
+    ∑ i:Q d,(((y-x) i).val:Y)*((w i).val:Y)/(M:Y))*
    Complex.exp (2*V*ό*
-    ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))=
+    ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))=
    Complex.exp (2*V*ό*
-    ∑ i:Fin d,((y i).val:Y)*((w i).val:Y)/(M:Y)):=by
+    ∑ i:Q d,((y i).val:Y)*((w i).val:Y)/(M:Y)):=by
   push_cast
   simp_rw [ew,Complex.exp_sum,<-Qw]
   exact Vz rfl fun i _=>tk i
  have e9:Complex.exp (2*V*ό*
-   ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))≠0:=Complex.exp_ne_zero _
+   ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))≠0:=Complex.exp_ne_zero _
  apply mul_right_cancel₀ e9
  rw [oG,<-Complex.exp_add]
  congr 1
  ring
-lemma x0 {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M)) (v:Fin d->O M):
+lemma x0 {d M:ℕ} [NeZero M] (A:Ε (Q d->O M)) (v:Q d->O M):
   (((∑ x∈A,∑ y∈A,if y-x=v then (1:Y) else 0:Y):Y):ℂ)=
   (1/((M:ℂ)^d))*
-   ∑ w:Fin d->O M,
+   ∑ w:Q d->O M,
     (Complex.normSq (∑ x∈A,Complex.exp (2*V*ό*
-     ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))):ℂ)*
+     ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))):ℂ)*
     ϙ ℂ (Complex.exp (2*V*ό*
-     ∑ i:Fin d,((v i).val:Y)*((w i).val:Y)/(M:Y))):=by
+     ∑ i:Q d,((v i).val:Y)*((w i).val:Y)/(M:Y))):=by
  have RY:((M:ℂ)^d)≠0:=L3 d (Nat.cast_ne_zero.mpr (NeZero.ne M))
- set χ:(Fin d->O M)->(Fin d->O M)->ℂ:=fun w x=>
+ set χ:(Q d->O M)->(Q d->O M)->ℂ:=fun w x=>
   Complex.exp (2*V*ό*
-   ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y))
+   ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y))
  have D5:∀ w x y,χ w (y-x)=χ w y *ϙ ℂ (χ w x):=fun w x y=>
   z5 w x y
- have Qc:∀ x y:Fin d->O M,
+ have Qc:∀ x y:Q d->O M,
    ((if y-x=v then (1:Y) else 0:Y):ℂ)=
-   (1/((M:ℂ)^d))*∑ w:Fin d->O M,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v):=by
+   (1/((M:ℂ)^d))*∑ w:Q d->O M,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v):=by
   intro x y
-  have h1:∑ w:Fin d->O M,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v)=
-    ∑ w:Fin d->O M,χ w (y-x-v):=by
+  have h1:∑ w:Q d->O M,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v)=
+    ∑ w:Q d->O M,χ w (y-x-v):=by
    refine b_ rfl fun w _=> ?_
    rw [D5 w v (y-x),D5 w x y]
   rw [h1,tj]
@@ -762,7 +763,7 @@ lemma x0 {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M)) (v:Fin d->O M):
  conv_lhs=>simp only [Complex.ofReal_sum]
  simp_rw [Qc,<-ew]
  congr 1
- trans ∑ x∈A,∑ w:Fin d->O M,
+ trans ∑ x∈A,∑ w:Q d->O M,
    ∑ y∈A,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v)
  ·refine b_ rfl fun x _=>iP
  rw [iP]
@@ -774,7 +775,7 @@ lemma x0 {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M)) (v:Fin d->O M):
  change ∑ x∈A,∑ y∈A,χ w y *ϙ ℂ (χ w x)*ϙ ℂ (χ w v)=
    ((Complex.normSq (∑ x∈A,χ w x):Y):ℂ)*ϙ ℂ (χ w v)
  rw [bB]
- have FI:∀ (a b:(Fin d->O M)->ℂ) (c:ℂ),
+ have FI:∀ (a b:(Q d->O M)->ℂ) (c:ℂ),
    (∑ x∈A,∑ y∈A,a y *b x*c)=((∑ y∈A,a y)*(∑ x∈A,b x))*c:=by
   intro a b c
   rw [nA,nA]
@@ -783,24 +784,24 @@ lemma x0 {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M)) (v:Fin d->O M):
   rw [ew,nA]
  exact FI (fun y=>χ w y) (fun x=>ϙ ℂ (χ w x)) (ϙ ℂ (χ w v))
 lemma tn {ι d M:ℕ} [NeZero M]
-  (Γ:Fin ι->Ζ (Fin d) (Fin d) ℤ) (neg:Fin ι->Fin ι)
+  (Γ:Q ι->Ζ (Q d) (Q d) ℤ) (neg:Q ι->Q ι)
   (oz:Function.Involutive neg) (z6:∀ t,Γ (neg t)=-(Γ t))
-  (u:Fin d->ℤ) (w:Fin d->O M):
-  (∑ t:Fin ι,ϙ ℂ (Complex.exp (2*V*ό*
-   ∑ i:Fin d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y))))=
-  ((∑ t:Fin ι,Real.cos (2*V*
-   ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ):=by
- have mx:∀ t:Fin ι,
+  (u:Q d->ℤ) (w:Q d->O M):
+  (∑ t:Q ι,ϙ ℂ (Complex.exp (2*V*ό*
+   ∑ i:Q d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y))))=
+  ((∑ t:Q ι,Real.cos (2*V*
+   ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ):=by
+ have mx:∀ t:Q ι,
    ϙ ℂ (Complex.exp (2*V*ό*
-    ∑ i:Fin d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y)))=
+    ∑ i:Q d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y)))=
    Complex.exp (-(2*V*ό*
-    ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):=by
+    ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):=by
   intro t
   have h1:
     Complex.exp (2*V*ό*
-     ∑ i:Fin d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y))=
+     ∑ i:Q d,((((Γ t).mulVec u i:O M).val:Y)*((w i).val:Y))/(M:Y))=
     Complex.exp (2*V*ό*
-     ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))):=by
+     ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))):=by
    simp only [Complex.ofReal_sum]
    rw [ew,ew,Complex.exp_sum,Complex.exp_sum]
    refine Vz rfl fun i _=> ?_
@@ -811,55 +812,55 @@ lemma tn {ι d M:ℕ} [NeZero M]
   congr 1
   simp [KU,map_ofNat,Complex.conj_ofReal,Complex.conj_I]
  simp_rw [mx]
- set f:Fin ι->Y:=fun t=>
-  2*V*∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))
+ set f:Q ι->Y:=fun t=>
+  2*V*∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))
  have Nb:∀ t,f (neg t)=-(f t):=by intro t;dsimp only [f];rw [z6 t];simp only [Matrix.neg_mulVec,Pi.neg_apply,Int.cast_neg,neg_mul,aaz,mul_neg]
  have h2:
-   (2:ℂ)*∑ t:Fin ι,Complex.exp (-(f t:ℂ)*ό)=
-   (2:ℂ)*∑ t:Fin ι,(Real.cos (f t):ℂ):=by
-  have Vn:∑ t:Fin ι,Complex.exp (-(f t:ℂ)*ό)=
-    ∑ t:Fin ι,Complex.exp (-(f (neg t):ℂ)*ό):=
+   (2:ℂ)*∑ t:Q ι,Complex.exp (-(f t:ℂ)*ό)=
+   (2:ℂ)*∑ t:Q ι,(Real.cos (f t):ℂ):=by
+  have Vn:∑ t:Q ι,Complex.exp (-(f t:ℂ)*ό)=
+    ∑ t:Q ι,Complex.exp (-(f (neg t):ℂ)*ό):=
    (PU (Function.Involutive.toPerm neg oz) _).symm
   calc
-   (2:ℂ)*∑ t:Fin ι,Complex.exp (-(f t:ℂ)*ό)
-     =(∑ t:Fin ι,Complex.exp (-(f t:ℂ)*ό))+
-      (∑ t:Fin ι,Complex.exp (-(f (neg t):ℂ)*ό)):=by rw [two_mul];congr 1
-   _=∑ t:Fin ι,(Complex.exp (-(f t:ℂ)*ό)+
+   (2:ℂ)*∑ t:Q ι,Complex.exp (-(f t:ℂ)*ό)
+     =(∑ t:Q ι,Complex.exp (-(f t:ℂ)*ό))+
+      (∑ t:Q ι,Complex.exp (-(f (neg t):ℂ)*ό)):=by rw [two_mul];congr 1
+   _=∑ t:Q ι,(Complex.exp (-(f t:ℂ)*ό)+
       Complex.exp ((f t:ℂ)*ό)):=by
        rw [← f_];refine b_ rfl fun t _=> ?_
        rw [Nb t];push_cast;simp
-   _=∑ t:Fin ι,(2:ℂ)*(Real.cos (f t):ℂ):=by
+   _=∑ t:Q ι,(2:ℂ)*(Real.cos (f t):ℂ):=by
        refine b_ rfl fun t _=> ?_
        rw [Complex.exp_mul_I,Complex.exp_mul_I];simp only [Complex.cos_neg,Complex.sin_neg,<-Complex.ofReal_cos];ring
-   _=(2:ℂ)*∑ t:Fin ι,(Real.cos (f t):ℂ):=by rw [ew]
- have heq:(∑ t:Fin ι,Complex.exp (-(2*(V:ℂ)*ό*
-   ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))))=
-   ∑ t:Fin ι,Complex.exp (-(f t:ℂ)*ό):=by
+   _=(2:ℂ)*∑ t:Q ι,(Real.cos (f t):ℂ):=by rw [ew]
+ have heq:(∑ t:Q ι,Complex.exp (-(2*(V:ℂ)*ό*
+   ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))))=
+   ∑ t:Q ι,Complex.exp (-(f t:ℂ)*ό):=by
   refine b_ rfl fun t _=> ?_
   dsimp only [f];congr 1;push_cast;ring
  rw [heq]
  have wz:=n8 (by norm_num:(2:ℂ)≠0) h2
  simpa [f] using wz
-lemma mz {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M))
-  (U:Ε (Fin d->ℤ)) (Z:(Fin d->ℤ)->(Fin d->ℤ)->Y)
+lemma mz {d M:ℕ} [NeZero M] (A:Ε (Q d->O M))
+  (U:Ε (Q d->ℤ)) (Z:(Q d->ℤ)->(Q d->ℤ)->Y)
   (hZ:∀ S⊆U,0≤∑ u∈S,∑ v∈S,Z u v)
-  (T:Ζ (Fin d) (Fin d) ℤ):
+  (T:Ζ (Q d) (Q d) ℤ):
   0≤∑ u∈U,∑ v∈U,Z u v*
    ∑ x∈A,∑ y∈A,
     if y-x=(fun i=>(T.mulVec (v-u) i:O M)) then (1:Y) else 0:=by
  classical
- set emb:(Fin d->ℤ)->(Fin d->O M):=fun u i=>(T.mulVec u i:O M)
+ set emb:(Q d->ℤ)->(Q d->O M):=fun u i=>(T.mulVec u i:O M)
  have FJ:∀ u v,(fun i=>(T.mulVec (v-u) i:O M))=emb v-emb u:=by intro u v;ext i;simp [emb,Matrix.mulVec_sub]
  have FK:∀ u v,
    (∑ x∈A,∑ y∈A,if y-x=emb v-emb u then (1:Y) else 0)=
-   ∑ s:Fin d->O M,
+   ∑ s:Q d->O M,
     if s+emb u∈A∧s+emb v∈A then (1:Y) else 0:=by
   intro u v
   have h1:∀ x∈A,
     (∑ y∈A,if y-x=emb v-emb u then (1:Y) else 0)=
     if x-emb u+emb v∈A then (1:Y) else 0:=by
    intro x _
-   have heq:∀ y:Fin d->O M,(y-x=emb v-emb u)↔y=x-emb u+emb v:=by
+   have heq:∀ y:Q d->O M,(y-x=emb v-emb u)↔y=x-emb u+emb v:=by
     intro y;constructor<;>intro h
     ·calc y=(y-x)+x:=by abel
       _=(emb v-emb u)+x:=by rw [h]
@@ -869,7 +870,7 @@ lemma mz {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M))
    simp [aaf]
   rw [b_ rfl h1]
   have h2:(∑ x∈A,if x-emb u+emb v∈A then (1:Y) else 0)=
-    ∑ x:Fin d->O M,if x∈A∧x-emb u+emb v∈A then (1:Y) else 0:=by
+    ∑ x:Q d->O M,if x∈A∧x-emb u+emb v∈A then (1:Y) else 0:=by
    rw [show A=Finset.univ.filter (fun x=>x∈A) by ext x;simp,Yq]
    refine b_ rfl fun x _=>by split_ifs<;>simp_all
   rw [h2]
@@ -877,22 +878,22 @@ lemma mz {d M:ℕ} [NeZero M] (A:Ε (Fin d->O M))
   simp [Equiv.subRight_apply,Yf]
  simp_rw [FJ,FK,ew]
  have Nc:
-   (∑ u∈U,∑ v∈U,∑ s:Fin d->O M,
+   (∑ u∈U,∑ v∈U,∑ s:Q d->O M,
     Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0))=
-   ∑ s:Fin d->O M,∑ u∈U,∑ v∈U,
+   ∑ s:Q d->O M,∑ u∈U,∑ v∈U,
     Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0):=by
   calc
-   (∑ u∈U,∑ v∈U,∑ s:Fin d->O M,
+   (∑ u∈U,∑ v∈U,∑ s:Q d->O M,
      Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0))
-     =∑ u∈U,∑ s:Fin d->O M,∑ v∈U,
+     =∑ u∈U,∑ s:Q d->O M,∑ v∈U,
        Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0):=
       b_ rfl fun _ _=>iP
-   _=∑ s:Fin d->O M,∑ u∈U,∑ v∈U,
+   _=∑ s:Q d->O M,∑ u∈U,∑ v∈U,
       Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0):=iP
  rw [Nc]
  apply DB
  intro s _
- let S:Ε (Fin d->ℤ):=U.filter (fun u=>s+emb u∈A)
+ let S:Ε (Q d->ℤ):=U.filter (fun u=>s+emb u∈A)
  have hS:S⊆U:=Finset.filter_subset _ _
  have RZ:
    (∑ u∈U,∑ v∈U,Z u v*(if s+emb u∈A∧s+emb v∈A then (1:Y) else 0))=
@@ -922,10 +923,10 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
  obtain ⟨m,ℓ,U,Z,o6,a,Mf,RM,Pp,bB,z7⟩:=
   h2 d t4 P B R0 Cw Ib ε hε
  have Hs:0<d:=by omega
- let w₀ :Fin d->ℤ:=fun i=>if i.val=0 then (m:ℤ) else 0
+ let w₀ :Q d->ℤ:=fun i=>if i.val=0 then (m:ℤ) else 0
  have h7:w₀ ≠0:=by intro h0;have:=IV h0 ⟨0,Hs⟩;simp only [w₀,VA,↓reduceIte] at this;exact (Nat.cast_ne_zero.mpr Mf.ne') this
- have t5:Real.sqrt (∑ i:Fin d,((w₀ i:ℤ):Y)^2)=(m:Y):=by
-  have nZ:∑ i:Fin d,((w₀ i:ℤ):Y)^2=(m:Y)^2:=by
+ have t5:Real.sqrt (∑ i:Q d,((w₀ i:ℤ):Y)^2)=(m:Y):=by
+  have nZ:∑ i:Q d,((w₀ i:ℤ):Y)^2=(m:Y)^2:=by
    rw [r_ ⟨0,Hs⟩]
    ·simp [w₀]
    ·intro i _ hi
@@ -933,25 +934,25 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
     simp [w₀,Mg]
    ·intro h;exact absurd (oI _) h
   rw [nZ,Real.sqrt_sq (nD m)]
- let W:Ε (Fin d->ℤ):=
-  insert w₀ ((Finset.univ:Ε (Fin ℓ)).biUnion fun q=>
+ let W:Ε (Q d->ℤ):=
+  insert w₀ ((Finset.univ:Ε (Q ℓ)).biUnion fun q=>
    (U q).biUnion fun u=>((U q).erase u).image fun v=>v-u)
  have Pq:∀ w∈W,w≠0:=by
   intro w hw;rcases Finset.mem_insert.mp hw with rfl | B4
   ·exact h7
   ·obtain ⟨q,_,h1⟩:=Finset.mem_biUnion.mp B4
    obtain ⟨u,_,h2⟩:=Finset.mem_biUnion.mp h1;obtain ⟨v,hv,rfl⟩:=Finset.mem_image.mp h2;exact sub_ne_zero.mpr (Finset.ne_of_mem_erase hv)
- let og:Y:= o6-∑ q:Fin ℓ,∑ u∈U q,Z q u u;let cw:(Fin d->ℤ)->Y:=fun w=>
+ let og:Y:= o6-∑ q:Q ℓ,∑ u∈U q,Z q u u;let cw:(Q d->ℤ)->Y:=fun w=>
   (if w=w₀ then a else 0)-
-   ∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,if v-u=w then Z q u v else 0
- have x3:∀ f:(Fin d->ℤ)->Y,
+   ∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,if v-u=w then Z q u v else 0
+ have x3:∀ f:(Q d->ℤ)->Y,
    (∑ w∈W,cw w*f w)=
-   a*f w₀ -∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v*f (v-u):=by
+   a*f w₀ -∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v*f (v-u):=by
   intro f
   have eD:
     (∑ w∈W,cw w*f w)=
     (∑ w∈W,(if w=w₀ then a else 0)*f w)-
-    ∑ w∈W,(∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,
+    ∑ w∈W,(∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,
       if v-u=w then Z q u v else 0)*f w:=by
    rw [← wD]
    exact b_ rfl fun w _=>sub_mul _ _ _
@@ -962,9 +963,9 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
    ·intro w _ hw;simp [hw]
    ·intro h;exact absurd (eai _ _) h
   have hB:
-    (∑ w∈W,(∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,
+    (∑ w∈W,(∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,
       if v-u=w then Z q u v else 0)*f w)=
-    ∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v*f (v-u):=by
+    ∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v*f (v-u):=by
    simp_rw [nA]
    rw [iP]
    refine b_ rfl fun q _=> ?_
@@ -983,7 +984,7 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
  have Mh:∀ τ:Y,0≤τ→
    0≤og+∑ w∈W,cw w*
     ((∫ u in (-1:Y)..1,Real.cos (2*V*
-        (Real.sqrt (∑ i:Fin d,((w i:ℤ):Y)^2)*τ)*u)*
+        (Real.sqrt (∑ i:Q d,((w i:ℤ):Y)^2)*τ)*u)*
         (1-u^2)^(((d:Y)-3)/2))/
       (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))):=by
   intro τ p8
@@ -996,15 +997,15 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
   h3 d t4 W og cw Pq Mh ε hε
  have JN:(0:Y)<ι:=by exact_mod_cast JL
  have Qd:(0:Y)<(m:Y)*(L:Y):=by positivity
- let E:(Fin d->ℤ)->ο Y (Fin d):=
+ let E:(Q d->ℤ)->ο Y (Q d):=
   fun x=>WithLp.toLp 2 fun i=>((x i:ℤ):Y)/((m:Y)*(L:Y))
- have JO:∀ (x:Fin d->ℤ) (t:Fin ι),
+ have JO:∀ (x:Q d->ℤ) (t:Q ι),
    (Erdos704.unitDistanceGraph d).Adj (E x) (E (x+(Γ t).mulVec w₀)):=by
   intro x t
   change dist (E x) (E (x+(Γ t).mulVec w₀))=1
   rw [EuclideanSpace.dist_eq]
-  have eD:∑ i:Fin d,dist ((E x) i) ((E (x+(Γ t).mulVec w₀)) i)^2=1:=by
-   have oi:∀ i:Fin d,
+  have eD:∑ i:Q d,dist ((E x) i) ((E (x+(Γ t).mulVec w₀)) i)^2=1:=by
+   have oi:∀ i:Q d,
       dist ((E x) i) ((E (x+(Γ t).mulVec w₀)) i)^2=
       (((Γ t).mulVec w₀ i:ℤ):Y)^2/((m:Y)*(L:Y))^2:=by
     intro i
@@ -1014,15 +1015,15 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
     rw [aaM]
     push_cast
     ring
-   simp_rw [oi,<-Tp,JM t w₀];have Ic:∑ i:Fin d,((w₀ i:ℤ):Y)^2=(m:Y)^2:=by rw [← Real.sq_sqrt (DB fun i _=>eF _),t5]
+   simp_rw [oi,<-Tp,JM t w₀];have Ic:∑ i:Q d,((w₀ i:ℤ):Y)^2=(m:Y)^2:=by rw [← Real.sq_sqrt (DB fun i _=>eF _),t5]
    rw [Ic];field_simp [Qd.ne']
   rw [eD,Real.sqrt_one]
- let ρ:ℕ:=(∑ t:Fin ι,∑ i:Fin d,((Γ t).mulVec w₀ i).natAbs)+1;have JQ:∀ (t:Fin ι) (i:Fin d),((Γ t).mulVec w₀ i).natAbs<ρ:=by
-  intro t i;have h1:((Γ t).mulVec w₀ i).natAbs≤∑ j:Fin d,((Γ t).mulVec w₀ j).natAbs:=
+ let ρ:ℕ:=(∑ t:Q ι,∑ i:Q d,((Γ t).mulVec w₀ i).natAbs)+1;have JQ:∀ (t:Q ι) (i:Q d),((Γ t).mulVec w₀ i).natAbs<ρ:=by
+  intro t i;have h1:((Γ t).mulVec w₀ i).natAbs≤∑ j:Q d,((Γ t).mulVec w₀ j).natAbs:=
    zy (f:=fun j=>((Γ t).mulVec w₀ j).natAbs) (fun _ _=>U_ _) (oI i)
-  have h2:(∑ j:Fin d,((Γ t).mulVec w₀ j).natAbs)≤
-    ∑ s:Fin ι,∑ j:Fin d,((Γ s).mulVec w₀ j).natAbs:=
-   zy (f:=fun s=>∑ j:Fin d,((Γ s).mulVec w₀ j).natAbs) (fun _ _=>U_ _) (oI t)
+  have h2:(∑ j:Q d,((Γ t).mulVec w₀ j).natAbs)≤
+    ∑ s:Q ι,∑ j:Q d,((Γ s).mulVec w₀ j).natAbs:=
+   zy (f:=fun s=>∑ j:Q d,((Γ s).mulVec w₀ j).natAbs) (fun _ _=>U_ _) (oI t)
   omega
  have Pr:∀ N:ℕ,
    (((2*N+1:ℕ):Y)/((2*N+1+2*ρ:ℕ):Y))^d*(k:Y)⁻¹≤o6+ε:=by
@@ -1030,29 +1031,29 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
   set M:ℕ:=2*N+1+2*ρ with Ve
   have zW:0<M:=by omega
   have:NeZero M:=⟨zW.ne'⟩
-  let QN:Ε (Fin d->ℤ):=Fintype.piFinset fun _:Fin d=>Finset.Icc (-(N:ℤ)) (N:ℤ)
+  let QN:Ε (Q d->ℤ):=Fintype.piFinset fun _:Q d=>Finset.Icc (-(N:ℤ)) (N:ℤ)
   have FM:QN.card=(2*N+1)^d:=by
    simp only [QN,Fintype.card_piFinset,Int.card_Icc];have hlen:((N:ℤ)+1+(N:ℤ)).toNat=2*N+1:=by omega
    simp [hlen]
-  have Ps:∃ iC:Fin k,(2*N+1)^d≤k*(QN.filter fun x=>col (E x)=iC).card:=by
-   have hsum:∑ iC:Fin k,(QN.filter fun x=>col (E x)=iC).card=QN.card:=by
+  have Ps:∃ iC:Q k,(2*N+1)^d≤k*(QN.filter fun x=>col (E x)=iC).card:=by
+   have hsum:∑ iC:Q k,(QN.filter fun x=>col (E x)=iC).card=QN.card:=by
     rw [← XR]
     · congr 1;ext x;simp
     · intro a _ b _ hab
       exact Finset.disjoint_filter.mpr fun x _ ha hb=>hab (ha.symm.trans hb)
-   have Ie:(Finset.univ:Ε (Fin k)).Nonempty:=⟨⟨0,Hr⟩,oI _⟩;obtain ⟨iC,_,zX⟩:=WE (Finset.univ:Ε (Fin k))
+   have Ie:(Finset.univ:Ε (Q k)).Nonempty:=⟨⟨0,Hr⟩,oI _⟩;obtain ⟨iC,_,zX⟩:=WE (Finset.univ:Ε (Q k))
     (fun iC=>(QN.filter fun x=>col (E x)=iC).card) Ie
    refine ⟨iC, ?_⟩
    calc
        (2*N+1)^d=QN.card:=FM.symm
-    _=∑ c₁ :Fin k,(QN.filter fun x=>col (E x)=c₁).card:=hsum.symm
-    _≤∑ _:Fin k,(QN.filter fun x=>col (E x)=iC).card:=
+    _=∑ c₁ :Q k,(QN.filter fun x=>col (E x)=c₁).card:=hsum.symm
+    _≤∑ _:Q k,(QN.filter fun x=>col (E x)=iC).card:=
          kq fun c₁ _=>zX c₁ (oI c₁)
     _=k*(QN.filter fun x=>col (E x)=iC).card:=by simp
   obtain ⟨iC,zX⟩:=Ps
-  set AN:Ε (Fin d->ℤ):=QN.filter fun x=>col (E x)=iC
-  let FN:(Fin d->ℤ)->(Fin d->O M):=fun x i=>(x i:O M)
-  have FO:Set.InjOn FN (AN:Set (Fin d->ℤ)):=by
+  set AN:Ε (Q d->ℤ):=QN.filter fun x=>col (E x)=iC
+  let FN:(Q d->ℤ)->(Q d->O M):=fun x i=>(x i:O M)
+  have FO:Set.InjOn FN (AN:Set (Q d->ℤ)):=by
    intro x hx y hy uE;have JT:x∈QN:=(Finset.mem_filter.mp hx).1;have JU:y∈QN:=(Finset.mem_filter.mp hy).1;ext i;have R2:=Finset.mem_Icc.mp (Fintype.mem_piFinset.mp JT i);have R3:=Finset.mem_Icc.mp (Fintype.mem_piFinset.mp JU i);have z4:=IV uE i;have dT:(M:ℤ)∣y i-x i:=
     (V5 (x i) (y i) M).mp z4
    obtain ⟨q,hq⟩:=dT;have bw: |y i-x i| <(M:ℤ):=by rw [abs_lt];constructor<;>omega
@@ -1061,13 +1062,13 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
     have h1:(M:ℤ)≤ |y i-x i| :=by rw [hq,oe,q_ (by exact_mod_cast zW:(0:ℤ)<M)];nlinarith
     omega
    rw [t6,mul_zero] at hq;omega
-  set kW:Ε (Fin d->O M):=AN.image FN
+  set kW:Ε (Q d->O M):=AN.image FN
   have t7:kW.card=AN.card:=Finset.card_image_of_injOn FO
   have D6:0<kW.card:=by
    rw [t7];by_contra h0;have Hu:AN.card=0:=by omega
    rw [Hu,mul_zero] at zX;have:0<(2*N+1)^d:=by positivity
    omega
-  have JV:∀ x∈kW,∀ y∈kW,∀ t:Fin ι,
+  have JV:∀ x∈kW,∀ y∈kW,∀ t:Q ι,
     y-x≠(fun i=>((Γ t).mulVec w₀ i:O M)):=by
    intro x hx y hy t heq
    obtain ⟨x₀,Hv,rfl⟩:=Finset.mem_image.mp hx
@@ -1090,38 +1091,38 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
    have JW:=JO x₀ t
    rw [← Pt] at JW
    exact col.valid JW (R4.trans R5.symm)
-  let ku:(Fin d->O M)->Y:=fun v=>
+  let ku:(Q d->O M)->Y:=fun v=>
    ∑ x∈kW,∑ y∈kW,if y-x=v then (1:Y) else 0
-  let Q:Y:=
+  let aa2:Y:=
    (o6+ε)*(kW.card:Y)+
-   (1/(ι:Y))*(a*∑ t:Fin ι,ku (fun i=>((Γ t).mulVec w₀ i:O M)))-
-   (1/(ι:Y))*∑ t:Fin ι,∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,
+   (1/(ι:Y))*(a*∑ t:Q ι,ku (fun i=>((Γ t).mulVec w₀ i:O M)))-
+   (1/(ι:Y))*∑ t:Q ι,∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,
     Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M))
-  have FQ:Q≤(o6+ε)*(kW.card:Y):=by
-   have Nd:∑ t:Fin ι,ku (fun i=>((Γ t).mulVec w₀ i:O M))=0:=by apply X1;intro t _;dsimp only [ku];apply X1;intro x hx;apply X1;intro y hy;rw [Qz (JV x hx y hy t)]
-   have Pu:0≤∑ t:Fin ι,∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,
+  have FQ:aa2≤(o6+ε)*(kW.card:Y):=by
+   have Nd:∑ t:Q ι,ku (fun i=>((Γ t).mulVec w₀ i:O M))=0:=by apply X1;intro t _;dsimp only [ku];apply X1;intro x hx;apply X1;intro y hy;rw [Qz (JV x hx y hy t)]
+   have Pu:0≤∑ t:Q ι,∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,
       Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M)):=
     DB fun t _=>DB fun q _=>
       mz kW (U q) (Z q) (Pp q) (Γ t)
-   have R7:0≤(1/(ι:Y))*∑ t:Fin ι,∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,
+   have R7:0≤(1/(ι:Y))*∑ t:Q ι,∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,
       Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M)):=
     e4 (by positivity) Pu
-   dsimp only [Q];rw [Nd,mul_zero,mul_zero,R_];linarith
-  have FR:(kW.card:Y)^2/((M:Y)^d)≤Q:=by
+   dsimp only [aa2];rw [Nd,mul_zero,mul_zero,R_];linarith
+  have FR:(kW.card:Y)^2/((M:Y)^d)≤aa2:=by
    have Mj:ku 0=(kW.card:Y):=by
     dsimp only [ku];have:∀ x∈kW,(∑ y∈kW,if y-x=0 then (1:Y) else 0)=1:=by
-      intro x hx;have heq:∀ y:Fin d->O M,(y-x=0)↔y=x:=fun y=>Zp
+      intro x hx;have heq:∀ y:Q d->O M,(y-x=0)↔y=x:=fun y=>Zp
       simp_rw [heq];rw [aaf kW x,VI hx]
     rw [b_ rfl this];simp
-   have JX:Q=
+   have JX:aa2=
       (og+ε)*ku 0+
-      (1/(ι:Y))*∑ t:Fin ι,∑ w∈W,
+      (1/(ι:Y))*∑ t:Q ι,∑ w∈W,
         cw w*ku (fun i=>((Γ t).mulVec w i:O M)):=by
-    have iD:∀ t:Fin ι,
-        (∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,
+    have iD:∀ t:Q ι,
+        (∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,
          Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M)))=
-        (∑ q:Fin ℓ,∑ u∈U q,Z q u u)*ku 0+
-        ∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,
+        (∑ q:Q ℓ,∑ u∈U q,Z q u u)*ku 0+
+        ∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,
          Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M)):=by
       intro t
       rw [nA,<-f_]
@@ -1129,58 +1130,58 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
       rw [nA,<-f_]
       refine b_ rfl fun u hu=> ?_
       rw [← YY _ _ hu]
-      have Nf:(fun i:Fin d=>((Γ t).mulVec (u-u) i:O M))=0:=by ext i;simp [Matrix.mulVec_zero]
+      have Nf:(fun i:Q d=>((Γ t).mulVec (u-u) i:O M))=0:=by ext i;simp [Matrix.mulVec_zero]
       rw [Nf]
-    have Mk:∀ t:Fin ι,
+    have Mk:∀ t:Q ι,
         (∑ w∈W,cw w*ku (fun i=>((Γ t).mulVec w i:O M)))=
         a*ku (fun i=>((Γ t).mulVec w₀ i:O M))-
-        ∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,
+        ∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,
          Z q u v*ku (fun i=>((Γ t).mulVec (v-u) i:O M)):=fun t=>
       x3 (fun w=>ku (fun i=>((Γ t).mulVec w i:O M)))
-    dsimp only [Q,og]
+    dsimp only [aa2,og]
     simp_rw [iD,Mk]
     rw [f_,wD,
       t_,N_,g_,wk,
       <-ew,Mj]
     field_simp [JN.ne']
     ring
-   set qC:(Fin d->O M)->Y:=fun w=>
+   set qC:(Q d->O M)->Y:=fun w=>
     Complex.normSq (∑ x∈kW,Complex.exp (2*V*ό*
-      ∑ i:Fin d,((x i).val:Y)*((w i).val:Y)/(M:Y)))
-   set il:(Fin d->O M)->Y:=fun w=>
-    og+ε+(1/(ι:Y))*∑ t:Fin ι,∑ u∈W,
+      ∑ i:Q d,((x i).val:Y)*((w i).val:Y)/(M:Y)))
+   set il:(Q d->O M)->Y:=fun w=>
+    og+ε+(1/(ι:Y))*∑ t:Q ι,∑ u∈W,
       cw u*Real.cos (2*V*
-        ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))
-   have Cy:Q=(1/((M:Y)^d))*∑ w:Fin d->O M,qC w*il w:=by
-    apply Complex.ofReal_injective;rw [JX];push_cast;have JY:∀ v:Fin d->O M,((ku v:Y):ℂ)=
-        (1/((M:ℂ)^d))*∑ w:Fin d->O M,(qC w:ℂ)*
+        ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))
+   have Cy:aa2=(1/((M:Y)^d))*∑ w:Q d->O M,qC w*il w:=by
+    apply Complex.ofReal_injective;rw [JX];push_cast;have JY:∀ v:Q d->O M,((ku v:Y):ℂ)=
+        (1/((M:ℂ)^d))*∑ w:Q d->O M,(qC w:ℂ)*
          ϙ ℂ (Complex.exp (2*V*ό*
-          ∑ i:Fin d,((v i).val:Y)*((w i).val:Y)/(M:Y))):=fun v=>
+          ∑ i:Q d,((v i).val:Y)*((w i).val:Y)/(M:Y))):=fun v=>
       x0 kW v
-    rw [JY 0];have Cz:∀ w:Fin d->O M,
+    rw [JY 0];have Cz:∀ w:Q d->O M,
         ϙ ℂ (Complex.exp (2*V*ό*
-         ∑ i:Fin d,(((0:Fin d->O M) i).val:Y)*((w i).val:Y)/(M:Y)))=1:=by
+         ∑ i:Q d,(((0:Q d->O M) i).val:Y)*((w i).val:Y)/(M:Y)))=1:=by
       intro w;simp
     simp_rw [Cz,x4];have JZ:
-        (∑ t:Fin ι,∑ u∈W,
+        (∑ t:Q ι,∑ u∈W,
          (cw u:ℂ)*(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
-        (1/((M:ℂ)^d))*∑ w:Fin d->O M,(qC w:ℂ)*
-         (∑ t:Fin ι,∑ u∈W,(cw u:ℂ)*
+        (1/((M:ℂ)^d))*∑ w:Q d->O M,(qC w:ℂ)*
+         (∑ t:Q ι,∑ u∈W,(cw u:ℂ)*
           (Real.cos (2*V*
-           ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))):ℂ)):=by
+           ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y))):ℂ)):=by
       have z9:
-         (∑ t:Fin ι,∑ u∈W,
+         (∑ t:Q ι,∑ u∈W,
           (cw u:ℂ)*(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
          ∑ u∈W,(cw u:ℂ)*
-          ∑ t:Fin ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ):=by
+          ∑ t:Q ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ):=by
         rw [iP]
         refine b_ rfl fun u _=>(ew _ _ _).symm
       rw [z9]
       have J0:∀ u∈W,
-         (∑ t:Fin ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
-         (1/((M:ℂ)^d))*∑ w:Fin d->O M,(qC w:ℂ)*
-          ((∑ t:Fin ι,Real.cos (2*V*
-           ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ):=by
+         (∑ t:Q ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
+         (1/((M:ℂ)^d))*∑ w:Q d->O M,(qC w:ℂ)*
+          ((∑ t:Q ι,Real.cos (2*V*
+           ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ):=by
         intro u _
         simp_rw [JY,<-ew]
         congr 1
@@ -1188,10 +1189,10 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
         refine b_ rfl fun w _=> ?_
         rw [← ew,tn Γ neg FL z6 u w]
       have Ig:
-         (∑ u∈W,(cw u:ℂ)*∑ t:Fin ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
-         ∑ u∈W,(cw u:ℂ)*((1/((M:ℂ)^d))*∑ w:Fin d->O M,(qC w:ℂ)*
-          ((∑ t:Fin ι,Real.cos (2*V*
-           ∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ)):=
+         (∑ u∈W,(cw u:ℂ)*∑ t:Q ι,(ku (fun i=>((Γ t).mulVec u i:O M)):ℂ))=
+         ∑ u∈W,(cw u:ℂ)*((1/((M:ℂ)^d))*∑ w:Q d->O M,(qC w:ℂ)*
+          ((∑ t:Q ι,Real.cos (2*V*
+           ∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*(((w i).val:Y)/(M:Y)))):ℂ)):=
         b_ rfl fun u hu=>by rw [J0 u hu]
       rw [Ig]
       simp_rw [QD (cw _:ℂ) (1/((M:ℂ)^d)),<-ew]
@@ -1206,28 +1207,28 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
       eG (1/((M:ℂ)^d)),<-V7,ew,ew,
       <-f_]
     congr 1;refine b_ rfl fun w _=>by ring
-   rw [Cy];have Aa:∀ w:Fin d->O M,0≤qC w*il w:=by intro w;apply e4 (Complex.normSq_nonneg _);exact (z8 (fun i=>((w i).val:Y)/(M:Y))).le
-   have Ih:qC 0*il 0≤∑ w:Fin d->O M,qC w*il w:=
+   rw [Cy];have Aa:∀ w:Q d->O M,0≤qC w*il w:=by intro w;apply e4 (Complex.normSq_nonneg _);exact (z8 (fun i=>((w i).val:Y)/(M:Y))).le
+   have Ih:qC 0*il 0≤∑ w:Q d->O M,qC w*il w:=
     zy (fun w _=>Aa w) (oI 0)
    have Ng:qC 0=(kW.card:Y)^2:=by dsimp only [qC];simp [sq]
    have R8:1≤ il 0:=by
-    dsimp only [il];have Nh:∀ (t:Fin ι) (u:Fin d->ℤ),
-        Real.cos (2*V*∑ i:Fin d,(((Γ t).mulVec u i:ℤ):Y)*
-         ((((0:Fin d->O M) i).val:Y)/(M:Y)))=1:=by
+    dsimp only [il];have Nh:∀ (t:Q ι) (u:Q d->ℤ),
+        Real.cos (2*V*∑ i:Q d,(((Γ t).mulVec u i:ℤ):Y)*
+         ((((0:Q d->O M) i).val:Y)/(M:Y)))=1:=by
       intro t u;simp
     simp_rw [Nh,x4];have Ni:(∑ u∈W,cw u)=
-        a-∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v:=by
+        a-∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v:=by
       simpa only [x4] using x3 (fun _=>(1:Y))
     simp_rw [Ni];rw [t_,N_,g_,wk];have L6:
-        (∑ q:Fin ℓ,∑ u∈U q,Z q u u)+
-        (∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v)=
-        ∑ q:Fin ℓ,∑ u∈U q,∑ v∈U q,Z q u v:=by
+        (∑ q:Q ℓ,∑ u∈U q,Z q u u)+
+        (∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v)=
+        ∑ q:Q ℓ,∑ u∈U q,∑ v∈U q,Z q u v:=by
       rw [← f_]
       refine b_ rfl fun q _=> ?_
       rw [← f_]
       refine b_ rfl fun u hu=>YY _ _ hu
-    have Ii:(1/(ι:Y))*((ι:Y)*(a-∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v))=
-        a-∑ q:Fin ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v:=by
+    have Ii:(1/(ι:Y))*((ι:Y)*(a-∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v))=
+        a-∑ q:Q ℓ,∑ u∈U q,∑ v∈(U q).erase u,Z q u v:=by
       field_simp [JN.ne']
     rw [Ii];dsimp only [og];linarith
    calc
@@ -1236,7 +1237,7 @@ lemma main:H1->H2->H3->type_of% @Erdos704.erdos_704.variants.davies_lower:=by
     _≤(1/((M:Y)^d))*(qC 0*il 0):=by
          rw [Ng];exact eu
           (eu R8 (eF _)) (by positivity)
-    _≤(1/((M:Y)^d))*∑ w:Fin d->O M,qC w*il w:=
+    _≤(1/((M:Y)^d))*∑ w:Q d->O M,qC w*il w:=
          eu Ih (by positivity)
   have Bv:(kW.card:Y)/((M:Y)^d)≤o6+ε:=by
    have J1:(0:Y)<kW.card:=by exact_mod_cast D6
@@ -1295,7 +1296,7 @@ lemma ff (m:ℕ) (hm:1≤ m):
  | succ k hk ih=>
   have t8:(0:Y)<(k:Y):=by exact_mod_cast hk
   have dk:(0:Y)<((k+1:ℕ):Y):=by positivity
-  have iE:(0:Y)<Real.exp 1:=Real.exp_pos 1
+  have iE:=Real.exp_pos 1
   have iF:(1:Y)≤((k+1:ℕ):Y)*Real.log (((k+1:ℕ):Y)/(k:Y)):=by
    have h1:=Real.one_sub_inv_le_log_of_pos (SV dk t8);have hinv:1-(((k+1:ℕ):Y)/(k:Y))⁻¹=1/((k+1:ℕ):Y):=by push_cast;field_simp [t8.ne',(by positivity:(k:Y)+1≠0)];ring
    rw [hinv] at h1;have hmul:=eu h1 dk.le;rwa [mul_one_div_cancel dk.ne'] at hmul
@@ -1328,7 +1329,7 @@ lemma lq (m:ℕ):
  | zero=>
   simp only [YC,Wt,Nat.factorial_zero,PV,x4,
    Real.Gamma_one_half_eq]
-  have uC:V≤4:=Real.pi_lt_four.le
+  have uC:=Real.pi_lt_four.le
   calc Real.sqrt V≤Real.sqrt 4:=Real.sqrt_le_sqrt uC
    _=2:=by norm_num
  | succ k ih=>
@@ -1339,7 +1340,7 @@ lemma lq (m:ℕ):
    rw [this,Real.Gamma_add_one ke.ne']
   rw [hrec,N9,m_]
   have hle:(k:Y)+1/2≤((k+1:ℕ):Y):=by push_cast;linarith
-  have Pv:0≤Real.Gamma ((k:Y)+1/2):=Real.Gamma_nonneg_of_nonneg ke.le
+  have Pv:=Real.Gamma_nonneg_of_nonneg ke.le
   calc ((k:Y)+1/2)*Real.Gamma ((k:Y)+1/2)
     ≤((k+1:ℕ):Y)*Real.Gamma ((k:Y)+1/2):=ez hle Pv
    _≤((k+1:ℕ):Y)*(2*(k.factorial:Y)):=eu ih (by positivity)
@@ -1436,14 +1437,14 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
   (uT:∀ a b:Y,0≤a->a≤b->b≤1/4→
    (b-a)/(2*V)≤(μ (Χ 0 b)).toReal-(μ (Χ 0 a)).toReal)
   (k:ℕ):
-  ∃ t:Fin k->Y,
-   (∀ i:Fin k,0<t i∧t i<1/4)∧
+  ∃ t:Q k->Y,
+   (∀ i:Q k,0<t i∧t i<1/4)∧
    ∀ (g:Y->Y) (nJ nV:Y),Υ g (Χ 0 (1/4))->0≤nJ->0≤nV→
     (∀ x∈Χ (0:Y) (1/4), |g x| ≤nJ)→
     (∀ x y:Y,x∈Χ (0:Y) (1/4)->y∈Χ (0:Y) (1/4)→
       |x-y| ≤2*V*(μ (Χ 0 (1/4))).toReal/((k+1:ℕ):Y)→
       |g x-g y| ≤nV)→
-    |(μ (Χ 0 (1/4))).toReal/((k+1:ℕ):Y)*(∑ i:Fin k,g (t i))-
+    |(μ (Χ 0 (1/4))).toReal/((k+1:ℕ):Y)*(∑ i:Q k,g (t i))-
       ∫ x in Χ (0:Y) (1/4),g x ∂μ| ≤
       nV*(μ (Χ 0 (1/4))).toReal+
       nJ*((μ (Χ 0 (1/4))).toReal/((k+1:ℕ):Y)):=by
@@ -1466,25 +1467,25 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
     _=F (1/4):= A_ _
   exact Zk (by norm_num:(0:Y)≤1/4) wL k5
  choose J4 Im Io using Il
- let τ:Fin (k+2)->Y:=fun r=>
+ let τ:Q (k+2)->Y:=fun r=>
   if r.1=0 then 0 else if r.1=k+1 then 1/4 else J4 r.1 (by omega)
- have nB:∀ r:Fin (k+2),τ r∈Χ (0:Y) (1/4):=by
+ have nB:∀ r:Q (k+2),τ r∈Χ (0:Y) (1/4):=by
   intro r;dsimp [τ];split_ifs
   ·exact ⟨GO,by norm_num⟩
   ·exact ⟨by norm_num,GO⟩
   ·exact Im r.1 (by omega)
- have sy:∀ r:Fin (k+2),F (τ r)=(r.1:Y)/((k+1:ℕ):Y)*M₀ :=by
+ have sy:∀ r:Q (k+2),F (τ r)=(r.1:Y)/((k+1:ℕ):Y)*M₀ :=by
   intro r;dsimp [τ];split_ifs with h0 Tc
   ·rw [h0];simp [F,qU]
   ·rw [Tc];have e9:((k+1:ℕ):Y)≠0:=by positivity
    field_simp [e9];rfl
   ·exact Io r.1 (by omega)
- have oQ:∀ w7 w8:Fin (k+2),w7<w8->τ w7<τ w8:=by
+ have oQ:∀ w7 w8:Q (k+2),w7<w8->τ w7<τ w8:=by
   intro w7 w8 bw;by_contra Ag;push Not at Ag;have Mp:=Ik (nB w8) (nB w7) Ag;rw [sy w7,sy w8] at Mp;have FU:(w7.1:Y)<(w8.1:Y):=by exact_mod_cast bw
   have hdiv:(w7.1:Y)/((k+1:ℕ):Y)<(w8.1:Y)/((k+1:ℕ):Y):=
    div_lt_div_of_pos_right FU (by positivity)
   nlinarith
- have FV:∀ j:Fin (k+1),
+ have FV:∀ j:Q (k+1),
    τ j.succ-τ j.castSucc≤2*V*M₀ /((k+1:ℕ):Y):=by
   intro j
   have bw:τ j.castSucc<τ j.succ:= oQ _ _ Fin.castSucc_lt_succ
@@ -1498,7 +1499,7 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
    field_simp [e9];ring
   rw [cY,kS (by positivity)] at h1
   linarith [show M₀ /((k+1:ℕ):Y)*(2*V)=2*V*M₀ /((k+1:ℕ):Y) by ring]
- have rb:∀ j:Fin (k+1),
+ have rb:∀ j:Q (k+1),
    (μ (ϊ (τ j.castSucc) (τ j.succ))).toReal=M₀ /((k+1:ℕ):Y):=by
   intro j
   have bw:τ j.castSucc<τ j.succ:= oQ _ _ Fin.castSucc_lt_succ
@@ -1521,7 +1522,7 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
     M₀ /((k:Y)+1):=by field_simp [e9];ring
   push_cast
   linarith
- let t:Fin k->Y:=fun i=>τ ⟨i.1+1,by omega⟩
+ let t:Q k->Y:=fun i=>τ ⟨i.1+1,by omega⟩
  refine ⟨t,fun i=> ?_, ?_⟩
  ·have h0:τ ⟨0,by omega⟩=0:=by simp [τ]
   have h1:τ ⟨k+1,by omega⟩=1/4:=by simp [τ]
@@ -1539,7 +1540,7 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
     · simp only [Set.mem_sdiff,Set.mem_Icc,Set.mem_Ioc,Set.mem_empty_iff_false] at hx ⊢
       exact hx.2 ⟨hx.1.1.le,hx.1.2⟩
    exact YP cZ
-  have Bx:(⋃ j∈(Finset.univ:Ε (Fin (k+1))),
+  have Bx:(⋃ j∈(Finset.univ:Ε (Q (k+1))),
     ϊ (τ j.castSucc) (τ j.succ))=ϊ (0:Y) (1/4):=by
    have h0:τ ⟨0,by omega⟩=0:=by simp [τ]
    have h1:τ ⟨k+1,by omega⟩=1/4:=by simp [τ]
@@ -1548,18 +1549,18 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
    ·rintro ⟨j,Ox,Se⟩
     exact ⟨SC (nB _).1 Ox,Se.trans (nB _).2⟩
    ·rintro ⟨J6,Hy⟩
-    let S:Ε (Fin (k+1)):=Finset.univ.filter fun j=>x≤τ j.succ
+    let S:Ε (Q (k+1)):=Finset.univ.filter fun j=>x≤τ j.succ
     have Hz:S.Nonempty:=⟨⟨k,by omega⟩,Finset.mem_filter.mpr ⟨oI _,by
       change x≤τ ⟨k+1,by omega⟩;rw [h1];exact Hy⟩⟩
     let o7:=S.min' Hz;have Ec:=Finset.mem_filter.mp (Finset.min'_mem S Hz);refine ⟨o7, ?_,Ec.2⟩;by_cases Sf:o7.1=0
     · have:o7.castSucc=⟨0,by omega⟩:=WI Sf
       rw [this,h0];exact J6
-    · let mA:Fin (k+1):=⟨o7.1-1,by omega⟩
+    · let mA:Q (k+1):=⟨o7.1-1,by omega⟩
       have bw:mA<o7:=Fin.lt_def.mpr (by dsimp [mA];omega);have hnot:mA∉S:=fun hm=>not_le_of_gt bw (Finset.min'_le S mA hm)
       have pB:τ mA.succ<x:=by by_contra hle;push Not at hle;exact hnot (Finset.mem_filter.mpr ⟨oI _,hle⟩)
       have heq:mA.succ= o7.castSucc:=WI (by simp [mA];omega);rwa [heq] at pB
-  have Ed:((Finset.univ:Ε (Fin (k+1))):Set (Fin (k+1))).PairwiseDisjoint
-    (fun j:Fin (k+1)=>ϊ (τ j.castSucc) (τ j.succ)):=by
+  have Ed:((Finset.univ:Ε (Q (k+1))):Set (Q (k+1))).PairwiseDisjoint
+    (fun j:Q (k+1)=>ϊ (τ j.castSucc) (τ j.succ)):=by
    intro gP _ gQ _ e9
    wlog bw:gP<gQ generalizing gP gQ
    ·exact (this (Finset.mem_coe.mpr (oI _)) (Finset.mem_coe.mpr (oI _)) e9.symm
@@ -1572,21 +1573,21 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
    linarith [h1.2,h2.1]
   have CA:IntegrableOn g (Χ (0:Y) (1/4)) μ:=
    Ip.integrableOn_compact isCompact_Icc
-  have hg_int:∀ j∈(Finset.univ:Ε (Fin (k+1))),
+  have hg_int:∀ j∈(Finset.univ:Ε (Q (k+1))),
     IntegrableOn g (ϊ (τ j.castSucc) (τ j.succ)) μ:=fun j _=>
    CA.mono_set fun x hx=>⟨(nB _).1.trans hx.1.le,hx.2.trans (nB _).2⟩
   have FW:∫ x in Χ (0:Y) (1/4),g x ∂μ=
-    ∑ j:Fin (k+1),∫ x in ϊ (τ j.castSucc) (τ j.succ),g x ∂μ:=by
+    ∑ j:Q (k+1),∫ x in ϊ (τ j.castSucc) (τ j.succ),g x ∂μ:=by
    rw [Bw,<-Bx]
    exact integral_biUnion_finset Finset.univ (fun _ _=>yf) Ed hg_int
-  rw [FW,Fin.sum_univ_castSucc,ew];have iG:(∑ i:Fin k,M₀ /((k+1:ℕ):Y)*g (t i))-
-    ((∑ i:Fin k,∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ)+
+  rw [FW,Fin.sum_univ_castSucc,ew];have iG:(∑ i:Q k,M₀ /((k+1:ℕ):Y)*g (t i))-
+    ((∑ i:Q k,∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ)+
       ∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ)=
-    (∑ i:Fin k,(M₀ /((k+1:ℕ):Y)*g (t i)-
+    (∑ i:Q k,(M₀ /((k+1:ℕ):Y)*g (t i)-
       ∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ))-
     ∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ:=by
    rw [wD];ring
-  rw [iG];have FX:∀ i:Fin k,
+  rw [iG];have FX:∀ i:Q k,
     |M₀ /((k+1:ℕ):Y)*g (t i)-
       ∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ| ≤
     nV*(M₀ /((k+1:ℕ):Y)):=by
@@ -1619,21 +1620,21 @@ lemma jg (μ:Measure Y) [IsFiniteMeasure μ]
          (X2 (wU μ s)) yf fun x hx=>
          Mq x ⟨(nB _).1.trans hx.1.le,hx.2.trans (nB _).2⟩
     _=nJ*(M₀ /((k+1:ℕ):Y)):=by rw [Xp,c_,XE,rb (Fin.last k),j_]
-  have Iq: |∑ i:Fin k,(M₀ /((k+1:ℕ):Y)*g (t i)-
+  have Iq: |∑ i:Q k,(M₀ /((k+1:ℕ):Y)*g (t i)-
       ∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ)| ≤
     nV*M₀ :=by
    calc
-       |∑ i:Fin k,_|
-      ≤∑ i:Fin k, |M₀ /((k+1:ℕ):Y)*g (t i)-
+       |∑ i:Q k,_|
+      ≤∑ i:Q k, |M₀ /((k+1:ℕ):Y)*g (t i)-
          ∫ x in ϊ (τ i.castSucc.castSucc) (τ i.castSucc.succ),g x ∂μ| :=
         Je _ _
-    _≤∑ _i:Fin k,(nV*(M₀ /((k+1:ℕ):Y))):=kq fun i _=>FX i
+    _≤∑ _i:Q k,(nV*(M₀ /((k+1:ℕ):Y))):=kq fun i _=>FX i
     _=(k:Y)/((k+1:ℕ):Y)*(nV*M₀):=by simp only [t_,N_,g_,wk];ring
     _≤1*(nV*M₀):=by gcongr;rw [Rt (by positivity)];exact_mod_cast Zq k
     _=nV*M₀ := A_ _
   calc
-     |(∑ i:Fin k,_)-∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ|
-    ≤ |∑ i:Fin k,_| + |∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ| :=
+     |(∑ i:Q k,_)-∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ|
+    ≤ |∑ i:Q k,_| + |∫ x in ϊ (τ (Fin.last k).castSucc) (τ (Fin.last k).succ),g x ∂μ| :=
       abs_sub _ _
    _≤nV*M₀ +nJ*(M₀ /((k+1:ℕ):Y)):=Y0 Iq FY
 lemma iq {c ε:Y} (qu:0<c)
@@ -1692,11 +1693,11 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
   (uS:Ld+kd=Nat.floor (((d:Y)/2-1)/2))
   (qY:2*Real.exp 2*(((d:Y)/2-1)+1)^2*
    Real.exp ((-2*Real.log 2+4*ε)*((d:Y)/2-1))≤(c^d)⁻¹)
-  (jd:Fin Ld->Y) (td:Fin kd->Y)
-  (uU:∀ ℓ:Fin Ld,(d:Y)/2-1<jd ℓ∧jd ℓ≤2*((d:Y)/2-1))
-  (oC:∀ i:Fin kd,0<td i∧td i<1/4)
+  (jd:Q Ld->Y) (td:Q kd->Y)
+  (uU:∀ ℓ:Q Ld,(d:Y)/2-1<jd ℓ∧jd ℓ≤2*((d:Y)/2-1))
+  (oC:∀ i:Q kd,0<td i∧td i<1/4)
   (x8:∀ s∈Χ (0:Y) (2*((d:Y)/2-1)),
-   0≤(∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
+   0≤(∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
     ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
       (1-u^2)^(((d:Y)-3)/2))/
      (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))))
@@ -1706,7 +1707,7 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
     (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))| ≤
     Real.Gamma (((d:Y)/2-1)+1)*(2/s)^((d:Y)/2-1))
   (CD:∀ y∈Χ (0:Y) (1/4),
-   |(∏ ℓ:Fin Ld,(y-((d:Y)/2-1)^2/(jd ℓ)^2))*(∏ i:Fin kd,(y-td i))| ≤
+   |(∏ ℓ:Q Ld,(y-((d:Y)/2-1)^2/(jd ℓ)^2))*(∏ i:Q kd,(y-td i))| ≤
    Real.exp ((1-3*Real.log 2+4*ε)*((d:Y)/2-1))):
   ∃ (P:Polynomial Y) (B:Y),
    P.eval 0=1∧0<B∧c^d≤1+1/B∧
@@ -1723,8 +1724,8 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
  let m:ℕ:=Nat.floor (ν/2)
  have zY:(m:Y)≤ν/2:=X3 (by linarith)
  let P:Polynomial Y:=
-  (∏ ℓ:Fin Ld,(1-Polynomial.C (((jd ℓ)^2)⁻¹)*Polynomial.X))*
-  (∏ i:Fin kd,(1-Polynomial.C (td i/ν^2)*Polynomial.X))
+  (∏ ℓ:Q Ld,(1-Polynomial.C (((jd ℓ)^2)⁻¹)*Polynomial.X))*
+  (∏ i:Q kd,(1-Polynomial.C (td i/ν^2)*Polynomial.X))
  let B:Y:=2*Real.exp 2*(ν+1)^2*Real.exp ((-2*Real.log 2+4*ε)*ν)
  have Ee:0<B:=by dsimp [B];positivity
  refine ⟨P,B, ?_,Ee, ?_, ?_⟩
@@ -1735,31 +1736,31 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
   have hinv:c^d≤1/B:=(u_ Ee).mpr (by linarith);linarith
  ·intro s hs
   have Ka:P.eval (s^2)=
-    (∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-    (∏ i:Fin kd,(1-td i*s^2/ν^2)):=by
+    (∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+    (∏ i:Q kd,(1-td i*s^2/ν^2)):=by
    simp only [P,Polynomial.eval_mul,Polynomial.eval_prod,Polynomial.eval_sub,
     Polynomial.eval_one,Polynomial.eval_C,Polynomial.eval_X]
    congr 1
    ·refine Vz rfl fun ℓ _=>by ring
    ·refine Vz rfl fun i _=>by ring
   rw [Ka];by_cases lu:s≤2*ν
-  ·have F1:0≤∏ i:Fin kd,(1-td i*s^2/ν^2):=by
+  ·have F1:0≤∏ i:Q kd,(1-td i*s^2/ν^2):=by
     refine Finset.prod_nonneg fun i _=> ?_
     have Sh:td i≤1/4:=(oC i).2.le;have Vh:s^2≤4*ν^2:=by nlinarith
     have hmul:td i*s^2≤ν^2:=by nlinarith [(oC i).1]
     have hdiv:td i*s^2/ν^2≤1:=(Rt (by positivity)).mpr hmul;linarith
-   have mC:=x8 s ⟨hs,lu⟩;have Pz:0≤(∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-     (∏ i:Fin kd,(1-td i*s^2/ν^2))*
+   have mC:=x8 s ⟨hs,lu⟩;have Pz:0≤(∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+     (∏ i:Q kd,(1-td i*s^2/ν^2))*
      ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
         (1-u^2)^(((d:Y)-3)/2))/
       (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))):=by
-    have tu:(∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-      (∏ i:Fin kd,(1-td i*s^2/ν^2))*
+    have tu:(∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+      (∏ i:Q kd,(1-td i*s^2/ν^2))*
       ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
           (1-u^2)^(((d:Y)-3)/2))/
         (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2)))=
-      (∏ i:Fin kd,(1-td i*s^2/ν^2))*
-      ((∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
+      (∏ i:Q kd,(1-td i*s^2/ν^2))*
+      ((∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
         ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
            (1-u^2)^(((d:Y)-3)/2))/
           (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2)))):=by ring
@@ -1770,29 +1771,29 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
    have ve:0<s:=by linarith
    let y:Y:=ν^2/s^2;have ly:0<y:=by dsimp [y];positivity
    have Mr:y≤1/4:=by dsimp [y];rw [W8 (by positivity) (by norm_num)];nlinarith
-   have PA:(∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-     (∏ i:Fin kd,(1-td i*s^2/ν^2))=
-     y⁻¹^m*((∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2))*
-      (∏ i:Fin kd,(y-td i))):=by
-    have h1:∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2)=
-      y⁻¹^Ld*∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2):=by
+   have PA:(∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+     (∏ i:Q kd,(1-td i*s^2/ν^2))=
+     y⁻¹^m*((∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2))*
+      (∏ i:Q kd,(y-td i))):=by
+    have h1:∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2)=
+      y⁻¹^Ld*∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=by
      calc
-         ∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2)
-        =∏ ℓ:Fin Ld,(y⁻¹*(y-ν^2/(jd ℓ)^2)):=by
+         ∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2)
+        =∏ ℓ:Q Ld,(y⁻¹*(y-ν^2/(jd ℓ)^2)):=by
           refine Vz rfl fun ℓ _=> ?_
           dsimp [y];have PC:jd ℓ≠0:=by dsimp [ν] at aJ;linarith [(uU ℓ).1]
           field_simp [aJ.ne',ve.ne',PC]
-      _=(∏ Vq:Fin Ld,y⁻¹)*∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2):=Qw
-      _=y⁻¹^Ld*∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2):=by simp
-    have h2:∏ i:Fin kd,(1-td i*s^2/ν^2)=
-      y⁻¹^kd*∏ i:Fin kd,(y-td i):=by
+      _=(∏ Vq:Q Ld,y⁻¹)*∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=Qw
+      _=y⁻¹^Ld*∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2):=by simp
+    have h2:∏ i:Q kd,(1-td i*s^2/ν^2)=
+      y⁻¹^kd*∏ i:Q kd,(y-td i):=by
      calc
-         ∏ i:Fin kd,(1-td i*s^2/ν^2)
-        =∏ i:Fin kd,(y⁻¹*(y-td i)):=by
+         ∏ i:Q kd,(1-td i*s^2/ν^2)
+        =∏ i:Q kd,(y⁻¹*(y-td i)):=by
           refine Vz rfl fun i _=> ?_
           dsimp [y];field_simp [aJ.ne',ve.ne']
-      _=(∏ _i:Fin kd,y⁻¹)*∏ i:Fin kd,(y-td i):=Qw
-      _=y⁻¹^kd*∏ i:Fin kd,(y-td i):=by simp
+      _=(∏ _i:Q kd,y⁻¹)*∏ i:Q kd,(y-td i):=Qw
+      _=y⁻¹^kd*∏ i:Q kd,(y-td i):=by simp
     change Ld+kd=m at uS
     rw [h1,h2,<-uS,RJ];ring
    have Kc:(2/s)^ν=(2/ν)^ν*y^(ν/2):=by
@@ -1803,45 +1804,45 @@ lemma gB {d Ld kd:ℕ} {c ε:Y}
      <-Real.rpow_add ly]
     have Iv:0≤-(m:Y)+ν/2:=by linarith
     exact Real.rpow_le_one ly.le (by linarith) Iv
-   have Vr:=p9 d uG;have hR:=CD y ⟨ly.le,Mr⟩;have RN: |(∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-     (∏ i:Fin kd,(1-td i*s^2/ν^2))*
+   have Vr:=p9 d uG;have hR:=CD y ⟨ly.le,Mr⟩;have RN: |(∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+     (∏ i:Q kd,(1-td i*s^2/ν^2))*
      ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
         (1-u^2)^(((d:Y)-3)/2))/
       (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2)))| ≤B:=by
     rw [oe,PA,oe,q_ (SA (inv_pos.mpr ly) m)]
     calc
-       y⁻¹^m* |(∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Fin kd,(y-td i))| *
+       y⁻¹^m* |(∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Q kd,(y-td i))| *
         |(∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
            (1-u^2)^(((d:Y)-3)/2))/
           (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))|
-      ≤y⁻¹^m* |(∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Fin kd,(y-td i))| *
+      ≤y⁻¹^m* |(∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Q kd,(y-td i))| *
           (Real.Gamma (ν+1)*(2/s)^ν):=
         eu (Ai s ve) (by positivity)
      _=(Real.Gamma (ν+1)*(2/ν)^ν)*(y⁻¹^m*y^(ν/2))*
-          |(∏ ℓ:Fin Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Fin kd,(y-td i))| :=by
+          |(∏ ℓ:Q Ld,(y-ν^2/(jd ℓ)^2))*(∏ i:Q kd,(y-td i))| :=by
         rw [Kc];ring
      _≤(2*Real.exp 2*(ν+1)^2*Real.exp ((Real.log 2-1)*ν))*1*
           Real.exp ((1-3*Real.log 2+4*ε)*ν):=by
         gcongr
      _=B:=by dsimp [B];rw [x4,eG,<-Real.exp_add];congr 2;ring
-   linarith [neg_abs_le ((∏ ℓ:Fin Ld,(1-s^2/(jd ℓ)^2))*
-    (∏ i:Fin kd,(1-td i*s^2/ν^2))*
+   linarith [neg_abs_le ((∏ ℓ:Q Ld,(1-s^2/(jd ℓ)^2))*
+    (∏ i:Q kd,(1-td i*s^2/ν^2))*
     ((∫ u in (-1:Y)..1,Real.cos (2*V*(s/(2*V))*u)*
       (1-u^2)^(((d:Y)-3)/2))/
      (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))))]
 def H1:Prop:=
- ∃ (d₀ :ℕ) (L:ℕ->ℕ) (j:∀ d:ℕ,Fin (L d)->Y),
+ ∃ (d₀ :ℕ) (L:ℕ->ℕ) (j:∀ d:ℕ,Q (L d)->Y),
   (∀ d:ℕ,d₀ ≤d→
    let ν:Y:=(d:Y)/2-1
    let Ω:Y->Y:=fun t=>
     (∫ u in (-1:Y)..1,Real.cos (2*V*t *u)*(1-u^2)^(((d:Y)-3)/2))/
     (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
-   (∀ ℓ:Fin (L d),ν<j d ℓ∧j d ℓ≤2*ν)∧
+   (∀ ℓ:Q (L d),ν<j d ℓ∧j d ℓ≤2*ν)∧
    (∀ s∈Χ (0:Y) (2*ν),
-    0≤(∏ ℓ:Fin (L d),(1-s^2/(j d ℓ)^2))*Ω (s/(2*V)))∧
+    0≤(∏ ℓ:Q (L d),(1-s^2/(j d ℓ)^2))*Ω (s/(2*V)))∧
    (∀ s:Y,0<s-> |Ω (s/(2*V))| ≤Real.Gamma (ν+1)*(2/s)^ν))∧
   ∀ f:Y->Y,Ξ f→
-   Tendsto (fun d:ℕ=>(((d:Y)/2-1)⁻¹)*∑ ℓ:Fin (L d),
+   Tendsto (fun d:ℕ=>(((d:Y)/2-1)⁻¹)*∑ ℓ:Q (L d),
      f (((d:Y)/2-1)^2/(j d ℓ)^2))
     atTop (𝓝 (∫ t in (1/4:Y)..1,f t *(Real.sqrt (1-t)/(2*V*t^((3:Y)/2)))))
 def H2:Prop:=
@@ -1982,18 +1983,18 @@ lemma main:H1->H2->OMA.av.H1:=by
   dsimp [eK];rw [QH,PV,Nat.cast_sub bw.le];field_simp [aJ.ne']
  have Iz:∀ p∈CM,∀ᶠ d:ℕ in atTop,
    let ν:Y:=(d:Y)/2-1
-   (ν⁻¹*∑ ℓ:Fin (L d),e8 p (ν^2/(j d ℓ)^2)≤
+   (ν⁻¹*∑ ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2)≤
     (∫ t in Χ (1/4:Y) 1,e8 p t ∂μ)+ε)∧
-   ∀ (t:Fin (eK d)->Y),
-    (∀ i:Fin (eK d),0<t i∧t i<1/4)→
+   ∀ (t:Q (eK d)->Y),
+    (∀ i:Q (eK d),0<t i∧t i<1/4)→
     (∀ (g:Y->Y) (nJ nV:Y),Υ g (Χ 0 (1/4))->0≤nJ->0≤nV→
      (∀ x∈Χ (0:Y) (1/4), |g x| ≤nJ)→
      (∀ x y:Y,x∈Χ (0:Y) (1/4)->y∈Χ (0:Y) (1/4)→
        |x-y| ≤2*V*M₀ /((eK d+1:ℕ):Y)-> |g x-g y| ≤nV)→
-     |M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),g (t i))-
+     |M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),g (t i))-
        ∫ x in Χ (0:Y) (1/4),g x ∂μ| ≤
        nV*M₀ +nJ*(M₀ /((eK d+1:ℕ):Y)))→
-    ν⁻¹*∑ i:Fin (eK d),e8 p (t i)≤
+    ν⁻¹*∑ i:Q (eK d),e8 p (t i)≤
      (∫ x in Χ (0:Y) (1/4),e8 p x ∂μ)+ε:=by
   intro p _
   have Ek:=Aj (e8 p) (ob p)
@@ -2045,54 +2046,54 @@ lemma main:H1->H2->OMA.av.H1:=by
     have bw:dist x y<Kj:=by rw [Real.dist_eq];exact SC uE Mt
     have OA:=F7 x hx y hy bw;rw [Real.dist_eq] at OA;exact OA.le
   have PH:ε/(4*M₀)*M₀ =ε/4:=by field_simp [jx.ne']
-  have Vs:M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),e8 p (t i))≤
+  have Vs:M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),e8 p (t i))≤
     (∫ x in Χ (0:Y) (1/4),e8 p x ∂μ)+ε/2:=by
-   have:=VP (M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),e8 p (t i))-
+   have:=VP (M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),e8 p (t i))-
     ∫ x in Χ (0:Y) (1/4),e8 p x ∂μ)
    linarith
-  have PI: |∑ i:Fin (eK d),e8 p (t i)| ≤((eK d+1:ℕ):Y)*nJ:=by
+  have PI: |∑ i:Q (eK d),e8 p (t i)| ≤((eK d+1:ℕ):Y)*nJ:=by
    calc
-      |∑ i:Fin (eK d),e8 p (t i)|
-     ≤∑ i:Fin (eK d), |e8 p (t i)| :=Je _ _
-    _≤∑ _i:Fin (eK d),nJ:=kq fun i _=>
+      |∑ i:Q (eK d),e8 p (t i)|
+     ≤∑ i:Q (eK d), |e8 p (t i)| :=Je _ _
+    _≤∑ _i:Q (eK d),nJ:=kq fun i _=>
        El (t i) ⟨(oC i).1.le,(oC i).2.le⟩
     _=(eK d:Y)*nJ:=by simp
     _≤((eK d+1:ℕ):Y)*nJ:=by gcongr;exact_mod_cast Zq _
   have L7:
-    ((d:Y)/2-1)⁻¹*(∑ i:Fin (eK d),e8 p (t i))-
-     M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),e8 p (t i))≤ε/4:=by
+    ((d:Y)/2-1)⁻¹*(∑ i:Q (eK d),e8 p (t i))-
+     M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),e8 p (t i))≤ε/4:=by
    have dk:(0:Y)<((eK d+1:ℕ):Y):=by positivity
-   have yb:((d:Y)/2-1)⁻¹*(∑ i:Fin (eK d),e8 p (t i))-
-     M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),e8 p (t i))=
+   have yb:((d:Y)/2-1)⁻¹*(∑ i:Q (eK d),e8 p (t i))-
+     M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),e8 p (t i))=
      (((eK d+1:ℕ):Y)/((d:Y)/2-1)-M₀)*
-       ((∑ i:Fin (eK d),e8 p (t i))/((eK d+1:ℕ):Y)):=by
+       ((∑ i:Q (eK d),e8 p (t i))/((eK d+1:ℕ):Y)):=by
     field_simp [aJ.ne',dk.ne']
    rw [yb]
    calc
       (((eK d+1:ℕ):Y)/((d:Y)/2-1)-M₀)*
-        ((∑ i:Fin (eK d),e8 p (t i))/((eK d+1:ℕ):Y))
+        ((∑ i:Q (eK d),e8 p (t i))/((eK d+1:ℕ):Y))
      ≤ |(((eK d+1:ℕ):Y)/((d:Y)/2-1)-M₀)*
-        ((∑ i:Fin (eK d),e8 p (t i))/((eK d+1:ℕ):Y))| :=VP _
+        ((∑ i:Q (eK d),e8 p (t i))/((eK d+1:ℕ):Y))| :=VP _
     _= |((eK d+1:ℕ):Y)/((d:Y)/2-1)-M₀| *
-        (|∑ i:Fin (eK d),e8 p (t i)| /((eK d+1:ℕ):Y)):=by
+        (|∑ i:Q (eK d),e8 p (t i)| /((eK d+1:ℕ):Y)):=by
        rw [oe,VK,q_ dk]
     _≤ |((eK d+1:ℕ):Y)/((d:Y)/2-1)-M₀| *nJ:=by gcongr;rw [kS dk];linarith
     _≤ε/4:=rg
   linarith
  have BA:∀ᶠ d:ℕ in atTop,∀ p∈CM,
    let ν:Y:=(d:Y)/2-1
-   (ν⁻¹*∑ ℓ:Fin (L d),e8 p (ν^2/(j d ℓ)^2)≤
+   (ν⁻¹*∑ ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2)≤
     (∫ t in Χ (1/4:Y) 1,e8 p t ∂μ)+ε)∧
-   ∀ (t:Fin (eK d)->Y),
-    (∀ i:Fin (eK d),0<t i∧t i<1/4)→
+   ∀ (t:Q (eK d)->Y),
+    (∀ i:Q (eK d),0<t i∧t i<1/4)→
     (∀ (g:Y->Y) (nJ nV:Y),Υ g (Χ 0 (1/4))->0≤nJ->0≤nV→
      (∀ x∈Χ (0:Y) (1/4), |g x| ≤nJ)→
      (∀ x y:Y,x∈Χ (0:Y) (1/4)->y∈Χ (0:Y) (1/4)→
        |x-y| ≤2*V*M₀ /((eK d+1:ℕ):Y)-> |g x-g y| ≤nV)→
-     |M₀ /((eK d+1:ℕ):Y)*(∑ i:Fin (eK d),g (t i))-
+     |M₀ /((eK d+1:ℕ):Y)*(∑ i:Q (eK d),g (t i))-
        ∫ x in Χ (0:Y) (1/4),g x ∂μ| ≤
        nV*M₀ +nJ*(M₀ /((eK d+1:ℕ):Y)))→
-    ν⁻¹*∑ i:Fin (eK d),e8 p (t i)≤
+    ν⁻¹*∑ i:Q (eK d),e8 p (t i)≤
      (∫ x in Χ (0:Y) (1/4),e8 p x ∂μ)+ε:=
   Filter.eventually_all_finset CM |>.mpr Iz
  have IB:=iq (c:=c) (ε:=ε) qu (by dsimp [ε];linarith);filter_upwards [yE (max d₀ 6),zb,BA,IB] with
@@ -2102,16 +2103,16 @@ lemma main:H1->H2->OMA.av.H1:=by
   dsimp [ν];linarith
  have aJ:0<ν:=by linarith
  obtain ⟨uU,x8,Ai⟩:=Kd d Mu;obtain ⟨t,oC,CN⟩:=jg μ wL qU wA uT (eK d);let m:ℕ:=Nat.floor (ν/2);have uS:L d+eK d=m:=Nat.add_sub_of_le Sl.le;have zY:(m:Y)≤ν/2:=X3 (by linarith);have CD:∀ y∈Χ (0:Y) (1/4),
-   |(∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Fin (eK d),(y-t i))| ≤
+   |(∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Q (eK d),(y-t i))| ≤
    Real.exp ((1-3*Real.log 2+4*ε)*ν):=by
   intro y hy
-  by_cases h0:(∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Fin (eK d),(y-t i))=0
+  by_cases h0:(∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Q (eK d),(y-t i))=0
   ·rw [h0,abs_zero];exact (Real.exp_pos _).le
-  have HC:∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2)≠0:=(mul_ne_zero_iff.mp h0).1
-  have HG:∏ i:Fin (eK d),(y-t i)≠0:=(mul_ne_zero_iff.mp h0).2
-  have B7:∀ ℓ:Fin (L d), |y-ν^2/(j d ℓ)^2| ≠0:=fun ℓ h=>
+  have HC:∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2)≠0:=(mul_ne_zero_iff.mp h0).1
+  have HG:∏ i:Q (eK d),(y-t i)≠0:=(mul_ne_zero_iff.mp h0).2
+  have B7:∀ ℓ:Q (L d), |y-ν^2/(j d ℓ)^2| ≠0:=fun ℓ h=>
    HC (XQ (oI ℓ) (abs_eq_zero.mp h))
-  have HI:∀ i:Fin (eK d), |y-t i| ≠0:=fun i h=>
+  have HI:∀ i:Q (eK d), |y-t i| ≠0:=fun i h=>
    HG (XQ (oI i) (abs_eq_zero.mp h))
   have Eo:=Ki hy
   simp only [Set.mem_iUnion,exists_prop] at Eo
@@ -2119,16 +2120,16 @@ lemma main:H1->H2->OMA.av.H1:=by
   have B8: |y-p.1| <CK p.1 p.2:=by simpa [Metric.mem_ball,Real.dist_eq] using IE
   obtain ⟨Vt,PK⟩:=PJ p Kk
   have Vu:=PK t oC CN
-  have IG:Real.log |(∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Fin (eK d),(y-t i))| =
-    (∑ ℓ:Fin (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
-    (∑ i:Fin (eK d),Real.log |y-t i|):=by
+  have IG:Real.log |(∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*(∏ i:Q (eK d),(y-t i))| =
+    (∑ ℓ:Q (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
+    (∑ i:Q (eK d),Real.log |y-t i|):=by
    rw [oe,Real.log_mul (abs_ne_zero.mpr HC) (abs_ne_zero.mpr HG),
     Finset.abs_prod,Finset.abs_prod,
     Real.log_prod (fun ℓ _=>B7 ℓ),Real.log_prod (fun i _=>HI i)]
-  have IJ:ν⁻¹*Real.log |(∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2))*
-    (∏ i:Fin (eK d),(y-t i))| ≤1-3*Real.log 2+4*ε:=by
+  have IJ:ν⁻¹*Real.log |(∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*
+    (∏ i:Q (eK d),(y-t i))| ≤1-3*Real.log 2+4*ε:=by
    rw [IG,V7]
-   have D7:∀ ℓ:Fin (L d),Real.log |y-ν^2/(j d ℓ)^2| ≤
+   have D7:∀ ℓ:Q (L d),Real.log |y-ν^2/(j d ℓ)^2| ≤
      e8 p (ν^2/(j d ℓ)^2)+ε:=by
     intro ℓ
     have Ox:=(uU ℓ).1
@@ -2138,14 +2139,14 @@ lemma main:H1->H2->OMA.av.H1:=by
      PX (nR _) (Zi (B7 ℓ))
     exact (Real.log_le_log tv (w_ _ _)).trans
      (xo p.1 p.2 y hy B8 _ F9)
-   have D8:∀ i:Fin (eK d),Real.log |y-t i| ≤e8 p (t i)+ε:=by
+   have D8:∀ i:Q (eK d),Real.log |y-t i| ≤e8 p (t i)+ε:=by
     intro i;have F9:t i∈Χ (0:Y) 1:=⟨(oC i).1.le,by linarith [(oC i).2]⟩;have tv:0< |y-t i| :=PX (nR _) (Zi (HI i))
     exact (Real.log_le_log tv (w_ _ _)).trans
      (xo p.1 p.2 y hy B8 _ F9)
-   have IL:(∑ ℓ:Fin (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
-       (∑ i:Fin (eK d),Real.log |y-t i|)≤
-     (∑ ℓ:Fin (L d),e8 p (ν^2/(j d ℓ)^2))+
-     (∑ i:Fin (eK d),e8 p (t i))+(m:Y)*ε:=by
+   have IL:(∑ ℓ:Q (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
+       (∑ i:Q (eK d),Real.log |y-t i|)≤
+     (∑ ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2))+
+     (∑ i:Q (eK d),e8 p (t i))+(m:Y)*ε:=by
     have pC:=kq (s:=Finset.univ) fun ℓ _=>D7 ℓ
     have lu:=kq (s:=Finset.univ) fun i _=>D8 i
     simp only [f_,t_,N_,g_,
@@ -2159,20 +2160,20 @@ lemma main:H1->H2->OMA.av.H1:=by
      (∫ t in Χ (0:Y) (1/4),e8 p t ∂μ)≤1-3*Real.log 2+ε:=by
     linarith [vg (e8 p) (ob p),Eh p.1 p.2]
    calc
-      ν⁻¹*(∑ ℓ:Fin (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
-        ν⁻¹*(∑ i:Fin (eK d),Real.log |y-t i|)
-     =ν⁻¹*((∑ ℓ:Fin (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
-        (∑ i:Fin (eK d),Real.log |y-t i|)):=(V7 _ _ _).symm
-    _≤ν⁻¹*((∑ ℓ:Fin (L d),e8 p (ν^2/(j d ℓ)^2))+
-        (∑ i:Fin (eK d),e8 p (t i))+(m:Y)*ε):=
+      ν⁻¹*(∑ ℓ:Q (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
+        ν⁻¹*(∑ i:Q (eK d),Real.log |y-t i|)
+     =ν⁻¹*((∑ ℓ:Q (L d),Real.log |y-ν^2/(j d ℓ)^2|)+
+        (∑ i:Q (eK d),Real.log |y-t i|)):=(V7 _ _ _).symm
+    _≤ν⁻¹*((∑ ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2))+
+        (∑ i:Q (eK d),e8 p (t i))+(m:Y)*ε):=
        eu IL (inv_nonneg.mpr aJ.le)
-    _=(ν⁻¹*∑ ℓ:Fin (L d),e8 p (ν^2/(j d ℓ)^2))+
-       (ν⁻¹*∑ i:Fin (eK d),e8 p (t i))+ν⁻¹*((m:Y)*ε):=by ring
+    _=(ν⁻¹*∑ ℓ:Q (L d),e8 p (ν^2/(j d ℓ)^2))+
+       (ν⁻¹*∑ i:Q (eK d),e8 p (t i))+ν⁻¹*((m:Y)*ε):=by ring
     _≤((∫ t in Χ (1/4:Y) 1,e8 p t ∂μ)+ε)+
        ((∫ t in Χ (0:Y) (1/4),e8 p t ∂μ)+ε)+ε:=by linarith
     _≤1-3*Real.log 2+4*ε:=by linarith
-  have Ga:Real.log |(∏ ℓ:Fin (L d),(y-ν^2/(j d ℓ)^2))*
-    (∏ i:Fin (eK d),(y-t i))| ≤(1-3*Real.log 2+4*ε)*ν:=by
+  have Ga:Real.log |(∏ ℓ:Q (L d),(y-ν^2/(j d ℓ)^2))*
+    (∏ i:Q (eK d),(y-t i))| ≤(1-3*Real.log 2+4*ε)*ν:=by
    have:=ez IJ aJ.le
    rwa [aaQ,P4 _ aJ.ne'] at this
   rw [← Real.exp_log (abs_pos.mpr h0)]
@@ -2184,44 +2185,44 @@ section
 namespace OMA.ek
 open Finset Matrix MvPolynomial MeasureTheory Filter Set
 open scoped Topology FourierTransform Real
-lemma position {n:ℕ} (W:Ε (Fin (n+1)->ℤ)) (h:∀ w∈W,w≠0):
-  ∃ (L:ℤ) (A:Ζ (Fin (n+1)) (Fin (n+1)) ℤ),0<L∧
+lemma position {n:ℕ} (W:Ε (Q (n+1)->ℤ)) (h:∀ w∈W,w≠0):
+  ∃ (L:ℤ) (A:Ζ (Q (n+1)) (Q (n+1)) ℤ),0<L∧
    (∀ w,(A*ᵥ w) ⬝ᵥ (A*ᵥ w)=L^2*(w ⬝ᵥ w))∧
    ∀ w∈W,(A*ᵥ w) 0≠0:=by
- let form (w:Fin (n+1)->ℤ):MvPolynomial (Fin n) ℤ:=
-  ((∑ i:Fin n,X i^2)-1)*C (w 0)-
-   2*∑ i:Fin n,X i*C (w i.succ)
- have tw (w:Fin (n+1)->ℤ) (u:Fin n->ℤ):
+ let form (w:Q (n+1)->ℤ):MvPolynomial (Q n) ℤ:=
+  ((∑ i:Q n,X i^2)-1)*C (w 0)-
+   2*∑ i:Q n,X i*C (w i.succ)
+ have tw (w:Q (n+1)->ℤ) (u:Q n->ℤ):
    eval u (form w)=((∑ i,u i^2)-1)*w 0-2*∑ i,u i*w i.succ:=by
   simp [form]
- have IP (w:Fin (n+1)->ℤ) (hn:w≠0):form w≠0:=by
-  intro h;have z (u:Fin n->ℤ):=congrArg (eval u) h;apply hn;funext j;refine Fin.cases ?_ (fun i=> ?_) j
+ have IP (w:Q (n+1)->ℤ) (hn:w≠0):form w≠0:=by
+  intro h;have z (u:Q n->ℤ):=congrArg (eval u) h;apply hn;funext j;refine Fin.cases ?_ (fun i=> ?_) j
   ·have hz:=z 0
    rw [tw] at hz;simpa using hz
   ·have hz:=z (fun j=>if j=i then 1 else 0)
    simp [tw,ite_pow,zero_pow,ite_mul] at hz;simpa using hz
- have Ao (W:Ε (Fin (n+1)->ℤ)) (h:∀ w∈W,w≠0):
-   ∃ u:Fin n->ℤ,∀ w∈W,eval u (form w)≠0:=by
+ have Ao (W:Ε (Q (n+1)->ℤ)) (h:∀ w∈W,w≠0):
+   ∃ u:Q n->ℤ,∀ w∈W,eval u (form w)≠0:=by
   classical
   by_contra! fail
   have vanish:(∏ w∈W,form w)=0:=by apply MvPolynomial.funext;intro u;obtain ⟨w,hw,he⟩:=fail u;simpa using XQ hw he
   exact (Finset.prod_ne_zero_iff.mpr (fun w hw=>IP w (h w hw))) vanish
- let reflection (v:Fin (n+1)->ℤ):Ζ (Fin (n+1)) (Fin (n+1)) ℤ:=
+ let reflection (v:Q (n+1)->ℤ):Ζ (Q (n+1)) (Q (n+1)) ℤ:=
   (v ⬝ᵥ v)•1-(2:ℤ)•vecMulVec v v
- have action (v w:Fin (n+1)->ℤ):
+ have action (v w:Q (n+1)->ℤ):
    reflection v*ᵥ w=(v ⬝ᵥ v)•w-(2*(v ⬝ᵥ w))•v:=by
   dsimp only [reflection]
   rw [sub_mulVec,smul_mulVec,smul_mulVec,one_mulVec,vecMulVec_mulVec]
   ext i
   simp [eG]
- have Ep (v w:Fin (n+1)->ℤ):
+ have Ep (v w:Q (n+1)->ℤ):
    (reflection v*ᵥ w) ⬝ᵥ (reflection v*ᵥ w)=(v ⬝ᵥ v)^2*(w ⬝ᵥ w):=by
   simp only [action,sub_dotProduct,dotProduct_sub,XW,dotProduct_smul,
    c_]
   rw [dotProduct_comm w v]
   ring
  obtain ⟨u,hu⟩:=Ao W h
- let v:Fin (n+1)->ℤ:=Fin.cons 1 u
+ let v:Q (n+1)->ℤ:=Fin.cons 1 u
  have dot (w):v ⬝ᵥ w=w 0+∑ i,u i*w i.succ:=by simp [dotProduct,Xq,v]
  have self:v ⬝ᵥ v=1+∑ i,u i^2:=by simp [dot,v,Qx]
  refine ⟨_,reflection v, ?_,Ep v, ?_⟩
@@ -2279,41 +2280,41 @@ lemma Ap {I:Type*} [Fintype I] [Nonempty I] (bad:Ε I)
  dsimp [N] at *
  nlinarith [WG small hn]
 def H1:Prop:=∀ d:ℕ,5≤d→
- let sq (w:(Fin d->ℤ)):Y:=∑ i,(w i:Y)^2
- let zd (L:ℕ) (A:(Ζ (Fin d) (Fin d) ℤ)):=∀ w:(Fin d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w
- let pull (A:(Ζ (Fin d) (Fin d) ℤ)) (θ:Fin d->Y) (j:Fin d):=∑ i,(A i j:Y)*θ i
- let Good (q:ℕ) (γ:Y) (θ:Fin d->Y):=
-  ∀ v:(Fin d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
+ let sq (w:(Q d->ℤ)):Y:=∑ i,(w i:Y)^2
+ let zd (L:ℕ) (A:(Ζ (Q d) (Q d) ℤ)):=∀ w:(Q d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w
+ let pull (A:(Ζ (Q d) (Q d) ℤ)) (θ:Q d->Y) (j:Q d):=∑ i,(A i j:Y)*θ i
+ let Good (q:ℕ) (γ:Y) (θ:Q d->Y):=
+  ∀ v:(Q d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
  ∀ q:ℕ,0<q->∀ δ:Y,0<δ→
-  ∃ (L m:ℕ) (B:Fin m->(Ζ (Fin d) (Fin d) ℤ)) (γ:Y),0<L∧0< m∧0<γ∧
-  (∀ i,zd L (B i))∧∀ θ,∃ bad:Ε (Fin m),
+  ∃ (L m:ℕ) (B:Q m->(Ζ (Q d) (Q d) ℤ)) (γ:Y),0<L∧0< m∧0<γ∧
+  (∀ i,zd L (B i))∧∀ θ,∃ bad:Ε (Q m),
    (bad.card:Y)≤δ*m∧∀ i∉bad,Good q γ (pull (B i) θ)
 def H2:Prop:=∀ d:ℕ,5≤d→
- let sq (w:(Fin d->ℤ)):Y:=∑ i,(w i:Y)^2
- let zd (L:ℕ) (A:(Ζ (Fin d) (Fin d) ℤ)):=∀ w:(Fin d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w
- let phase (w:(Fin d->ℤ)) (θ:Fin d->Y):=
+ let sq (w:(Q d->ℤ)):Y:=∑ i,(w i:Y)^2
+ let zd (L:ℕ) (A:(Ζ (Q d) (Q d) ℤ)):=∀ w:(Q d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w
+ let phase (w:(Q d->ℤ)) (θ:Q d->Y):=
   Real.cos (2*V*∑ i,(w i:Y)*θ i)
- let Good (q:ℕ) (γ:Y) (θ:Fin d->Y):=
-  ∀ v:(Fin d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
+ let Good (q:ℕ) (γ:Y) (θ:Q d->Y):=
+  ∀ v:(Q d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
  let eA (d:ℕ) (t:Y):Y:=
   (∫ u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/
   (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
- ∀ (W:Ε ((Fin d->ℤ))) (δ:Y),0<δ→
-  (∀ w∈W,∃ i:Fin d,i.val<4∧w i≠0)→
+ ∀ (W:Ε ((Q d->ℤ))) (δ:Y),0<δ→
+  (∀ w∈W,∃ i:Q d,i.val<4∧w i≠0)→
   ∃ q:ℕ,0<q∧∀ γ:Y,0<γ→
-   ∃ (L j:ℕ) (G:Fin j->(Ζ (Fin d) (Fin d) ℤ)) (neg:Fin j->Fin j),
+   ∃ (L j:ℕ) (G:Q j->(Ζ (Q d) (Q d) ℤ)) (neg:Q j->Q j),
     0<L∧0<j∧Function.Involutive neg∧(∀ i,G (neg i)=-(G i))∧
     (∀ i,zd L (G i))∧∀ θ,Good q γ θ→
     ∃ τ:Y,0≤τ∧∀ w∈W,
      |(1/(j:Y))*(∑ i,phase (G i*ᵥ w) θ)-eA d (Real.sqrt (sq w)*τ)| ≤δ
-lemma yd {j:ℕ} (hj:0<j) (f:Fin j->Y) (h:∀ i, |f i| ≤1):
+lemma yd {j:ℕ} (hj:0<j) (f:Q j->Y) (h:∀ i, |f i| ≤1):
   |(1/(j:Y))*∑ i,f i| ≤1:=by
  have OC:0<(j:Y):=by exact_mod_cast hj
  rw [oe,q_ (by positivity),UC,<-Q_]
  apply (kS OC).mpr
  calc
   |∑ i,f i| ≤∑ i, |f i| :=Je _ _
-  _≤∑ _i:Fin j,(1:Y):=kq (fun i _=>h i)
+  _≤∑ _i:Q j,(1:Y):=kq (fun i _=>h i)
   _=_:=by simp
 lemma pD {α:Type*} (W:Ε α) (c k r:α->Y) (δ z:Y)
   (close:∀ i∈W, |k i-r i| ≤δ) (pos:0≤z+∑ i∈W,c i*r i):
@@ -2324,10 +2325,10 @@ lemma pD {α:Type*} (W:Ε α) (c k r:α->Y) (δ z:Y)
  linarith
 lemma main:H1->H2->OMA.av.H3:=by
  classical
- let sq {d:ℕ} (w:(Fin d->ℤ)):Y:=∑ i,(w i:Y)^2;let zd {d:ℕ} (L:ℕ) (A:(Ζ (Fin d) (Fin d) ℤ)):=∀ w:(Fin d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w;let pull {d:ℕ} (A:(Ζ (Fin d) (Fin d) ℤ)) (θ:Fin d->Y) (j:Fin d):=∑ i,(A i j:Y)*θ i;let phase {d:ℕ} (w:(Fin d->ℤ)) (θ:Fin d->Y):=
+ let sq {d:ℕ} (w:(Q d->ℤ)):Y:=∑ i,(w i:Y)^2;let zd {d:ℕ} (L:ℕ) (A:(Ζ (Q d) (Q d) ℤ)):=∀ w:(Q d->ℤ),sq (A*ᵥ w)=(L:Y)^2*sq w;let pull {d:ℕ} (A:(Ζ (Q d) (Q d) ℤ)) (θ:Q d->Y) (j:Q d):=∑ i,(A i j:Y)*θ i;let phase {d:ℕ} (w:(Q d->ℤ)) (θ:Q d->Y):=
   Real.cos (2*V*∑ i,(w i:Y)*θ i)
- let Good {d:ℕ} (q:ℕ) (γ:Y) (θ:Fin d->Y):=
-  ∀ v:(Fin d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
+ let Good {d:ℕ} (q:ℕ) (γ:Y) (θ:Q d->Y):=
+  ∀ v:(Q d->ℤ),(∃ i,¬ (q:ℤ)∣v i)->γ^2≤∑ i,(θ i-(v i:Y)/q)^2
  let eA (d:ℕ) (t:Y):Y:=
   (∫ u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/
   (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
@@ -2344,13 +2345,13 @@ lemma main:H1->H2->OMA.av.H3:=by
   have hh:Tendsto (fun t:Y=>og+∑ i∈W,c i*eA d (r i*t)) atTop (𝓝 og):=by simpa using hs.const_add og
   apply abp hh
   filter_upwards [yE (0:Y)] with t ht using hf t ht
- have fl {d:ℕ} (A:(Ζ (Fin d) (Fin d) ℤ)) (w:(Fin d->ℤ)) (θ):phase (A*ᵥ w) θ=phase w (pull A θ):=by unfold phase pull;congr 2;simp only [mulVec,dotProduct,VZ,J_,nA,ew];rw [iP];apply b_ rfl;intro i _;apply b_ rfl;intro j _;ring
- have B9 {d L K:ℕ} {A B:(Ζ (Fin d) (Fin d) ℤ)} (a:zd L A) (b:zd K B):zd (L*K) (A*B):=by intro w;rw [← mulVec_mulVec,a,b];push_cast;ring
- have sq_pos {d:ℕ} {w:(Fin d->ℤ)} (h:w≠0):0<sq w:=by
+ have fl {d:ℕ} (A:(Ζ (Q d) (Q d) ℤ)) (w:(Q d->ℤ)) (θ):phase (A*ᵥ w) θ=phase w (pull A θ):=by unfold phase pull;congr 2;simp only [mulVec,dotProduct,VZ,J_,nA,ew];rw [iP];apply b_ rfl;intro i _;apply b_ rfl;intro j _;ring
+ have B9 {d L K:ℕ} {A B:(Ζ (Q d) (Q d) ℤ)} (a:zd L A) (b:zd K B):zd (L*K) (A*B):=by intro w;rw [← mulVec_mulVec,a,b];push_cast;ring
+ have sq_pos {d:ℕ} {w:(Q d->ℤ)} (h:w≠0):0<sq w:=by
   obtain ⟨i,hi⟩:∃ i,w i≠0:=by simpa [funext_iff] using h
   apply Xb (fun j _=>eF _) ⟨i,mem_univ _, ?_⟩;exact Xr (by exact_mod_cast hi)
- have rh {n:ℕ} (W:Ε ((Fin (n+1)->ℤ))) (h:∀ w∈W,w≠0):
-   ∃ (l:ℕ) (A:(Ζ (Fin (n+1)) (Fin (n+1)) ℤ)),0<l∧zd l A∧∀ w∈W,(A*ᵥ w) 0≠0:=by
+ have rh {n:ℕ} (W:Ε ((Q (n+1)->ℤ))) (h:∀ w∈W,w≠0):
+   ∃ (l:ℕ) (A:(Ζ (Q (n+1)) (Q (n+1)) ℤ)),0<l∧zd l A∧∀ w∈W,(A*ᵥ w) 0≠0:=by
   obtain ⟨L,A,hL,hs,hp⟩:=position W h
   refine ⟨L.toNat,A,by omega, ?_,hp⟩
   intro w
@@ -2378,9 +2379,9 @@ lemma main:H1->H2->OMA.av.H3:=by
   obtain ⟨k,j,G,neg,hk,hj,oz,mC,hG,uV⟩:=iI γ sX
   have hz:0≤z:=nonneg d hd W (fun w=>Real.sqrt (sq w)) c
    (fun w hw=>Real.sqrt_pos.2 (sq_pos (hn w hw))) z hf
-  let e:=Ϛ (Fin m×Fin j)
-  let family (p:Fin m×Fin j):=B p.1*(G p.2*A)
-  let flip (p:Fin m×Fin j):=(p.1,neg p.2)
+  let e:=Ϛ (Q m×Q j)
+  let family (p:Q m×Q j):=B p.1*(G p.2*A)
+  let flip (p:Q m×Q j):=(p.1,neg p.2)
   refine ⟨b*(k*l),_,fun t=>family (e.symm t),fun t=>e (flip (e.symm t)),
    by positivity,by simpa using Sx hm hj, ?_, ?_, ?_, ?_⟩
   ·intro t
@@ -2390,9 +2391,9 @@ lemma main:H1->H2->OMA.av.H3:=by
   ·intro t
    exact B9 (hB _) (B9 (hG _) hA)
   ·intro θ
-   let K (i:Fin m) (w:(Fin d->ℤ)):=
+   let K (i:Q m) (w:(Q d->ℤ)):=
     (1/(j:Y))*∑ a,phase (G a*ᵥ (A*ᵥ w)) (pull (B i) θ)
-   let F (i:Fin m):=z+∑ w∈W,c w*K i w;obtain ⟨bad,t3,z0⟩:=IT θ;have rough (i:Fin m):-M≤F i:=by
+   let F (i:Q m):=z+∑ w∈W,c w*K i w;obtain ⟨bad,t3,z0⟩:=IT θ;have rough (i:Q m):-M≤F i:=by
     have hh:=pD W c (K i) (fun _=>0) 1 z (fun w _=>by simp only [Ge];exact yd hj _ (fun a=>abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩)) (by simpa using hz)
     simpa [M,F] using hh
    have good (i) (hi:i∉bad):-(δ*M)≤F i:=by
@@ -2401,11 +2402,11 @@ lemma main:H1->H2->OMA.av.H3:=by
      have H:=ye (A*ᵥ w) (Finset.mem_image_of_mem _ hw);change |K i w-eA d (Real.sqrt (sq (A*ᵥ w))*τ)| ≤δ at H
      rw [hA w,Real.sqrt_mul (eF _),Real.sqrt_sq (by positivity)] at H;simpa [K,eG,QD,j_] using H
     ·exact hf _ (by positivity)
-   let _:Nonempty (Fin m):=⟨⟨0,hm⟩⟩;have total:=Ap bad F δ M ε kQ.le hM Kl
+   let _:Nonempty (Q m):=⟨⟨0,hm⟩⟩;have total:=Ap bad F δ M ε kQ.le hM Kl
     (by simpa using t3) good (fun i _=>rough i)
    change 0<z+ε+(1/_)*∑ t,∑ w∈W,c w*phase (family (e.symm t)*ᵥ w) θ;rw [show (∑ t,∑ w∈W,c w*phase (family (e.symm t)*ᵥ w) θ)=
-    ∑ p:Fin m×Fin j,∑ w∈W,c w*phase (family p*ᵥ w) θ from e.symm.sum_comp (fun p=>∑ w∈W,c w*phase (family p*ᵥ w) θ)]
-   simp only [BF,g_,m_,kM] at *;simp only [F,K,f_,t_,Xc,g_,wk] at total;have hsum (i:Fin m):
+    ∑ p:Q m×Q j,∑ w∈W,c w*phase (family p*ᵥ w) θ from e.symm.sum_comp (fun p=>∑ w∈W,c w*phase (family p*ᵥ w) θ)]
+   simp only [BF,g_,m_,kM] at *;simp only [F,K,f_,t_,Xc,g_,wk] at total;have hsum (i:Q m):
      (∑ w∈W,c w*((1/(j:Y))*∑ a,phase (G a*ᵥ (A*ᵥ w)) (pull (B i) θ)))=
      (1/(j:Y))*∑ a,∑ w∈W,c w*phase (family (i,a)*ᵥ w) θ:=by
     rw [iP (s:=Finset.univ) (t:=W),ew]
@@ -2828,7 +2829,7 @@ namespace aj
 lemma jy {f:Y->Y} {ν:Y} (qK:0≤ν)
   (hc:Ξ f) (ke:∀ x∈Icc 0 ν,0<f x)
   (wM:∀ x∈Ioc ν (2*ν),f x=0->∃ v≠0,Ρ f v x):
-  ∃ (n:ℕ) (j:Fin n->Y),Ο j∧
+  ∃ (n:ℕ) (j:Q n->Y),Ο j∧
    (∀ i,j i∈Ioc ν (2*ν))∧
    (∀ x∈Icc 0 (2*ν),f x=0↔∃ i,j i=x)∧
    ∀ g:Y->Y,(∑ i,g (j i))=∑ᶠ z:{x:Y//x∈Ioc ν (2*ν)∧f x=0},g z:=by
@@ -2846,7 +2847,7 @@ lemma jy {f:Y->Y} {ν:Y} (qK:0≤ν)
   exact fun hh=>hy hh.2
  let _:Fintype Z:=(compact.finite discrete).fintype
  let e:=(Ϛ Z).symm
- let j (i:Fin (Fintype.card Z)):Y:=(e i).val
+ let j (i:Q (Fintype.card Z)):Y:=(e i).val
  refine ⟨_,j,Subtype.val_injective.comp e.injective,fun i=>(e i).property.1,?_,?_⟩
  ·intro x hx
   constructor
@@ -2920,7 +2921,7 @@ def H2:Prop:=
 lemma main:H1->H2->OMA.eJ.H1:=by
  classical
  intro Sz count;let B:=fun (ν x:Y)=>∑' n:ℕ,(-(x^2)/4)^n/((n.factorial:Y)*(ascPochhammer Y n).eval (ν+1))
- obtain ⟨d₁,PS⟩:=Sz;obtain ⟨hB,ke,uH⟩:=aj.dD;obtain ⟨hzero,w9,hrec⟩:=aj.cL;have Ks (d:ℕ):∃ (l:ℕ) (j:Fin l->Y),5≤d→
+ obtain ⟨d₁,PS⟩:=Sz;obtain ⟨hB,ke,uH⟩:=aj.dD;obtain ⟨hzero,w9,hrec⟩:=aj.cL;have Ks (d:ℕ):∃ (l:ℕ) (j:Q l->Y),5≤d→
    let ν:=(d:Y)/2-1
    Ο j∧(∀ i,j i∈Ioc ν (2*ν))∧
    (∀ x∈Icc 0 (2*ν),B ν x=0↔∃ i,j i=x)∧
@@ -2955,7 +2956,7 @@ lemma main:H1->H2->OMA.eJ.H1:=by
   simpa only [Kt] using hB a x ha
  obtain ⟨hinj,wC,Ku,_⟩:=hj d t4;change (∀ i,ν<j d i∧j d i≤2*ν)∧_∧_;refine ⟨wC,?_,?_⟩
  ·intro x hx
-  change 0≤(∏ i:Fin (L d),(1-x^2/(j d i)^2))*
+  change 0≤(∏ i:Q (L d),(1-x^2/(j d i)^2))*
    ((∫ u in (-1:Y)..1,Real.cos (2*V*(x/(2*V))*u)*(1-u^2)^a)/
    (∫ u in (-1:Y)..1,(1-u^2)^a))
   rw [vk];let S:=Finset.univ.image (j d);have k5 (r:Y):r∈S↔∃ i,j d i=r:=by simp [S]
@@ -2968,10 +2969,10 @@ lemma main:H1->H2->OMA.eJ.H1:=by
   have hc:Ξ (B ν):=continuous_iff_continuousAt.mpr
    (fun r=>(w9 ν (by linarith) r).continuousAt)
   have MB:0<B ν 0:=by rw [show B ν 0=1 from hzero ν];norm_num
-  have nonneg:=aj.vb (2*ν) S (B ν) hc.continuousOn MB OI hz CS x hx;dsimp only [S] at nonneg;rw [Finset.prod_image hinj.injOn] at nonneg;have fact (i:Fin (L d)):1-x^2/(j d i)^2=(j d i-x)*((j d i+x)/(j d i)^2):=by have hp:0<j d i:=SM (by linarith:0<ν) (wC i).1;field_simp;ring
-  have hp:0≤∏ i:Fin (L d),(j d i+x)/(j d i)^2:=by apply Finset.prod_nonneg;intro i _;exact I_ (Y4 (VL (by linarith:0≤ν) (wC i).1.le) hx.1) (eF _)
-  simp_rw [fact];rw [Qw];linarith only [e4 nonneg hp,show (∏ i:Fin (L d),(j d i-x))*(∏ i:Fin (L d),(j d i+x)/(j d i)^2)*B ν x=
-   ((∏ i:Fin (L d),(j d i-x))*B ν x)*(∏ i:Fin (L d),(j d i+x)/(j d i)^2) by ring]
+  have nonneg:=aj.vb (2*ν) S (B ν) hc.continuousOn MB OI hz CS x hx;dsimp only [S] at nonneg;rw [Finset.prod_image hinj.injOn] at nonneg;have fact (i:Q (L d)):1-x^2/(j d i)^2=(j d i-x)*((j d i+x)/(j d i)^2):=by have hp:0<j d i:=SM (by linarith:0<ν) (wC i).1;field_simp;ring
+  have hp:0≤∏ i:Q (L d),(j d i+x)/(j d i)^2:=by apply Finset.prod_nonneg;intro i _;exact I_ (Y4 (VL (by linarith:0≤ν) (wC i).1.le) hx.1) (eF _)
+  simp_rw [fact];rw [Qw];linarith only [e4 nonneg hp,show (∏ i:Q (L d),(j d i-x))*(∏ i:Q (L d),(j d i+x)/(j d i)^2)*B ν x=
+   ((∏ i:Q (L d),(j d i-x))*B ν x)*(∏ i:Q (L d),(j d i+x)/(j d i)^2) by ring]
  ·intro x hx
   change |(∫ u in (-1:Y)..1,Real.cos (2*V*(x/(2*V))*u)*(1-u^2)^a)/
    (∫ u in (-1:Y)..1,(1-u^2)^a)| ≤_
@@ -2987,7 +2988,7 @@ lemma CT (S:Ε Y) (a b h:Y) (hh:0<h)
   apply Finset.mem_range.mpr;exact Nat.lt_succ_of_le (Nat.floor_mono (kI
    (sub_le_sub_right (hS x hx).2 _) hh.le))
  have inc (x y:Y) (hx:x∈S) (hy:y∈S) (hl:x<y):idx x< idx y:=by
-  have J6:0≤(x-a)/h:=I_ (sub_nonneg.mpr (hS x hx).1.le) hh.le;have Hy:=X3 J6;have hg:=Ah x hx y hy hl;have oM:(x-a)/h+1≤(y-a)/h:=by apply (u_ hh).mpr;rw [aaP,P4 _ hh.ne',A_];linarith
+  have J6:=I_ (sub_nonneg.mpr (hS x hx).1.le) hh.le;have Hy:=X3 J6;have hg:=Ah x hx y hy hl;have oM:(x-a)/h+1≤(y-a)/h:=by apply (u_ hh).mpr;rw [aaP,P4 _ hh.ne',A_];linarith
   apply Nat.succ_le_iff.mp;apply (Nat.le_floor_iff (I_ (sub_nonneg.mpr (hS y hy).1.le) hh.le)).mpr;push_cast;dsimp [idx];linarith only [Hy,oM]
  have inj:(S:Set Y).InjOn idx:=by
   intro x hx y hy he;rcases YE x y with h|h|h
@@ -3002,17 +3003,17 @@ lemma CV (S:Ε Y) (a b h:Y) (hab:a≤b) (hh:0<h)
  let m:=⌊(b-a)/h⌋₊
  have ml:(m:Y)*h≤b-a:=
   (u_ hh).mp (X3 (I_ (sub_nonneg.mpr hab) hh.le))
- have point (i:Fin m):∃ z∈S,z∈Ioc (a+i.val*h) (a+i.val*h+h):=by
+ have point (i:Q m):∃ z∈S,z∈Ioc (a+i.val*h) (a+i.val*h+h):=by
   apply hit
   ·nlinarith [e4 (nD (α:=Y) i.val) hh.le]
   ·have hn:(i.val:Y)+1≤(m:Y):=by exact_mod_cast i.isLt
    nlinarith [ez hn hh.le]
  choose z hS hz using point
- have strict (i j:Fin m) (hij:i<j):z i<z j:=by
+ have strict (i j:Q m) (hij:i<j):z i<z j:=by
   have hn:(i.val:Y)+1≤(j.val:Y):=by exact_mod_cast hij
   nlinarith [(hz i).2,(hz j).1,ez hn hh.le]
- have inj:Ο z:=StrictMono.injective (fun i j hij=>strict i j hij)
- let f (i:Fin m):S:=⟨z i,hS i⟩
+ have inj:=StrictMono.injective (fun i j hij=>strict i j hij)
+ let f (i:Q m):S:=⟨z i,hS i⟩
  have hinj:Ο f:=fun i j he=>inj (congrArg Subtype.val he)
  simpa only [g_,aao] using SI f hinj
 end aF
@@ -3028,7 +3029,7 @@ lemma g5 (y z q:Y->Y) (a b k:Y) (hk:0<k) (hab:a<b)
  have Kw (x:Y) (hx:x∈Icc a b):0≤y x:=by
   by_contra! oz;obtain ⟨t,ht,he⟩:=Zk hx.2
    (yc.mono (Icc_subset_Icc_left hx.1)) (show 0∈Icc (y x) (y b) from ⟨oz.le,CW.le⟩)
-  have SB:x<t:=PX ht.1 (fun h=>oz.ne (h▸he));exact hn ⟨t,⟨SC hx.1 SB,ht.2⟩,he⟩
+  have SB:=PX ht.1 (fun h=>oz.ne (h▸he));exact hn ⟨t,⟨SC hx.1 SB,ht.2⟩,he⟩
  let s (t:Y):=Real.sin (k*(t-a))
  let c (t:Y):=Real.cos (k*(t-a))
  let W (t:Y):=z t*s t-y t*(k*c t)
@@ -3041,7 +3042,7 @@ lemma g5 (y z q:Y->Y) (a b k:Y) (hk:0<k) (hab:a<b)
  have mon:AntitoneOn W (Icc a b):=by
   apply antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a b) Wc
    (fun t ht=>(dW t (interior_subset ht)).hasDerivWithinAt)
-  intro t ht;rw [interior_Icc] at ht;have MC:0≤k*(t-a):=e4 hk.le (sub_nonneg.mpr ht.1.le);have Kx:k*(t-a)≤V:=xv▸eu (sub_le_sub_right ht.2.le _) hk.le;exact Xd (Xd
+  intro t ht;rw [interior_Icc] at ht;have MC:=e4 hk.le (sub_nonneg.mpr ht.1.le);have Kx:k*(t-a)≤V:=xv▸eu (sub_le_sub_right ht.2.le _) hk.le;exact Xd (Xd
    (sub_nonpos.mpr (hq t ht)) (Kw t ⟨ht.1.le,ht.2.le⟩)) (Real.sin_nonneg_of_nonneg_of_le_pi MC Kx)
  have hh:=mon (left_mem_Icc.mpr hab.le) (right_mem_Icc.mpr hab.le) hab.le
  dsimp [W,s,c] at hh
@@ -3107,18 +3108,18 @@ lemma tA (S:Ε Y) (y z q:Y->Y) (a b k K:Y)
   (hS:∀ t,t∈S↔t∈Ioc a b∧y t=0)
   (hs:∀ t∈S,z t≠0):
   ⌊(b-a)/(V/k)⌋₊ ≤S.card∧S.card≤⌊(b-a)/(V/K)⌋₊+1:=by
- have hl:0<V/k:=SV Real.pi_pos hk
- have hU:0<V/K:=SV Real.pi_pos hK
+ have hl:=SV Real.pi_pos hk
+ have hU:=SV Real.pi_pos hK
  constructor
  ·apply CV S a b (V/k) hab hl
   intro t ht hb;let c:=t+V/k;have SF:t<c:=by dsimp [c];linarith
-  have OJ:c≤b:=hb;have sub:Icc t c⊆Icc a b:=Icc_subset_Icc ht hb;have PW (u:Y) (hu:u∈Ioo t c):k^2≤q u:=
+  have OJ:=hb;have sub:Icc t c⊆Icc a b:=Icc_subset_Icc ht hb;have PW (u:Y) (hu:u∈Ioo t c):k^2≤q u:=
    (hq u ⟨SC ht hu.1,yl hu.2 OJ⟩).1
   obtain ⟨x,hx,he⟩:=yh y z q t c k hk SF
    (by dsimp [c];field_simp;ring) (fun u hu=>hy u (sub hu)) (fun u hu=>hz u (sub hu)) PW
   exact ⟨x,(hS x).mpr ⟨⟨SC ht hx.1,hx.2.trans OJ⟩,he⟩,hx⟩
  ·apply CT S a b (V/K) hU (fun x hx=>((hS x).mp hx).1)
-  intro x hx v hv OL;obtain ⟨w2,SG⟩:=(hS x).mp hx;obtain ⟨HK,SH⟩:=(hS v).mp hv;have sub:Icc x v⊆Icc a b:=Icc_subset_Icc w2.1.le HK.2;apply (kS hK).mpr;rw [j_];exact sH y z q x v K hK OL (fun u hu=>hy u (sub hu)) (fun u hu=>hz u (sub hu))
+  intro x hx v hv OL;obtain ⟨w2,SG⟩:=(hS x).mp hx;obtain ⟨HK,SH⟩:=(hS v).mp hv;have sub:=Icc_subset_Icc w2.1.le HK.2;apply (kS hK).mpr;rw [j_];exact sH y z q x v K hK OL (fun u hu=>hy u (sub hu)) (fun u hu=>hz u (sub hu))
    (fun u hu=>(hq u ⟨w2.1.trans hu.1,yl hu.2 HK.2⟩).2) SG SH (hs x hx)
 end aF
 open Set Finset Real
@@ -3453,15 +3454,15 @@ lemma sI (B:Y->Y->Y)
   (fun x=>(hd ν (by linarith) x).continuousAt)
  obtain ⟨n,j,hinj,hj,zeros,Qf⟩:=
   aj.jy vp.le hc (positive ν qK) (simple ν qK)
- let k (i:Fin n):=j i/ν
+ let k (i:Q n):=j i/ν
  have Qg:Ο k:=fun i l he=>hinj ((div_left_inj' vp.ne').mp he)
  let S:=Finset.univ.image k
  have Gd (x:Y):x∈S↔∃ i,k i=x:=by simp [S]
- have Et (i:Fin n):k i∈ϊ (1:Y) 2:=by obtain ⟨lo,up⟩:=hj i;exact ⟨(Yv vp).mpr (by simpa using lo),(kS vp).mpr up⟩
+ have Et (i:Q n):k i∈ϊ (1:Y) 2:=by obtain ⟨lo,up⟩:=hj i;exact ⟨(Yv vp).mpr (by simpa using lo),(kS vp).mpr up⟩
  refine ⟨S,?_,?_,?_⟩
  ·change ν⁻¹*(∑ᶠ z:{x:Y//x∈ϊ ν (2*ν)∧B ν x=0},f (ν^2/(z:Y)^2))=
    (∑ x∈S,g x)/ν
-  rw [← Qf (fun x:Y=>f (ν^2/x^2))];dsimp only [S];rw [aar Qg.injOn];have term (i:Fin n):f (ν^2/(j i)^2)=g (k i):=by dsimp [g,k];congr 1;rw [WJ,one_div_div]
+  rw [← Qf (fun x:Y=>f (ν^2/x^2))];dsimp only [S];rw [aar Qg.injOn];have term (i:Q n):f (ν^2/(j i)^2)=g (k i):=by dsimp [g,k];congr 1;rw [WJ,one_div_div]
   simp_rw [term];ring
  ·intro x hx
   obtain ⟨i,rfl⟩:=(Gd x).mp hx;exact Et i
@@ -3665,7 +3666,7 @@ lemma ym (k:ℤ):
  unfold phase
  split_ifs with hk
  ·simp [hk]
- ·have hc:I*(k:ℂ)≠0:=Yw I_ne_zero (Int.cast_ne_zero.mpr hk)
+ ·have hc:=Yw I_ne_zero (Int.cast_ne_zero.mpr hk)
   rw [integral_exp_mul_complex hc];have h1:exp (I*k*(2*V))=1:=by rw [← exp_int_mul_two_pi_mul_I k];ring_nf
   simp [h1]
 set_option maxHeartbeats 900000 in
@@ -3675,8 +3676,8 @@ lemma zw (c:Y) (n:ℕ) (t:Y):
    ((exp ((c:ℂ)*phase 1 t)*exp ((-c:Y)*phase (-1) t))*phase (-(n:ℤ)) t):=by
  let a:ℕ->ℂ:=fun j=>expCoeff c j*phase ((j:ℤ)*1) t
  let b:ℕ->ℂ:=fun k=>expCoeff (-c) k*phase ((k:ℤ)*(-1)) t
- have ha:HasSum a (exp ((c:ℂ)*phase 1 t)):=rr c 1 t
- have hb:HasSum b (exp ((-c:Y)*phase (-1) t)):=rr (-c) (-1) t
+ have ha:=rr c 1 t
+ have hb:=rr (-c) (-1) t
  have hab:Τ (fun ik:ℕ×ℕ=>a ik.1*b ik.2):=
   summable_mul_of_summable_norm (f:=a) (g:=b) (summable_norm_iff.mpr ha.summable)
    (summable_norm_iff.mpr hb.summable)
@@ -3956,7 +3957,7 @@ lemma tB:kz Set.univ=ϋ (1/2):=by
 lemma rt:aG Set.univ=1:=by
  rw [aG,BV _ V0,Xx,
   setLIntegral_const,Real.volume_Icc,Ge,<-UQ (by positivity)]
- have uC:V≠0:=Real.pi_ne_zero;rw [show (1/V)*V=1 by field_simp [uC],ENNReal.ofReal_one]
+ have uC:=Real.pi_ne_zero;rw [show (1/V)*V=1 by field_simp [uC],ENNReal.ofReal_one]
 instance Bu:IsFiniteMeasure kz:=
  ⟨by rw [tB];exact K_⟩
 instance xZ:IsProbabilityMeasure aG:=
@@ -3981,8 +3982,8 @@ lemma iM:μ (Χ (0:Y) 1)ᶜ =0:=by
   simp only [Set.mem_union,Set.mem_prod,Set.mem_compl_iff,Set.mem_univ,and_true,Ws,
    not_or,not_not] at hnot
   rcases hnot with ⟨ha,VW⟩
-  have Vj:-1≤Real.cos θ:=Real.neg_one_le_cos θ
-  have Vk:Real.cos θ≤1:=Real.cos_le_one θ
+  have Vj:=Real.neg_one_le_cos θ
+  have Vk:=Real.cos_le_one θ
   have Gg:0≤Φ (a,θ):=by dsimp [Φ];nlinarith [ha.1]
   have Gh:Φ (a,θ)≤1:=by dsimp [Φ];nlinarith [ha.1,ha.2]
   exact k5 ⟨Gg,Gh⟩
@@ -4439,7 +4440,7 @@ lemma rD {x:Y} (hx:x∈Χ (1/4:Y) 1):
    filter_upwards [Qn,KL] with a ha ⟨HQ,Ax⟩
    by_cases w2:x<a
    ·have MO:a∈Set.Ioo x 1:=⟨w2,PX ha.2 Ax⟩
-    rw [Set.indicator_of_mem MO];have aw:0<a:=SM gA w2;have hu:1-2*x/a∈Χ (-1:Y) 1:=by
+    rw [Set.indicator_of_mem MO];have aw:=SM gA w2;have hu:1-2*x/a∈Χ (-1:Y) 1:=by
      have h1:0≤2*x/a:=by positivity
      have h2:2*x/a≤2:=by rw [kS aw];linarith
      exact ⟨by linarith,by linarith⟩
@@ -4458,7 +4459,7 @@ lemma rD {x:Y} (hx:x∈Χ (1/4:Y) 1):
      exact ⟨fun h=>⟨h.1,kH.2⟩,fun h=>⟨h.1,ra⟩⟩
     rw [measure_congr yo,s0 (Real.arccos_nonneg _) GO]
    ·have hnot:a∉Set.Ioo x 1:=fun h=>w2 h.1
-    rw [Set.indicator_of_notMem hnot];have bw:a<x:=PX (not_lt.mp w2) HQ;have bo:(Prod.mk a ⁻¹' (Φ ⁻¹' Χ x 1))=∅:=by
+    rw [Set.indicator_of_notMem hnot];have bw:=PX (not_lt.mp w2) HQ;have bo:(Prod.mk a ⁻¹' (Φ ⁻¹' Χ x 1))=∅:=by
      ext θ;simp only [Set.mem_preimage,Set.mem_Icc,Set.mem_empty_iff_false,X8];rintro ⟨h1,_⟩;have hle:Φ (a,θ)≤a:=by dsimp [Φ];nlinarith [Real.neg_one_le_cos θ,Real.cos_le_one θ,ha.1]
      linarith
     rw [bo,WK]
@@ -4520,7 +4521,7 @@ lemma rD {x:Y} (hx:x∈Χ (1/4:Y) 1):
   refine lintegral_congr fun a=> ?_
   by_cases ha:a∈Set.Ioo x 1
   ·rw [Set.indicator_of_mem ha]
-   have aw:0<a:=SM gA ha.1;have rE:(fun t=>K (t,a))=
+   have aw:=SM gA ha.1;have rE:(fun t=>K (t,a))=
      (Set.Ioo x a).indicator (fun t=>
       ϋ (w a/V)*ϋ (1/Real.sqrt (t *(a-t)))):=by
     ext t
@@ -4549,7 +4550,7 @@ lemma rD {x:Y} (hx:x∈Χ (1/4:Y) 1):
   refine lintegral_congr fun t=> ?_
   by_cases ht:t∈Set.Ioo x 1
   ·rw [Set.indicator_of_mem ht]
-   have cM:0<t:=SM gA ht.1;have rE:(fun a=>K (t,a))=
+   have cM:=SM gA ht.1;have rE:(fun a=>K (t,a))=
      (Set.Ioo t 1).indicator (fun a=>
       ϋ (1/(4*V*Real.sqrt t))*
        ϋ (1/(a^((3:Y)/2)*Real.sqrt (a-t)))):=by
@@ -4741,11 +4742,11 @@ lemma e3:
   exact hr.const_mul 2
  refine FZ.mono' (Real.measurable_log.comp Real.continuous_sin.measurable).aestronglyMeasurable ?_
  filter_upwards [Xf SS] with u hu
- have vw:0<u:=hu.1
- have Gm:0<Real.sin u:=Real.sin_pos_of_pos_of_lt_pi vw (by linarith [hu.2,Real.pi_pos])
- have Gn:Real.sin u≤1:=Real.sin_le_one u
- have I7:2/V*u≤Real.sin u:=Real.mul_le_sin vw.le hu.2.le
- have Gp:Real.log (Real.sin u)≤0:=Real.log_nonpos Gm.le Gn
+ have vw:=hu.1
+ have Gm:=Real.sin_pos_of_pos_of_lt_pi vw (by linarith [hu.2,Real.pi_pos])
+ have Gn:=Real.sin_le_one u
+ have I7:=Real.mul_le_sin vw.le hu.2.le
+ have Gp:=Real.log_nonpos Gm.le Gn
  have RQ:Real.log (2/V)+Real.log u≤Real.log (Real.sin u):=by rw [← Real.log_mul (by positivity) vw.ne'];exact Real.log_le_log (by positivity) I7
  have MQ:-Real.log u≤2*u^(-(1/2:Y)):=by
   by_cases S0:u≤1
@@ -4754,7 +4755,7 @@ lemma e3:
    have h2:Real.log (u^(-(1/2:Y)))≤u^(-(1/2:Y)):=
     VL (Real.log_le_sub_one_of_pos (by positivity)) (by linarith)
    linarith
-  ·have Qp:0≤Real.log u:=Real.log_nonneg (eag S0)
+  ·have Qp:=Real.log_nonneg (eag S0)
    have qX:0≤2*u^(-(1/2:Y)):=by positivity
    linarith
  rw [Real.norm_eq_abs,XL Gp]
@@ -4775,9 +4776,9 @@ lemma iQ:
    have e9:∀ᵐ u ∂volume,u≠V/2:=by rw [Vv];simp
    filter_upwards [e9] with u Qr hu
    rw [Set.uIoc_of_le (by positivity)] at hu
-   have z1:u<V/2:=PX hu.2 Qr
-   have hs:0<Real.sin u:=Real.sin_pos_of_pos_of_lt_pi hu.1 (by linarith [Real.pi_pos])
-   have hc:0<Real.cos u:=Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos,hu.1],z1⟩
+   have z1:=PX hu.2 Qr
+   have hs:=Real.sin_pos_of_pos_of_lt_pi hu.1 (by linarith [Real.pi_pos])
+   have hc:=Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos,hu.1],z1⟩
    rw [← Real.log_mul hs.ne' hc.ne',
     show Real.sin u*Real.cos u=Real.sin (2*u)/2 by rw [Real.sin_two_mul];ring,
     Real.log_div (by rw [Real.sin_two_mul];positivity) (by norm_num)]
@@ -5230,7 +5231,7 @@ lemma AF {Ω:Type*} [Ϗ Ω] (μ:Measure Ω)
  let A:=∫ x,a x^m ∂μ
  let I (i:ℕ):=∫ x,b x^i*a x^(m-i) ∂μ
  let P:Y[X]:=∑ i∈range (m+1),C ((m.choose i:Y)*I i)*X^i
- let Q:Y[X]:=∑ i∈range (k+2),C (((k+1).choose i:Y)*A)*X^(2*i)
+ let aa2:Y[X]:=∑ i∈range (k+2),C (((k+1).choose i:Y)*A)*X^(2*i)
  have heval (t:Y):P.eval t=∫ x,(a x+t*b x)^m ∂μ:=by
   have tF:(fun x=>(a x+t*b x)^m)=fun x=>∑ i∈range (m+1),
     (((m.choose i:Y)*t^i)*(b x^i*a x^(m-i))):=by
@@ -5241,10 +5242,10 @@ lemma AF {Ω:Type*} [Ϗ Ω] (μ:Measure Ω)
    rw [wV]
    ring
   rw [tF,U2 _ (fun i _=>(hi i _).const_mul _)];simp only [P,aaX,eval_mul,eval_C,eval_pow,eval_X,xu];apply fT rfl;intro i _;dsimp [I];ring
- have hq (t:Y):Q.eval t=(1+t^2)^(k+1)*A:=by rw [add_comm 1,add_pow,Wr];simp only [Q,aaX,eval_mul,eval_C,eval_pow,eval_X,one_pow,x4];apply fT rfl;intro i _;rw [WL];ring
- have he:P=Q:=Polynomial.funext fun t=>(heval t).trans ((rad t).trans (hq t).symm)
+ have hq (t:Y):aa2.eval t=(1+t^2)^(k+1)*A:=by rw [add_comm 1,add_pow,Wr];simp only [aa2,aaX,eval_mul,eval_C,eval_pow,eval_X,one_pow,x4];apply fT rfl;intro i _;rw [WL];ring
+ have he:=Polynomial.funext fun t=>(heval t).trans ((rad t).trans (hq t).symm)
  have hc:=congrArg (fun p:Y[X]=>p.coeff 2) he
- simp only [P,Q,Z7,coeff_C_mul,coeff_X_pow,mul_ite,x4,mul_zero] at hc
+ simp only [P,aa2,Z7,coeff_C_mul,coeff_X_pow,mul_ite,x4,mul_zero] at hc
  have q0:(∑ i∈range (m+1),if 2=i then (m.choose i:Y)*I i else 0)=
    (m.choose 2:Y)*I 2:=by simp [m]
  have S2:(∑ i∈range (k+2),if 2=2*i then ((k+1).choose i:Y)*A else 0)=
@@ -5256,30 +5257,30 @@ lemma AF {Ω:Type*} [Ϗ Ω] (μ:Measure Ω)
  rw [zx,show 2*(k+1)-2=2*k by omega] at hc
  rw [show (fun x=>b x^2*a x^(2*k))=fun x=>a x^(2*k)*b x^2 by funext x;ring] at hc
  nlinarith [show 0<(k:Y)+1 by positivity]
-lemma iS {d:ℕ} (j:Fin d)
-  (μ:Measure (ο Y (Fin d))) [IsFiniteMeasure μ]
+lemma iS {d:ℕ} (j:Q d)
+  (μ:Measure (ο Y (Q d))) [IsFiniteMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1)
-  (hinv:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),
+  (hinv:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),
    MeasurePreserving e μ μ) (k:ℕ):
   ((d:Y)+2*k)*(∫ x,(x j)^(2*(k+1)) ∂μ)=
    (2*k+1:Y)*∫ x,(x j)^(2*k) ∂μ:=by
  let M:=∫ x,(x j)^(2*(k+1)) ∂μ
- let L (i:Fin d):=∫ x,(x j)^(2*k)*(x i)^2 ∂μ
- have xC {x:(ο Y (Fin d))} (hx:‖x‖=1) (i:Fin d): |x i| ≤1:=by simpa [Real.norm_eq_abs,hx] using Zv x i
- have qL (i i' :Fin d) (u v:ℕ):
-   Integrable (fun x:(ο Y (Fin d))=>(x i)^u*(x i')^v) μ:=by
+ let L (i:Q d):=∫ x,(x j)^(2*k)*(x i)^2 ∂μ
+ have xC {x:(ο Y (Q d))} (hx:‖x‖=1) (i:Q d): |x i| ≤1:=by simpa [Real.norm_eq_abs,hx] using Zv x i
+ have qL (i i' :Q d) (u v:ℕ):
+   Integrable (fun x:(ο Y (Q d))=>(x i)^u*(x i')^v) μ:=by
   apply (o_ (μ:=μ) (1:Y)).mono' (by fun_prop)
   filter_upwards [n0] with x hx
   rw [Real.norm_eq_abs,oe,Zj,Zj]
   exact ZM (eah (nR _) (xC hx _))
    (by positivity) (eah (nR _) (xC hx _))
- have hL (i:Fin d) (hij:i≠j):(2*k+1:Y)*L i=M:=by
-  apply AF μ (fun x:(ο Y (Fin d))=>x j) (fun x:(ο Y (Fin d))=>x i) k (qL i j);intro t;let v:(ο Y (Fin d)):=ϔ j 1+t•ϔ i 1;let w:(ο Y (Fin d)):=‖v‖•ϔ j 1;have he:‖v‖=‖w‖:=by simp [w,norm_smul,ϔ,YH]
-  let g:=(Y ∙ (v-w))ᗮ.reflection;have hg:g v=w:=X_ he;have hv (x:(ο Y (Fin d))):inner Y v x=x j+t*x i:=by simp [v,inner_add_left,Y8,Ww]
-  have hw (x:(ο Y (Fin d))):inner Y w x=‖v‖*x j:=by simp [w,Y8,Ww]
+ have hL (i:Q d) (hij:i≠j):(2*k+1:Y)*L i=M:=by
+  apply AF μ (fun x:(ο Y (Q d))=>x j) (fun x:(ο Y (Q d))=>x i) k (qL i j);intro t;let v:(ο Y (Q d)):=ϔ j 1+t•ϔ i 1;let w:(ο Y (Q d)):=‖v‖•ϔ j 1;have he:‖v‖=‖w‖:=by simp [w,norm_smul,ϔ,YH]
+  let g:=(Y ∙ (v-w))ᗮ.reflection;have hg:g v=w:=X_ he;have hv (x:(ο Y (Q d))):inner Y v x=x j+t*x i:=by simp [v,inner_add_left,Y8,Ww]
+  have hw (x:(ο Y (Q d))):inner Y w x=‖v‖*x j:=by simp [w,Y8,Ww]
   have bB:‖v‖^2=1+t^2:=by rw [← Wf,hv];simp [v,ϔ,PiLp.add_apply,PiLp.smul_apply,hij,hij.symm];ring
   have tD:=(hinv g).integral_comp g.toHomeomorph.measurableEmbedding
-   (fun x:(ο Y (Fin d))=>(inner Y w x)^(2*(k+1)))
+   (fun x:(ο Y (Q d))=>(inner Y w x)^(2*(k+1)))
   simp only [← hg,g.inner_map_map] at tD
   calc
     (∫ x,(x j+t*x i)^(2*(k+1)) ∂μ)=
@@ -5300,10 +5301,10 @@ lemma iS {d:ℕ} (j:Fin d)
  rw [Nat.cast_sub hd,PV] at heq
  change ((d:Y)+2*k)*M=_
  linarith
-lemma gD {d:ℕ} (j:Fin d)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
+lemma gD {d:ℕ} (j:Q d)
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1)
-  (hinv:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),
+  (hinv:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),
    MeasurePreserving e μ μ) (W:ℕ->Y)
   (hW:∀ k:ℕ,((d:Y)+2*k)*W (k+1)=(2*k+1:Y)*W k) (k:ℕ):
   (∫ x,(x j)^(2*k) ∂μ)*W 0=W k:=by
@@ -5322,12 +5323,12 @@ end aY
 open MeasureTheory Set Finset Filter
 open scoped InnerProductSpace
 namespace aY
-lemma lB {d:ℕ} (j:Fin d)
-  (μ:Measure (ο Y (Fin d))) [IsFiniteMeasure μ]
+lemma lB {d:ℕ} (j:Q d)
+  (μ:Measure (ο Y (Q d))) [IsFiniteMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1) (t:Y):
   HasSum (fun n:ℕ=>((-1:Y)^n*t^(2*n)/(2*n).factorial)*∫ x,(x j)^(2*n) ∂μ)
    (∫ x,Real.cos (t*x j) ∂μ):=by
- let F (n:ℕ) (x:ο Y (Fin d)):=(-1:Y)^n*(t*x j)^(2*n)/(2*n).factorial
+ let F (n:ℕ) (x:ο Y (Q d)):=(-1:Y)^n*(t*x j)^(2*n)/(2*n).factorial
  let B (n:ℕ):= |t|^(2*n)/(2*n).factorial
  have hB:HasSum B (Real.cosh |t|):=Real.hasSum_cosh |t|
  have hsum:HasSum (fun n=>∫ x,F n x ∂μ) (∫ x,Real.cos (t*x j) ∂μ):=by
@@ -5353,10 +5354,10 @@ lemma lB {d:ℕ} (j:Fin d)
  rw [wV]
  ring
 set_option maxHeartbeats 1500000 in
-lemma jO {d:ℕ} (j:Fin d) (hd:3≤d)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
+lemma jO {d:ℕ} (j:Q d) (hd:3≤d)
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1)
-  (hinv:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),
+  (hinv:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),
    MeasurePreserving e μ μ) (t:Y):
   (∫ x,Real.cos (t*x j) ∂μ)=
    (∫ u in (-1:Y)..1,Real.cos (t*u)*(1-u^2)^(((d:Y)-3)/2))/
@@ -5446,15 +5447,15 @@ lemma jO {d:ℕ} (j:Fin d) (hd:3≤d)
   funext n
   rw [hm,Tm]
  simpa [moment,a] using hx.unique hw
-lemma a4 {d:ℕ} (j:Fin d) (hd:3≤d)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
+lemma a4 {d:ℕ} (j:Q d) (hd:3≤d)
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
   (n0:∀ᵐ x ∂μ,‖x‖=1)
-  (hinv:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),
-   MeasurePreserving e μ μ) (t:Y) (v:ο Y (Fin d)):
+  (hinv:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),
+   MeasurePreserving e μ μ) (t:Y) (v:ο Y (Q d)):
   (∫ x,Real.cos (t*inner Y v x) ∂μ)=
    (∫ u in (-1:Y)..1,Real.cos ((t*‖v‖)*u)*(1-u^2)^(((d:Y)-3)/2))/
    (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2)):=by
- let w:ο Y (Fin d):=‖v‖•ϔ j 1
+ let w:ο Y (Q d):=‖v‖•ϔ j 1
  have he:‖v‖=‖w‖:=by simp [w,norm_smul,ϔ,YH]
  let g:=(Y ∙ (v-w))ᗮ.reflection
  have hg:g v=w:=X_ he
@@ -5469,28 +5470,28 @@ end aY
 open Matrix Set Filter Topology Submodule EuclideanSpace WithLp
 open scoped InnerProductSpace
 namespace rF
-abbrev xb (d:ℕ):=ο Y (Fin d)
-abbrev Dd (d:ℕ):=Α (Fin d) Y
+abbrev xb (d:ℕ):=ο Y (Q d)
+abbrev Dd (d:ℕ):=Α (Q d) Y
 def eS (d:ℕ):(xb d≃ₗᵢ[Y] xb d)≃*Dd d:=
- let h:=(ύ (𝕜:=Y) (n:=Fin d)).symm
- let s:(xb d→L[Y] xb d)≃⋆*Ζ (Fin d) (Fin d) Y:=
+ let h:=(ύ (𝕜:=Y) (n:=Q d)).symm
+ let s:(xb d→L[Y] xb d)≃⋆*Ζ (Q d) (Q d) Y:=
   {h.toAlgEquiv.toRingEquiv.toMulEquiv with map_star' :=fun x=>h.map_star' x}
  Unitary.linearIsometryEquiv.symm.trans (Unitary.mapEquiv s).toMulEquiv
 lemma ka (d:ℕ) (e:xb d≃ₗᵢ[Y] xb d) (x:xb d):
   ύ (𝕜:=Y) ((eS d e).val) x=e x:=by
- let h:=ύ (𝕜:=Y) (n:=Fin d)
+ let h:=ύ (𝕜:=Y) (n:=Q d)
  change h (h.symm _) x=_
  rw [VF]
  rfl
 open MeasureTheory
-lemma fY (d:ℕ) [Ϗ (Α (Fin d) Y)]
-  [ϗ (Α (Fin d) Y)]
-  (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-  (u:ο Y (Fin d)) (hu:‖u‖=1):
-  let orbit:=fun A:Α (Fin d) Y=>ύ (𝕜:=Y) A.val u
+lemma fY (d:ℕ) [Ϗ (Α (Q d) Y)]
+  [ϗ (Α (Q d) Y)]
+  (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+  (u:ο Y (Q d)) (hu:‖u‖=1):
+  let orbit:=fun A:Α (Q d) Y=>ύ (𝕜:=Y) A.val u
   let ν:=μ.map orbit
   IsProbabilityMeasure ν∧(∀ᵐ x ∂ν,‖x‖=1)∧
-   ∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e ν ν:=by
+   ∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e ν ν:=by
  let orbit (A:Dd d):=ύ (𝕜:=Y) A.val u
  change IsProbabilityMeasure (μ.map orbit)∧_∧_
  have hc:Ξ orbit:=
@@ -5506,11 +5507,11 @@ end rF
 open MeasureTheory Finset WithLp
 open scoped InnerProductSpace
 namespace ag
-lemma ft {d:ℕ} (j:Fin d):
-  ∃ μ:Measure (ο Y (Fin d)),IsProbabilityMeasure μ∧
-   (∀ᵐ x ∂μ,‖x‖=1)∧∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),
+lemma ft {d:ℕ} (j:Q d):
+  ∃ μ:Measure (ο Y (Q d)),IsProbabilityMeasure μ∧
+   (∀ᵐ x ∂μ,‖x‖=1)∧∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),
     MeasurePreserving e μ μ:=by
- let G:=Α (Fin d) Y
+ let G:=Α (Q d) Y
  let:Ϗ G:=borel _
  let:ϗ G:=⟨rfl⟩
  let:ϒ G:=by
@@ -5524,15 +5525,15 @@ lemma ft {d:ℕ} (j:Fin d):
  have hu:‖u‖=1:=by simp [u,ϔ,YH]
  exact ⟨_,rF.fY d H u hu⟩
 lemma jQ {ι:Type*} [Countable ι] {d:ℕ} (hd:3≤d)
-  (a:ι->Y) (v:ι->Fin d->Y) (ha:Τ (fun i=> |a i|))
-  (hzero:∀ x:ο Y (Fin d),‖x‖=1→
+  (a:ι->Y) (v:ι->Q d->Y) (ha:Τ (fun i=> |a i|))
+  (hzero:∀ x:ο Y (Q d),‖x‖=1→
    (∑' i,a i*Real.cos (∑ j,v i j*x j))=0):
-  Τ (fun i=>a i*eA d (‖(toLp 2 (v i):ο Y (Fin d))‖/(2*V)))∧
-  (∑' i,a i*eA d (‖(toLp 2 (v i):ο Y (Fin d))‖/(2*V)))=0:=by
- let j:Fin d:=⟨0,by omega⟩
+  Τ (fun i=>a i*eA d (‖(toLp 2 (v i):ο Y (Q d))‖/(2*V)))∧
+  (∑' i,a i*eA d (‖(toLp 2 (v i):ο Y (Q d))‖/(2*V)))=0:=by
+ let j:Q d:=⟨0,by omega⟩
  obtain ⟨μ,vB,hS,hI⟩:=ft j
  let:IsProbabilityMeasure μ:=vB
- let f (i:ι) (x:ο Y (Fin d)):=a i*Real.cos (∑ j,v i j*x j)
+ let f (i:ι) (x:ο Y (Q d)):=a i*Real.cos (∑ j,v i j*x j)
  have bound i x:‖f i x‖≤ |a i| :=by rw [Real.norm_eq_abs,oe];simpa only [x4] using eu (Real.abs_cos_le_one _) (nR (a i))
  have AG (i:ι):Integrable (f i) μ:=
   (o_ (|a i|)).mono' (by unfold f;fun_prop) (nw _ (bound i))
@@ -5540,10 +5541,10 @@ lemma jQ {ι:Type*} [Countable ι] {d:ℕ} (hd:3≤d)
   apply ha.of_nonneg_of_le (fun i=>V8 (fun _=>qv _));intro i;simpa using
    VD (AG i).norm (o_ (|a i|)) (bound i)
  have evaluation (i:ι):(∫ x,f i x ∂μ)=
-   a i*eA d (‖(toLp 2 (v i):ο Y (Fin d))‖/(2*V)):=by
-  let y:ο Y (Fin d):=toLp 2 (v i)
+   a i*eA d (‖(toLp 2 (v i):ο Y (Q d))‖/(2*V)):=by
+  let y:ο Y (Q d):=toLp 2 (v i)
   have h:=aY.a4 j hd μ hS hI 1 y
-  have dot (x:ο Y (Fin d)):inner Y y x=∑ k,v i k*x k:=by simp [y,YI,j_]
+  have dot (x:ο Y (Q d)):inner Y y x=∑ k,v i k*x k:=by simp [y,YI,j_]
   simp only [A_,dot] at h
   rw [show (∫ x,f i x ∂μ)=a i*∫ x,Real.cos (∑ k,v i k*x k) ∂μ from xu _ _,h]
   unfold eA
@@ -5691,25 +5692,25 @@ lemma pO {κ:Type*} (a R:κ->Y) (hR:∀ k,0≤R k)
 end eE
 open Finset WithLp MeasureTheory
 namespace ag
-lemma omega_zero {d:ℕ} (hd:3≤d):eA d 0=1:=by let j:Fin d:=⟨0,by omega⟩;obtain ⟨μ,vB,hS,hI⟩:=ft j;let:IsProbabilityMeasure μ:=vB;have e:=aY.a4 j hd μ hS hI 0 0;simpa [eA] using e.symm
+lemma omega_zero {d:ℕ} (hd:3≤d):eA d 0=1:=by let j:Q d:=⟨0,by omega⟩;obtain ⟨μ,vB,hS,hI⟩:=ft j;let:IsProbabilityMeasure μ:=vB;have e:=aY.a4 j hd μ hS hI 0 0;simpa [eA] using e.symm
 lemma yx {ι:Type*} [Countable ι] (o:ι) {d:ℕ} (hd:3≤d)
-  (w:ι->Y) (v:ι->Fin d->Y) (δ B:Y) (P:Polynomial Y)
+  (w:ι->Y) (v:ι->Q d->Y) (δ B:Y) (P:Polynomial Y)
   (kQ:0≤δ) (hB:0<B) (hP:P.eval 0=1)
   (hc:∀ s:Y,0≤ s->-B≤P.eval (s^2)*eA d (s/(2*V)))
   (wp:∀ k,0≤w k) (wo:w o=δ^2) (vo:v o=0)
   (wm:∑' k,w k≤δ)
   (wO:∀ m:ℕ,Τ (fun k=> |w k| *(1+∑ i,(v k i)^2)^m))
-  (U:Set (Fin d->Y)) (hU:IsOpen U) (sphere:∀ x,(∑ i,(x i)^2)=1->x∈U)
+  (U:Set (Q d->Y)) (hU:IsOpen U) (sphere:∀ x,(∑ i,(x i)^2)=1->x∈U)
   (vanish:∀ x∈U,(∑' k,w k*Real.cos (∑ i,v k i*x i))=0):
   δ≤B/(1+B):=by
  let R (k:ι):=∑ i,(v k i)^2
- let s (k:ι):=‖(toLp 2 (v k):ο Y (Fin d))‖
+ let s (k:ι):=‖(toLp 2 (v k):ο Y (Q d))‖
  have ss (k:ι):(s k)^2=R k:=fW _
  let H (k:ι):=P.eval (R k)*eA d (s k/(2*V))
  have sw:Τ w:=by simpa [qZ,wp] using wO 0
  have lr (k:ι):0≤R k:=XH fun _ _=>eF _
  have a:=eE.pO w R lr wO P
- have az (x:ο Y (Fin d)) (hx:‖x‖=1):
+ have az (x:ο Y (Q d)) (hx:‖x‖=1):
    (∑' k,(w k*P.eval (R k))*Real.cos (∑ i,v k i*x i))=0:=by
   have S4:(∑ i,(x i)^2)=1:=by rw [← fW,hx];norm_num
   exact eE.lC w v U hU wO vanish P x.ofLp (sphere x.ofLp S4)
@@ -5739,16 +5740,16 @@ lemma jn {T E:Type*} [ϖ T] [ϖ E]
  obtain ⟨aaT,V',hV,S9,EJ,Qv,vm⟩:=aaC hK hK hW S6
  exact ⟨aaT∩V',hV.inter S9,subset_inter EJ Qv,U,hU,KR,fun k hk l hl x hx=>
   S7 (show ((k,l),x)∈W×ˢ U from ⟨vm (show (k,l)∈aaT×ˢ V' from ⟨hk.1,hl.2⟩),hx⟩)⟩
-abbrev kE (d:ℕ):=Fin d->ς
-def kr {d:ℕ} (L:Y) (x:Fin d->Y):kE d:=
+abbrev kE (d:ℕ):=Q d->ς
+def kr {d:ℕ} (L:Y) (x:Q d->Y):kE d:=
  fun i=>((x i/L:Y):ς)
 lemma vC {d:ℕ} (K aaT:Set (kE d)) (hK:IsCompact K)
   (hV:IsOpen aaT) (EJ:K⊆aaT):
   ∃ g:kE d->Y,Ξ g∧
-   ContDiff Y ∞ (fun x:Fin d->Y=>g (fun i=>(x i:ς)))∧
+   ContDiff Y ∞ (fun x:Q d->Y=>g (fun i=>(x i:ς)))∧
    (∀ z,0≤g z∧g z≤1)∧(∀ z∈K,g z=1)∧support g⊆aaT:=by
  classical
- let emb (z:kE d):Fin d->ℂ:=fun i=>(AddCircle.toCircle (z i):ℂ)
+ let emb (z:kE d):Q d->ℂ:=fun i=>(AddCircle.toCircle (z i):ℂ)
  have ec:Ξ emb:=W7 fun i=>
   continuous_subtype_val.comp (AddCircle.continuous_toCircle.comp (VN i))
  have ei:Injective emb:=by intro z w h;funext i;apply AddCircle.injective_toCircle one_ne_zero;apply Sy;exact IV h i
@@ -5756,23 +5757,23 @@ lemma vC {d:ℕ} (K aaT:Set (kE d)) (hK:IsCompact K)
  have hW:IsOpen W:=((hV.isClosed_compl.isCompact.image ec).isClosed).isOpen_compl
  have eD:emb '' K⊆W:=by rintro _ ⟨z,hz,rfl⟩ ⟨y,hy,he⟩;exact hy ((ei he).symm▸EJ hz)
  obtain ⟨F,hF,Tj,Tk,Tl⟩:=exists_contMDiff_support_eq_eq_one_iff
-  (n:=(⊤:ℕ∞)) (𝓘(Y,Fin d->ℂ)) hW (hK.image ec).isClosed eD
+  (n:=(⊤:ℕ∞)) (𝓘(Y,Q d->ℂ)) hW (hK.image ec).isClosed eD
  have sm:ContDiff Y ∞ F:=hF.contDiff
  refine ⟨F∘emb,sm.continuous.comp ec,?_,fun z=>Tj ⟨_,rfl⟩,
   fun z hz=>(Tl _).mp ⟨_,hz,rfl⟩,?_⟩
  ·apply sm.comp
-  apply contDiff_pi.mpr;intro i;change ContDiff Y ∞ (fun x:Fin d->Y=>(AddCircle.toCircle ((x i:Y):ς):ℂ));simp only [AddCircle.toCircle_apply_mk,Circle.coe_exp];apply (Complex.contDiff_exp (𝕜:=Y)).comp;exact (Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply Y Y i))).mul contDiff_const
+  apply contDiff_pi.mpr;intro i;change ContDiff Y ∞ (fun x:Q d->Y=>(AddCircle.toCircle ((x i:Y):ς):ℂ));simp only [AddCircle.toCircle_apply_mk,Circle.coe_exp];apply (Complex.contDiff_exp (𝕜:=Y)).comp;exact (Complex.ofRealCLM.contDiff.comp (contDiff_const.mul (contDiff_apply Y Y i))).mul contDiff_const
  ·intro z hz
   by_contra AI;have ht:emb z∈W:=Tk▸(show emb z∈support F from hz);exact ht ⟨z,AI,rfl⟩
 lemma vD {d:ℕ} (L:Y) (K:Set (kE d)) (hK:IsCompact K)
-  (avoid:∀ k∈K,∀ l∈K,∀ x:Fin d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l):
-  ∃ (g:kE d->Y) (U:Set (Fin d->Y)),Ξ g∧
-   ContDiff Y ∞ (fun x:Fin d->Y=>g (fun i=>(x i:ς)))∧
+  (avoid:∀ k∈K,∀ l∈K,∀ x:Q d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l):
+  ∃ (g:kE d->Y) (U:Set (Q d->Y)),Ξ g∧
+   ContDiff Y ∞ (fun x:Q d->Y=>g (fun i=>(x i:ς)))∧
    (∀ z,0≤g z∧g z≤1)∧(∀ z∈K,g z=1)∧IsOpen U∧
-   (∀ x:Fin d->Y,(∑ i,(x i)^2)=1->x∈U)∧
+   (∀ x:Q d->Y,(∑ i,(x i)^2)=1->x∈U)∧
    ∀ x∈U,∀ z,g z*g (z+kr L x)=0:=by
- let D:Set (Fin d->Y):={x | (∑ i,(x i)^2)=1}
- let E:=ο Y (Fin d)
+ let D:Set (Q d->Y):={x | (∑ i,(x i)^2)=1}
+ let E:=ο Y (Q d)
  have hD:IsCompact D:=by
   convert (ZO (0:E) 1).image (Wo 2 _) using 1;ext x;simp only [D,mem_ofPred_eq,mem_image,Metric.mem_sphere,Xi];constructor
   ·intro hx
@@ -5780,7 +5781,7 @@ lemma vD {d:ℕ} (L:Y) (K:Set (kE d)) (hK:IsCompact K)
   ·rintro ⟨y,hy,rfl⟩
    rw [← fW,hy];norm_num
  have pc:Ξ (kr (d:=d) L):=W7 (fun i=>
-  (AddCircle.continuous_mk' (1:Y)).comp ((VN i:Ξ (fun x:Fin d->Y=>x i)).div_const L))
+  (AddCircle.continuous_mk' (1:Y)).comp ((VN i:Ξ (fun x:Q d->Y=>x i)).div_const L))
  obtain ⟨aaT,hV,EJ,U,hU,KR,h⟩:=jn K D _ pc hK hD avoid
  obtain ⟨g,gc,gs,gr,gK,gV⟩:=vC K aaT hK hV EJ
  refine ⟨g,U,gc,gs,gr,gK,hU,fun _=> @KR _,fun x hx z=> ?_⟩
@@ -5900,7 +5901,7 @@ lemma jT {ι:Type*} [Fintype ι] (g:Μ ι->ℂ)
   have hh:ContDiff Y ∞ (fun y=>fderiv Y f y w):=
    (smooth.fderiv_right (by simp)).clm_apply contDiff_const
   simpa only [Function.comp_def,eval] using hh
- have nF:Ξ G:=HT.continuous_comp_iff.mp OU.continuous
+ have nF:=HT.continuous_comp_iff.mp OU.continuous
  refine ⟨⟨G,nF⟩,OU,?_⟩
  intro x t
  obtain ⟨y,rfl⟩:=HT.surjective x
@@ -6014,13 +6015,13 @@ lemma jU {d:ℕ} (hd:3≤d) (L B:Y) (P:Polynomial Y)
   (hB:0<B) (hP:P.eval 0=1)
   (hc:∀ s:Y,0≤ s->-B≤P.eval (s^2)*eA d (s/(2*π)))
   (K:Set (kE d)) (hK:IsCompact K)
-  (avoid:∀ k∈K,∀ l∈K,∀ x:Fin d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l):
+  (avoid:∀ k∈K,∀ l∈K,∀ x:Q d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l):
   volume.real K≤B/(1+B):=by
  classical
  obtain ⟨g,U,gc,gs,KT,gK,hU,sphere,off⟩:=vD L K hK avoid
- let G:C(Μ (Fin d),Y):=⟨g,gc⟩
- let w (n:Fin d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
- let v (n:Fin d->ℤ) (i:Fin d):=2*π*(n i:Y)/L
+ let G:C(Μ (Q d),Y):=⟨g,gc⟩
+ let w (n:Q d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
+ let v (n:Q d->ℤ) (i:Q d):=2*π*(n i:Y)/L
  let δ:Y:=∫ t,g t
  have gpos (t):=(KT t).1
  have gI:Integrable g:=gc.integrable_of_hasCompactSupport (kC _)
@@ -6029,18 +6030,18 @@ lemma jU {d:ℕ} (hd:3≤d) (L B:Y) (P:Polynomial Y)
   ·simp [ht,gK t ht]
   ·simp [ht,gpos]
  apply mass.trans
- apply yx (0:Fin d->ℤ) hd w v δ B P (V8 gpos) hB hP hc
+ apply yx (0:Q d->ℤ) hd w v δ B P (V8 gpos) hB hP hc
   (fun n=>eF _) _ _ _ (eE.BJ L G gs) U hU sphere
  ·intro x hx
   have h:=(eE.cN G L x).tsum_eq;have z:(∫ t,g t *g (t+kr L x))=0:=by simp_rw [off x hx];simp
   exact h.trans z
- ·have coeff:mFourierCoeff (fun t=>(g t:ℂ)) (0:Fin d->ℤ)=(δ:ℂ):=by
-   simp only [mFourierCoeff,neg_zero,mFourier_zero,Z0,one_smul];change (∫ t,(g t:ℂ) ∂Measure.pi (fun _:Fin d=>(AddCircle.haarAddCircle:Measure ς)))=_;rw [← eE.fu,Yo]
-  change ‖mFourierCoeff (fun t=>(g t:ℂ)) (0:Fin d->ℤ)‖^2=δ^2;rw [coeff,Complex.norm_real,Real.norm_eq_abs,aaM]
+ ·have coeff:mFourierCoeff (fun t=>(g t:ℂ)) (0:Q d->ℤ)=(δ:ℂ):=by
+   simp only [mFourierCoeff,neg_zero,mFourier_zero,Z0,one_smul];change (∫ t,(g t:ℂ) ∂Measure.pi (fun _:Q d=>(AddCircle.haarAddCircle:Measure ς)))=_;rw [← eE.fu,Yo]
+  change ‖mFourierCoeff (fun t=>(g t:ℂ)) (0:Q d->ℤ)‖^2=δ^2;rw [coeff,Complex.norm_real,Real.norm_eq_abs,aaM]
  ·ext i
   simp [v]
  ·have h:=(eE.cN G L 0).tsum_eq
-  have z:(∑' n,w n)=∫ t,g t*g t:=by simpa [w,G,show (fun _:Fin d=>(0:ς))=0 from rfl] using h
+  have z:(∑' n,w n)=∫ t,g t*g t:=by simpa [w,G,show (fun _:Q d=>(0:ς))=0 from rfl] using h
   rw [z];apply VD ((gc.mul gc).integrable_of_hasCompactSupport (kC _)) gI;exact fun t=>P6 (KT t).1 (KT t).2
 end ag
 open MeasureTheory
@@ -6113,22 +6114,22 @@ end
 section
 open Finset
 namespace ag
-def nC {d:ℕ} (u v:Fin d->ℚ):Y:=
+def nC {d:ℕ} (u v:Q d->ℚ):Y:=
  Real.sqrt (∑ i,((v i:Y)-(u i:Y))^2)
 def lE (d:ℕ) (Ω:Y->Y) (b:Y):Prop:=
- ∃ (ℓ:ℕ) (U:Fin ℓ->Ε (Fin d->ℚ))
-  (Z:Fin ℓ->(Fin d->ℚ)->(Fin d->ℚ)->Y) (z a:Y),
+ ∃ (ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℚ))
+  (Z:Q ℓ->(Q d->ℚ)->(Q d->ℚ)->Y) (z a:Y),
   z<b∧
-  (∀ q (S:Ε (Fin d->ℚ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
+  (∀ q (S:Ε (Q d->ℚ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
   1≤z+a-∑ q,∑ u∈U q,∑ v∈U q,Z q u v∧
   ∀ t:Y,0≤t→
    0≤z-(∑ q,∑ u∈U q,Z q u u)+a*Ω t-
     ∑ q,∑ u∈U q,∑ v∈(U q).erase u,Z q u v*Ω (nC u v*t)
 def lF (d:ℕ) (Ω:Y->Y) (b:Y):Prop:=
- ∃ (m ℓ:ℕ) (U:Fin ℓ->Ε (Fin d->ℤ))
-  (Z:Fin ℓ->(Fin d->ℤ)->(Fin d->ℤ)->Y) (z a:Y),
+ ∃ (m ℓ:ℕ) (U:Q ℓ->Ε (Q d->ℤ))
+  (Z:Q ℓ->(Q d->ℤ)->(Q d->ℤ)->Y) (z a:Y),
   0< m∧z<b∧
-  (∀ q (S:Ε (Fin d->ℤ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
+  (∀ q (S:Ε (Q d->ℤ)),S⊆U q->0≤∑ u∈S,∑ v∈S,Z q u v)∧
   1≤z+a-∑ q,∑ u∈U q,∑ v∈U q,Z q u v∧
   ∀ t:Y,0≤t→
    0≤z-(∑ q,∑ u∈U q,Z q u u)+a*Ω (m*t)-
@@ -6151,12 +6152,12 @@ lemma dr {ι:Type*} [Fintype ι] (r:ι->ℚ):
  calc
   _=(D:ℚ)*(((r i).num:ℚ)/(r i).den):=by field_simp;linear_combination (r i).num*eQ
   _=_:=congrArg (fun x:ℚ=>D*x) AJ
-lemma AK {d ℓ:ℕ} (U:Fin ℓ->Ε (Fin d->ℚ)):
-  ∃ (m:ℕ) (F:(Fin d->ℚ)->(Fin d->ℤ)),0< m∧
+lemma AK {d ℓ:ℕ} (U:Q ℓ->Ε (Q d->ℚ)):
+  ∃ (m:ℕ) (F:(Q d->ℚ)->(Q d->ℤ)),0< m∧
    ∀ q u,u∈U q->∀ i,(F u i:ℚ)=m*u i:=by
  classical
  let W:=univ.biUnion U
- obtain ⟨m,hm,v,hv⟩:=dr (fun j:W×Fin d=>j.1.val j.2)
+ obtain ⟨m,hm,v,hv⟩:=dr (fun j:W×Q d=>j.1.val j.2)
  refine ⟨m,fun u i=>if h:u∈W then v (⟨u,h⟩,i) else 0,hm,?_⟩
  intro q u hu i
  have hW:u∈W:=mem_biUnion.mpr ⟨q,mem_univ _,hu⟩
@@ -6176,14 +6177,14 @@ lemma Df {d:ℕ} {Ω:Y->Y} {b:Y}
  classical
  obtain ⟨ℓ,U,Z,z,a,hb,ke,bB,z7⟩:=h
  obtain ⟨m,F,hm,hF⟩:=AK U
- let G (v:Fin d->ℤ) (i:Fin d):ℚ:=(v i:ℚ)/m
+ let G (v:Q d->ℤ) (i:Q d):ℚ:=(v i:ℚ)/m
  have Ts:(m:ℚ)≠0:=by exact_mod_cast hm.ne'
  have gf q u (hu:u∈U q):G (F u)=u:=by funext i;simp [G,hF q u hu i,Ts]
  have inj q:Set.InjOn F (U q):=by intro u hu v hv h;simpa only [gf q u hu,gf q v hv] using congrArg G h
  have fg q v (hv:v∈(U q).image F):F (G v)=v:=by obtain ⟨u,hu,rfl⟩:=mem_image.mp hv;rw [gf q u hu]
  have distance q u (hu:u∈U q) v (hv:v∈U q):
    Real.sqrt (∑ i,(((F v i-F u i):ℤ):Y)^2)=(m:Y)*nC u v:=by
-  have eq (i:Fin d):
+  have eq (i:Q d):
     (((F v i-F u i):ℤ):Y)=(m:Y)*((v i:Y)-(u i:Y)):=by
    have h1:(F v i:Y)=(m:Y)*(v i:Y):=by exact_mod_cast hF q v hv i
    have h2:(F u i:Y)=(m:Y)*(u i:Y):=by exact_mod_cast hF q u hu i
@@ -6265,9 +6266,9 @@ section
 open MeasureTheory Filter Set Finset
 open scoped Topology NNReal OnePoint
 namespace ag
-abbrev Test (d:ℕ):=Σ U:Ε (Fin d->ℚ),
- {Z:(Fin d->ℚ)->(Fin d->ℚ)->Y//
-  ∀ S:Ε (Fin d->ℚ),S⊆U->0≤∑ u∈S,∑ v∈S,Z u v}
+abbrev Test (d:ℕ):=Σ U:Ε (Q d->ℚ),
+ {Z:(Q d->ℚ)->(Q d->ℚ)->Y//
+  ∀ S:Ε (Q d->ℚ),S⊆U->0≤∑ u∈S,∑ v∈S,Z u v}
 def mark:C(eI,Y):=
  ⟨Sum.elim (fun _=>0) (fun _=>1),continuous_const.sumElim k_⟩
 def e7 (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1)
@@ -6294,10 +6295,10 @@ lemma jV {d:ℕ} (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1)
  let T:=fw (d:=d) Ω hc ho hf
  obtain ⟨a,c,hc',all⟩:=jq (k 1 (by norm_num)) mark T b primal (ε/2) (by positivity)
  let E:=Ϛ ↥c.support
- let t (q:Fin (Fintype.card ↥c.support)):=(E.symm q).val
- let Z (q:Fin (Fintype.card ↥c.support)) (u v:Fin d->ℚ):=c (t q)*(t q).2.val u v
+ let t (q:Q (Fintype.card ↥c.support)):=(E.symm q).val
+ let Z (q:Q (Fintype.card ↥c.support)) (u v:Q d->ℚ):=c (t q)*(t q).2.val u v
  have coord (x:eI):(∑ T' ∈c.support,c T'*T T' x)=
-   ∑ q:Fin (Fintype.card ↥c.support),∑ u∈(t q).1,∑ v∈(t q).1,
+   ∑ q:Q (Fintype.card ↥c.support),∑ u∈(t q).1,∑ v∈(t q).1,
     Z q u v*k (nC u v) (Real.sqrt_nonneg _) x:=by
   rw [← sum_attach]
   change (∑ i:↥c.support,c i.val*T i.val x)=_
@@ -6409,8 +6410,8 @@ namespace eH
 def rep (z:ς):Y:=(AddCircle.equivIco 1 0 z).val
 def gate (L t:Y):=min 1 (max 0 (L*min t (1-t)-1))
 def dv (L t:Y):=t *min 1 (max 0 (L*min t (1-t)))
-def mask {d:ℕ} (L:Y) (z:Fin d->ς):=∏ j,gate L (rep (z j))
-def point {d:ℕ} (L:Y) (z:Fin d->ς):ο Y (Fin d):=
+def mask {d:ℕ} (L:Y) (z:Q d->ς):=∏ j,gate L (rep (z j))
+def point {d:ℕ} (L:Y) (z:Q d->ς):ο Y (Q d):=
  toLp 2 fun j=>L*dv L (rep (z j))
 lemma rep_mem (z:ς):rep z∈Ico (0:Y) 1:=by simpa [rep] using (AddCircle.equivIco 1 0 z).property
 lemma u3 (z:ς):(rep z:ς)=z:=AddCircle.coe_equivIco
@@ -6424,9 +6425,9 @@ lemma xc (L:Y):Ξ (fun z:ς=>dv L (rep z)):=by
  ·unfold dv;fun_prop
 lemma ui (d:ℕ) (L:Y):Ξ (mask (d:=d) L):=by unfold mask;exact aaZ _ (fun i _=>(xD L).comp (VN i))
 lemma q4 (d:ℕ) (L:Y):Ξ (point (d:=d) L):=by apply (Eu 2 _).comp;exact W7 fun i=>continuous_const.mul ((xc L).comp (VN i))
-lemma oD {d:ℕ} (L:Y) (x:Fin d->ς):
+lemma oD {d:ℕ} (L:Y) (x:Q d->ς):
   0≤ mask L x∧mask L x≤1:=by
- have h (i:Fin d):0≤gate L (rep (x i)):=le_min Zr (w_ _ _)
+ have h (i:Q d):0≤gate L (rep (x i)):=le_min Zr (w_ _ _)
  exact ⟨prod_nonneg fun i _=>h i,Finset.prod_le_one (fun i _=>h i) (fun _ _=>XN _ _)⟩
 lemma zi {L t:Y} (hL:0<L) (hg:gate L t≠0):
   1/L<t∧t<1-1/L∧dv L t=t:=by
@@ -6436,12 +6437,12 @@ lemma zi {L t:Y} (hL:0<L) (hg:gate L t≠0):
  have h:=(TF hL).mpr (by linarith:1< min t (1-t)*L)
  have hc:min 1 (max 0 (L*min t (1-t)))=1:=XO (QB.le.trans (uD _ _))
  exact ⟨h.trans_le (XN _ _),by linarith [h.trans_le (Wu t (1-t))],by simp [dv,hc]⟩
-lemma EK {d:ℕ} (L:Y) (hL:0<L) (z:Fin d->ς) (v:Fin d->Y)
+lemma EK {d:ℕ} (L:Y) (hL:0<L) (z:Q d->ς) (v:Q d->Y)
   (hv:∑ i,(v i)^2=1)
   (hx:mask L z≠0) (hy:mask L (z+fun j=>((v j/L:Y):ς))≠0):
   dist (point L z) (point L (z+fun j=>((v j/L:Y):ς)))=1:=by
  let y:=z+fun j=>((v j/L:Y):ς)
- have oi (j:Fin d):point L y j-point L z j=v j:=by
+ have oi (j:Q d):point L y j-point L z j=v j:=by
   have h₁ :=zi hL (Finset.prod_ne_zero_iff.mp hx j (mem_univ _));have h₂ :=zi hL (Finset.prod_ne_zero_iff.mp hy j (mem_univ _));have ha: |v j| ≤1:=by have h:=zy (s:=univ) (f:=fun i=>(v i)^2) (fun i _=>eF _) (mem_univ j);rw [hv] at h;exact abs_le.mpr ⟨by nlinarith [eF (v j+1)],by nlinarith [eF (v j-1)]⟩
   have hb:rep (z j)+v j/L∈Ico (0:Y) (0+1):=by obtain ⟨Tw,HK⟩:=abs_le.mp ha;have e1:=kI Tw hL.le;have e2:=kI HK hL.le;rw [neg_div] at e1;exact ⟨by linarith [h₁.1],by linarith [h₁.2.1]⟩
   have Tx:y j=((rep (z j)+v j/L:Y):ς):=by change z j+_=_;rw [AddCircle.coe_add,u3]
@@ -6458,12 +6459,12 @@ open scoped Topology Classical
 namespace eH
 lemma lG:NullSingletonClass (volume:Measure ς):=by constructor;intro x;simpa using (AddCircle.volume_closedBall (T:=1) (x:=x) 0)
 lemma rH:IsProbabilityMeasure (volume:Measure ς):=by rw [AddCircle.volume_eq_smul_haarAddCircle];simpa using (inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
-lemma fx {d:ℕ} (z:Fin d->ς) (hz:∀ j,z j≠0):
+lemma fx {d:ℕ} (z:Q d->ς) (hz:∀ j,z j≠0):
   ∀ᶠ L:Y in atTop,mask L z=1∧∀ j,dv L (rep (z j))=rep (z j):=by
- have hi (j:Fin d):0< min (rep (z j)) (1-rep (z j)):=by
+ have hi (j:Q d):0< min (rep (z j)) (1-rep (z j)):=by
   have h0:rep (z j)≠0:=fun h=>hz j (by rw [← u3 (z j),h];rfl)
   exact lt_min ((rep_mem _).1.lt_of_ne h0.symm) (sub_pos.mpr (rep_mem _).2)
- have KV (j:Fin d):∀ᶠ L:Y in atTop,2≤L*min (rep (z j)) (1-rep (z j)):=
+ have KV (j:Q d):∀ᶠ L:Y in atTop,2≤L*min (rep (z j)) (1-rep (z j)):=
   (tendsto_id.atTop_mul_const (hi j)).eventually_ge_atTop _
  filter_upwards [Filter.eventually_all.mpr KV] with L hL
  constructor
@@ -6473,20 +6474,20 @@ lemma fx {d:ℕ} (z:Fin d->ς) (hz:∀ j,z j≠0):
   have hh:1≤ max 0 (L*min (rep (z j)) (1-rep (z j))):=
    (show (1:Y)≤L*min (rep (z j)) (1-rep (z j)) by linarith [hL j]).trans (uD _ _)
   simp [dv,XO hh]
-lemma yA (d:ℕ):∀ᵐ z:Fin d->ς ∂volume,∀ j,z j≠0:=by let:NullSingletonClass (volume:Measure ς):=lG;apply (Filter.eventually_all).mpr;intro j;change ∀ᵐ z ∂Measure.pi (fun _:Fin d=>(volume:Measure ς)),z j≠0;apply compl_mem_ae_iff.mpr;exact Measure.pi_hyperplane _ j 0
-def aL {d:ℕ} (F:Y->Y) (L:Y) (x y:Fin d->ς):=
+lemma yA (d:ℕ):∀ᵐ z:Q d->ς ∂volume,∀ j,z j≠0:=by let:NullSingletonClass (volume:Measure ς):=lG;apply (Filter.eventually_all).mpr;intro j;change ∀ᵐ z ∂Measure.pi (fun _:Q d=>(volume:Measure ς)),z j≠0;apply compl_mem_ae_iff.mpr;exact Measure.pi_hyperplane _ j 0
+def aL {d:ℕ} (F:Y->Y) (L:Y) (x y:Q d->ς):=
  mask L x*mask L y *F (dist (point L x) (point L y))
 lemma oA (d:ℕ) (F:Y->Y) (hF:Ξ F) (L:Y):
-  Ξ (fun p:(Fin d->ς)×(Fin d->ς)=>aL F L p.1 p.2):=
+  Ξ (fun p:(Q d->ς)×(Q d->ς)=>aL F L p.1 p.2):=
  ((ui d L).comp U7 |>.mul ((ui d L).comp PY)).mul
   (hF.comp (((q4 d L).comp U7).dist ((q4 d L).comp PY)))
-lemma zA {d:ℕ} [Nonempty (Fin d)] (F:Y->Y) (c:Y)
+lemma zA {d:ℕ} [Nonempty (Q d)] (F:Y->Y) (c:Y)
   (hF:Ξ F) (MZ:F 0=1) (Tz:∀ s,0≤ s-> |F s| ≤1) (qW:Tendsto F atTop (𝓝 c)):
-  Tendsto (fun L:Y=>∫ z:Fin d->ς,aL F L z z) atTop (𝓝 1)∧
-  Tendsto (fun L:Y=>∫ z:(Fin d->ς)×(Fin d->ς),aL F L z.1 z.2) atTop (𝓝 c):=by
+  Tendsto (fun L:Y=>∫ z:Q d->ς,aL F L z z) atTop (𝓝 1)∧
+  Tendsto (fun L:Y=>∫ z:(Q d->ς)×(Q d->ς),aL F L z.1 z.2) atTop (𝓝 c):=by
  let:IsProbabilityMeasure (volume:Measure ς):=rH
  let:NullSingletonClass (volume:Measure ς):=lG
- let T:=Fin d->ς
+ let T:=Q d->ς
  have bound (L:Y) (x y:T):‖aL F L x y‖≤1:=by
   simp only [aL,Real.norm_eq_abs,oe,qZ (oD _ _).1];exact ZM (ZM (oD _ _).2 (oD _ _).1 (oD _ _).2)
    (nR _) (Tz _ Va)
@@ -6509,7 +6510,7 @@ lemma zA {d:ℕ} [Nonempty (Fin d)] (F:Y->Y) (c:Y)
    ·exact o_ _
    ·have OX:∀ᵐ z:T×T ∂volume,∀ j,z.1 j≠0:=Measure.quasiMeasurePreserving_fst.tendsto_ae (yA d)
     have OY:∀ᵐ z:T×T ∂volume,∀ j,z.2 j≠0:=Measure.quasiMeasurePreserving_snd.tendsto_ae (yA d);filter_upwards [e9,OX,OY] with z e9 hx hy
-    let v (x:T):ο Y (Fin d):=toLp 2 (fun j=>rep (x j));have hd:0<dist (v z.1) (v z.2):=dist_pos.mpr (fun heq=>e9 (by funext j;have h:=congrArg (fun x:ο Y (Fin d)=>x j) heq;exact (u3 _).symm.trans ((congrArg (fun x:Y=>(x:ς)) h).trans (u3 _))))
+    let v (x:T):ο Y (Q d):=toLp 2 (fun j=>rep (x j));have hd:0<dist (v z.1) (v z.2):=dist_pos.mpr (fun heq=>e9 (by funext j;have h:=congrArg (fun x:ο Y (Q d)=>x j) heq;exact (u3 _).symm.trans ((congrArg (fun x:Y=>(x:ς)) h).trans (u3 _))))
     apply (qW.comp (tendsto_id.atTop_mul_const hd)).congr';filter_upwards [fx z.1 hx,fx z.2 hy,yE (0:Y)] with L hl hr hL
     have AQ (x:T) (h:∀ j,dv L (rep (x j))=rep (x j)):point L x=L•v x:=by ext j;exact congrArg (fun r:Y=>L*r) (h j)
     simp [aL,hl.1,hr.1,AQ _ hl.2,AQ _ hr.2,dist_smul₀,Real.norm_eq_abs,qZ hL]
@@ -6521,31 +6522,31 @@ open Filter Set Finset MeasureTheory
 open scoped Topology Classical
 namespace eH
 lemma wT {d k:ℕ} (L:Y) (F:Y->Y)
-  (ke:∀ p:Fin k->ο Y (Fin d),∀ B:Fin k->Fin k->Y,
-   (∀ v:Fin k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
+  (ke:∀ p:Q k->ο Y (Q d),∀ B:Q k->Q k->Y,
+   (∀ v:Q k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
     0≤∑ i,∑ j,B i j*F (dist (p i) (p j)))
-  (p:Fin k->(Fin d->ς)) (B:Fin k->Fin k->Y)
-  (hB:∀ v:Fin k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j):
+  (p:Q k->(Q d->ς)) (B:Q k->Q k->Y)
+  (hB:∀ v:Q k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j):
   0≤∑ i,∑ j,B i j*aL F L (p i) (p j):=by
- let c (i:Fin k):=mask L (p i)
- let Z (i j:Fin k):=B i j*c i*c j
- have hZ (v:Fin k->Y) (hv:∀ i,0≤v i):0≤∑ i,∑ j,Z i j*v i*v j:=by convert hB (fun i=>c i*v i) (fun i=>e4 ((oD _ _).1) (hv i)) using 1;apply fT rfl;intro i _;apply fT rfl;intro j _;dsimp only [Z];ring
+ let c (i:Q k):=mask L (p i)
+ let Z (i j:Q k):=B i j*c i*c j
+ have hZ (v:Q k->Y) (hv:∀ i,0≤v i):0≤∑ i,∑ j,Z i j*v i*v j:=by convert hB (fun i=>c i*v i) (fun i=>e4 ((oD _ _).1) (hv i)) using 1;apply fT rfl;intro i _;apply fT rfl;intro j _;dsimp only [Z];ring
  simpa only [aL,Z,c,eG] using ke (fun i=>point L (p i)) Z hZ
-lemma rI {d:ℕ} [Nonempty (Fin d)] (F:Y->Y) (c:Y)
+lemma rI {d:ℕ} [Nonempty (Q d)] (F:Y->Y) (c:Y)
   (hF:Ξ F) (h₀ :F 0=1) (h₁ :F 1=0) (hb:∀ t,0≤t-> |F t| ≤1)
   (qW:Tendsto F atTop (𝓝 c))
-  (ke:∀ k:ℕ,∀ x:Fin k->ο Y (Fin d),∀ B:Fin k->Fin k->Y,
-   (∀ v:Fin k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
+  (ke:∀ k:ℕ,∀ x:Q k->ο Y (Q d),∀ B:Q k->Q k->Y,
+   (∀ v:Q k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
    0≤∑ i,∑ j,B i j*F (dist (x i) (x j))) (ε:Y) (he:0<ε):
-  ∃ (L:Y) (A:C((Fin d->ς)×(Fin d->ς),Y)),
+  ∃ (L:Y) (A:C((Q d->ς)×(Q d->ς),Y)),
    2<L∧(∀ x y,A (x,y)=A (y,x))∧
-   (∀ k:ℕ,∀ x:Fin k->(Fin d->ς),∀ B:Fin k->Fin k->Y,
-    (∀ v:Fin k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
+   (∀ k:ℕ,∀ x:Q k->(Q d->ς),∀ B:Q k->Q k->Y,
+    (∀ v:Q k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
     0≤∑ i,∑ j,B i j*A (x i,x j))∧
-   (∀ (z:Fin d->ς) (v:Fin d->Y),(∑ i,(v i)^2)=1→
+   (∀ (z:Q d->ς) (v:Q d->Y),(∑ i,(v i)^2)=1→
     A (z,z+fun j=>((v j/L:Y):ς))=0)∧
-   (∫ z:Fin d->ς,A (z,z))=1∧c-ε<∫ z,A z:=by
- let T:=Fin d->ς
+   (∫ z:Q d->ς,A (z,z))=1∧c-ε<∫ z,A z:=by
+ let T:=Q d->ς
  let tr (L:Y):=∫ z:T,aL F L z z
  let mass (L:Y):=∫ z:T×T,aL F L z.1 z.2
  obtain ⟨ht,hm⟩:=zA (d:=d) F c hF h₀ hb qW
@@ -6579,17 +6580,17 @@ namespace ag
 def dU (d:ℕ) (b:Y):Prop:=
  ∀ (L:Y) (A:C((kE d)×(kE d),Y)),2<L→
   (∀ x y,A (x,y)=A (y,x))→
-  (∀ k:ℕ,∀ x:Fin k->kE d,∀ B:Fin k->Fin k->Y,
-   (∀ v:Fin k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
+  (∀ k:ℕ,∀ x:Q k->kE d,∀ B:Q k->Q k->Y,
+   (∀ v:Q k->Y,(∀ i,0≤v i)->0≤∑ i,∑ j,B i j*v i*v j)→
    0≤∑ i,∑ j,B i j*A (x i,x j))→
-  (∀ z:kE d,∀ v:Fin d->Y,(∑ i,(v i)^2)=1->A (z,z+kr L v)=0)→
+  (∀ z:kE d,∀ v:Q d->Y,(∑ i,(v i)^2)=1->A (z,z+kr L v)=0)→
   (∫ z:kE d,A (z,z))=1->(∫ z,A z)≤b
-lemma jW {d:ℕ} [Nonempty (Fin d)]
+lemma jW {d:ℕ} [Nonempty (Q d)]
   (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))
   (hb:∀ t, |Ω t|≤1) (b:Y) (yj:0≤b) (M0:dU d b)
   (μ:Measure eI) [IsFiniteMeasure μ] (unit:(∫ x,e7 Ω hc ho hf 1 (by norm_num) x ∂μ)=0)
-  (pos:∀ k:ℕ,∀ x:Fin k->ο Y (Fin d),∀ Z:Fin k->Fin k->Y,
-   (∀ u:Fin k->Y,(∀ i,0≤u i)->0≤∑ i,∑ j,Z i j*u i*u j)→
+  (pos:∀ k:ℕ,∀ x:Q k->ο Y (Q d),∀ Z:Q k->Q k->Y,
+   (∀ u:Q k->Y,(∀ i,0≤u i)->0≤∑ i,∑ j,Z i j*u i*u j)→
    0≤∑ i,∑ j,Z i j*(∫ s,aO Ω hc ho hf (dist (x i) (x j)) s ∂μ)):
   (∫ s,mark s ∂μ)≤b*μ.real univ:=by
  let F (r:Y):=∫ s,aO Ω hc ho hf r s ∂μ
@@ -6601,8 +6602,8 @@ lemma jW {d:ℕ} [Nonempty (Fin d)]
  rcases h0.eq_or_lt with h|hp
  ·rw [← h] at m0
   exact m0.trans (e4 yj Zy)
- have Jf (k:ℕ) (x:Fin k->ο Y (Fin d)) (Z:Fin k->Fin k->Y)
-   (hZ:∀ u:Fin k->Y,(∀ i,0≤u i)->0≤∑ i,∑ j,Z i j*u i*u j):
+ have Jf (k:ℕ) (x:Q k->ο Y (Q d)) (Z:Q k->Q k->Y)
+   (hZ:∀ u:Q k->Y,(∀ i,0≤u i)->0≤∑ i,∑ j,Z i j*u i*u j):
    0≤∑ i,∑ j,Z i j*(F (dist (x i) (x j))/F 0):=by
   simpa only [← Tm,← Zl,F] using I_ (pos k x Z hZ) hp.le
  have bc:c/F 0≤b:=by
@@ -6644,11 +6645,11 @@ lemma pP {A aaG:Type*} [Fintype A]
  obtain ⟨k,b,h⟩:=aux univ
  exact ⟨k,b,fun i j=>h (by simp) (by simp)⟩
 lemma dV {d:ℕ} (hd:0<d) {A:Type*} [Fintype A]
-  (x:A->ο Y (Fin d)):
-  ∃ y:ℕ->A->Fin d->ℚ,(∀ n,Ο (y n))∧
-   ∀ a,Tendsto (fun n=>(toLp 2 (fun j=>(y n a j:Y)):ο Y (Fin d))) atTop (𝓝 (x a)):=by
+  (x:A->ο Y (Q d)):
+  ∃ y:ℕ->A->Q d->ℚ,(∀ n,Ο (y n))∧
+   ∀ a,Tendsto (fun n=>(toLp 2 (fun j=>(y n a j:Y)):ο Y (Q d))) atTop (𝓝 (x a)):=by
  choose q hq using fun a j=>Real.exists_seq_rat_strictMono_tendsto (x a j)
- let v (a:A) (n:ℕ) (j:Fin d):=q a j n
+ let v (a:A) (n:ℕ) (j:Q d):=q a j n
  have vi (a:A):Ο (v a):=fun _ _ e=>
   (hq a ⟨0,hd⟩).1.injective (IV e ⟨0,hd⟩)
  choose k hk hi using fun n=>pP v vi n
@@ -6663,27 +6664,27 @@ open Filter Set Finset WithLp
 open scoped Topology
 namespace ag
 lemma lH {d:ℕ} (hd:0<d)
-  (K:ο Y (Fin d)->ο Y (Fin d)->Y)
+  (K:ο Y (Q d)->ο Y (Q d)->Y)
   (hc:Ξ (Function.uncurry K)) (c:Y)
-  {I:Type*} [Fintype I] (x:I->ο Y (Fin d)) (Z:I->I->Y)
-  (tests:∀ (N:ℕ) (y:I×Fin N->Fin d->ℚ),Ο y→
-   0≤(∑ a:I×Fin N,∑ b:I×Fin N,Z a.1 b.1*
+  {I:Type*} [Fintype I] (x:I->ο Y (Q d)) (Z:I->I->Y)
+  (tests:∀ (N:ℕ) (y:I×Q N->Q d->ℚ),Ο y→
+   0≤(∑ a:I×Q N,∑ b:I×Q N,Z a.1 b.1*
     K (toLp 2 (fun j=>(y a j:Y))) (toLp 2 (fun j=>(y b j:Y))))+
-    c*∑ a:I×Fin N,Z a.1 a.1):
+    c*∑ a:I×Q N,Z a.1 a.1):
   0≤∑ i,∑ j,Z i j*K (x i) (x j):=by
  classical
  let H:=∑ i,∑ j,Z i j*K (x i) (x j)
  let T:=∑ i,Z i i
  have EL (N:ℕ):
    0≤(N:Y)^2*H+c*((N:Y)*T):=by
-  obtain ⟨q,inj,lim⟩:=dV hd (fun a:I×Fin N=>x a.1)
-  let y (n:ℕ) (a:I×Fin N):ο Y (Fin d):=toLp 2 (fun j=>(q n a j:Y))
-  have qW (a b:I×Fin N):Tendsto (fun n=>Z a.1 b.1*K (y n a) (y n b))
+  obtain ⟨q,inj,lim⟩:=dV hd (fun a:I×Q N=>x a.1)
+  let y (n:ℕ) (a:I×Q N):ο Y (Q d):=toLp 2 (fun j=>(q n a j:Y))
+  have qW (a b:I×Q N):Tendsto (fun n=>Z a.1 b.1*K (y n a) (y n b))
     atTop (𝓝 (Z a.1 b.1*K (x a.1) (x b.1))):=
    (hc.continuousAt.tendsto.comp ((lim a).prodMk_nhds (lim b))).const_mul _
   have KW:=Yr (s:=univ) (fun a _=>
    Yr (s:=univ) (fun b _=>qW a b))
-  have L:=abp (KW.add_const (c*∑ a:I×Fin N,Z a.1 a.1))
+  have L:=abp (KW.add_const (c*∑ a:I×Q N,Z a.1 a.1))
    (.of_forall fun n=>tests N (q n) (inj n))
   simpa [H,T,kM,← ew,Qx,eG] using L
  have bound (n:ℕ):0≤H+c*T/((n:Y)+1):=by
@@ -6728,7 +6729,7 @@ lemma qE {E:Type*} [PseudoMetricSpace E]
     exact hc.comp (continuous_dist.mul k_)
   ·simpa [f,e7] using (k_:Ξ (fun _:E×E=>(1:Y)))
 lemma mP {d:ℕ} (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))
-  (μ:Measure eI) [IsFiniteMeasure μ] (x y:ο Y (Fin d)):
+  (μ:Measure eI) [IsFiniteMeasure μ] (x y:ο Y (Q d)):
   (∫ s,e7 Ω hc ho hf (dist x y) Va s ∂μ)=
   (∫ s,if s=(Sum.inl (∞:OnePoint ℝ≥0):eI) then 0
    else e7 Ω hc ho hf (dist x y) Va s ∂μ)+
@@ -6749,21 +6750,21 @@ end ag
 open Set Filter MeasureTheory Finset WithLp
 open scoped Topology OnePoint NNReal Classical
 namespace ag
-lemma zB {d N:ℕ} {I:Type*} [Fintype I] [Nonempty (I×Fin N)]
+lemma zB {d N:ℕ} {I:Type*} [Fintype I] [Nonempty (I×Q N)]
   (Z:I->I->Y) (hZ:∀ f:I->Y,(∀ i,0≤f i)->0≤∑ i,∑ j,Z i j*f i*f j)
-  (y:I×Fin N->Fin d->ℚ) (inj:Ο y)
+  (y:I×Q N->Q d->ℚ) (inj:Ο y)
   (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1) (hf:Tendsto Ω atTop (𝓝 0))
   (μ:Measure eI) [IsFiniteMeasure μ]
   (ht:∀ T:Test d,0≤∫ s,fw Ω hc ho hf T s ∂μ):
-  0≤∑ a:I×Fin N,∑ b:I×Fin N,Z a.1 b.1*
+  0≤∑ a:I×Q N,∑ b:I×Q N,Z a.1 b.1*
    ∫ s,e7 Ω hc ho hf (nC (y a) (y b)) (Real.sqrt_nonneg _) s ∂μ:=by
- let emb:(I×Fin N) ↪ (Fin d->ℚ):=⟨y,inj⟩
+ let emb:(I×Q N) ↪ (Q d->ℚ):=⟨y,inj⟩
  let U:=univ.map emb
- let W (u v:Fin d->ℚ):=Z (Function.invFun y u).1 (Function.invFun y v).1
- have inv (a:I×Fin N):Function.invFun y (y a)=a:=(Function.leftInverse_invFun inj) a
- have TA (g:(Fin d->ℚ)->Y) (hg:∀ u∈U,0≤g u):
+ let W (u v:Q d->ℚ):=Z (Function.invFun y u).1 (Function.invFun y v).1
+ have inv (a:I×Q N):Function.invFun y (y a)=a:=(Function.leftInverse_invFun inj) a
+ have TA (g:(Q d->ℚ)->Y) (hg:∀ u∈U,0≤g u):
    0≤∑ u∈U,∑ v∈U,W u v*g u*g v:=by
-  let f (i:I):=∑ k:Fin N,g (y (i,k))
+  let f (i:I):=∑ k:Q N,g (y (i,k))
   have pos:=hZ f (fun i=>XH (fun k _=>hg _ (mem_map.mpr ⟨(i,k),mem_univ _,rfl⟩)))
   simp only [U,sum_map,W,emb,XD,inv,kM]
   convert pos using 1
@@ -6774,9 +6775,9 @@ lemma zB {d N:ℕ} {I:Type*} [Fintype I] [Nonempty (I×Fin N)]
   intro j _
   simp only [f,Wr,N5]
   exact aau
- have sub (S:Ε (Fin d->ℚ)) (sU:S⊆U):0≤∑ u∈S,∑ v∈S,W u v:=by have h:=TA (fun u=>if u∈S then 1 else 0) (fun _ _=>by split<;>norm_num);simpa [mul_ite,Finset.sum_ite_irrel,Finset.inter_eq_right.mpr sU] using h
+ have sub (S:Ε (Q d->ℚ)) (sU:S⊆U):0≤∑ u∈S,∑ v∈S,W u v:=by have h:=TA (fun u=>if u∈S then 1 else 0) (fun _ _=>by split<;>norm_num);simpa [mul_ite,Finset.sum_ite_irrel,Finset.inter_eq_right.mpr sU] using h
  have pos:=ht ⟨U,W,sub⟩
- let f (u v:Fin d->ℚ):=e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _)
+ let f (u v:Q d->ℚ):=e7 Ω hc ho hf (nC u v) (Real.sqrt_nonneg _)
  have li (u v):Integrable (fun s=>W u v*f u v s) μ:=
   ((f u v).continuous.integrable_of_hasCompactSupport (kC _)).const_mul _
  change 0≤∫ s,(∑ u∈U,∑ v∈U,W u v•f u v:C(eI,Y)) s ∂μ at pos
@@ -6788,23 +6789,23 @@ lemma gS {d:ℕ} (hd:0<d)
   (Ω:Y->Y) (hc:Ξ Ω) (ho:Ω 0=1) (hb:∀ t, |Ω t| ≤1)
   (hf:Tendsto Ω atTop (𝓝 0)) (μ:Measure eI) [IsFiniteMeasure μ]
   (ht:∀ T:Test d,0≤∫ s,fw Ω hc ho hf T s ∂μ)
-  {I:Type*} [Fintype I] (x:I->ο Y (Fin d)) (Z:I->I->Y)
+  {I:Type*} [Fintype I] (x:I->ο Y (Q d)) (Z:I->I->Y)
   (hZ:∀ f:I->Y,(∀ i,0≤f i)->0≤∑ i,∑ j,Z i j*f i*f j):
   0≤∑ i,∑ j,Z i j*∫ s,if s=(Sum.inl (∞:OnePoint ℝ≥0):eI) then 0
    else e7 Ω hc ho hf (dist (x i) (x j)) Va s ∂μ:=by
  let e:eI:=Sum.inl (∞:OnePoint ℝ≥0)
- let K (u v:ο Y (Fin d)):=∫ s,if s=e then 0
+ let K (u v:ο Y (Q d)):=∫ s,if s=e then 0
   else e7 Ω hc ho hf (dist u v) Va s ∂μ
  apply lH hd K (qE Ω hc ho hb hf μ) (μ.real {e}) x Z
  intro N y yi
- cases isEmpty_or_nonempty (I×Fin N) with
+ cases isEmpty_or_nonempty (I×Q N) with
  | inl he=>simp
  | inr he=>
   have H:=zB Z hZ y yi Ω hc ho hf μ ht
-  let g (v:Fin d->ℚ):ο Y (Fin d):=toLp 2 (fun j=>(v j:Y))
-  have gd (u v:Fin d->ℚ):dist (g u) (g v)=nC u v:=by rw [abS,aat,<-Real.sqrt_sq (qv (g v-g u)),fW];rfl
-  have gi:Ο g:=by intro u v h;funext i;apply Rat.cast_injective (α:=Y);exact congrArg (fun z:ο Y (Fin d)=>z i) h
-  have term (a b:I×Fin N):
+  let g (v:Q d->ℚ):ο Y (Q d):=toLp 2 (fun j=>(v j:Y))
+  have gd (u v:Q d->ℚ):dist (g u) (g v)=nC u v:=by rw [abS,aat,<-Real.sqrt_sq (qv (g v-g u)),fW];rfl
+  have gi:Ο g:=by intro u v h;funext i;apply Rat.cast_injective (α:=Y);exact congrArg (fun z:ο Y (Q d)=>z i) h
+  have term (a b:I×Q N):
     (∫ s,e7 Ω hc ho hf (nC (y a) (y b)) (Real.sqrt_nonneg _) s ∂μ)=
     K (g (y a)) (g (y b))+(if a=b then μ.real {e} else 0):=by
    have h:=mP Ω hc ho hf μ (g (y a)) (g (y b))
@@ -6819,12 +6820,12 @@ open MeasureTheory Finset
 namespace ag
 def jB (d:ℕ):Prop:=
  ∀ (b:Y),(∀ (L:Y),2<L->∀ K:Set (kE d),IsCompact K→
-  (∀ k∈K,∀ l∈K,∀ x:Fin d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l)→
+  (∀ k∈K,∀ l∈K,∀ x:Q d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l)→
   volume.real K≤b)->dU d b
 lemma rK (compact:∀ d:ℕ,5≤d->jB d):
   OMA.av.H2:=by
  intro d hd
- let:Nonempty (Fin d):=⟨⟨0,by omega⟩⟩
+ let:Nonempty (Q d):=⟨⟨0,by omega⟩⟩
  dsimp only
  intro P B hP hB TD ε he
  change lF d (eA d) (B/(1+B)+ε)
@@ -6835,7 +6836,7 @@ lemma rK (compact:∀ d:ℕ,5≤d->jB d):
  apply jV _ hc ho hf _ _ he
  intro μ vB hu hT
  let:IsFiniteMeasure μ:=vB
- have TE:dU d (B/(1+B)):=compact d hd _ (fun L _ K hK QG=>
+ have TE:=compact d hd _ (fun L _ K hK QG=>
   jU h3 L B P hB hP TD K hK QG)
  apply jW (d:=d) _ hc ho hf hb _ (by positivity) TE μ hu
  intro k x Z hZ
@@ -6852,7 +6853,7 @@ lemma yB {I:Type*} [Fintype I] (K:I->I->Y)
   (hK:∀ Z:I->I->Y,(∀ v:I->Y,(∀ i,0≤v i)→
     0≤∑ i,∑ j,Z i j*v i*v j)->0≤∑ i,∑ j,Z i j*K i j)
   (ε:Y) (he:0<ε):
-  ∃ (n:ℕ) (c:Fin n->Y) (v:Fin n->I->Y),(∀ j,0≤c j)∧
+  ∃ (n:ℕ) (c:Q n->Y) (v:Q n->I->Y),(∀ j,0≤c j)∧
    (∀ j i,0≤v j i)∧∀ i j, |K i j-∑ k,c k*v k i*v k j| <ε:=by
  classical
  let aaT:={v:I->Y//∀ i,0≤v i}
@@ -6872,7 +6873,7 @@ lemma yB {I:Type*} [Fintype I] (K:I->I->Y)
   have hn:=hK B cop;rw [repr] at hz;linarith
  obtain ⟨M,⟨c,hc,rfl⟩,hm⟩:=Metric.mem_closure_iff.mp hh ε he
  let E:=Ϛ ↥c.support
- let v (j:Fin (Fintype.card ↥c.support)):=(E.symm j).val
+ let v (j:Q (Fintype.card ↥c.support)):=(E.symm j).val
  refine ⟨_,fun j=>c (v j),fun j=>(v j).val,fun j=>hc _,fun j=>(v j).property,?_⟩
  intro i j
  have e:=(dist_le_pi_dist (fun z:I×I=>K z.1 z.2) (A c) (i,j)).trans_lt hm
@@ -6887,14 +6888,14 @@ open Finset Set
 open scoped Topology
 namespace oj
 lemma zC {X:Type*} [MetricSpace X] [ϒ X] (δ:Y) (hd:0<δ):
-  ∃ (n:ℕ) (p:Fin n->X) (w:Fin n->C(X,Y)),(∀ i x,0≤w i x)∧
+  ∃ (n:ℕ) (p:Q n->X) (w:Q n->C(X,Y)),(∀ i x,0≤w i x)∧
    (∀ x,∑ i,w i x=1)∧∀ i x,w i x≠0->dist (p i) x<δ:=by
  classical
  obtain ⟨s,_,hs,cover⟩:=finite_cover_balls_of_compact (isCompact_univ (X:=X)) hd
  let:Fintype s:=hs.fintype
  let E:=Ϛ s
- let p (i:Fin (Fintype.card s)):=(E.symm i).val
- let a (i:Fin (Fintype.card s)) (x:X):=max 0 (δ-dist (p i) x)
+ let p (i:Q (Fintype.card s)):=(E.symm i).val
+ let a (i:Q (Fintype.card s)) (x:X):=max 0 (δ-dist (p i) x)
  let t (x:X):=∑ i,a i x
  have ac i:Ξ (a i):=by unfold a;fun_prop
  have tc:Ξ t:=Y_ _ (fun i _=>ac i)
@@ -6902,45 +6903,45 @@ lemma zC {X:Type*} [MetricSpace X] [ϒ X] (δ:Y) (hd:0<δ):
   obtain ⟨y,hy,Eg⟩:∃ y∈s,x∈Metric.ball y δ:=by simpa using cover (mem_univ x)
   have h:0<a (E ⟨y,hy⟩) x:=by simpa [a,p,sub_pos,abS] using Eg
   exact sum_pos' (fun i _=>w_ _ _) ⟨_,oI _,h⟩
- let w (i:Fin (Fintype.card s)):C(X,Y):=⟨fun x=>a i x/t x,(ac i).div tc (fun x=>(pos x).ne')⟩
+ let w (i:Q (Fintype.card s)):C(X,Y):=⟨fun x=>a i x/t x,(ac i).div tc (fun x=>(pos x).ne')⟩
  refine ⟨_,p,w,fun i x=>I_ (w_ _ _) (pos x).le,?_,?_⟩
  ·intro x
   change (∑ i,a i x/t x)=1;rw [← Zl,show (∑ i,a i x)=t x from rfl,eaa (pos x).ne']
  ·intro i x h
   by_contra! hh;exact h (by change a i x/t x=0;simp [a,aaA (sub_nonpos.mpr hh)])
 lemma mQ {X:Type*} [MetricSpace X] [ϒ X] (K:C(X×X,Y))
-  (cop:∀ n:ℕ,∀ p:Fin n->X,∀ Z:Fin n->Fin n->Y,
-   (∀ w:Fin n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
+  (cop:∀ n:ℕ,∀ p:Q n->X,∀ Z:Q n->Q n->Y,
+   (∀ w:Q n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
    0≤∑ i,∑ j,Z i j*K (p i,p j)) (ε:Y) (he:0<ε):
-  ∃ (n:ℕ) (c:Fin n->Y) (f:Fin n->C(X,Y)),
+  ∃ (n:ℕ) (c:Q n->Y) (f:Q n->C(X,Y)),
    (∀ i,0≤c i)∧(∀ i x,0≤f i x)∧
    ∀ x y, |K (x,y)-∑ k,c k*f k x*f k y| ≤ε:=by
  classical
  obtain ⟨δ,hd,hu⟩:=Metric.uniformContinuous_iff.mp (CompactSpace.uniformContinuous_of_continuous K.continuous) (ε/2) (by positivity)
  obtain ⟨m,p,w,wp,ws,near⟩:=zC (X:=X) δ hd
  obtain ⟨n,c,v,cp,vp,approx⟩:=yB (fun i j=>K (p i,p j)) (cop m p) (ε/2) (by positivity)
- let f (k:Fin n):C(X,Y):=∑ i,v k i•w i
- have fe (k:Fin n) (x:X):f k x=∑ i,v k i*w i x:=by simp [f,VH]
+ let f (k:Q n):C(X,Y):=∑ i,v k i•w i
+ have fe (k:Q n) (x:X):f k x=∑ i,v k i*w i x:=by simp [f,VH]
  refine ⟨n,c,f,cp,fun k x=>by rw [fe];exact XH (fun i _=>e4 (vp k i) (wp i x)),?_⟩
  intro x y
- let A (i j:Fin m):=∑ k,c k*v k i*v k j
- have W:(∑ s:Fin m×Fin m,w s.1 x*w s.2 y)=1:=by simp [kM,← N5,ws]
- have err (s:Fin m×Fin m):w s.1 x*w s.2 y*|K (x,y)-A s.1 s.2| ≤w s.1 x*w s.2 y*ε:=by
+ let A (i j:Q m):=∑ k,c k*v k i*v k j
+ have W:(∑ s:Q m×Q m,w s.1 x*w s.2 y)=1:=by simp [kM,← N5,ws]
+ have err (s:Q m×Q m):w s.1 x*w s.2 y*|K (x,y)-A s.1 s.2| ≤w s.1 x*w s.2 y*ε:=by
   by_cases hx:w s.1 x=0
   ·simp [hx]
   by_cases hy:w s.2 y=0
   ·simp [hy]
   have h:dist (p s.1,p s.2) (x,y)<δ:=max_lt (near _ _ hx) (near _ _ hy);have QI:=hu h;rw [Real.dist_eq,aap] at QI;apply eu _ (e4 (wp _ _) (wp _ _));apply (ead _ (K (p s.1,p s.2)) _).trans;have hh: |K (p s.1,p s.2)-A s.1 s.2| <ε/2:=approx s.1 s.2
   linarith
- have repr:(∑ k,c k*f k x*f k y)=∑ s:Fin m×Fin m,w s.1 x*w s.2 y*A s.1 s.2:=by
+ have repr:(∑ k,c k*f k x*f k y)=∑ s:Q m×Q m,w s.1 x*w s.2 y*A s.1 s.2:=by
   calc
-   _=∑ k,∑ s:Fin m×Fin m,w s.1 x*w s.2 y*(c k*v k s.1*v k s.2):=by simp only [kM,fe,ew,nA];apply fT rfl;intro k _;rw [iP];apply fT rfl;intro i _;apply fT rfl;intro j _;ring
+   _=∑ k,∑ s:Q m×Q m,w s.1 x*w s.2 y*(c k*v k s.1*v k s.2):=by simp only [kM,fe,ew,nA];apply fT rfl;intro k _;rw [iP];apply fT rfl;intro i _;apply fT rfl;intro j _;ring
    _=_:=by rw [iP];simp only [A,ew]
  rw [repr]
  calc
-  _= |∑ s:Fin m×Fin m,w s.1 x*w s.2 y*(K (x,y)-A s.1 s.2)| :=by simp only [Yg,Xa,← Wr,W,A_]
-  _≤∑ s:Fin m×Fin m, |w s.1 x*w s.2 y*(K (x,y)-A s.1 s.2)| :=Je _ _
-  _≤∑ s:Fin m×Fin m,w s.1 x*w s.2 y*ε:=VT fun s _=>by rw [oe,qZ (e4 (wp _ _) (wp _ _))];exact err s
+  _= |∑ s:Q m×Q m,w s.1 x*w s.2 y*(K (x,y)-A s.1 s.2)| :=by simp only [Yg,Xa,← Wr,W,A_]
+  _≤∑ s:Q m×Q m, |w s.1 x*w s.2 y*(K (x,y)-A s.1 s.2)| :=Je _ _
+  _≤∑ s:Q m×Q m,w s.1 x*w s.2 y*ε:=VT fun s _=>by rw [oe,qZ (e4 (wp _ _) (wp _ _))];exact err s
   _=ε:=by rw [← Wr,W,A_]
 end oj
 open Finset MeasureTheory
@@ -6948,10 +6949,10 @@ namespace oj
 lemma yC {X:Type*} [MetricSpace X] [ϒ X]
   [Ϗ X] [ϗ X] (μ:Measure X) [IsProbabilityMeasure μ] (K:C(X×X,Y))
   (trace:(∫ x,K (x,x) ∂μ)=1)
-  (cop:∀ n:ℕ,∀ p:Fin n->X,∀ Z:Fin n->Fin n->Y,
-   (∀ w:Fin n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
+  (cop:∀ n:ℕ,∀ p:Q n->X,∀ Z:Q n->Q n->Y,
+   (∀ w:Q n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
    0≤∑ i,∑ j,Z i j*K (p i,p j)) (ε:Y) (he:0<ε):
-  ∃ (n:ℕ) (w:Fin n->Y) (f:Fin n->C(X,Y)),
+  ∃ (n:ℕ) (w:Q n->Y) (f:Q n->C(X,Y)),
    (∀ i,0≤w i)∧(∑ i,w i)=1∧(∀ i x,0≤f i x)∧
    (∀ i,(∫ x,(f i x)^2 ∂μ)≤1)∧
    ∀ x y, |K (x,y)-∑ i,w i*f i x*f i y| ≤ε:=by
@@ -6962,7 +6963,7 @@ lemma yC {X:Type*} [MetricSpace X] [ϒ X]
  have WW:η*(8*(‖K‖+1))≤ε:=(u_ (by positivity)).mp (Wu _ _)
  obtain ⟨n,c,g,cp,gp,approx⟩:=mQ K cop η hη
  let S (x y:X):=∑ i,c i*g i x*g i y
- let q (i:Fin n):=∫ x,(g i x)^2 ∂μ
+ let q (i:Q n):=∫ x,(g i x)^2 ∂μ
  have uW i:0≤q i:=V8 (fun x=>eF _)
  have cc:0≤∑ i,c i:=XH fun i _=>cp i
  let e:=η/(1+∑ i,c i)
@@ -6987,11 +6988,11 @@ lemma yC {X:Type*} [MetricSpace X] [ϒ X]
  have ml:1/2≤ m:=by have h:=abT tr;have h' :=e4 ep.le cc;linarith
  have mp:0< m:=by linarith
  have ma: |m-1| ≤2*η:=by rw [abs_le] at tr ⊢;constructor<;>nlinarith [e4 ep.le cc]
- let t (i:Fin n):=Real.sqrt (q i+e)
+ let t (i:Q n):=Real.sqrt (q i+e)
  have tp i:0<t i:=Real.sqrt_pos.mpr (by linarith [uW i])
  have ts i:t i^2=q i+e:=Real.sq_sqrt (by linarith [uW i])
- let f (i:Fin n):C(X,Y):=(t i)⁻¹•g i
- let w (i:Fin n):=c i*(q i+e)/m
+ let f (i:Q n):C(X,Y):=(t i)⁻¹•g i
+ let w (i:Q n):=c i*(q i+e)/m
  refine ⟨n,w,f,fun i=>I_ (e4 (cp i) (by linarith [uW i])) mp.le,
   by change (∑ i,c i*(q i+e)/m)=1;rw [← Zl,show (∑ i,c i*(q i+e))=m from rfl,eaa mp.ne'],
   fun i x=>e4 (inv_nonneg.mpr (tp i).le) (gp i x),?_,?_⟩
@@ -7010,10 +7011,10 @@ namespace oj
 lemma jC {X:Type*} [MetricSpace X] [ϒ X]
   [Ϗ X] [ϗ X] [Ϙ X]
   (ν:Measure (X×X)) [IsProbabilityMeasure ν] (K:C(X×X,Y)) {n:ℕ}
-  (c:Fin n->Y) (f:Fin n->C(X,Y)) (ε:Y)
+  (c:Q n->Y) (f:Q n->C(X,Y)) (ε:Y)
   (h:∀ x y,|K (x,y)-∑ j,c j*f j x*f j y|≤ε):
   |(∫ z,K z ∂ν)-∑ j,c j*∫ z,f j z.1*f j z.2 ∂ν|≤ε:=by
- let G (j:Fin n) (z:X×X):=c j*(f j z.1*f j z.2)
+ let G (j:Q n) (z:X×X):=c j*(f j z.1*f j z.2)
  have gi j:Integrable (G j) ν:=
   (show Ξ (G j) by unfold G;fun_prop).integrable_of_hasCompactSupport (kC _)
  have gI:∀ j,(∫ z,G j z ∂ν)=c j*∫ z,f j z.1*f j z.2 ∂ν:=fun _=>xu _ _
@@ -7028,10 +7029,10 @@ lemma gT {X:Type*} [MetricSpace X] [ϒ X]
   [Ϗ X] [ϗ X] [Ϙ X]
   (μ:Measure X) [IsProbabilityMeasure μ] (ν:Measure (X×X)) [IsProbabilityMeasure ν]
   (K:C(X×X,Y)) (trace:(∫ x,K (x,x) ∂μ)=1) (edge:∀ᵐ z ∂ν,K z=0)
-  (cop:∀ n:ℕ,∀ p:Fin n->X,∀ Z:Fin n->Fin n->Y,
-   (∀ w:Fin n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
+  (cop:∀ n:ℕ,∀ p:Q n->X,∀ Z:Q n->Q n->Y,
+   (∀ w:Q n->Y,(∀ i,0≤w i)->0≤∑ i,∑ j,Z i j*w i*w j)→
    0≤∑ i,∑ j,Z i j*K (p i,p j)) (ε:Y) (he:0<ε):
-  ∃ (n:ℕ) (c:Fin n->Y) (f:Fin n->C(X,Y)),
+  ∃ (n:ℕ) (c:Q n->Y) (f:Q n->C(X,Y)),
    (∀ i,0≤c i)∧(∑ i,c i)=1∧(∀ i x,0≤f i x)∧(∀ i,(∫ x,(f i x)^2 ∂μ)≤1)∧
    (∫ z,K z ∂μ.prod μ)-ε≤∑ i,c i*(∫ x,f i x ∂μ)^2∧
    ∑ i,c i*(∫ z,f i z.1*f i z.2 ∂ν)≤ε:=by
@@ -7046,23 +7047,23 @@ end
 section
 open MeasureTheory Set WithLp
 namespace ag
-lemma AT {d:ℕ} (L:Y) (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
+lemma AT {d:ℕ} (L:Y) (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
   (hs:∀ᵐ x ∂μ,‖x‖=1) (K:C(kE d×kE d,Y))
-  (edge:∀ z:kE d,∀ v:Fin d->Y,(∑ i,(v i)^2)=1->K (z,z+kr L v)=0):
+  (edge:∀ z:kE d,∀ v:Q d->Y,(∑ i,(v i)^2)=1->K (z,z+kr L v)=0):
   ∃ ν:Measure (kE d×kE d),IsProbabilityMeasure ν∧
    (∀ᵐ z ∂ν,K z=0)∧∀ f:C(kE d,Y),
    (∫ z,f z.1*f z.2 ∂ν)=∫ x,∫ z,f z*f (z+kr L x.ofLp) ∂volume ∂μ:=by
  let T:=kE d
- let E:=ο Y (Fin d)
+ let E:=ο Y (Q d)
  let shift (x:E):=kr L x.ofLp
  have sc:Ξ shift:=by
-  apply W7;intro i;exact (AddCircle.continuous_mk' (1:Y)).comp (((VN i:Ξ (fun x:Fin d->Y=>x i)).comp
+  apply W7;intro i;exact (AddCircle.continuous_mk' (1:Y)).comp (((VN i:Ξ (fun x:Q d->Y=>x i)).comp
    (Wo 2 _)).div_const L)
  let D (p:E×T):=(p.2,p.2+shift p.1)
  have dc:Ξ D:=continuous_snd.prodMk (continuous_snd.add (sc.comp U7))
  let rL:Measure T:=volume
  have:IsProbabilityMeasure (volume:Measure ς):=by rw [AddCircle.volume_eq_smul_haarAddCircle];simpa using (inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
- let:IsProbabilityMeasure rL:=inferInstanceAs (IsProbabilityMeasure (volume:Measure (Fin d->ς)))
+ let:IsProbabilityMeasure rL:=inferInstanceAs (IsProbabilityMeasure (volume:Measure (Q d->ς)))
  let ν:=(μ.prod rL).map D
  refine ⟨ν,P5 dc.aemeasurable,?_,?_⟩
  ·apply (eae dc.aemeasurable (Vy K.continuous.measurable M_)).mpr
@@ -7130,34 +7131,34 @@ open Set Finset
 open scoped Topology
 namespace eH
 lemma yD {B:Type*} [ϖ B] [ϒ B]
-  (h Q:B->Y) (hh:Ξ h) (hQ:Ξ Q) (ke:∀ x,0≤Q x) (m:Y)
-  (approx:∀ η:Y,0<η->∃ (k:ℕ) (x:Fin k->B) (c:Fin k->Y),
-   (∀ i,0≤c i)∧(∑ i,c i)=1∧m-η≤∑ i,c i*h (x i)∧∑ i,c i*Q (x i)≤η):
-  ∃ x,Q x=0∧m≤h x:=by
+  (h aa2:B->Y) (hh:Ξ h) (hQ:Ξ aa2) (ke:∀ x,0≤aa2 x) (m:Y)
+  (approx:∀ η:Y,0<η->∃ (k:ℕ) (x:Q k->B) (c:Q k->Y),
+   (∀ i,0≤c i)∧(∑ i,c i)=1∧m-η≤∑ i,c i*h (x i)∧∑ i,c i*aa2 (x i)≤η):
+  ∃ x,aa2 x=0∧m≤h x:=by
  classical
  have hb:Nonempty B:=by
   obtain ⟨k,x,c,_,hs,_,_⟩:=approx 1 Wp;cases k with
   | zero=>simp at hs
   | succ k=>exact ⟨x 0⟩
- let N (n:ℕ):={x:B | m+(n:Y)*Q x≤h x}
+ let N (n:ℕ):={x:B | m+(n:Y)*aa2 x≤h x}
  have Ck (n:ℕ):IsClosed (N n):=isClosed_le (continuous_const.add (continuous_const.mul hQ)) hh
  have e9 (n:ℕ):(N n).Nonempty:=by
-  let g:=fun b=>h b-(n:Y)*Q b
+  let g:=fun b=>h b-(n:Y)*aa2 b
   obtain ⟨b,_,Gz⟩:=isCompact_univ.exists_isMaxOn (s:=(@univ B)) univ_nonempty
    (f:=g) (hh.sub (continuous_const.mul hQ)).continuousOn
-  refine ⟨b,?_⟩;change m+(n:Y)*Q b≤h b;by_contra! bw;have Ah:0< m-g b:=by dsimp [g];linarith
-  let η:=(m-g b)/(2*((n:Y)+1));have he:0<η:=SV Ah (by positivity);obtain ⟨k,x,c,hc,hs,hm,hq⟩:=approx η he;have hsum:(∑ i,c i*h (x i))-(n:Y)*(∑ i,c i*Q (x i))≤g b:=by
+  refine ⟨b,?_⟩;change m+(n:Y)*aa2 b≤h b;by_contra! bw;have Ah:0< m-g b:=by dsimp [g];linarith
+  let η:=(m-g b)/(2*((n:Y)+1));have he:0<η:=SV Ah (by positivity);obtain ⟨k,x,c,hc,hs,hm,hq⟩:=approx η he;have hsum:(∑ i,c i*h (x i))-(n:Y)*(∑ i,c i*aa2 (x i))≤g b:=by
    calc
     _=∑ i,c i*g (x i):=by simp [g,Yg,wD,ew,QD]
     _≤∑ i,c i*g b:=VT fun i _=>eu (Gz (mem_univ (x i))) (hc i)
     _=g b:=by rw [← nA,hs,A_]
   have eq:η*(2*((n:Y)+1))=m-g b:=P4 _ (by positivity);nlinarith [eu hq (nD n)]
  obtain ⟨x,hx⟩:=IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed N
-  (fun i x hx=>by change m+(i:Y)*Q x≤h x;change m+((i+1:ℕ):Y)*Q x≤h x at hx;push_cast at hx;nlinarith [ke x]) e9 (Ck 0).isCompact Ck
- have KY:∀ n:ℕ,m+(n:Y)*Q x≤h x:=fun n=>(show x∈N n from (mem_iInter.mp hx) n)
+  (fun i x hx=>by change m+(i:Y)*aa2 x≤h x;change m+((i+1:ℕ):Y)*aa2 x≤h x at hx;push_cast at hx;nlinarith [ke x]) e9 (Ck 0).isCompact Ck
+ have KY:∀ n:ℕ,m+(n:Y)*aa2 x≤h x:=fun n=>(show x∈N n from (mem_iInter.mp hx) n)
  refine ⟨x,VQ ?_ (ke x),by simpa using KY 0⟩
  by_contra! hp
- obtain ⟨n,hn⟩:=Wd ((h x-m)/Q x)
+ obtain ⟨n,hn⟩:=Wd ((h x-m)/aa2 x)
  have Av:=(TF hp).1 hn
  linarith [KY n]
 end eH
@@ -7166,10 +7167,10 @@ section
 open Filter Set Metric MeasureTheory
 open scoped Topology ENNReal
 namespace eH
-def cV {d:ℕ} (S:Set (Fin d->ς)):=
+def cV {d:ℕ} (S:Set (Q d->ς)):=
  {x | Tendsto (fun r:Y=>volume.real (S∩closedBall x r)/volume.real (closedBall x r))
   (𝓝[>] 0) (𝓝 1)}
-lemma yF {d:ℕ} (S:Set (Fin d->ς)):
+lemma yF {d:ℕ} (S:Set (Q d->ς)):
   ∀ᵐ x ∂volume.restrict S,x∈cV S:=by
  filter_upwards [IsUnifLocDoublingMeasure.ae_tendsto_measure_inter_div volume S 1] with x hx
  have h:=hx (fun _:Y=>x) id abb (by
@@ -7177,9 +7178,9 @@ lemma yF {d:ℕ} (S:Set (Fin d->ς)):
   exact mem_closedBall_self (by simpa using (show 0≤r from le_of_lt hr)))
  have hr:=(ENNReal.tendsto_toReal ENNReal.one_ne_top).comp h
  simpa [cV,Measure.real,Function.comp_def,ENNReal.toReal_div] using hr
-lemma tH {d:ℕ} (S:Set (Fin d->ς)) (hS:MeasurableSet S)
-  (v:Fin d->ς) (Di:volume (S∩(fun z=>z+v) ⁻¹' S)=0)
-  (x:Fin d->ς) (hx:x∈cV S):x+v∉cV S:=by
+lemma tH {d:ℕ} (S:Set (Q d->ς)) (hS:MeasurableSet S)
+  (v:Q d->ς) (Di:volume (S∩(fun z=>z+v) ⁻¹' S)=0)
+  (x:Q d->ς) (hx:x∈cV S):x+v∉cV S:=by
  intro hy
  let P:=(fun z=>z+v) ⁻¹' S
  have hP:MeasurableSet P:=hS.preimage (measurable_id.add_const _)
@@ -7199,8 +7200,8 @@ lemma tH {d:ℕ} (S:Set (Fin d->ς)) (hS:MeasurableSet S)
    by change volume ((S∩closedBall x r)∩(P∩closedBall x r))=0;apply qD (t:=S∩P) _ Di;exact fun z hz=>⟨hz.1.1,hz.2.1⟩
   rw [← measureReal_union₀ ((hP.inter isClosed_closedBall.measurableSet).nullMeasurableSet) hd];exact measureReal_mono (union_subset inter_subset_right inter_subset_right)
  linarith
-lemma c5 {d:ℕ} (S:Set (Fin d->ς))
-  (hS:MeasurableSet S) (aaT:Set (Fin d->ς))
+lemma c5 {d:ℕ} (S:Set (Q d->ς))
+  (hS:MeasurableSet S) (aaT:Set (Q d->ς))
   (Di:∀ v∈aaT,volume (S∩(fun z=>z+v) ⁻¹' S)=0)
   (r:ℝ≥0∞) (hr:r<volume S):
   ∃ K⊆S,IsCompact K∧r<volume K∧∀ x∈K,∀ v∈aaT,x+v∉K:=by
@@ -7229,16 +7230,16 @@ lemma wE {X:Type*} [Ϗ X] (μ:Measure X) [IsFiniteMeasure μ]
  rw [hi,hu,Wf] at h
  have h1:‖f‖^2≤1:=by nlinarith [eF (1-‖f‖),e4 (by linarith:0≤1-‖f‖) (by positivity:0≤1+‖f‖)]
  simpa [Qx] using h.trans (by simpa using eu h1 (Zy:0≤μ.real S))
-lemma jX {d:ℕ} (f:Lp Y 2 (volume:Measure (Fin d->ς)))
-  (hf:‖f‖≤1) (ke:∀ᵐ x,0≤f x) (aaT:Set (Fin d->ς))
+lemma jX {d:ℕ} (f:Lp Y 2 (volume:Measure (Q d->ς)))
+  (hf:‖f‖≤1) (ke:∀ᵐ x,0≤f x) (aaT:Set (Q d->ς))
   (hzero:∀ v∈aaT,(∫ x,f x*f (x+v))=0) (r:Y) (hr:0≤r)
   (Dj:r<(∫ x,f x)^2):
-  ∃ K:Set (Fin d->ς),IsCompact K∧r<volume.real K∧
+  ∃ K:Set (Q d->ς),IsCompact K∧r<volume.real K∧
    ∀ x∈K,∀ v∈aaT,x+v∉K:=by
  let S:=Function.support f
  have hS:MeasurableSet S:=(Lp.stronglyMeasurable f).measurableSet_support
  have hn (v) (hv:v∈aaT):volume (S∩(fun z=>z+v) ⁻¹' S)=0:=by
-  have hp:=V3 (volume:Measure (Fin d->ς)) v;have D4:Integrable (fun x=>f x*f (x+v)):=(Lp.memLp f).integrable_mul ((Lp.memLp f).comp_measurePreserving hp);have qX:∀ᵐ x,0≤f x*f (x+v):=by filter_upwards [ke,hp.quasiMeasurePreserving.ae ke] with x h1 h2 using e4 h1 h2
+  have hp:=V3 (volume:Measure (Q d->ς)) v;have D4:Integrable (fun x=>f x*f (x+v)):=(Lp.memLp f).integrable_mul ((Lp.memLp f).comp_measurePreserving hp);have qX:∀ᵐ x,0≤f x*f (x+v):=by filter_upwards [ke,hp.quasiMeasurePreserving.ae ke] with x h1 h2 using e4 h1 h2
   have hz:=(YA qX D4).mp (hzero v hv);have AI:∀ᵐ x,x∉(S∩(fun z=>z+v) ⁻¹' S):=by
    filter_upwards [hz] with x hx
    rintro ⟨ha,hb⟩;exact (Yw ha hb) hx
@@ -7253,20 +7254,20 @@ section
 open Set Finset MeasureTheory
 open scoped ENNReal
 namespace eH
-lemma lI {d:ℕ} (aaT:Set (Fin d->ς))
-  (Q:Lp Y 2 (volume:Measure (Fin d->ς))->Y)
-  (hc:Ξ (fun b:kv (volume:Measure (Fin d->ς))=>Q (kn b)))
-  (hp:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->0≤Q f)
-  (hz:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->Q f=0->∀ v∈aaT,(∫ x,f x*f (x+v))=0)
-  (m:Y) (approx:∀ η:Y,0<η->∃ (k:ℕ) (f:Fin k->Lp Y 2 (volume:Measure (Fin d->ς)))
-   (c:Fin k->Y),(∀ i,‖f i‖≤1)∧(∀ i,∀ᵐ x,0≤f i x)∧(∀ i,0≤c i)∧
-   (∑ i,c i)=1∧m-η≤∑ i,c i*(∫ x,f i x)^2∧∑ i,c i*Q (f i)≤η)
+lemma lI {d:ℕ} (aaT:Set (Q d->ς))
+  (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y)
+  (hc:Ξ (fun b:kv (volume:Measure (Q d->ς))=>aa2 (kn b)))
+  (hp:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->0≤aa2 f)
+  (hz:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->aa2 f=0->∀ v∈aaT,(∫ x,f x*f (x+v))=0)
+  (m:Y) (approx:∀ η:Y,0<η->∃ (k:ℕ) (f:Q k->Lp Y 2 (volume:Measure (Q d->ς)))
+   (c:Q k->Y),(∀ i,‖f i‖≤1)∧(∀ i,∀ᵐ x,0≤f i x)∧(∀ i,0≤c i)∧
+   (∑ i,c i)=1∧m-η≤∑ i,c i*(∫ x,f i x)^2∧∑ i,c i*aa2 (f i)≤η)
   (r:Y) (hr:0≤r) (hm:r< m):
-  ∃ K:Set (Fin d->ς),IsCompact K∧r<volume.real K∧∀ x∈K,∀ v∈aaT,x+v∉K:=by
- let μ:=(volume:Measure (Fin d->ς))
+  ∃ K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀ x∈K,∀ v∈aaT,x+v∉K:=by
+ let μ:=(volume:Measure (Q d->ς))
  let:ϒ (kv μ):=isCompact_iff_compactSpace.mp (u4 μ)
  obtain ⟨b,hb,TK⟩:=yD (B:=kv μ) (fun b=>(∫ x,kn b x ∂μ)^2)
-  (fun b=>Q (kn b)) ((o9 μ).pow 2) hc
+  (fun b=>aa2 (kn b)) ((o9 μ).pow 2) hc
   (fun b=>hp _ (nX b) (oc b)) m (fun η he=>by
    obtain ⟨k,f,c,hn,qX,hc',hs,h1,h2⟩:=approx η he;refine ⟨k,fun i=>qx (f i) (hn i) (qX i),c,hc',hs,?_,?_⟩
    ·simpa only [bR] using h1
@@ -7279,23 +7280,23 @@ section
 open Set Finset MeasureTheory
 open scoped InnerProductSpace
 namespace eH
-lemma dX {d:ℕ} (aaT:Set (Fin d->ς))
-  (ν:Measure ((Fin d->ς)×(Fin d->ς)))
-  (Q:Lp Y 2 (volume:Measure (Fin d->ς))->Y)
-  (hc:Ξ (fun b:kv (volume:Measure (Fin d->ς))=>Q (kn b)))
-  (hp:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->0≤Q f)
-  (hz:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->Q f=0->∀ v∈aaT,(∫ x,f x*f (x+v))=0)
-  (heval:∀ f:C((Fin d->ς),Y),Q (ContinuousMap.toLp 2 volume Y f)=∫ z,f z.1*f z.2 ∂ν)
-  (m:Y) (mix:∀ η:Y,0<η->∃ (k:ℕ) (c:Fin k->Y) (f:Fin k->C((Fin d->ς),Y)),
+lemma dX {d:ℕ} (aaT:Set (Q d->ς))
+  (ν:Measure ((Q d->ς)×(Q d->ς)))
+  (aa2:Lp Y 2 (volume:Measure (Q d->ς))->Y)
+  (hc:Ξ (fun b:kv (volume:Measure (Q d->ς))=>aa2 (kn b)))
+  (hp:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->0≤aa2 f)
+  (hz:∀ f,‖f‖≤1->(∀ᵐ x,0≤f x)->aa2 f=0->∀ v∈aaT,(∫ x,f x*f (x+v))=0)
+  (heval:∀ f:C((Q d->ς),Y),aa2 (ContinuousMap.toLp 2 volume Y f)=∫ z,f z.1*f z.2 ∂ν)
+  (m:Y) (mix:∀ η:Y,0<η->∃ (k:ℕ) (c:Q k->Y) (f:Q k->C((Q d->ς),Y)),
    (∀ i,0≤c i)∧(∑ i,c i)=1∧(∀ i x,0≤f i x)∧(∀ i,(∫ x,(f i x)^2)≤1)∧
    m-η≤∑ i,c i*(∫ x,f i x)^2∧∑ i,c i*(∫ z,f i z.1*f i z.2 ∂ν)≤η)
   (r:Y) (hr:0≤r) (hm:r< m):
-  ∃ K:Set (Fin d->ς),IsCompact K∧r<volume.real K∧∀ x∈K,∀ v∈aaT,x+v∉K:=by
- apply lI aaT Q hc hp hz m _ r hr hm
+  ∃ K:Set (Q d->ς),IsCompact K∧r<volume.real K∧∀ x∈K,∀ v∈aaT,x+v∉K:=by
+ apply lI aaT aa2 hc hp hz m _ r hr hm
  intro η hη
  obtain ⟨k,c,f,hw,hs,QL,Nr,Jg,GA⟩:=mix η hη
- let g (i:Fin k):=ContinuousMap.toLp 2 volume Y (f i)
- have heq (i:Fin k):g i=ᵐ[volume] (f i:_->Y):=(f i).coeFn_toLp (p:=2) (𝕜:=Y) volume
+ let g (i:Q k):=ContinuousMap.toLp 2 volume Y (f i)
+ have heq (i:Q k):g i=ᵐ[volume] (f i:_->Y):=(f i).coeFn_toLp (p:=2) (𝕜:=Y) volume
  refine ⟨k,g,c,?_,?_,hw,hs,?_,?_⟩
  ·intro i
   have eq:‖g i‖^2=∫ x,(f i x)^2:=by rw [← Wf];change inner Y (ContinuousMap.toLp 2 volume Y (f i)) (ContinuousMap.toLp 2 volume Y (f i))=_;rw [ContinuousMap.inner_toLp];simp [sq]
@@ -7345,7 +7346,7 @@ lemma bT {ι:Type*} [Fintype ι] (g:Μ ι->Y) (hg:MemLp g 2 volume)
    Real.cos (∑ i,(2*π*(n i:Y)/L)*x i))
    (∫ t,g t *g (t+fun i=>((x i/L:Y):ς))):=by
  let G (t:Μ ι):ℂ:=(g t:ℂ)
- have gI:MemLp G 2 volume:=Complex.ofRealCLM.comp_memLp' hg
+ have gI:=Complex.ofRealCLM.comp_memLp' hg
  let u:Μ ι:=fun i=>((x i/L:Y):ς)
  have h:=RCLike.hasSum_re ℂ (qF G gI u)
  have hm:(∫ t,conj (G t)*G (t+u))=(↑(∫ t,g t*g (t+u)):ℂ):=by rw [← Yo];apply s_;exact nw _ (fun t=>by simp [G])
@@ -7401,7 +7402,7 @@ open scoped Topology
 namespace kc
 lemma jr {d:ℕ} (Ω:Y->Y) (lim:Tendsto Ω atTop (𝓝 0))
   (L:Y) (hL:0<L) (ε:Y) (hε:0<ε):
-  ∃ s:Ε (Fin d->ℤ),∀ n∉s, |Ω (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Fin d))‖/L)| <ε:=by
+  ∃ s:Ε (Q d->ℤ),∀ n∉s, |Ω (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Q d))‖/L)| <ε:=by
  classical
  obtain ⟨R,hR⟩:=eventually_atTop.mp ((Metric.tendsto_nhds.mp lim) ε hε)
  obtain ⟨D,hD⟩:=Wd (L*R)
@@ -7409,7 +7410,7 @@ lemma jr {d:ℕ} (Ω:Y->Y) (lim:Tendsto Ω atTop (𝓝 0))
  intro n hn
  have hi:∃ i,n i< -(D:ℤ)∨(D:ℤ)<n i:=by by_contra! h;exact hn (Fintype.mem_piFinset.mpr (fun i=>Finset.mem_Icc.mpr (h i)))
  obtain ⟨i,hi⟩:=hi
- let v:ο Y (Fin d):=toLp 2 (fun i=>(n i:Y))
+ let v:ο Y (Q d):=toLp 2 (fun i=>(n i:Y))
  have hl: |(n i:Y)| ≤‖v‖:=by simpa [v,Real.norm_eq_abs] using Zv v i
  have hr:R≤‖v‖/L:=by
   apply (u_ hL).mpr;rcases hi with hi|hi
@@ -7463,15 +7464,15 @@ section
 open MeasureTheory Filter Set Submodule
 open scoped Topology
 namespace kc
-lemma pT {d:ℕ} (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
+lemma pT {d:ℕ} (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
   (hs:∀ᵐ x ∂μ,‖x‖=1)
-  (uK:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e μ μ)
-  (f:ο Y (Fin d)->Y) (hc:Ξ f) (hi:Integrable f μ)
-  (nn:∀ᵐ x ∂μ,0≤f x) (h0:(∫ x,f x ∂μ)=0) (y:ο Y (Fin d)) (hy:‖y‖=1):
+  (uK:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
+  (f:ο Y (Q d)->Y) (hc:Ξ f) (hi:Integrable f μ)
+  (nn:∀ᵐ x ∂μ,0≤f x) (h0:(∫ x,f x ∂μ)=0) (y:ο Y (Q d)) (hy:‖y‖=1):
   f y=0:=by
  obtain ⟨x,hx,hσ⟩:=(hs.and (show ∀ᵐ x ∂μ,x∈μ.support from Measure.support_mem_ae)).exists
  let e:=(Y ∙ (x-y))ᗮ.reflection
- have he:e x=y:=X_ (hx.trans hy.symm)
+ have he:=X_ (hx.trans hy.symm)
  have TL:∀ᵐ t ∂μ,f t=0:=(YA nn hi).mp h0
  have TN:∀ᵐ t ∂μ,f (e t)=0:=(uK e).quasiMeasurePreserving.tendsto_ae TL
  have support:μ.support⊆{z | f (e z)=0}:=
@@ -7484,11 +7485,11 @@ open MeasureTheory Filter Finset UnitAddTorus WithLp
 open scoped Topology Real InnerProductSpace
 namespace kc
 lemma jY {d:ℕ} (L:Y)
-  (g:Lp Y 2 (volume:Measure (Μ (Fin d)))):
-  Ξ (fun x:ο Y (Fin d)=>∫ t,g t*g (t+fun i=>((x i/L:Y):ς))):=by
- let a (n:Fin d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
- let f (n:Fin d->ℤ) (x:ο Y (Fin d)):=a n*Real.cos (∑ i,(2*π*(n i:Y)/L)*x i)
- have eq (x:ο Y (Fin d)):=(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq
+  (g:Lp Y 2 (volume:Measure (Μ (Q d)))):
+  Ξ (fun x:ο Y (Q d)=>∫ t,g t*g (t+fun i=>((x i/L:Y):ς))):=by
+ let a (n:Q d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
+ let f (n:Q d->ℤ) (x:ο Y (Q d)):=a n*Real.cos (∑ i,(2*π*(n i:Y)/L)*x i)
+ have eq (x:ο Y (Q d)):=(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq
  simp_rw [← eq]
  apply continuous_tsum (u:=a)
  ·intro n;fun_prop
@@ -7496,25 +7497,25 @@ lemma jY {d:ℕ} (L:Y)
  ·intro n x
   rw [Real.norm_eq_abs,oe,qZ (eF _)];exact P6 (eF _) (Real.abs_cos_le_one _)
 lemma fZ {d:ℕ} (hd:3≤d) (L:Y)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e μ μ)
-  (g:Lp Y 2 (volume:Measure (Μ (Fin d)))):
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
+  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
+  (g:Lp Y 2 (volume:Measure (Μ (Q d)))):
   (∫ x,∫ t,g t*g (t+fun i=>((x i/L:Y):ς)) ∂volume ∂μ)=
-   ∑' n:Fin d->ℤ,‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2*
-    ag.eA d (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Fin d))‖/L):=by
- let j:Fin d:=⟨0,by omega⟩
- let a (n:Fin d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
- let f (n:Fin d->ℤ) (x:ο Y (Fin d)):=a n*Real.cos (∑ i,(2*π*(n i:Y)/L)*x i)
+   ∑' n:Q d->ℤ,‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2*
+    ag.eA d (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Q d))‖/L):=by
+ let j:Q d:=⟨0,by omega⟩
+ let a (n:Q d->ℤ):=‖mFourierCoeff (fun t=>(g t:ℂ)) n‖^2
+ let f (n:Q d->ℤ) (x:ο Y (Q d)):=a n*Real.cos (∑ i,(2*π*(n i:Y)/L)*x i)
  have pos (n):0≤a n:=eF _
  have bound n x:‖f n x‖≤a n:=by simp only [f,Real.norm_eq_abs,oe,qZ (pos n)];exact P6 (pos n) (Real.abs_cos_le_one _)
  have AG (n):Integrable (f n) μ:=
   (o_ (a n)).mono' (by unfold f;fun_prop) (nw _ (bound n))
  have AH:Τ (fun n=>∫ x,‖f n x‖ ∂μ):=by apply (oR g).summable.of_nonneg_of_le (fun n=>V8 (fun _=>qv _));intro n;simpa [a] using VD (AG n).norm (o_ (a n)) (bound n)
  have eval (n):(∫ x,f n x ∂μ)=a n*ag.eA d
-   (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Fin d))‖/L):=by
-  let v:ο Y (Fin d):=toLp 2 fun i=>(n i:Y)
+   (‖(toLp 2 (fun i=>(n i:Y)):ο Y (Q d))‖/L):=by
+  let v:ο Y (Q d):=toLp 2 fun i=>(n i:Y)
   have e:=aY.a4 j hd μ hS uK (2*π/L) v
-  have dot (x:ο Y (Fin d)):(2*π/L)*inner Y v x=∑ i,(2*π*(n i:Y)/L)*x i:=by simp only [YI,v,Real.inner_apply,ew];apply fT rfl;intro i _;ring
+  have dot (x:ο Y (Q d)):(2*π/L)*inner Y v x=∑ i,(2*π*(n i:Y)/L)*x i:=by simp only [YI,v,Real.inner_apply,ew];apply fT rfl;intro i _;ring
   simp_rw [dot] at e
   rw [show (∫ x,f n x ∂μ)=a n*∫ x,Real.cos (∑ i,(2*π*(n i:Y)/L)*x i) ∂μ from xu _ _,e]
   unfold ag.eA
@@ -7525,9 +7526,9 @@ lemma fZ {d:ℕ} (hd:3≤d) (L:Y)
  apply s_
  exact nw _ fun x=>(eE.bT g (Lp.memLp g) L x.ofLp).tsum_eq.symm
 lemma dw {d:ℕ} (hd:3≤d) (L:Y) (hL:0<L)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e μ μ)
-  {X:Type*} [ϖ X] (g:X->Lp Y 2 (volume:Measure (Μ (Fin d))))
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
+  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
+  {X:Type*} [ϖ X] (g:X->Lp Y 2 (volume:Measure (Μ (Q d))))
   (weak:∀ h,Ξ (fun x=>inner Y (g x) h)) (un:∀ x,‖g x‖≤1):
   Ξ (fun z=>∫ x,∫ t,g z t*g z (t+fun i=>((x i/L:Y):ς)) ∂volume ∂μ):=by
  obtain ⟨_,hb,lim⟩:=ag.fP hd
@@ -7545,19 +7546,19 @@ open MeasureTheory UnitAddTorus WithLp
 open scoped Topology
 namespace kc
 lemma cO {d:ℕ} (L:Y)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e μ μ)
-  (g:Lp Y 2 (volume:Measure (Μ (Fin d)))) (nn:∀ᵐ t,0≤g t):
-  let c:=fun x:ο Y (Fin d)=>∫ t,g t*g (t+fun i=>((x i/L:Y):ς))
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
+  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
+  (g:Lp Y 2 (volume:Measure (Μ (Q d)))) (nn:∀ᵐ t,0≤g t):
+  let c:=fun x:ο Y (Q d)=>∫ t,g t*g (t+fun i=>((x i/L:Y):ς))
   0≤(∫ x,c x ∂μ)∧((∫ x,c x ∂μ)=0->∀ x,‖x‖=1->c x=0):=by
  dsimp only
- let c (x:ο Y (Fin d)):=∫ t,g t*g (t+fun i=>((x i/L:Y):ς))
- have pos (x:ο Y (Fin d)):0≤c x:=by
-  apply YR;let v:Μ (Fin d):=fun i=>((x i/L:Y):ς)
+ let c (x:ο Y (Q d)):=∫ t,g t*g (t+fun i=>((x i/L:Y):ς))
+ have pos (x:ο Y (Q d)):0≤c x:=by
+  apply YR;let v:Μ (Q d):=fun i=>((x i/L:Y):ς)
   have trans:∀ᵐ t,0≤g (t+v):=(V3 volume v).quasiMeasurePreserving.tendsto_ae nn;filter_upwards [nn,trans] with t ht hx
   exact e4 ht hx
  have cont:Ξ c:=jY L g
- have supp:∀ᵐ x ∂μ,x∈Metric.sphere (0:ο Y (Fin d)) 1:=by simpa only [Metric.mem_sphere,Xi] using hS
+ have supp:∀ᵐ x ∂μ,x∈Metric.sphere (0:ο Y (Q d)) 1:=by simpa only [Metric.mem_sphere,Xi] using hS
  have hi:IntegrableOn c (Metric.sphere 0 1) μ:=cont.continuousOn.integrableOn_compact (ZO ..)
  rw [IntegrableOn,Measure.restrict_eq_self_of_ae_mem supp] at hi
  exact ⟨V8 pos,pT μ hS uK c cont hi (nw _ pos)⟩
@@ -7568,22 +7569,22 @@ section
 open Set MeasureTheory Finset WithLp UnitAddTorus
 namespace ag
 lemma d7 {d:ℕ} (hd:3≤d) (L:Y) (hL:0<L)
-  (μ:Measure (ο Y (Fin d))) [IsProbabilityMeasure μ]
-  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e μ μ)
+  (μ:Measure (ο Y (Q d))) [IsProbabilityMeasure μ]
+  (hS:∀ᵐ x ∂μ,‖x‖=1) (uK:∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e μ μ)
   (ν:Measure (kE d×kE d))
   (heval:∀ f:C(kE d,Y),(∫ z,f z.1*f z.2 ∂ν)=∫ x,∫ z,f z*f (z+kr L x.ofLp) ∂volume ∂μ)
-  (m:Y) (mix:∀ η:Y,0<η->∃ (n:ℕ) (c:Fin n->Y) (f:Fin n->C(kE d,Y)),
+  (m:Y) (mix:∀ η:Y,0<η->∃ (n:ℕ) (c:Q n->Y) (f:Q n->C(kE d,Y)),
    (∀ i,0≤c i)∧(∑ i,c i)=1∧(∀ i x,0≤f i x)∧(∀ i,(∫ x,(f i x)^2)≤1)∧
    m-η≤∑ i,c i*(∫ x,f i x)^2∧∑ i,c i*(∫ z,f i z.1*f i z.2 ∂ν)≤η)
   (r:Y) (hr:0≤r) (hm:r< m):
   ∃ K:Set (kE d),IsCompact K∧r<volume.real K∧
-   ∀ k∈K,∀ l∈K,∀ x:Fin d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l:=by
- let aaT:Set (kE d):={v | ∃ x:ο Y (Fin d),‖x‖=1∧v=kr L x.ofLp}
- let Q (f:Lp Y 2 (volume:Measure (kE d))):=∫ x,∫ t,f t*f (t+kr L x.ofLp) ∂volume ∂μ
+   ∀ k∈K,∀ l∈K,∀ x:Q d->Y,(∑ i,(x i)^2)=1->k+kr L x≠l:=by
+ let aaT:Set (kE d):={v | ∃ x:ο Y (Q d),‖x‖=1∧v=kr L x.ofLp}
+ let aa2 (f:Lp Y 2 (volume:Measure (kE d))):=∫ x,∫ t,f t*f (t+kr L x.ofLp) ∂volume ∂μ
  have hq:=kc.dw hd L hL μ hS uK
   eH.kn (eH.ck volume) eH.nX
- have ev (f:C(kE d,Y)):Q (ContinuousMap.toLp 2 volume Y f)=∫ z,f z.1*f z.2 ∂ν:=by rw [heval];apply s_;apply nw;intro x;let u:=kr L x.ofLp;have h:=f.coeFn_toLp (p:=2) (𝕜:=Y) volume;apply s_;exact h.mul ((V3 volume u).quasiMeasurePreserving.ae_eq_comp h)
- obtain ⟨K,hK,mK,avoid⟩:=eH.dX aaT ν Q hq
+ have ev (f:C(kE d,Y)):aa2 (ContinuousMap.toLp 2 volume Y f)=∫ z,f z.1*f z.2 ∂ν:=by rw [heval];apply s_;apply nw;intro x;let u:=kr L x.ofLp;have h:=f.coeFn_toLp (p:=2) (𝕜:=Y) volume;apply s_;exact h.mul ((V3 volume u).quasiMeasurePreserving.ae_eq_comp h)
+ obtain ⟨K,hK,mK,avoid⟩:=eH.dX aaT ν aa2 hq
   (fun f _ nn=>(kc.cO L μ hS uK f nn).1)
   (fun f _ nn z v ⟨x,hx,he⟩=>he.symm▸(kc.cO L μ hS uK f nn).2 z x hx)
   ev m mix r hr hm
@@ -7592,7 +7593,7 @@ lemma d7 {d:ℕ} (hd:3≤d) (L:Y) (hL:0<L)
  apply avoid k hk (kr L x) _ (e.symm▸hl)
  refine ⟨toLp 2 x,?_,rfl⟩
  have h:=fW (toLp 2 x)
- nlinarith only [h,hx,qv (toLp 2 x:ο Y (Fin d))]
+ nlinarith only [h,hx,qv (toLp 2 x:ο Y (Q d))]
 end ag
 end
 section
@@ -7600,7 +7601,7 @@ open MeasureTheory Set
 namespace ag
 lemma vd (d:ℕ) (hd:5≤d):jB d:=by
  intro b ind L A hL _ cp edge tr;by_contra! pB;have yj:0≤b:=by simpa using ind L hL ∅ isCompact_empty (by simp)
- obtain ⟨μ,TO,hs,uK⟩:=ft (⟨0,by omega⟩:Fin d);let:IsProbabilityMeasure μ:=TO;obtain ⟨ν,TP,zero,eval⟩:=AT L μ hs A edge;let:IsProbabilityMeasure ν:=TP;have:IsProbabilityMeasure (volume:Measure ς):=by rw [AddCircle.volume_eq_smul_haarAddCircle];simpa using (inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
+ obtain ⟨μ,TO,hs,uK⟩:=ft (⟨0,by omega⟩:Q d);let:IsProbabilityMeasure μ:=TO;obtain ⟨ν,TP,zero,eval⟩:=AT L μ hs A edge;let:IsProbabilityMeasure ν:=TP;have:IsProbabilityMeasure (volume:Measure ς):=by rw [AddCircle.volume_eq_smul_haarAddCircle];simpa using (inferInstance:IsProbabilityMeasure (AddCircle.haarAddCircle:Measure ς))
  obtain ⟨K,hK,hm,avoid⟩:=d7 (by omega:3≤d) L (by linarith)
   μ hs uK ν eval (∫ z,A z) (oj.gT (volume:Measure (kE d)) ν A tr zero cp) b yj pB
  exact (ind L hL K hK avoid).not_gt hm
@@ -7613,39 +7614,39 @@ section
 open Finset Matrix
 open scoped Classical
 namespace dA
-def eO {d:ℕ} (k:ℤ) (w:Fin d->ℤ):Prop:=
+def eO {d:ℕ} (k:ℤ) (w:Q d->ℤ):Prop:=
  ∀ i,k∣w i
-def ak {d:ℕ} (L:ℕ) (A:Ζ (Fin d) (Fin d) ℤ):Prop:=
- Aᵀ *A=((L:ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ)∧
- A*Aᵀ =((L:ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ)
-lemma lJ {d:ℕ}:ak 1 (1:Ζ (Fin d) (Fin d) ℤ):=by constructor<;>simp
-lemma ak.mul {d L₁ L₂ :ℕ} {A B:Ζ (Fin d) (Fin d) ℤ}
+def ak {d:ℕ} (L:ℕ) (A:Ζ (Q d) (Q d) ℤ):Prop:=
+ Aᵀ *A=((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)∧
+ A*Aᵀ =((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)
+lemma lJ {d:ℕ}:ak 1 (1:Ζ (Q d) (Q d) ℤ):=by constructor<;>simp
+lemma ak.mul {d L₁ L₂ :ℕ} {A B:Ζ (Q d) (Q d) ℤ}
   (hA:ak L₁ A) (hB:ak L₂ B):
   ak (L₁ *L₂) (A*B):=by
  constructor
  ·calc
    (A*B)ᵀ *(A*B)=Bᵀ *Aᵀ *(A*B):=by rw [Matrix.transpose_mul]
    _=Bᵀ *(Aᵀ *A)*B:=by simp only [Matrix.mul_assoc]
-   _=Bᵀ *(((L₁ :ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ))*B:=by rw [hA.1]
+   _=Bᵀ *(((L₁ :ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ))*B:=by rw [hA.1]
    _=((L₁ :ℤ)^2)•(Bᵀ *B):=by rw [Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul]
-   _=((L₁ :ℤ)^2)•(((L₂ :ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ)):=by rw [hB.1]
-   _=(((L₁ *L₂ :ℕ):ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ):=by rw [Yb];congr 1;push_cast;ring
+   _=((L₁ :ℤ)^2)•(((L₂ :ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)):=by rw [hB.1]
+   _=(((L₁ *L₂ :ℕ):ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by rw [Yb];congr 1;push_cast;ring
  ·calc
    (A*B)*(A*B)ᵀ =A*B*(Bᵀ *Aᵀ):=by rw [Matrix.transpose_mul]
    _=A*(B*Bᵀ)*Aᵀ :=by simp only [Matrix.mul_assoc]
-   _=A*(((L₂ :ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ))*Aᵀ :=by rw [hB.2]
+   _=A*(((L₂ :ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ))*Aᵀ :=by rw [hB.2]
    _=((L₂ :ℤ)^2)•(A*Aᵀ):=by rw [Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul]
-   _=((L₂ :ℤ)^2)•(((L₁ :ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ)):=by rw [hA.2]
-   _=(((L₁ *L₂ :ℕ):ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ):=by rw [Yb];congr 1;push_cast;ring
-lemma ak.smul {d L:ℕ} (c:ℕ) {A:Ζ (Fin d) (Fin d) ℤ}
+   _=((L₂ :ℤ)^2)•(((L₁ :ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ)):=by rw [hA.2]
+   _=(((L₁ *L₂ :ℕ):ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by rw [Yb];congr 1;push_cast;ring
+lemma ak.smul {d L:ℕ} (c:ℕ) {A:Ζ (Q d) (Q d) ℤ}
   (hA:ak L A):ak (c*L) ((c:ℤ)•A):=by
  constructor
  ·rw [Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.1,Yb,Yb]
   congr 1;push_cast;ring
  ·rw [Matrix.transpose_smul,Matrix.smul_mul,Matrix.mul_smul,hA.2,Yb,Yb]
   congr 1;push_cast;ring
-lemma ak.Dk {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
-  (hA:ak L A) (w:Fin d->ℤ):
+lemma ak.Dk {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
+  (hA:ak L A) (w:Q d->ℤ):
   (A*ᵥ w) ⬝ᵥ (A*ᵥ w)=(L:ℤ)^2*(w ⬝ᵥ w):=by
  calc
   (A*ᵥ w) ⬝ᵥ (A*ᵥ w)=(A*ᵥ w) ᵥ*A ⬝ᵥ w:=by rw [Matrix.dotProduct_mulVec]
@@ -7653,14 +7654,14 @@ lemma ak.Dk {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
   _=((Aᵀ *A)*ᵥ w) ⬝ᵥ w:=by rw [Matrix.mulVec_mulVec]
   _=(((L:ℤ)^2)•w) ⬝ᵥ w:=by rw [hA.1,Matrix.smul_mulVec,Matrix.one_mulVec]
   _=(L:ℤ)^2*(w ⬝ᵥ w):=by rw [XW,c_]
-lemma ak.cP {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
-  (hA:ak L A) (w:Fin d->ℤ):
+lemma ak.cP {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
+  (hA:ak L A) (w:Q d->ℤ):
   ∑ i,((A*ᵥ w) i:Y)^2=(L:Y)^2*∑ i,(w i:Y)^2:=by
  have h:=hA.Dk w
  simp only [dotProduct,<-Qx] at h
  exact_mod_cast h
-lemma ak.aA {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
-  (hL:0<L) (hA:ak L A) {w:Fin d->ℤ} (hw:w≠0):
+lemma ak.aA {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
+  (hL:0<L) (hA:ak L A) {w:Q d->ℤ} (hw:w≠0):
   Aᵀ *ᵥ w≠0:=by
  intro hz
  have h1:A*ᵥ (Aᵀ *ᵥ w)=0:=by rw [hz,Matrix.mulVec_zero]
@@ -7671,8 +7672,8 @@ lemma ak.aA {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
  simp only [y_,c_,VA] at hi
  have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega))
  exact (mul_eq_zero.mp hi).resolve_left AV
-lemma ak.yG {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
-  (hL:0<L) (hA:ak L A) {w:Fin d->ℤ} (hw:w≠0):
+lemma ak.yG {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
+  (hL:0<L) (hA:ak L A) {w:Q d->ℤ} (hw:w≠0):
   A*ᵥ w≠0:=by
  intro hz
  have h1:Aᵀ *ᵥ (A*ᵥ w)=0:=by rw [hz,Matrix.mulVec_zero]
@@ -7683,11 +7684,11 @@ lemma ak.yG {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
  simp only [y_,c_,VA] at hi
  have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega))
  exact (mul_eq_zero.mp hi).resolve_left AV
-lemma ak.AX {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
+lemma ak.AX {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
   (hA:ak L A):
-  let AR:Ζ (Fin d) (Fin d) Y:=A.map (Int.cast:ℤ->Y)
-  ARᵀ *AR=((L:Y)^2)•(1:Ζ (Fin d) (Fin d) Y)∧
-  AR*ARᵀ =((L:Y)^2)•(1:Ζ (Fin d) (Fin d) Y):=by
+  let AR:Ζ (Q d) (Q d) Y:=A.map (Int.cast:ℤ->Y)
+  ARᵀ *AR=((L:Y)^2)•(1:Ζ (Q d) (Q d) Y)∧
+  AR*ARᵀ =((L:Y)^2)•(1:Ζ (Q d) (Q d) Y):=by
  intro AR
  constructor
  ·ext i j
@@ -7698,9 +7699,9 @@ lemma ak.AX {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
   have hij:=IV (IV hA.2 i) j;simp only [Matrix.mul_apply,Matrix.transpose_apply,Matrix.smul_apply,Matrix.one_apply,
    c_,AR,Matrix.map_apply] at hij ⊢
   exact_mod_cast hij
-lemma ak.yH {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
-  (hA:ak L A) (r:Fin d->Y):
-  let AR:Ζ (Fin d) (Fin d) Y:=A.map (Int.cast:ℤ->Y)
+lemma ak.yH {d L:ℕ} {A:Ζ (Q d) (Q d) ℤ}
+  (hA:ak L A) (r:Q d->Y):
+  let AR:Ζ (Q d) (Q d) Y:=A.map (Int.cast:ℤ->Y)
   ∑ i,((AR*ᵥ r) i)^2=(L:Y)^2*∑ i,(r i)^2:=by
  intro AR
  have hR:=(hA.AX).1
@@ -7712,29 +7713,29 @@ lemma ak.yH {d L:ℕ} {A:Ζ (Fin d) (Fin d) ℤ}
    _=(((L:Y)^2)•r) ⬝ᵥ r:=by rw [hR,Matrix.smul_mulVec,Matrix.one_mulVec]
    _=(L:Y)^2*(r ⬝ᵥ r):=by rw [XW,c_]
  simpa only [dotProduct,<-Qx] using QM
-def c6 {d:ℕ} (q L m:ℕ) (B:Fin m->Ζ (Fin d) (Fin d) ℤ) (δ:Y):Prop:=
+def c6 {d:ℕ} (q L m:ℕ) (B:Q m->Ζ (Q d) (Q d) ℤ) (δ:Y):Prop:=
  0<L∧0< m∧
  (∀ r:ℕ,r.Prime->r∣L->r∣q)∧
  (∀ i,ak L (B i))∧
- ∀ w:Fin d->ℤ,w≠0→
-  ((univ.filter fun i:Fin m=>
+ ∀ w:Q d->ℤ,w≠0→
+  ((univ.filter fun i:Q m=>
    eO ((L:ℤ)^2) ((B i)ᵀ *ᵥ w)∧
    ¬ eO ((q:ℤ)*(L:ℤ)^2) ((B i)ᵀ *ᵥ w)).card:Y)≤δ*(m:Y)
-lemma zD {d q L m:ℕ} {B:Fin m->Ζ (Fin d) (Fin d) ℤ} {δ:Y}
+lemma zD {d q L m:ℕ} {B:Q m->Ζ (Q d) (Q d) ℤ} {δ:Y}
   (hq:0<q) (kQ:0<δ) (hF:c6 q L m B δ):
-  ∃ γ:Y,0<γ∧∀ θ:Fin d->Y,∃ bad:Ε (Fin m),
+  ∃ γ:Y,0<γ∧∀ θ:Q d->Y,∃ bad:Ε (Q m),
    (bad.card:Y)≤δ*(m:Y)∧
-   ∀ i∉bad,∀ v:Fin d->ℤ,(∃ k,¬ (q:ℤ)∣v k)→
+   ∀ i∉bad,∀ v:Q d->ℤ,(∃ k,¬ (q:ℤ)∣v k)→
     γ^2≤∑ k,((∑ j,(B i j k:Y)*θ j)-(v k:Y)/(q:Y))^2:=by
  obtain ⟨hL,hm,-,n3,QO⟩:=hF
  let γ:Y:=1/(3*(q:Y)*(L:Y))
  have sX:0<γ:=by dsimp [γ];positivity
  refine ⟨γ,sX,fun θ=> ?_⟩
- let pull (A:Ζ (Fin d) (Fin d) ℤ) (k:Fin d):Y:=∑ j,(A j k:Y)*θ j
- let Good (i:Fin m):Prop:=
-  ∀ v:Fin d->ℤ,(∃ k,¬ (q:ℤ)∣v k)→
+ let pull (A:Ζ (Q d) (Q d) ℤ) (k:Q d):Y:=∑ j,(A j k:Y)*θ j
+ let Good (i:Q m):Prop:=
+  ∀ v:Q d->ℤ,(∃ k,¬ (q:ℤ)∣v k)→
    γ^2≤∑ k,(pull (B i) k-(v k:Y)/(q:Y))^2
- let bad:Ε (Fin m):=univ.filter fun i=>¬ Good i
+ let bad:Ε (Q m):=univ.filter fun i=>¬ Good i
  refine ⟨bad, ?_,fun i hi=>by
   have:¬ ¬ Good i:=fun hc=>hi (mem_filter.mpr ⟨mem_univ i,hc⟩)
   exact not_not.mp this⟩
@@ -7742,7 +7743,7 @@ lemma zD {d q L m:ℕ} {B:Fin m->Ζ (Fin d) (Fin d) ℤ} {δ:Y}
  ·rw [bo,Yj,YC]
   positivity
  ·obtain ⟨i₀,ig⟩:=Finset.nonempty_iff_ne_empty.mpr bo
-  have extract:∀ i∈bad,∃ v:Fin d->ℤ,(∃ k,¬ (q:ℤ)∣v k)∧
+  have extract:∀ i∈bad,∃ v:Q d->ℤ,(∃ k,¬ (q:ℤ)∣v k)∧
     ∀ k, |(q:Y)*(L:Y)^2*θ k-((B i*ᵥ v) k:Y)| <1/3:=by
    intro i hi
    have KZ:¬ Good i:=(mem_filter.mp hi).2
@@ -7750,14 +7751,14 @@ lemma zD {d q L m:ℕ} {B:Fin m->Ζ (Fin d) (Fin d) ℤ} {δ:Y}
    push Not at KZ
    obtain ⟨v,M3,bw⟩:=KZ
    refine ⟨v,M3,fun k=> ?_⟩
-   let r:Fin d->Y:=fun j=>(q:Y)*pull (B i) j-(v j:Y)
+   let r:Q d->Y:=fun j=>(q:Y)*pull (B i) j-(v j:Y)
    have M4:∑ j,(r j)^2<((q:Y)*γ)^2:=by
     have HY:(0:Y)<(q:Y):=by exact_mod_cast hq
     have Cx:(q:Y)≠0:=HY.ne';have heq:∑ j,(r j)^2=(q:Y)^2*∑ j,(pull (B i) j-(v j:Y)/(q:Y))^2:=by
      rw [ew];refine b_ rfl fun j _=> ?_
      dsimp only [r];field_simp
     rw [heq,wV];exact Yx bw (by positivity)
-   let AR:Ζ (Fin d) (Fin d) Y:=(B i).map (Int.cast:ℤ->Y)
+   let AR:Ζ (Q d) (Q d) Y:=(B i).map (Int.cast:ℤ->Y)
    have M5:∀ j,(AR*ᵥ r) j=(q:Y)*(L:Y)^2*θ j-((B i*ᵥ v) j:Y):=by
     intro j;have EP:pull (B i)=ARᵀ *ᵥ θ:=by funext a;simp [pull,AR,Matrix.mulVec,dotProduct]
     have Ns:r=(q:Y)•(ARᵀ *ᵥ θ)-(fun a=>(v a:Y)):=by funext a;simp [r,EP]
@@ -7776,8 +7777,8 @@ lemma zD {d q L m:ℕ} {B:Fin m->Ζ (Fin d) (Fin d) ℤ} {δ:Y}
    have nZ:((q:Y)*(L:Y)^2*θ k-((B i*ᵥ v) k:Y))^2<(1/3:Y)^2:=by rw [← M5 k];exact SC mx bB
    rw [abs_lt]
    constructor<;>nlinarith
-  obtain ⟨K1,Dl,BK⟩:=extract i₀ ig;let w:Fin d->ℤ:=B i₀ *ᵥ K1;have GB:K1≠0:=by intro hz;obtain ⟨k,hk⟩:=Dl;rw [hz] at hk;exact hk (ZS _)
-  have M6:w≠0:=(n3 i₀).yG hL GB;have eD:bad⊆univ.filter fun i:Fin m=>
+  obtain ⟨K1,Dl,BK⟩:=extract i₀ ig;let w:Q d->ℤ:=B i₀ *ᵥ K1;have GB:K1≠0:=by intro hz;obtain ⟨k,hk⟩:=Dl;rw [hz] at hk;exact hk (ZS _)
+  have M6:w≠0:=(n3 i₀).yG hL GB;have eD:bad⊆univ.filter fun i:Q m=>
     eO ((L:ℤ)^2) ((B i)ᵀ *ᵥ w)∧
     ¬ eO ((q:ℤ)*(L:ℤ)^2) ((B i)ᵀ *ᵥ w):=by
    intro i hi
@@ -7793,7 +7794,7 @@ lemma zD {d q L m:ℕ} {B:Fin m->Ζ (Fin d) (Fin d) ℤ} {δ:Y}
    ·intro dT
     obtain ⟨k,hk⟩:=Jh;have K2:=dT k;rw [Cl] at K2;simp only [y_,c_] at K2;obtain ⟨c,hc⟩:=K2;apply hk;refine ⟨c, ?_⟩;have AV:((L:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr (by omega));have hc' :(L:ℤ)^2*v k=(L:ℤ)^2*((q:ℤ)*c):=by linarith
     exact n8 AV hc'
-  have n6:(bad.card:Y)≤((univ.filter fun i:Fin m=>
+  have n6:(bad.card:Y)≤((univ.filter fun i:Q m=>
     eO ((L:ℤ)^2) ((B i)ᵀ *ᵥ w)∧
     ¬ eO ((q:ℤ)*(L:ℤ)^2) ((B i)ᵀ *ᵥ w)).card:Y):=by
    exact_mod_cast XT eD
@@ -7815,31 +7816,31 @@ lemma d3 {ng nb a b:ℕ} (qc:Nat.Coprime ng nb)
  have O2:r∣Nat.gcd ng nb:=Nat.dvd_gcd O0 O1
  rw [qc.gcd_eq_one] at O2
  exact hr.not_dvd_one O2
-lemma gU {d:ℕ} {k:ℤ} (M:Ζ (Fin d) (Fin d) ℤ)
-  {w:Fin d->ℤ} (h:eO k w):eO k (M*ᵥ w):=by
+lemma gU {d:ℕ} {k:ℤ} (M:Ζ (Q d) (Q d) ℤ)
+  {w:Q d->ℤ} (h:eO k w):eO k (M*ᵥ w):=by
  intro i
  simp only [Matrix.mulVec,dotProduct]
  exact Finset.dvd_sum fun j _=>MF (h j) (M i j)
 lemma jZ {d:ℕ} {a b:ℕ} (qc:Nat.Coprime a b)
-  {w:Fin d->ℤ} (h:eO (a:ℤ) ((b:ℤ)•w)):eO (a:ℤ) w:=by
+  {w:Q d->ℤ} (h:eO (a:ℤ) ((b:ℤ)•w)):eO (a:ℤ) w:=by
  intro i
  have hi:=h i
  simp only [y_,c_] at hi
- have Dm:IsCoprime (a:ℤ) (b:ℤ):=Nat.isCoprime_iff_coprime.mpr qc
+ have Dm:=Nat.isCoprime_iff_coprime.mpr qc
  exact Dm.dvd_of_dvd_mul_left hi
 lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
-  {u5:Fin m₁ ->Ζ (Fin d) (Fin d) ℤ}
-  {od:Fin m₂ ->Ζ (Fin d) (Fin d) ℤ}
+  {u5:Q m₁ ->Ζ (Q d) (Q d) ℤ}
+  {od:Q m₂ ->Ζ (Q d) (Q d) ℤ}
   {xE δ₂ :Y} (RS:0≤xE) (TU:0≤δ₂) (qc:Nat.Coprime ng nb)
   (Dn:c6 ng L₁ m₁ u5 xE) (Dp:c6 nb L₂ m₂ od δ₂):
-  ∃ B:Fin (m₁ *m₂)->Ζ (Fin d) (Fin d) ℤ,
+  ∃ B:Q (m₁ *m₂)->Ζ (Q d) (Q d) ℤ,
    c6 (ng*nb) (L₁ *L₂) (m₁ *m₂) B (xE+δ₂):=by
  obtain ⟨HZ,M8,xd,Cm,Ji⟩:=Dn
  obtain ⟨M9,Nt,xe,Cn,Jj⟩:=Dp
- let e:(Fin m₁ ×Fin m₂)≃Fin (m₁ *m₂):=
-  (Ϛ (Fin m₁ ×Fin m₂)).trans
+ let e:(Q m₁ ×Q m₂)≃Q (m₁ *m₂):=
+  (Ϛ (Q m₁ ×Q m₂)).trans
    (finCongr (by rw [BF,g_,g_]))
- let B:Fin (m₁ *m₂)->Ζ (Fin d) (Fin d) ℤ:=fun t=>
+ let B:Q (m₁ *m₂)->Ζ (Q d) (Q d) ℤ:=fun t=>
   u5 (e.symm t).1* od (e.symm t).2
  have K3:Nat.Coprime (L₁ ^2) (L₂ ^2):=
   d3 qc
@@ -7863,36 +7864,36 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
  ·intro t
   exact (Cm _).mul (Cn _)
  ·intro w hw
-  let P (t:Fin (m₁ *m₂)):Prop:=
+  let P (t:Q (m₁ *m₂)):Prop:=
    eO (((L₁ *L₂ :ℕ):ℤ)^2) ((B t)ᵀ *ᵥ w)∧
    ¬ eO (((ng*nb:ℕ):ℤ)*((L₁ *L₂ :ℕ):ℤ)^2) ((B t)ᵀ *ᵥ w)
-  let Q (pr:Fin m₁ ×Fin m₂):Prop:=
+  let aa2 (pr:Q m₁ ×Q m₂):Prop:=
    eO (((L₁ *L₂ :ℕ):ℤ)^2) ((u5 pr.1* od pr.2)ᵀ *ᵥ w)∧
    ¬ eO (((ng*nb:ℕ):ℤ)*((L₁ *L₂ :ℕ):ℤ)^2) ((u5 pr.1* od pr.2)ᵀ *ᵥ w)
   have bz:((univ.filter P).card:Y)=
-    ∑ i:Fin m₁,∑ j:Fin m₂,if Q (i,j) then (1:Y) else 0:=by
-   have Nu:((univ.filter P).card:Y)=∑ t:Fin (m₁ *m₂),if P t then (1:Y) else 0:=by rw [YK]
-   have oG:=kM (f:=fun pr:Fin m₁ ×Fin m₂ =>if Q pr then (1:Y) else 0)
+    ∑ i:Q m₁,∑ j:Q m₂,if aa2 (i,j) then (1:Y) else 0:=by
+   have Nu:((univ.filter P).card:Y)=∑ t:Q (m₁ *m₂),if P t then (1:Y) else 0:=by rw [YK]
+   have oG:=kM (f:=fun pr:Q m₁ ×Q m₂ =>if aa2 pr then (1:Y) else 0)
    rw [Nu,<-oG]
    symm
-   refine Ds e (fun pr=>if Q pr then (1:Y) else 0)
+   refine Ds e (fun pr=>if aa2 pr then (1:Y) else 0)
     (fun t=>if P t then (1:Y) else 0) fun pr=> ?_
-   simp only [P,Q,B,Rs]
-  rw [bz];let vE (i:Fin m₁):Prop:=
+   simp only [P,aa2,B,Rs]
+  rw [bz];let vE (i:Q m₁):Prop:=
    eO ((L₁ :ℤ)^2) ((u5 i)ᵀ *ᵥ w)∧
    ¬ eO ((ng:ℤ)*(L₁ :ℤ)^2) ((u5 i)ᵀ *ᵥ w)
-  have mw:∀ i:Fin m₁,
-    (∑ j:Fin m₂,if Q (i,j) then (1:Y) else 0)≤
+  have mw:∀ i:Q m₁,
+    (∑ j:Q m₂,if aa2 (i,j) then (1:Y) else 0)≤
      (if vE i then (m₂ :Y) else 0)+δ₂ *(m₂ :Y):=by
    intro i
    by_cases hi:vE i
    ·rw [VI hi]
-    have hle:(∑ j:Fin m₂,if Q (i,j) then (1:Y) else 0)≤∑ _j:Fin m₂,(1:Y):=
+    have hle:(∑ j:Q m₂,if aa2 (i,j) then (1:Y) else 0)≤∑ _j:Q m₂,(1:Y):=
      kq fun j _=>by split_ifs<;>norm_num
     simp only [t_,Xc,g_,wk,x4] at hle;have dq:0≤δ₂ *(m₂ :Y):=by positivity
     linarith
    ·rw [Qz hi,Wt]
-    let u:Fin d->ℤ:=(u5 i)ᵀ *ᵥ w;have Nv:u≠0:=(Cm i).aA HZ hw;have K4:∀ j:Fin m₂,Q (i,j)→
+    let u:Q d->ℤ:=(u5 i)ᵀ *ᵥ w;have Nv:u≠0:=(Cm i).aA HZ hw;have K4:∀ j:Q m₂,aa2 (i,j)→
       eO ((L₂ :ℤ)^2) ((od j)ᵀ *ᵥ u)∧
       ¬ eO ((nb:ℤ)*(L₂ :ℤ)^2) ((od j)ᵀ *ᵥ u):=by
      intro j ⟨uI,K5⟩
@@ -7917,19 +7918,19 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
         ((ng*nb:ℕ):ℤ)*((L₁ *L₂ :ℕ):ℤ)^2:=by
       push_cast;ring
      rwa [Jl] at oG
-    have Nx:(∑ j:Fin m₂,if Q (i,j) then (1:Y) else 0)≤
-      ((univ.filter fun j:Fin m₂ =>
+    have Nx:(∑ j:Q m₂,if aa2 (i,j) then (1:Y) else 0)≤
+      ((univ.filter fun j:Q m₂ =>
        eO ((L₂ :ℤ)^2) ((od j)ᵀ *ᵥ u)∧
        ¬ eO ((nb:ℤ)*(L₂ :ℤ)^2) ((od j)ᵀ *ᵥ u)).card:Y):=by
      rw [← YK]
      refine kq fun j _=> ?_
-     by_cases GI:Q (i,j)
+     by_cases GI:aa2 (i,j)
      ·rw [VI GI,VI (K4 j GI)]
      ·rw [Qz GI];split_ifs<;>norm_num
     exact Nx.trans (Jj u Nv)
   calc
-   (∑ i:Fin m₁,∑ j:Fin m₂,if Q (i,j) then (1:Y) else 0)
-     ≤∑ i:Fin m₁,((if vE i then (m₂ :Y) else 0)+δ₂ *(m₂ :Y)):=
+   (∑ i:Q m₁,∑ j:Q m₂,if aa2 (i,j) then (1:Y) else 0)
+     ≤∑ i:Q m₁,((if vE i then (m₂ :Y) else 0)+δ₂ *(m₂ :Y)):=
     kq fun i _=>mw i
    _=((univ.filter vE).card:Y)*(m₂ :Y)+(m₁ :Y)*(δ₂ *(m₂ :Y)):=by
     rw [f_];congr 1
@@ -7941,26 +7942,26 @@ lemma zE {d ng nb L₁ L₂ m₁ m₂ :ℕ}
    _=(xE+δ₂)*((m₁ *m₂ :ℕ):Y):=by push_cast;ring
 lemma jt {d:ℕ}
   (O3:∀ p a:ℕ,p.Prime->1≤a->∀ δ:Y,0<δ→
-   ∃ (L m:ℕ) (B:Fin m->Ζ (Fin d) (Fin d) ℤ),c6 (p^a) L m B δ):
+   ∃ (L m:ℕ) (B:Q m->Ζ (Q d) (Q d) ℤ),c6 (p^a) L m B δ):
   ∀ q:ℕ,0<q->∀ δ:Y,0<δ→
-   ∃ (L m:ℕ) (B:Fin m->Ζ (Fin d) (Fin d) ℤ),c6 q L m B δ:=by
+   ∃ (L m:ℕ) (B:Q m->Ζ (Q d) (Q d) ℤ),c6 q L m B δ:=by
  intro q
  induction q using Nat.strong_induction_on with
  | h q ih=>
   intro hq δ kQ
   by_cases Ht:q=1
   ·subst Ht
-   refine ⟨1,1,fun _=>(1:Ζ (Fin d) (Fin d) ℤ),by omega,by omega,
+   refine ⟨1,1,fun _=>(1:Ζ (Q d) (Q d) ℤ),by omega,by omega,
     fun r hr hd=>by exact absurd hd hr.not_dvd_one,fun _=>lJ,fun w _=> ?_⟩
-   dsimp only;have bo:(univ.filter fun _:Fin 1=>
-     eO (((1:ℕ):ℤ)^2) ((1:Ζ (Fin d) (Fin d) ℤ)ᵀ *ᵥ w)∧
-     ¬ eO (((1:ℕ):ℤ)*((1:ℕ):ℤ)^2) ((1:Ζ (Fin d) (Fin d) ℤ)ᵀ *ᵥ w))=∅:=by
+   dsimp only;have bo:(univ.filter fun _:Q 1=>
+     eO (((1:ℕ):ℤ)^2) ((1:Ζ (Q d) (Q d) ℤ)ᵀ *ᵥ w)∧
+     ¬ eO (((1:ℕ):ℤ)*((1:ℕ):ℤ)^2) ((1:Ζ (Q d) (Q d) ℤ)ᵀ *ᵥ w))=∅:=by
     ext i
     simp [eO]
    rw [bo,Yj,YC];positivity
   ·let p:=q.minFac
-   have hp:p.Prime:=Nat.minFac_prime Ht;have TX:p∣q:=Nat.minFac_dvd q;let a:=q.factorization p;have ha:1≤a:=by have ke:0<q.factorization p:=hp.factorization_pos_of_dvd (by omega) TX;omega
-   let ng:=p^a;let nb:=q/ng;have ER:ng∣q:=Nat.ordProj_dvd q p;have Dq:ng*nb=q:=Zg ER;have QR:2≤ng:=by have h1:p≤p^a:=Nat.le_self_pow (by omega) p;have h2:2≤p:=hp.two_le;omega
+   have hp:=Nat.minFac_prime Ht;have TX:p∣q:=Nat.minFac_dvd q;let a:=q.factorization p;have ha:1≤a:=by have ke:0<q.factorization p:=hp.factorization_pos_of_dvd (by omega) TX;omega
+   let ng:=p^a;let nb:=q/ng;have ER:=Nat.ordProj_dvd q p;have Dq:ng*nb=q:=Zg ER;have QR:2≤ng:=by have h1:p≤p^a:=Nat.le_self_pow (by omega) p;have h2:2≤p:=hp.two_le;omega
    have ES:0<nb:=by
     rcases Nat.eq_zero_or_pos nb with h0 | ke
     ·rw [h0,mul_zero] at Dq;omega
@@ -7972,9 +7973,9 @@ lemma jt {d:ℕ}
     have qc:Nat.Coprime ng nb:=
      (Nat.coprime_ordCompl hp (show q≠0 by omega)).pow_left a
     obtain ⟨L₁,m₁,u5,Dn⟩:= O3 p a hp ha (δ/2) (by linarith);obtain ⟨L₂,m₂,od,Dp⟩:=ih nb GJ ES (δ/2) (by linarith);obtain ⟨B,hF⟩:=zE (by linarith) (by linarith) qc Dn Dp;rw [Dq,add_halves] at hF;exact ⟨L₁ *L₂,m₁ *m₂,B,hF⟩
-def eb {d:ℕ} (p:ℕ) (w:Fin d->ℤ):ℕ:=
- if h:(univ.filter fun i:Fin d=>w i≠0).Nonempty then
-  ((univ.filter fun i:Fin d=>w i≠0).image (fun i=>padicValNat p (w i).natAbs)).min'
+def eb {d:ℕ} (p:ℕ) (w:Q d->ℤ):ℕ:=
+ if h:(univ.filter fun i:Q d=>w i≠0).Nonempty then
+  ((univ.filter fun i:Q d=>w i≠0).image (fun i=>padicValNat p (w i).natAbs)).min'
    (Finset.Nonempty.image h _)
  else 0
 lemma nT {p k:ℕ} (hp:p.Prime) {x:ℤ} (hx:x≠0):
@@ -7982,10 +7983,10 @@ lemma nT {p k:ℕ} (hp:p.Prime) {x:ℤ} (hx:x≠0):
  have h1:((p:ℤ)^k∣x)↔(p^k∣x.natAbs):=by rw [← Int.natCast_pow,Int.natCast_dvd]
  rw [h1]
  exact padicValNat_dvd_iff_le_of_ne_one hp.ne_one (Int.natAbs_ne_zero.mpr hx)
-lemma kb {d p k:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
+lemma kb {d p k:ℕ} (hp:p.Prime) {w:Q d->ℤ} (hw:w≠0):
   eO ((p:ℤ)^k) w↔k≤eb p w:=by
- have e9:(univ.filter fun i:Fin d=>w i≠0).Nonempty:=by
-  by_contra h;rw [Wx] at h;apply hw;funext i;by_contra hi;have:i∈univ.filter fun j:Fin d=>w j≠0:=mem_filter.mpr ⟨mem_univ i,hi⟩
+ have e9:(univ.filter fun i:Q d=>w i≠0).Nonempty:=by
+  by_contra h;rw [Wx] at h;apply hw;funext i;by_contra hi;have:i∈univ.filter fun j:Q d=>w j≠0:=mem_filter.mpr ⟨mem_univ i,hi⟩
   rw [h] at this;exact Wy i this
  unfold eb
  rw [Yk e9,Finset.le_min'_iff]
@@ -7997,7 +7998,7 @@ lemma kb {d p k:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
   ·rw [ET];exact ZS _
   ·rw [nT hp ET]
    exact hle _ (mem_image.mpr ⟨i,mem_filter.mpr ⟨mem_univ i,ET⟩,rfl⟩)
-lemma fy {d p c:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
+lemma fy {d p c:ℕ} (hp:p.Prime) {w:Q d->ℤ} (hw:w≠0):
   eb p (((p:ℤ)^c)•w)=c+eb p w:=by
  have yw:((p:ℤ)^c)≠0:=L3 c (Int.natCast_ne_zero.mpr hp.ne_zero)
  have EU:((p:ℤ)^c)•w≠0:=by intro hz;apply hw;funext i;have hi:=IV hz i;simp only [y_,c_,VA] at hi;exact (mul_eq_zero.mp hi).resolve_left yw
@@ -8011,10 +8012,10 @@ lemma fy {d p c:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
   have:=(kb hp hw).mp vj;omega
  ·rw [← kb hp EU]
   have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO;intro i;obtain ⟨t,ht⟩:=hd i;refine ⟨t, ?_⟩;simp only [y_,c_];rw [ht,RJ,eG]
-lemma iU {d p:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
-  ∃ w₀ :Fin d->ℤ,w=((p:ℤ)^eb p w)•w₀ ∧¬ eO (p:ℤ) w₀ ∧w₀ ≠0:=by
+lemma iU {d p:ℕ} (hp:p.Prime) {w:Q d->ℤ} (hw:w≠0):
+  ∃ w₀ :Q d->ℤ,w=((p:ℤ)^eb p w)•w₀ ∧¬ eO (p:ℤ) w₀ ∧w₀ ≠0:=by
  have hd:eO ((p:ℤ)^eb p w) w:=(kb hp hw).mpr GO
- let w₀ :Fin d->ℤ:=fun i=>w i/(p:ℤ)^eb p w
+ let w₀ :Q d->ℤ:=fun i=>w i/(p:ℤ)^eb p w
  have heq:w=((p:ℤ)^eb p w)•w₀ :=by funext i;simp only [y_,c_,w₀];exact (Int.mul_ediv_cancel' (hd i)).symm
  have zj:¬ eO (p:ℤ) w₀ :=by
   intro h;have uI:eO ((p:ℤ)^(eb p w+1)) w:=by
@@ -8023,11 +8024,11 @@ lemma iU {d p:ℕ} (hp:p.Prime) {w:Fin d->ℤ} (hw:w≠0):
   have:=(kb hp hw).mp uI;omega
  have e9:w₀ ≠0:=by intro hz;rw [hz,smul_zero] at heq;exact hw heq
  exact ⟨w₀,heq,zj,e9⟩
-lemma jD {d p s:ℕ} (hp:p.Prime) {A:Ζ (Fin d) (Fin d) ℤ}
-  (hA:ak (p^s) A) {w₀ :Fin d->ℤ} (zj:¬ eO (p:ℤ) w₀):
+lemma jD {d p s:ℕ} (hp:p.Prime) {A:Ζ (Q d) (Q d) ℤ}
+  (hA:ak (p^s) A) {w₀ :Q d->ℤ} (zj:¬ eO (p:ℤ) w₀):
   eb p (Aᵀ *ᵥ w₀)≤2*s:=by
  have Ny:w₀ ≠0:=fun hz=>zj (hz▸fun _=>ZS _)
- have e9:Aᵀ *ᵥ w₀ ≠0:=hA.aA (SA hp.pos s) Ny
+ have e9:=hA.aA (SA hp.pos s) Ny
  by_contra pB
  push Not at pB
  have hd:eO ((p:ℤ)^(2*s+1)) (Aᵀ *ᵥ w₀):=(kb hp e9).mpr (by omega)
@@ -8038,19 +8039,19 @@ lemma jD {d p s:ℕ} (hp:p.Prime) {A:Ζ (Fin d) (Fin d) ℤ}
  obtain ⟨t,ht⟩:=hmul i
  simp only [y_,c_] at ht
  refine ⟨t, ?_⟩
- have Nz:((p:ℤ)^(2*s))≠0:=L3 (2*s) (Int.natCast_ne_zero.mpr hp.ne_zero)
+ have Nz:=L3 (2*s) (Int.natCast_ne_zero.mpr hp.ne_zero)
  have rJ:(p:ℤ)^(2*s)*w₀ i=(p:ℤ)^(2*s)*((p:ℤ)*t):=by
   calc
    (p:ℤ)^(2*s)*w₀ i=((p^s:ℕ):ℤ)^2*w₀ i:=by push_cast;rw [← WL,j_ s 2]
    _=(p:ℤ)^(2*s+1)*t:=ht
    _=(p:ℤ)^(2*s)*((p:ℤ)*t):=by rw [Xm];ring
  exact n8 Nz rJ
-lemma pE {d:ℕ} (S:Ε (Fin d)) (i₀ :Fin d):
-  ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈S).card*d=
-   S.card*Fintype.card (Η (Fin d)):=by
- have vF:∀ gP gQ:Fin d,
-   ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =gP).card=
-   ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =gQ).card:=by
+lemma pE {d:ℕ} (S:Ε (Q d)) (i₀ :Q d):
+  ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈S).card*d=
+   S.card*Fintype.card (Η (Q d)):=by
+ have vF:∀ gP gQ:Q d,
+   ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =gP).card=
+   ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =gQ).card:=by
   intro gP gQ
   refine Z9 (fun σ _=>Equiv.swap gP gQ*σ) ?_ ?_ ?_
   ·intro σ hσ
@@ -8061,40 +8062,40 @@ lemma pE {d:ℕ} (S:Ε (Fin d)) (i₀ :Fin d):
    have h2:τ i₀ =gQ:=(mem_filter.mp p8).2;refine ⟨Equiv.swap gP gQ*τ,mem_filter.mpr ⟨mem_univ _, ?_⟩, ?_⟩
    ·simp [XI,h2]
    ·rw [← eG,Equiv.swap_mul_self,A_]
- let c:=((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =i₀).card
- have GK:Fintype.card (Η (Fin d))=d*c:=by
-  have vG:(univ:Ε (Η (Fin d))).card=
-    ∑ j:Fin d,((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =j).card:=by
+ let c:=((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =i₀).card
+ have GK:Fintype.card (Η (Q d))=d*c:=by
+  have vG:(univ:Ε (Η (Q d))).card=
+    ∑ j:Q d,((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =j).card:=by
    rw [← XR]
    ·congr 1;ext σ;simp
    ·intro gP _ gQ _ e9
     change Disjoint _ _;rw [aac];intro σ h1 h2;exact e9 ((mem_filter.mp h1).2.symm.trans (mem_filter.mp h2).2)
-  rw [← N_,vG];have hconst:∀ j:Fin d,
-    ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =j).card=c:=
+  rw [← N_,vG];have hconst:∀ j:Q d,
+    ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =j).card=c:=
    fun j=>vF j i₀
   simp [hconst]
- have K9:((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈S).card=
+ have K9:((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈S).card=
    S.card*c:=by
-  have vG:((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈S)=
-    S.biUnion (fun j=>(univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =j):=by
+  have vG:((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈S)=
+    S.biUnion (fun j=>(univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =j):=by
    ext σ;simp
   rw [vG,XR]
   ·have hconst:∀ j∈S,
-     ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ =j).card=c:=
+     ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ =j).card=c:=
     fun j _=>vF j i₀
    rw [b_ rfl hconst,t_,c_]
   ·intro gP _ gQ _ e9
    change Disjoint _ _;rw [aac];intro σ h1 h2;exact e9 ((mem_filter.mp h1).2.symm.trans (mem_filter.mp h2).2)
  rw [GK,K9]
  ring
-lemma j0 {d:ℕ} {A B:Ε (Fin d)} (n6:A.card=B.card):
-  ∃ τ:Η (Fin d),∀ i,τ i∈B↔i∈A:=by
- have GM:(Aᶜ :Ε (Fin d)).card=(Bᶜ :Ε (Fin d)).card:=by rw [Finset.card_compl,Finset.card_compl,n6]
+lemma j0 {d:ℕ} {A B:Ε (Q d)} (n6:A.card=B.card):
+  ∃ τ:Η (Q d),∀ i,τ i∈B↔i∈A:=by
+ have GM:(Aᶜ :Ε (Q d)).card=(Bᶜ :Ε (Q d)).card:=by rw [Finset.card_compl,Finset.card_compl,n6]
  let e₁ :{x//x∈A}≃{y//y∈B}:=Finset.equivOfCardEq n6
  let e₂ :{x//x∈Aᶜ}≃{y//y∈Bᶜ}:=Finset.equivOfCardEq GM
- let f:Fin d->Fin d:=fun i=>
+ let f:Q d->Q d:=fun i=>
   if hi:i∈A then (e₁ ⟨i,hi⟩).1 else (e₂ ⟨i,mem_compl.mpr hi⟩).1
- let g:Fin d->Fin d:=fun j=>
+ let g:Q d->Q d:=fun j=>
   if hj:j∈B then (e₁.symm ⟨j,hj⟩).1 else (e₂.symm ⟨j,mem_compl.mpr hj⟩).1
  have TY:∀ i,g (f i)=i:=by
   intro i;by_cases hi:i∈A
@@ -8120,16 +8121,16 @@ lemma j0 {d:ℕ} {A B:Ε (Fin d)} (n6:A.card=B.card):
  ·simp [f,hi,(e₁ ⟨i,hi⟩).2]
  ·have:(e₂ ⟨i,mem_compl.mpr hi⟩).1∉B:=mem_compl.mp (e₂ ⟨i,mem_compl.mpr hi⟩).2
   simp [f,hi,this]
-lemma bV {d:ℕ} (ey S:Ε (Fin d))
+lemma bV {d:ℕ} (ey S:Ε (Q d))
   (n6:S.card=ey.card):
-  ((univ:Ε (Η (Fin d))).filter fun σ=>∀ i,σ i∈ey↔i∈S).card*
-   d.choose ey.card=Fintype.card (Η (Fin d)):=by
+  ((univ:Ε (Η (Q d))).filter fun σ=>∀ i,σ i∈ey↔i∈S).card*
+   d.choose ey.card=Fintype.card (Η (Q d)):=by
  let r:=ey.card
- let mR:Ε (Ε (Fin d)):=(univ:Ε (Fin d)).powersetCard r
+ let mR:Ε (Ε (Q d)):=(univ:Ε (Q d)).powersetCard r
  have BL:mR.card=d.choose r:=by simp [mR,Finset.card_powersetCard]
  have vF:∀ AY∈mR,∀ AZ∈mR,
-   ((univ:Ε (Η (Fin d))).filter fun σ=>∀ i,σ i∈ey↔i∈AY).card=
-   ((univ:Ε (Η (Fin d))).filter fun σ=>∀ i,σ i∈ey↔i∈AZ).card:=by
+   ((univ:Ε (Η (Q d))).filter fun σ=>∀ i,σ i∈ey↔i∈AY).card=
+   ((univ:Ε (Η (Q d))).filter fun σ=>∀ i,σ i∈ey↔i∈AZ).card:=by
   intro AY NB AZ NC
   have OX:AY.card=r:=(mem_powersetCard.mp NB).2
   have OY:AZ.card=r:=(mem_powersetCard.mp NC).2
@@ -8141,10 +8142,10 @@ lemma bV {d:ℕ} (ey S:Ε (Fin d))
    exact mul_right_cancel heq
   ·intro ρ k1
    have h2:=(mem_filter.mp k1).2;refine ⟨ρ*τ⁻¹,mem_filter.mpr ⟨mem_univ _,fun i=> ?_⟩,by simp⟩;simp only [XI];rw [h2 (τ⁻¹ i),<-p8 (τ⁻¹ i)];simp
- have ND:S∈mR:=mem_powersetCard.mpr ⟨ZY S,n6⟩
- let c:=((univ:Ε (Η (Fin d))).filter fun σ=>∀ i,σ i∈ey↔i∈S).card
- have vG:(univ:Ε (Η (Fin d)))=
-   mR.biUnion (fun T=>(univ:Ε (Η (Fin d))).filter fun σ=>∀ i,σ i∈ey↔i∈T):=by
+ have ND:=mem_powersetCard.mpr ⟨ZY S,n6⟩
+ let c:=((univ:Ε (Η (Q d))).filter fun σ=>∀ i,σ i∈ey↔i∈S).card
+ have vG:(univ:Ε (Η (Q d)))=
+   mR.biUnion (fun T=>(univ:Ε (Η (Q d))).filter fun σ=>∀ i,σ i∈ey↔i∈T):=by
   ext σ
   simp only [mem_univ,mem_biUnion,VX,Ws,true_iff]
   let T:=univ.filter fun i=>σ i∈ey
@@ -8152,33 +8153,33 @@ lemma bV {d:ℕ} (ey S:Ε (Fin d))
    have:T=ey.map σ.symm.toEmbedding:=by ext i;simp [T]
    rw [this,XY]
   exact ⟨T,mem_powersetCard.mpr ⟨ZY T,yI⟩,fun i=>by simp [T]⟩
- have QS:Fintype.card (Η (Fin d))=mR.card*c:=by
+ have QS:Fintype.card (Η (Q d))=mR.card*c:=by
   rw [← N_,vG,XR]
   ·rw [b_ rfl (fun T hT=>vF T hT S ND),t_,c_]
   ·intro AY _ AZ _ e9
    change Disjoint _ _;rw [aac];intro σ h1 h2;apply e9;ext i;rw [← (mem_filter.mp h1).2 i,(mem_filter.mp h2).2 i]
  rw [QS,BL]
  ring
-lemma jE {d:ℕ} (P:(Fin d->Bool)->Prop) [DecidablePred P] (i₀ :Fin d)
-  (La:∀ ε:Fin d->Bool,P ε∨P (Function.update ε i₀ (!ε i₀))):
-  Fintype.card (Fin d->Bool)≤2*((univ:Ε (Fin d->Bool)).filter P).card:=by
- let flip:(Fin d->Bool)->(Fin d->Bool):=fun ε=>Function.update ε i₀ (!ε i₀)
+lemma jE {d:ℕ} (P:(Q d->Bool)->Prop) [DecidablePred P] (i₀ :Q d)
+  (La:∀ ε:Q d->Bool,P ε∨P (Function.update ε i₀ (!ε i₀))):
+  Fintype.card (Q d->Bool)≤2*((univ:Ε (Q d->Bool)).filter P).card:=by
+ let flip:(Q d->Bool)->(Q d->Bool):=fun ε=>Function.update ε i₀ (!ε i₀)
  have rM:Function.Involutive flip:=by
   intro ε;funext j;by_cases hj:j=i₀
   ·subst hj;simp [flip]
   ·simp [flip,hj]
  have Dr:
-   ((univ:Ε (Fin d->Bool)).filter fun ε=>P (flip ε)).card=
-   ((univ:Ε (Fin d->Bool)).filter P).card:=by
+   ((univ:Ε (Q d->Bool)).filter fun ε=>P (flip ε)).card=
+   ((univ:Ε (Q d->Bool)).filter P).card:=by
   refine Z9 (fun ε _=>flip ε) ?_ ?_ ?_
   ·intro ε hε;exact mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hε).2⟩
   ·intro ε₁ _ ε₂ _ heq;exact rM.injective heq
   ·intro ε hε
    exact ⟨flip ε,mem_filter.mpr ⟨mem_univ _,by rw [rM ε];exact (mem_filter.mp hε).2⟩,
     rM ε⟩
- have bO:(univ:Ε (Fin d->Bool))⊆
-   ((univ:Ε (Fin d->Bool)).filter P)∪
-   ((univ:Ε (Fin d->Bool)).filter fun ε=>P (flip ε)):=by
+ have bO:(univ:Ε (Q d->Bool))⊆
+   ((univ:Ε (Q d->Bool)).filter P)∪
+   ((univ:Ε (Q d->Bool)).filter fun ε=>P (flip ε)):=by
   intro ε _
   rcases La ε with h1 | h2
   ·exact mem_union_left _ (mem_filter.mpr ⟨mem_univ ε,h1⟩)
@@ -8186,16 +8187,16 @@ lemma jE {d:ℕ} (P:(Fin d->Bool)->Prop) [DecidablePred P] (i₀ :Fin d)
  have hle:=(XT bO).trans (Finset.card_union_le _ _)
  rw [N_,Dr] at hle
  omega
-lemma jF {d:ℕ} (S:Ε (Fin d)) (hS:S.Nonempty)
-  (Q:(Fin d->Bool)->Prop) [DecidablePred Q]
-  (NH:∀ k₀ ∈S,∀ ε₁ ε₂ :Fin d->Bool,
-   Q ε₁ ->Q ε₂ ->ε₁ k₀ =ε₂ k₀ ->∀ k∈S,ε₁ k=ε₂ k):
-  ((univ:Ε (Fin d->Bool)).filter Q).card*2^(S.card-1)≤
-   Fintype.card (Fin d->Bool):=by
+lemma jF {d:ℕ} (S:Ε (Q d)) (hS:S.Nonempty)
+  (aa2:(Q d->Bool)->Prop) [DecidablePred aa2]
+  (NH:∀ k₀ ∈S,∀ ε₁ ε₂ :Q d->Bool,
+   aa2 ε₁ ->aa2 ε₂ ->ε₁ k₀ =ε₂ k₀ ->∀ k∈S,ε₁ k=ε₂ k):
+  ((univ:Ε (Q d->Bool)).filter aa2).card*2^(S.card-1)≤
+   Fintype.card (Q d->Bool):=by
  obtain ⟨k₀,sE⟩:=hS
  let T:=S.erase k₀
  have yI:T.card=S.card-1:=Finset.card_erase_of_mem sE
- let Φ:{ε:Fin d->Bool//Q ε}×(T->Bool)->(Fin d->Bool):=
+ let Φ:{ε:Q d->Bool//aa2 ε}×(T->Bool)->(Q d->Bool):=
   fun ⟨⟨ε,_⟩,b⟩ i=>if hi:i∈T then xor (ε i) (b ⟨i,hi⟩) else ε i
  have Jm:Ο Φ:=by
   rintro ⟨⟨ε₁,vH⟩,Lb⟩ ⟨⟨ε₂,vI⟩,b₂⟩ heq;have GN:k₀ ∉T:=notMem_erase k₀ S;have iV:ε₁ k₀ =ε₂ k₀ :=by have h:=IV heq k₀;simpa [Φ,GN] using h
@@ -8211,31 +8212,31 @@ lemma jF {d:ℕ} (S:Ε (Fin d)) (hS:S.Nonempty)
  have hle:=SI Φ Jm
  rw [BF,Fintype.card_pi] at hle
  simp only [aak,aal,N_,aao,yI] at hle
- have EX:Fintype.card {ε:Fin d->Bool//Q ε}=
-   ((univ:Ε (Fin d->Bool)).filter Q).card:=by
+ have EX:Fintype.card {ε:Q d->Bool//aa2 ε}=
+   ((univ:Ε (Q d->Bool)).filter aa2).card:=by
   rw [Fintype.card_subtype]
  rw [EX] at hle
  exact hle
-def ej {d:ℕ} (eh:Fin d->ℤ) (σ:Η (Fin d)) (ε:Fin d->Bool)
-  (i:Fin d):ℤ:=
+def ej {d:ℕ} (eh:Q d->ℤ) (σ:Η (Q d)) (ε:Q d->Bool)
+  (i:Q d):ℤ:=
  (if ε i then (1:ℤ) else-1)*eh (σ i)
-lemma bY {d:ℕ} (eh:Fin d->ℤ) (σ:Η (Fin d))
-  (ε:Fin d->Bool):ej eh σ ε ⬝ᵥ ej eh σ ε=eh ⬝ᵥ eh:=by
+lemma bY {d:ℕ} (eh:Q d->ℤ) (σ:Η (Q d))
+  (ε:Q d->Bool):ej eh σ ε ⬝ᵥ ej eh σ ε=eh ⬝ᵥ eh:=by
  simp only [dotProduct,ej]
- have nZ:∀ i:Fin d,
+ have nZ:∀ i:Q d,
    ((if ε i then (1:ℤ) else-1)*eh (σ i))*((if ε i then (1:ℤ) else-1)*eh (σ i))=
     eh (σ i)*eh (σ i):=by
   intro i;cases ε i<;>simp
  simp_rw [nZ]
  exact PU σ (fun j=>eh j*eh j)
-def eW {d:ℕ} (N:ℤ) (u:Fin d->ℤ):Ζ (Fin d) (Fin d) ℤ:=
- N•(1:Ζ (Fin d) (Fin d) ℤ)-(2:ℤ)•Matrix.vecMulVec u u
-lemma bD {d:ℕ} (u w:Fin d->ℤ) (k:Fin d):
+def eW {d:ℕ} (N:ℤ) (u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:=
+ N•(1:Ζ (Q d) (Q d) ℤ)-(2:ℤ)•Matrix.vecMulVec u u
+lemma bD {d:ℕ} (u w:Q d->ℤ) (k:Q d):
   (Matrix.vecMulVec u u*ᵥ w) k=(u ⬝ᵥ w)*u k:=by
  simp only [Matrix.mulVec,Matrix.vecMulVec_apply,dotProduct,nA]
  refine b_ rfl fun j _=> ?_
  ring
-lemma bZ {d:ℕ} (N:ℤ) (u:Fin d->ℤ):
+lemma bZ {d:ℕ} (N:ℤ) (u:Q d->ℤ):
   (eW N u)ᵀ =eW N u:=by
  ext i j
  simp only [eW,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply,
@@ -8244,14 +8245,14 @@ lemma bZ {d:ℕ} (N:ℤ) (u:Fin d->ℤ):
  ·subst h;ring
  ·have h' :j≠i:=Zi h
   simp [h,h'];ring
-lemma f3 {d:ℕ} {L:ℕ} {u:Fin d->ℤ} (hu:u ⬝ᵥ u=(L:ℤ)):
+lemma f3 {d:ℕ} {L:ℕ} {u:Q d->ℤ} (hu:u ⬝ᵥ u=(L:ℤ)):
   ak L (eW (L:ℤ) u):=by
  have nZ:eW (L:ℤ) u*eW (L:ℤ) u=
-   ((L:ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ):=by
+   ((L:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by
   ext i j
   simp only [eW,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,
    Matrix.one_apply,Matrix.vecMulVec_apply,c_]
-  have qY:∀ k:Fin d,
+  have qY:∀ k:Q d,
     ((L:ℤ)*(if i=k then 1 else 0)-2*(u i*u k))*
     ((L:ℤ)*(if k=j then 1 else 0)-2*(u k*u j))=
     (L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0)
@@ -8259,68 +8260,68 @@ lemma f3 {d:ℕ} {L:ℕ} {u:Fin d->ℤ} (hu:u ⬝ᵥ u=(L:ℤ)):
     -2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0)
     +4*(u i*u j)*(u k*u k):=fun k=>by ring
   simp_rw [qY,f_,wD]
-  have h1:(∑ k:Fin d,(L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
+  have h1:(∑ k:Q d,(L:ℤ)^2*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
     (L:ℤ)^2*(if i=j then 1 else 0):=by
    rw [r_ i]
    ·simp
    ·intro k _ A0;simp [A0.symm]
    ·intro hi;exact absurd (mem_univ i) hi
-  have h2:(∑ k:Fin d,2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
+  have h2:(∑ k:Q d,2*(L:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
     2*(L:ℤ)*(u i*u j):=by
    rw [r_ i]
    ·simp
    ·intro k _ A0;simp [A0.symm]
    ·intro hi;exact absurd (mem_univ i) hi
-  have h3:(∑ k:Fin d,2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
+  have h3:(∑ k:Q d,2*(L:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
     2*(L:ℤ)*(u i*u j):=by
    rw [r_ j]
    ·simp
    ·intro k _ Lc;simp [Lc]
    ·intro hj;exact absurd (mem_univ j) hj
-  have h4:(∑ k:Fin d,4*(u i*u j)*(u k*u k))=4*(u i*u j)*(L:ℤ):=by rw [← ew];simpa [dotProduct] using congrArg (fun t=>4*(u i*u j)*t) hu
+  have h4:(∑ k:Q d,4*(u i*u j)*(u k*u k))=4*(u i*u j)*(L:ℤ):=by rw [← ew];simpa [dotProduct] using congrArg (fun t=>4*(u i*u j)*t) hu
   rw [h1,h2,h3,h4]
   ring
  exact ⟨by rw [bZ];exact nZ,by rw [bZ];exact nZ⟩
-def eN {d:ℕ} (u:Fin d->ℤ):Ζ (Fin d) (Fin d) ℤ:=
- (16:ℤ)•(1:Ζ (Fin d) (Fin d) ℤ)-Matrix.vecMulVec u u
-lemma b0 {d:ℕ} (u:Fin d->ℤ):(eN u)ᵀ =eN u:=by
+def eN {d:ℕ} (u:Q d->ℤ):Ζ (Q d) (Q d) ℤ:=
+ (16:ℤ)•(1:Ζ (Q d) (Q d) ℤ)-Matrix.vecMulVec u u
+lemma b0 {d:ℕ} (u:Q d->ℤ):(eN u)ᵀ =eN u:=by
  ext i j;simp only [eN,Matrix.transpose_apply,Matrix.sub_apply,Matrix.smul_apply,
   Matrix.one_apply,Matrix.vecMulVec_apply,c_]
  by_cases h:i=j
  ·subst h;ring
  ·have h' :j≠i:=Zi h
   simp [h,h'];ring
-lemma f4 {d:ℕ} {u:Fin d->ℤ} (hu:u ⬝ᵥ u=32):
+lemma f4 {d:ℕ} {u:Q d->ℤ} (hu:u ⬝ᵥ u=32):
   ak 16 (eN u):=by
- have nZ:eN u*eN u=((16:ℤ)^2)•(1:Ζ (Fin d) (Fin d) ℤ):=by
+ have nZ:eN u*eN u=((16:ℤ)^2)•(1:Ζ (Q d) (Q d) ℤ):=by
   ext i j;simp only [eN,Matrix.mul_apply,Matrix.sub_apply,Matrix.smul_apply,
    Matrix.one_apply,Matrix.vecMulVec_apply,c_]
-  have qY:∀ k:Fin d,
+  have qY:∀ k:Q d,
     (16*(if i=k then 1 else 0)-u i*u k)*
     (16*(if k=j then 1 else 0)-u k*u j)=
     256*(if i=k then 1 else 0)*(if k=j then 1 else 0)
     -16*(if i=k then 1 else 0)*(u k*u j)
     -16*(u i*u k)*(if k=j then 1 else 0)
     +(u i*u j)*(u k*u k):=fun k=>by ring
-  simp_rw [qY,f_,wD];have h1:(∑ k:Fin d,(256:ℤ)*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
+  simp_rw [qY,f_,wD];have h1:(∑ k:Q d,(256:ℤ)*(if i=k then 1 else 0)*(if k=j then 1 else 0))=
     256*(if i=j then 1 else 0):=by
    rw [r_ i]
    ·simp
    ·intro k _ A0;simp [A0.symm]
    ·intro hi;exact absurd (mem_univ i) hi
-  have h2:(∑ k:Fin d,(16:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
+  have h2:(∑ k:Q d,(16:ℤ)*(if i=k then 1 else 0)*(u k*u j))=
     16*(u i*u j):=by
    rw [r_ i]
    ·simp
    ·intro k _ A0;simp [A0.symm]
    ·intro hi;exact absurd (mem_univ i) hi
-  have h3:(∑ k:Fin d,(16:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
+  have h3:(∑ k:Q d,(16:ℤ)*(u i*u k)*(if k=j then 1 else 0))=
     16*(u i*u j):=by
    rw [r_ j]
    ·simp
    ·intro k _ Lc;simp [Lc]
    ·intro hj;exact absurd (mem_univ j) hj
-  have h4:(∑ k:Fin d,(u i*u j)*(u k*u k))=(u i*u j)*32:=by rw [← ew];simpa [dotProduct] using congrArg (fun t=>(u i*u j)*t) hu
+  have h4:(∑ k:Q d,(u i*u j)*(u k*u k))=(u i*u j)*32:=by rw [← ew];simpa [dotProduct] using congrArg (fun t=>(u i*u j)*t) hu
   rw [h1,h2,h3,h4];ring
  exact ⟨by rw [b0];exact nZ,by rw [b0];exact nZ⟩
 lemma yJ {d r:ℕ} (hd:5≤d) (O0:2≤r) (O1:r≤5):
@@ -8381,11 +8382,11 @@ lemma yK {d:ℕ} (hd:5≤d):d≤d.choose 4:=by
  rw [eD] at h;have:4*(k+5)≤(k+5).choose 3*(k+2):=by nlinarith
  omega
 lemma BM {d p:ℕ} (hp:p.Prime) (nW:¬ (p:ℤ)∣2)
-  (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (h7:w₀ ≠0)
-  (i₀ :Fin d) (q5:¬ (p:ℤ)∣w₀ i₀)
-  (σ:Η (Fin d)) (hσ:¬ (p:ℤ)∣eh (σ i₀)):
-  Fintype.card (Fin d->Bool)≤
-   2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+  (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (h7:w₀ ≠0)
+  (i₀ :Q d) (q5:¬ (p:ℤ)∣w₀ i₀)
+  (σ:Η (Q d)) (hσ:¬ (p:ℤ)∣eh (σ i₀)):
+  Fintype.card (Q d->Bool)≤
+   2*((univ:Ε (Q d->Bool)).filter fun ε=>
     eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)=0).card:=by
  have bA:Prime (p:ℤ):=Nat.prime_iff_prime_int.mp hp
  apply jE _ i₀
@@ -8409,7 +8410,7 @@ lemma BM {d p:ℕ} (hp:p.Prime) (nW:¬ (p:ℤ)∣2)
    ·exact NK h1
    ·exact hσ h2
   ·exact q5 h3
- have w5:∀ δ₀ :Fin d->Bool,¬ (p:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)→
+ have w5:∀ δ₀ :Q d->Bool,¬ (p:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)→
    eb p ((eW ((p:ℤ)^2) (ej eh σ δ₀))ᵀ *ᵥ w₀)=0:=by
   intro δ₀ yL
   have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ δ₀)):=by
@@ -8441,9 +8442,9 @@ lemma BM {d p:ℕ} (hp:p.Prime) (nW:¬ (p:ℤ)∣2)
  ·exact Or.inl (w5 ε h1)
  ·exact Or.inr (w5 ε' h2)
 lemma iW {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
-  (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (qd:eh ⟨0,by omega⟩=1)
+  (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (qd:eh ⟨0,by omega⟩=1)
   (kx:¬ eO (p:ℤ) w₀) (h7:w₀ ≠0)
-  (σ:Η (Fin d)) (ε:Fin d->Bool)
+  (σ:Η (Q d)) (ε:Q d->Bool)
   (h3:3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)):
   ∃ lam:ℤ,¬ (p:ℤ)∣lam∧∀ k,(p:ℤ)∣w₀ k-2*lam*ej eh σ ε k:=by
  have n3:ak (p^2) (eW ((p:ℤ)^2) (ej eh σ ε)):=by
@@ -8458,7 +8459,7 @@ lemma iW {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
   simp only [eW,Matrix.sub_mulVec,Matrix.smul_mulVec,
    Matrix.one_mulVec,TB,y_,c_,bD]
   ring
- let k0:Fin d:=σ.symm ⟨0,by omega⟩
+ let k0:Q d:=σ.symm ⟨0,by omega⟩
  have QT:ej eh σ ε k0=1∨ej eh σ ε k0=-1:=by simp only [ej,k0,VU,qd];cases ε k0<;>simp
  have Lg:(p:ℤ)^2∣2*(ej eh σ ε ⬝ᵥ w₀)*ej eh σ ε k0:=by
   have h1:(p:ℤ)^2∣((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀) k0:=
@@ -8469,9 +8470,9 @@ lemma iW {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
   have GR:Nat.Coprime (p^2) 2:=
    (hp.coprime_iff_not_dvd.mpr fun h=>by have:=YF (by decide) h;have:=hp.two_le;omega).pow_left 2
   exact_mod_cast Nat.isCoprime_iff_coprime.mpr GR
- have Jo:(p:ℤ)^2∣(ej eh σ ε ⬝ᵥ w₀):=EZ.dvd_of_dvd_mul_left GQ
+ have Jo:=EZ.dvd_of_dvd_mul_left GQ
  obtain ⟨lam,yM⟩:=Jo
- have Lh:((p:ℤ)^2)≠0:=L3 2 (Int.natCast_ne_zero.mpr hp.ne_zero)
+ have Lh:=L3 2 (Int.natCast_ne_zero.mpr hp.ne_zero)
  have qk:∀ k,(p:ℤ)∣w₀ k-2*lam*ej eh σ ε k:=by
   intro k;obtain ⟨t,ht⟩:= O6 k;rw [hval k,yM] at ht;refine ⟨t, ?_⟩;have rJ:(p:ℤ)^2*(w₀ k-2*lam*ej eh σ ε k)=(p:ℤ)^2*((p:ℤ)*t):=by linarith [show (p:ℤ)^3=(p:ℤ)^2*(p:ℤ) by ring]
   exact n8 Lh rJ
@@ -8482,16 +8483,16 @@ lemma iW {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
  exact ⟨lam,f5,qk⟩
 lemma Dt {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
   (nW:¬ (p:ℤ)∣2)
-  (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (qd:eh ⟨0,by omega⟩=1)
+  (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=(p:ℤ)^2) (qd:eh ⟨0,by omega⟩=1)
   (kx:¬ eO (p:ℤ) w₀) (h7:w₀ ≠0)
-  (ey kN:Ε (Fin d))
+  (ey kN:Ε (Q d))
   (om:∀ i,i∈ey↔¬ (p:ℤ)∣eh i)
   (yN:∀ i,i∈kN↔¬ (p:ℤ)∣w₀ i)
   (q6:kN.Nonempty):
-  ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+  ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
    3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*
    (2^(ey.card-1)*d.choose ey.card)≤
-   Fintype.card (Η (Fin d)×(Fin d->Bool)):=by
+   Fintype.card (Η (Q d)×(Q d->Bool)):=by
  have bA:Prime (p:ℤ):=Nat.prime_iff_prime_int.mp hp
  have w6:∀ σ ε,3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)→
    ∀ k,σ k∈ey↔k∈kN:=by
@@ -8512,10 +8513,10 @@ lemma Dt {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
    have h1:=dvd_add (qk k) (MF Dv (2*lam));have heq:(w₀ k-2*lam*ej eh σ ε k)+2*lam*ej eh σ ε k=w₀ k:=by ring
    exact Du (heq▸h1)
  by_cases bz:kN.card=ey.card
- ·have yO:∀ σ:Η (Fin d),
-    ((univ:Ε (Fin d->Bool)).filter fun ε=>
+ ·have yO:∀ σ:Η (Q d),
+    ((univ:Ε (Q d->Bool)).filter fun ε=>
      3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)).card*2^(ey.card-1)≤
-     if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Fin d->Bool) else 0:=by
+     if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Q d->Bool) else 0:=by
    intro σ
    by_cases ny:∀ k,σ k∈ey↔k∈kN
    ·rw [VI ny,<-bz]
@@ -8561,7 +8562,7 @@ lemma Dt {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
     ·exact nW h1
     ·exact A3 h2
    ·rw [Qz ny]
-    have bo:((univ:Ε (Fin d->Bool)).filter fun ε=>
+    have bo:((univ:Ε (Q d->Bool)).filter fun ε=>
       3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀))=∅:=by
      ext ε
      simp only [VX,mem_univ,Ws,Wy,X8]
@@ -8569,43 +8570,43 @@ lemma Dt {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
      exact ny (w6 σ ε h3)
     rw [bo,Yj,zero_mul]
   have GV:
-    ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+    ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
      3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card=
-    ∑ σ:Η (Fin d),
-     ((univ:Ε (Fin d->Bool)).filter fun ε=>
+    ∑ σ:Η (Q d),
+     ((univ:Ε (Q d->Bool)).filter fun ε=>
       3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)).card:=by
    simp only [Yc,kM]
   have yR:
-    ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+    ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
      3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*2^(ey.card-1)≤
-    ((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-     Fintype.card (Fin d->Bool):=by
+    ((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+     Fintype.card (Q d->Bool):=by
    rw [GV,nA]
    calc
-    (∑ σ:Η (Fin d),
-      ((univ:Ε (Fin d->Bool)).filter fun ε=>
+    (∑ σ:Η (Q d),
+      ((univ:Ε (Q d->Bool)).filter fun ε=>
        3≤eb p ((eW ((p:ℤ)^2) (ej eh σ ε))ᵀ *ᵥ w₀)).card*2^(ey.card-1))
-      ≤∑ σ:Η (Fin d),
-        if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Fin d->Bool) else 0:=
+      ≤∑ σ:Η (Q d),
+        if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Q d->Bool) else 0:=
      kq fun σ _=>yO σ
-    _=((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-       Fintype.card (Fin d->Bool):=by
+    _=((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+       Fintype.card (Q d->Bool):=by
      rw [Finset.sum_ite,V6,R_,t_,c_]
   have gw:=bV ey kN bz;rw [BF]
   calc
-   ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+   ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
      3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*
      (2^(ey.card-1)*d.choose ey.card)
-     =(((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     =(((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
        3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*
        2^(ey.card-1))*d.choose ey.card:=by ring
-   _≤(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-      Fintype.card (Fin d->Bool))*d.choose ey.card:=Za _ yR
-   _=(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-      d.choose ey.card)*Fintype.card (Fin d->Bool):=by ring
-   _=Fintype.card (Η (Fin d))*Fintype.card (Fin d->Bool):=by rw [gw]
+   _≤(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+      Fintype.card (Q d->Bool))*d.choose ey.card:=Za _ yR
+   _=(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+      d.choose ey.card)*Fintype.card (Q d->Bool):=by ring
+   _=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=by rw [gw]
  ·have bo:
-    ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+    ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
      3≤eb p ((eW ((p:ℤ)^2) (ej eh q.1 q.2))ᵀ *ᵥ w₀))=∅:=by
    ext ⟨σ,ε⟩
    simp only [VX,mem_univ,Ws,Wy,X8]
@@ -8616,15 +8617,15 @@ lemma Dt {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2)
    rw [vL,XY]
   rw [bo,Yj,zero_mul];exact U_ _
 lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
-  ∃ (M:ℕ) (A:Fin M->Ζ (Fin d) (Fin d) ℤ),0<M∧
+  ∃ (M:ℕ) (A:Q M->Ζ (Q d) (Q d) ℤ),0<M∧
    (∀ i,ak (p^2) (A i))∧
-   ∀ w:Fin d->ℤ,w≠0→
+   ∀ w:Q d->ℤ,w≠0→
     (∀ i,(-2:ℤ)≤(eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2∧
        (eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2≤2)∧
-    (∑ i:Fin M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2:ℤ):Y))≤
+    (∑ i:Q M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2:ℤ):Y))≤
      -(1/(d:Y))*(M:Y):=by
  obtain ⟨a,b,c,e,h4⟩:=Nat.sum_four_squares (p^2-1)
- let eh:Fin d->ℤ:=fun i=>
+ let eh:Q d->ℤ:=fun i=>
   if i.val=0 then 1
   else if i.val=1 then (a:ℤ)
   else if i.val=2 then (b:ℤ)
@@ -8633,16 +8634,16 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
   else 0
  have qd:eh ⟨0,by omega⟩=1:=by simp [eh]
  have cC:eh ⬝ᵥ eh=(p:ℤ)^2:=by
-  let F5:Ε (Fin d):=
+  let F5:Ε (Q d):=
    {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
-  have eD:∑ i:Fin d,eh i*eh i=∑ i∈F5,eh i*eh i:=by
+  have eD:∑ i:Q d,eh i*eh i=∑ i∈F5,eh i*eh i:=by
    symm;refine Finset.sum_subset (ZY F5) fun i _ hi=> ?_
    have O7:5≤ i.val:=by
     by_contra bw;push Not at bw;apply hi;rcases i with ⟨v,hv⟩
     interval_cases v<;>simp [F5]
    have hz:eh i=0:=by dsimp [eh];split_ifs<;>omega
    simp [hz]
-  change ∑ i:Fin d,eh i*eh i=(p:ℤ)^2;rw [eD];have NL:∑ i∈F5,eh i*eh i=1+(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2:=by
+  change ∑ i:Q d,eh i*eh i=(p:ℤ)^2;rw [eD];have NL:∑ i∈F5,eh i*eh i=1+(a:ℤ)^2+(b:ℤ)^2+(c:ℤ)^2+(e:ℤ)^2:=by
    simp only [F5,aaj,Finset.sum_singleton,Finset.mem_insert,
     aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh]
    norm_num;ring
@@ -8652,9 +8653,9 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
    have QU:((a^2+b^2+c^2+e^2+1:ℕ):ℤ)=((p^2:ℕ):ℤ):=by exact_mod_cast O5
    push_cast at QU;linarith
   linarith
- let ey:Ε (Fin d):=univ.filter fun i:Fin d=>¬ (p:ℤ)∣eh i
+ let ey:Ε (Q d):=univ.filter fun i:Q d=>¬ (p:ℤ)∣eh i
  have GW:ey.card≤5:=by
-  let F5:Ε (Fin d):=
+  let F5:Ε (Q d):=
    {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
   have eD:ey⊆F5:=by
    intro i hi;have zj:=(mem_filter.mp hi).2;have O7:i.val<5:=by
@@ -8662,24 +8663,24 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
     exact zj (hz▸ZS _)
    rcases i with ⟨v,hv⟩
    interval_cases v<;>simp [F5]
-  have T6:F5.card≤5:=by refine (Xz _ _).trans ?_;have:=Xz (⟨1,by omega⟩:Fin d) {⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨2,by omega⟩:Fin d) {⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨3,by omega⟩:Fin d) {⟨4,by omega⟩};simp only [card_singleton] at *;omega
+  have T6:F5.card≤5:=by refine (Xz _ _).trans ?_;have:=Xz (⟨1,by omega⟩:Q d) {⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨2,by omega⟩:Q d) {⟨3,by omega⟩,⟨4,by omega⟩};have:=Xz (⟨3,by omega⟩:Q d) {⟨4,by omega⟩};simp only [card_singleton] at *;omega
   exact (XT eD).trans T6
- have Lj:(⟨0,by omega⟩:Fin d)∈ey:=by refine mem_filter.mpr ⟨mem_univ _, ?_⟩;simp only [eh,↓reduceIte];intro uI;exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp uI)
+ have Lj:(⟨0,by omega⟩:Q d)∈ey:=by refine mem_filter.mpr ⟨mem_univ _, ?_⟩;simp only [eh,↓reduceIte];intro uI;exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp uI)
  have GX:2≤ey.card:=by
   by_contra bw;have ra:ey.card≤1:=by omega
-  have tI:ey={⟨0,by omega⟩}:=by have eD:({⟨0,by omega⟩}:Ε (Fin d))⊆ey:=Finset.singleton_subset_iff.mpr Lj;exact (Finset.eq_of_subset_of_card_le eD (by simp;omega)).symm
-  have Dy:∀ i:Fin d,i≠⟨0,by omega⟩->(p:ℤ)∣eh i:=by intro i hi;by_contra zj;have D4:i∈ey:=mem_filter.mpr ⟨mem_univ i,zj⟩;rw [tI,abq] at D4;exact hi D4
+  have tI:ey={⟨0,by omega⟩}:=by have eD:({⟨0,by omega⟩}:Ε (Q d))⊆ey:=Finset.singleton_subset_iff.mpr Lj;exact (Finset.eq_of_subset_of_card_le eD (by simp;omega)).symm
+  have Dy:∀ i:Q d,i≠⟨0,by omega⟩->(p:ℤ)∣eh i:=by intro i hi;by_contra zj;have D4:i∈ey:=mem_filter.mpr ⟨mem_univ i,zj⟩;rw [tI,abq] at D4;exact hi D4
   have GY:(p:ℤ)∣∑ i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=
    Finset.dvd_sum fun i hi=>S_ (Dy i (mem_erase.mp hi).1) _
-  have iD:(p:ℤ)^2=1+∑ i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=by rw [← cC];change ∑ i:Fin d,eh i*eh i=_;rw [← YY univ (fun i=>eh i*eh i) (mem_univ ⟨0,by omega⟩)];simp [eh]
+  have iD:(p:ℤ)^2=1+∑ i∈univ.erase ⟨0,by omega⟩,eh i*eh i:=by rw [← cC];change ∑ i:Q d,eh i*eh i=_;rw [← YY univ (fun i=>eh i*eh i) (mem_univ ⟨0,by omega⟩)];simp [eh]
   have E1:(p:ℤ)∣(p:ℤ)^2:=Xy _ (by decide);have GZ:(p:ℤ)∣1:=by have:=Wa E1 GY;rwa [iD,add_sub_cancel_right] at this
   exact hp.not_dvd_one (Int.natCast_dvd_natCast.mp GZ)
- let ι:=Η (Fin d)×(Fin d->Bool)
+ let ι:=Η (Q d)×(Q d->Bool)
  let M:=Fintype.card ι
  have hM:0<M:=VM
- let eqv:ι≃Fin M:=Ϛ ι
- let eX:ι->Ζ (Fin d) (Fin d) ℤ:=fun q=>eW ((p:ℤ)^2) (ej eh q.1 q.2)
- let A:Fin M->Ζ (Fin d) (Fin d) ℤ:=fun i=>eX (eqv.symm i)
+ let eqv:ι≃Q M:=Ϛ ι
+ let eX:ι->Ζ (Q d) (Q d) ℤ:=fun q=>eW ((p:ℤ)^2) (ej eh q.1 q.2)
+ let A:Q M->Ζ (Q d) (Q d) ℤ:=fun i=>eX (eqv.symm i)
  have q7:∀ q:ι,ak (p^2) (eX q):=fun q=>by
   have A1:ej eh q.1 q.2 ⬝ᵥ ej eh q.1 q.2=((p^2:ℕ):ℤ):=by rw [bY,cC];push_cast;rfl
   exact_mod_cast f3 A1
@@ -8704,7 +8705,7 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
   omega
  refine ⟨fun i=>by rw [c4 (eqv.symm i)];exact lK (eqv.symm i), ?_⟩
  have yS:
-   (∑ i:Fin M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2:ℤ):Y))=
+   (∑ i:Q M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-2:ℤ):Y))=
    ∑ q:ι,(((eb p ((eX q)ᵀ *ᵥ w₀):ℤ)-2:ℤ):Y):=by
   symm
   refine Ds eqv _ _ fun q=> ?_
@@ -8712,34 +8713,34 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
   rw [c4 q]
  rw [yS]
  have nW:¬ (p:ℤ)∣2:=by intro h2;have:p∣2:=Int.natCast_dvd_natCast.mp h2;have hle:=YF (by decide) this;have:=hp.two_le;omega
- let kN:Ε (Fin d):=univ.filter fun i:Fin d=>¬ (p:ℤ)∣w₀ i
+ let kN:Ε (Q d):=univ.filter fun i:Q d=>¬ (p:ℤ)∣w₀ i
  have q6:kN.Nonempty:=by by_contra h;rw [Wx] at h;apply kx;intro i;by_contra hi;have:i∈kN:=mem_filter.mpr ⟨mem_univ i,hi⟩;rw [h] at this;exact Wy i this
  obtain ⟨i₀,ig⟩:=q6
  have q5:¬ (p:ℤ)∣w₀ i₀ :=(mem_filter.mp ig).2
  let kh:Ε ι:=univ.filter fun q:ι=>eb p ((eX q)ᵀ *ᵥ w₀)=0
  have yT:ey.card*M≤2*d*kh.card:=by
   have tJ:kh.card=
-    ∑ σ:Η (Fin d),
-     ((univ:Ε (Fin d->Bool)).filter fun ε=>eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=by
+    ∑ σ:Η (Q d),
+     ((univ:Ε (Q d->Bool)).filter fun ε=>eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=by
    simp only [kh,Yc]
    exact kM _
-  have DA:M=Fintype.card (Η (Fin d))*Fintype.card (Fin d->Bool):=
+  have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=
    BF _ _
-  have Jp:((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈ey).card*
-    Fintype.card (Fin d->Bool)≤2*kh.card:=by
+  have Jp:((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈ey).card*
+    Fintype.card (Q d->Bool)≤2*kh.card:=by
    rw [tJ,ew]
    calc
-    ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈ey).card*
-      Fintype.card (Fin d->Bool)
-      =∑ T7∈(univ:Ε (Η (Fin d))).filter (fun σ=>σ i₀ ∈ey),
-        Fintype.card (Fin d->Bool):=by rw [t_,c_]
-    _≤∑ σ∈(univ:Ε (Η (Fin d))).filter (fun σ=>σ i₀ ∈ey),
-       2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+    ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈ey).card*
+      Fintype.card (Q d->Bool)
+      =∑ T7∈(univ:Ε (Η (Q d))).filter (fun σ=>σ i₀ ∈ey),
+        Fintype.card (Q d->Bool):=by rw [t_,c_]
+    _≤∑ σ∈(univ:Ε (Η (Q d))).filter (fun σ=>σ i₀ ∈ey),
+       2*((univ:Ε (Q d->Bool)).filter fun ε=>
         eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=
      kq fun σ hσ=>
       BM hp nW eh w₀ cC h7 i₀ q5 σ (mem_filter.mp (mem_filter.mp hσ).2).2
-    _≤∑ σ:Η (Fin d),
-       2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+    _≤∑ σ:Η (Q d),
+       2*((univ:Ε (Q d->Bool)).filter fun ε=>
         eb p ((eX (σ,ε))ᵀ *ᵥ w₀)=0).card:=
      WA fun _=>U_ _
   have gw:=pE ey i₀;rw [DA];nlinarith
@@ -8799,11 +8800,11 @@ lemma pU {d p:ℕ} (hd:5≤d) (hp:p.Prime) (q0:p≠2):
     -(1/(d:Y))*(M:Y):=by ring
   linarith
  exact yU.trans A4
-lemma BN {d:ℕ} (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=32) (h7:w₀ ≠0)
-  (i₀ :Fin d) (q5:¬ (2:ℤ)∣w₀ i₀)
-  (σ:Η (Fin d)) (hσ:¬ (2:ℤ)∣eh (σ i₀)):
-  Fintype.card (Fin d->Bool)≤
-   2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+lemma BN {d:ℕ} (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=32) (h7:w₀ ≠0)
+  (i₀ :Q d) (q5:¬ (2:ℤ)∣w₀ i₀)
+  (σ:Η (Q d)) (hσ:¬ (2:ℤ)∣eh (σ i₀)):
+  Fintype.card (Q d->Bool)≤
+   2*((univ:Ε (Q d->Bool)).filter fun ε=>
     eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)≤1).card:=by
  have hp:Nat.Prime 2:=Uu
  apply jE _ i₀
@@ -8830,7 +8831,7 @@ lemma BN {d:ℕ} (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=32) (h7:w₀ ≠0)
    exact ⟨-t,by linarith⟩
   ·simp only [↓reduceIte] at ht
    exact ⟨t,by linarith⟩
- have xF:∀ δ₀ :Fin d->Bool,¬ (4:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)→
+ have xF:∀ δ₀ :Q d->Bool,¬ (4:ℤ)∣(ej eh σ δ₀ ⬝ᵥ w₀)→
    eb 2 ((eN (ej eh σ δ₀))ᵀ *ᵥ w₀)≤1:=by
   intro δ₀ yL
   have n3:ak 16 (eN (ej eh σ δ₀)):=
@@ -8858,9 +8859,9 @@ lemma BN {d:ℕ} (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=32) (h7:w₀ ≠0)
  ·exact Or.inl (xF ε h1)
  ·exact Or.inr (xF ε' h2)
 lemma iX {d:ℕ} (hd:5≤d)
-  (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=32) (qe:eh ⟨2,by omega⟩=1)
+  (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=32) (qe:eh ⟨2,by omega⟩=1)
   (kx:¬ eO (2:ℤ) w₀) (h7:w₀ ≠0)
-  (qN:ℕ) (Ua:1≤qN) (σ:Η (Fin d)) (ε:Fin d->Bool)
+  (qN:ℕ) (Ua:1≤qN) (σ:Η (Q d)) (ε:Q d->Bool)
   (hv:4+qN≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)):
   ∃ lam:ℤ,¬ (2:ℤ)∣lam∧∀ k,(2:ℤ)^qN∣w₀ k-lam*ej eh σ ε k:=by
  have hp:Nat.Prime 2:=Uu
@@ -8874,7 +8875,7 @@ lemma iX {d:ℕ} (hd:5≤d)
   rw [b0]
   simp only [eN,Matrix.sub_mulVec,Matrix.smul_mulVec,
    Matrix.one_mulVec,TB,y_,c_,bD]
- let k2:Fin d:=σ.symm ⟨2,by omega⟩
+ let k2:Q d:=σ.symm ⟨2,by omega⟩
  have QV:ej eh σ ε k2=1∨ej eh σ ε k2=-1:=by simp only [ej,k2,VU,qe];cases ε k2<;>simp
  have G0:(16:ℤ)∣(ej eh σ ε ⬝ᵥ w₀):=by
   have h1:(16:ℤ)∣((eN (ej eh σ ε))ᵀ *ᵥ w₀) k2:=
@@ -8893,18 +8894,18 @@ lemma iX {d:ℕ} (hd:5≤d)
   have h2:(2:ℤ)∣lam*ej eh σ ε k:=S_ Uc _;have:=dvd_add h1 h2;simpa using this
  exact ⟨lam,f5,qk⟩
 lemma BO {d:ℕ} (hd:5≤d)
-  (eh w₀ :Fin d->ℤ) (n7:eh ⬝ᵥ eh=32) (qe:eh ⟨2,by omega⟩=1)
+  (eh w₀ :Q d->ℤ) (n7:eh ⬝ᵥ eh=32) (qe:eh ⟨2,by omega⟩=1)
   (kx:¬ eO (2:ℤ) w₀) (h7:w₀ ≠0)
-  (ey kN:Ε (Fin d)) (nG:ey.card=4)
+  (ey kN:Ε (Q d)) (nG:ey.card=4)
   (om:∀ i,i∈ey↔¬ (2:ℤ)∣eh i)
   (yN:∀ i,i∈kN↔¬ (2:ℤ)∣w₀ i)
   (q6:kN.Nonempty):
-  ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+  ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
    5≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*d.choose 4≤
-   Fintype.card (Η (Fin d)×(Fin d->Bool))∧
-  ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+   Fintype.card (Η (Q d)×(Q d->Bool))∧
+  ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
    6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*(8*d.choose 4)≤
-   Fintype.card (Η (Fin d)×(Fin d->Bool)):=by
+   Fintype.card (Η (Q d)×(Q d->Bool)):=by
  have hp:Nat.Prime 2:=Uu
  have qo:∀ σ ε,5≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)→
    ∀ k,σ k∈ey↔k∈kN:=by
@@ -8928,24 +8929,24 @@ lemma BO {d:ℕ} (hd:5≤d)
  constructor
  ·by_cases bz:kN.card=4
   ·have Fb:
-     ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       5≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀))⊆
-     ((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN)×ˢ
-      (univ:Ε (Fin d->Bool)):=by
+     ((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN)×ˢ
+      (univ:Ε (Q d->Bool)):=by
     intro ⟨σ,ε⟩ hq
     exact mem_product.mpr ⟨mem_filter.mpr ⟨mem_univ _,qo σ ε (mem_filter.mp hq).2⟩,
      mem_univ _⟩
    have hle:=XT Fb;rw [Finset.card_product,N_] at hle;have gw:=bV ey kN (by rw [nG,bz]);rw [nG] at gw;rw [BF]
    calc
-    ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+    ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       5≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*d.choose 4
-      ≤(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-        Fintype.card (Fin d->Bool))*d.choose 4:=Za _ hle
-    _=(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-        d.choose 4)*Fintype.card (Fin d->Bool):=by ring
-    _=Fintype.card (Η (Fin d))*Fintype.card (Fin d->Bool):=by rw [gw]
+      ≤(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+        Fintype.card (Q d->Bool))*d.choose 4:=Za _ hle
+    _=(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+        d.choose 4)*Fintype.card (Q d->Bool):=by ring
+    _=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=by rw [gw]
   ·have bo:
-     ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       5≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀))=∅:=by
     ext ⟨σ,ε⟩
     simp only [VX,mem_univ,Ws,Wy,X8]
@@ -8956,10 +8957,10 @@ lemma BO {d:ℕ} (hd:5≤d)
     rw [vL,XY,nG]
    rw [bo,Yj,zero_mul];exact U_ _
  ·by_cases bz:kN.card=4
-  ·have yO:∀ σ:Η (Fin d),
-     ((univ:Ε (Fin d->Bool)).filter fun ε=>
+  ·have yO:∀ σ:Η (Q d),
+     ((univ:Ε (Q d->Bool)).filter fun ε=>
       6≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)).card*8≤
-      if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Fin d->Bool) else 0:=by
+      if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Q d->Bool) else 0:=by
     intro σ
     by_cases ny:∀ k,σ k∈ey↔k∈kN
     ·rw [VI ny]
@@ -9008,7 +9009,7 @@ lemma BO {d:ℕ} (hd:5≤d)
       ·rw [he,dvd_neg] at f6;exact f6
      obtain ⟨t,ht⟩:=Ue;exact A3 ⟨t,by linarith⟩
     ·rw [Qz ny]
-     have bo:((univ:Ε (Fin d->Bool)).filter fun ε=>
+     have bo:((univ:Ε (Q d->Bool)).filter fun ε=>
        6≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀))=∅:=by
       ext ε
       simp only [VX,mem_univ,Ws,Wy,X8]
@@ -9016,41 +9017,41 @@ lemma BO {d:ℕ} (hd:5≤d)
       exact ny (qo σ ε (by omega))
      rw [bo,Yj,zero_mul]
    have Fc:
-     ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card=
-     ∑ σ:Η (Fin d),
-      ((univ:Ε (Fin d->Bool)).filter fun ε=>
+     ∑ σ:Η (Q d),
+      ((univ:Ε (Q d->Bool)).filter fun ε=>
        6≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)).card:=by
     simp only [Yc,kM]
    have yR:
-     ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*8≤
-     ((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-      Fintype.card (Fin d->Bool):=by
+     ((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+      Fintype.card (Q d->Bool):=by
     rw [Fc,nA]
     calc
-     (∑ σ:Η (Fin d),
-       ((univ:Ε (Fin d->Bool)).filter fun ε=>
+     (∑ σ:Η (Q d),
+       ((univ:Ε (Q d->Bool)).filter fun ε=>
         6≤eb 2 ((eN (ej eh σ ε))ᵀ *ᵥ w₀)).card*8)
-       ≤∑ σ:Η (Fin d),
-         if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Fin d->Bool) else 0:=
+       ≤∑ σ:Η (Q d),
+         if (∀ k,σ k∈ey↔k∈kN) then Fintype.card (Q d->Bool) else 0:=
       kq fun σ _=>yO σ
-     _=((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-        Fintype.card (Fin d->Bool):=by
+     _=((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+        Fintype.card (Q d->Bool):=by
       rw [Finset.sum_ite,V6,R_,t_,c_]
    have gw:=bV ey kN (by rw [nG,bz]);rw [nG] at gw;rw [BF]
    calc
-    ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+    ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*(8*d.choose 4)
-      =(((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+      =(((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
         6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀)).card*8)*d.choose 4:=by ring
-    _≤(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-       Fintype.card (Fin d->Bool))*d.choose 4:=Za _ yR
-    _=(((univ:Ε (Η (Fin d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
-       d.choose 4)*Fintype.card (Fin d->Bool):=by ring
-    _=Fintype.card (Η (Fin d))*Fintype.card (Fin d->Bool):=by rw [gw]
+    _≤(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+       Fintype.card (Q d->Bool))*d.choose 4:=Za _ yR
+    _=(((univ:Ε (Η (Q d))).filter fun σ=>∀ k,σ k∈ey↔k∈kN).card*
+       d.choose 4)*Fintype.card (Q d->Bool):=by ring
+    _=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=by rw [gw]
   ·have bo:
-     ((univ:Ε (Η (Fin d)×(Fin d->Bool))).filter fun q=>
+     ((univ:Ε (Η (Q d)×(Q d->Bool))).filter fun q=>
       6≤eb 2 ((eN (ej eh q.1 q.2))ᵀ *ᵥ w₀))=∅:=by
     ext ⟨σ,ε⟩
     simp only [VX,mem_univ,Ws,Wy,X8]
@@ -9061,34 +9062,34 @@ lemma BO {d:ℕ} (hd:5≤d)
     rw [vL,XY,nG]
    rw [bo,Yj,zero_mul];exact U_ _
 lemma pV {d:ℕ} (hd:5≤d):
-  ∃ (M:ℕ) (A:Fin M->Ζ (Fin d) (Fin d) ℤ),0<M∧
+  ∃ (M:ℕ) (A:Q M->Ζ (Q d) (Q d) ℤ),0<M∧
    (∀ i,ak (2^4) (A i))∧
-   ∀ w:Fin d->ℤ,w≠0→
+   ∀ w:Q d->ℤ,w≠0→
     (∀ i,(-4:ℤ)≤(eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4∧
        (eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4≤4)∧
-    (∑ i:Fin M,(((eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4:ℤ):Y))≤
+    (∑ i:Q M,(((eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4:ℤ):Y))≤
      -(1/(d:Y))*(M:Y):=by
  have hp:Nat.Prime 2:=Uu
- let eh:Fin d->ℤ:=fun i=>
+ let eh:Q d->ℤ:=fun i=>
   if i.val=0 then 5
   else if i.val=1 then 2
   else if i.val≤4 then 1
   else 0
  have qe:eh ⟨2,by omega⟩=1:=by simp [eh]
  have cC:eh ⬝ᵥ eh=32:=by
-  let F5:Ε (Fin d):=
+  let F5:Ε (Q d):=
    {⟨0,by omega⟩,⟨1,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}
-  have eD:∑ i:Fin d,eh i*eh i=∑ i∈F5,eh i*eh i:=by
+  have eD:∑ i:Q d,eh i*eh i=∑ i∈F5,eh i*eh i:=by
    symm;refine Finset.sum_subset (ZY F5) fun i _ hi=> ?_
    have O7:5≤ i.val:=by
     by_contra bw;push Not at bw;apply hi;rcases i with ⟨v,hv⟩
     interval_cases v<;>simp [F5]
    have hz:eh i=0:=by dsimp [eh];split_ifs<;>omega
    simp [hz]
-  change ∑ i:Fin d,eh i*eh i=32;rw [eD];simp only [F5,aaj,Finset.sum_singleton,Finset.mem_insert,
+  change ∑ i:Q d,eh i*eh i=32;rw [eD];simp only [F5,aaj,Finset.sum_singleton,Finset.mem_insert,
    aax,abU,Nat.reduceEqDiff,or_self,not_false_eq_true,eh]
   norm_num
- let ey:Ε (Fin d):=univ.filter fun i:Fin d=>¬ (2:ℤ)∣eh i
+ let ey:Ε (Q d):=univ.filter fun i:Q d=>¬ (2:ℤ)∣eh i
  have tI:ey={⟨0,by omega⟩,⟨2,by omega⟩,⟨3,by omega⟩,⟨4,by omega⟩}:=by
   ext ⟨v,hv⟩;simp only [ey,VX,mem_univ,Ws,mem_insert,abq,abU,eh];by_cases WZ:v<5
   ·interval_cases v<;>norm_num
@@ -9097,12 +9098,12 @@ lemma pV {d:ℕ} (hd:5≤d):
    have h3:¬ v≤4:=by omega
    simp [h1,h2,h3];omega
  have nG:ey.card=4:=by rw [tI];simp [Finset.card_insert_of_notMem]
- let ι:=Η (Fin d)×(Fin d->Bool)
+ let ι:=Η (Q d)×(Q d->Bool)
  let M:=Fintype.card ι
  have hM:0<M:=VM
- let eqv:ι≃Fin M:=Ϛ ι
- let eX:ι->Ζ (Fin d) (Fin d) ℤ:=fun q=>eN (ej eh q.1 q.2)
- let A:Fin M->Ζ (Fin d) (Fin d) ℤ:=fun i=>eX (eqv.symm i)
+ let eqv:ι≃Q M:=Ϛ ι
+ let eX:ι->Ζ (Q d) (Q d) ℤ:=fun q=>eN (ej eh q.1 q.2)
+ let A:Q M->Ζ (Q d) (Q d) ℤ:=fun i=>eX (eqv.symm i)
  have q7:∀ q:ι,ak (2^4) (eX q):=fun q=>
   f4 (by rw [bY,cC])
  refine ⟨M,A,hM,fun i=>q7 (eqv.symm i),fun w hw=> ?_⟩
@@ -9128,41 +9129,41 @@ lemma pV {d:ℕ} (hd:5≤d):
   omega
  refine ⟨fun i=>by rw [c4 (eqv.symm i)];exact lK (eqv.symm i), ?_⟩
  have yS:
-   (∑ i:Fin M,(((eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4:ℤ):Y))=
+   (∑ i:Q M,(((eb 2 ((A i)ᵀ *ᵥ w):ℤ)-(eb 2 w:ℤ)-4:ℤ):Y))=
    ∑ q:ι,(((eb 2 ((eX q)ᵀ *ᵥ w₀):ℤ)-4:ℤ):Y):=by
   symm
   refine Ds eqv _ _ fun q=> ?_
   simp only [A,Rs]
   rw [c4 q]
  rw [yS]
- let kN:Ε (Fin d):=univ.filter fun i:Fin d=>¬ (2:ℤ)∣w₀ i
+ let kN:Ε (Q d):=univ.filter fun i:Q d=>¬ (2:ℤ)∣w₀ i
  have q6:kN.Nonempty:=by by_contra h;rw [Wx] at h;apply kx;intro i;by_contra hi;have:i∈kN:=mem_filter.mpr ⟨mem_univ i,hi⟩;rw [h] at this;exact Wy i this
  obtain ⟨i₀,ig⟩:=q6
  have q5:¬ (2:ℤ)∣w₀ i₀ :=(mem_filter.mp ig).2
  let kh:Ε ι:=univ.filter fun q:ι=>eb 2 ((eX q)ᵀ *ᵥ w₀)≤1
  have yT:4*M≤2*d*kh.card:=by
   have tJ:kh.card=
-    ∑ σ:Η (Fin d),
-     ((univ:Ε (Fin d->Bool)).filter fun ε=>eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)≤1).card:=by
+    ∑ σ:Η (Q d),
+     ((univ:Ε (Q d->Bool)).filter fun ε=>eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)≤1).card:=by
    simp only [kh,Yc]
    exact kM _
-  have DA:M=Fintype.card (Η (Fin d))*Fintype.card (Fin d->Bool):=
+  have DA:M=Fintype.card (Η (Q d))*Fintype.card (Q d->Bool):=
    BF _ _
-  have Jp:((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈ey).card*
-    Fintype.card (Fin d->Bool)≤2*kh.card:=by
+  have Jp:((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈ey).card*
+    Fintype.card (Q d->Bool)≤2*kh.card:=by
    rw [tJ,ew]
    calc
-    ((univ:Ε (Η (Fin d))).filter fun σ=>σ i₀ ∈ey).card*
-      Fintype.card (Fin d->Bool)
-      =∑ T7∈(univ:Ε (Η (Fin d))).filter (fun σ=>σ i₀ ∈ey),
-        Fintype.card (Fin d->Bool):=by rw [t_,c_]
-    _≤∑ σ∈(univ:Ε (Η (Fin d))).filter (fun σ=>σ i₀ ∈ey),
-       2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+    ((univ:Ε (Η (Q d))).filter fun σ=>σ i₀ ∈ey).card*
+      Fintype.card (Q d->Bool)
+      =∑ T7∈(univ:Ε (Η (Q d))).filter (fun σ=>σ i₀ ∈ey),
+        Fintype.card (Q d->Bool):=by rw [t_,c_]
+    _≤∑ σ∈(univ:Ε (Η (Q d))).filter (fun σ=>σ i₀ ∈ey),
+       2*((univ:Ε (Q d->Bool)).filter fun ε=>
         eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)≤1).card:=
      kq fun σ hσ=>
       BN eh w₀ cC h7 i₀ q5 σ (mem_filter.mp (mem_filter.mp hσ).2).2
-    _≤∑ σ:Η (Fin d),
-       2*((univ:Ε (Fin d->Bool)).filter fun ε=>
+    _≤∑ σ:Η (Q d),
+       2*((univ:Ε (Q d->Bool)).filter fun ε=>
         eb 2 ((eX (σ,ε))ᵀ *ᵥ w₀)≤1).card:=
      WA fun _=>U_ _
   have gw:=pE ey i₀;rw [nG] at gw;rw [DA];nlinarith
@@ -9229,7 +9230,7 @@ lemma BQ {x:Y} (hx: |x| ≤1):Real.exp x≤1+x+x^2:=by
  have hb:=Real.exp_bound hx (n:=2) (by decide);have hsum:(∑ m∈Finset.range 2,x^m/(m.factorial:Y))=1+x:=by simp [Finset.sum_range_succ]
  rw [hsum] at hb;have h1:=(abs_le.mp hb).2;have nZ: |x| ^2=x^2:=aaM x
  rw [nZ] at h1;norm_num [Nat.factorial] at h1;nlinarith [eF x]
-def wF (T M:ℕ):(Fin (T+1)->Fin M)≃Fin M×(Fin T->Fin M) where
+def wF (T M:ℕ):(Q (T+1)->Q M)≃Q M×(Q T->Q M) where
  toFun f:=(f 0,fun j=>f j.succ)
  invFun pr:=Fin.cons pr.1 pr.2
  left_inv f:=by
@@ -9242,7 +9243,7 @@ def wF (T M:ℕ):(Fin (T+1)->Fin M)≃Fin M×(Fin T->Fin M) where
   ·simp
   ·simp
 def BR {T t:ℕ} (ht:t≤T) (M:ℕ):
-  (Fin T->Fin M)≃(Fin t->Fin M)×(Fin (T-t)->Fin M) where
+  (Q T->Q M)≃(Q t->Q M)×(Q (T-t)->Q M) where
  toFun f:=(fun j=>f ⟨j.val,by omega⟩,fun j=>f ⟨t+j.val,by omega⟩)
  invFun pr k:=
   if hk:k.val<t then pr.1 ⟨k.val,hk⟩
@@ -9260,36 +9261,36 @@ def BR {T t:ℕ} (ht:t≤T) (M:ℕ):
   ·funext ⟨k,hk⟩
    have hnot:¬ (t+k<t):=by omega
    simp only [V9 hnot];congr 1;apply WI;change t+k-t=k;omega
-def oN {d M:ℕ} (A:Fin M->Ζ (Fin d) (Fin d) ℤ):
-  ∀ T:ℕ,(Fin T->Fin M)->Ζ (Fin d) (Fin d) ℤ
+def oN {d M:ℕ} (A:Q M->Ζ (Q d) (Q d) ℤ):
+  ∀ T:ℕ,(Q T->Q M)->Ζ (Q d) (Q d) ℤ
  | 0,_=>1
  | T+1,f=>A (f 0)* oN A T (fun j=>f j.succ)
-lemma qG {d p s M:ℕ} {A:Fin M->Ζ (Fin d) (Fin d) ℤ}
+lemma qG {d p s M:ℕ} {A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀ i,ak (p^s) (A i)):
-  ∀ T:ℕ,∀ f:Fin T->Fin M,ak (p^(s*T)) (oN A T f)
+  ∀ T:ℕ,∀ f:Q T->Q M,ak (p^(s*T)) (oN A T f)
  | 0,_=>by simpa [oN] using lJ
  | T+1,f=>by
   have h1:=hA (f 0);have h2:=qG hA T (fun j=>f j.succ);have hmul:=h1.mul h2;have qY:p^s*p^(s*T)=p^(s*(T+1)):=by rw [← RJ];congr 1;ring
   rwa [qY] at hmul
-def eo {d M:ℕ} (A:Fin M->Ζ (Fin d) (Fin d) ℤ)
-  (w:Fin d->ℤ) (T:ℕ) (f:Fin T->Fin M):Fin d->ℤ:=
+def eo {d M:ℕ} (A:Q M->Ζ (Q d) (Q d) ℤ)
+  (w:Q d->ℤ) (T:ℕ) (f:Q T->Q M):Q d->ℤ:=
  (oN A T f)ᵀ *ᵥ w
-lemma rR {d M:ℕ} (A:Fin M->Ζ (Fin d) (Fin d) ℤ)
-  (w:Fin d->ℤ) (f:Fin 0->Fin M):eo A w 0 f=w:=by
+lemma rR {d M:ℕ} (A:Q M->Ζ (Q d) (Q d) ℤ)
+  (w:Q d->ℤ) (f:Q 0->Q M):eo A w 0 f=w:=by
  simp [eo,oN]
-lemma rS {d M:ℕ} (A:Fin M->Ζ (Fin d) (Fin d) ℤ)
-  (w:Fin d->ℤ) (T:ℕ) (f:Fin (T+1)->Fin M):
+lemma rS {d M:ℕ} (A:Q M->Ζ (Q d) (Q d) ℤ)
+  (w:Q d->ℤ) (T:ℕ) (f:Q (T+1)->Q M):
   eo A w (T+1) f=eo A ((A (f 0))ᵀ *ᵥ w) T (fun j=>f j.succ):=by
  simp only [eo,oN,Matrix.transpose_mul,Matrix.mulVec_mulVec]
 lemma Ff {d p s M:ℕ} (hp:p.Prime)
-  {A:Fin M->Ζ (Fin d) (Fin d) ℤ}
+  {A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀ i,ak (p^s) (A i))
   {lam ρ:Y} (k1:0≤ρ)
-  (nS:∀ w:Fin d->ℤ,w≠0→
-   ∑ i:Fin M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
+  (nS:∀ w:Q d->ℤ,w≠0→
+   ∑ i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
     ρ*(M:Y)):
-  ∀ T:ℕ,∀ w:Fin d->ℤ,w≠0->∀ K:ℤ,
-   ∑ f:Fin T->Fin M,
+  ∀ T:ℕ,∀ w:Q d->ℤ,w≠0->∀ K:ℤ,
+   ∑ f:Q T->Q M,
     Real.exp (lam*(((eb p (eo A w T f):ℤ)-(s:ℤ)*(T:ℤ)-K:ℤ):Y))≤
     (ρ*(M:Y))^T*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y)):=by
  intro T
@@ -9301,31 +9302,31 @@ lemma Ff {d p s M:ℕ} (hp:p.Prime)
  | succ T ih=>
   intro w hw K
   have iD:
-    (∑ f:Fin (T+1)->Fin M,
+    (∑ f:Q (T+1)->Q M,
      Real.exp (lam*(((eb p (eo A w (T+1) f):ℤ)-(s:ℤ)*((T+1:ℕ):ℤ)-K:ℤ):Y)))=
-    ∑ i:Fin M,∑ g:Fin T->Fin M,
+    ∑ i:Q M,∑ g:Q T->Q M,
      Real.exp (lam*(((eb p (eo A ((A i)ᵀ *ᵥ w) T g):ℤ)-(s:ℤ)*(T:ℤ)-(K+(s:ℤ)):ℤ):Y)):=by
    have h1:=Ds (wF T M)
-    (fun f:Fin (T+1)->Fin M=>
+    (fun f:Q (T+1)->Q M=>
      Real.exp (lam*(((eb p (eo A w (T+1) f):ℤ)-(s:ℤ)*((T+1:ℕ):ℤ)-K:ℤ):Y)))
-    (fun pr:Fin M×(Fin T->Fin M)=>
+    (fun pr:Q M×(Q T->Q M)=>
      Real.exp (lam*(((eb p (eo A ((A pr.1)ᵀ *ᵥ w) T pr.2):ℤ)-(s:ℤ)*(T:ℤ)-(K+(s:ℤ)):ℤ):Y)))
     (fun f=>by simp only [wF,Equiv.coe_fn_mk,rS];congr 2;push_cast;ring)
    rw [h1,kM]
   rw [iD]
-  have h1:∀ i:Fin M,
-    (∑ g:Fin T->Fin M,
+  have h1:∀ i:Q M,
+    (∑ g:Q T->Q M,
      Real.exp (lam*(((eb p (eo A ((A i)ᵀ *ᵥ w) T g):ℤ)-(s:ℤ)*(T:ℤ)-(K+(s:ℤ)):ℤ):Y)))≤
     (ρ*(M:Y))^T*Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(K+(s:ℤ)):ℤ):Y)):=
    fun i=>ih ((A i)ᵀ *ᵥ w) ((hA i).aA (SA hp.pos s) hw) (K+(s:ℤ))
   calc
-   (∑ i:Fin M,∑ g:Fin T->Fin M,
+   (∑ i:Q M,∑ g:Q T->Q M,
      Real.exp (lam*(((eb p (eo A ((A i)ᵀ *ᵥ w) T g):ℤ)-(s:ℤ)*(T:ℤ)-(K+(s:ℤ)):ℤ):Y)))
-     ≤∑ i:Fin M,(ρ*(M:Y))^T*
+     ≤∑ i:Q M,(ρ*(M:Y))^T*
        Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(K+(s:ℤ)):ℤ):Y)):=
     kq fun i _=>h1 i
    _=(ρ*(M:Y))^T*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y))*
-     ∑ i:Fin M,
+     ∑ i:Q M,
       Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)):=by
     rw [ew]
     refine b_ rfl fun i _=> ?_
@@ -9336,20 +9337,20 @@ lemma Ff {d p s M:ℕ} (hp:p.Prime)
     have qX:0≤(ρ*(M:Y))^T*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y)):=by positivity
     exact eu (nS w hw) qX
    _=(ρ*(M:Y))^(T+1)*Real.exp (lam*(((eb p w:ℤ)-K:ℤ):Y)):=by rw [Xm];ring
-def dJ {d p s M a:ℕ} (A:Fin M->Ζ (Fin d) (Fin d) ℤ)
-  (T:ℕ) (w:Fin d->ℤ) (K:ℤ):Y:=
- ∑ f:Fin T->Fin M,∑ t:Fin T,
+def dJ {d p s M a:ℕ} (A:Q M->Ζ (Q d) (Q d) ℤ)
+  (T:ℕ) (w:Q d->ℤ) (K:ℤ):Y:=
+ ∑ f:Q T->Q M,∑ t:Q T,
   if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
    (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
   then (1:Y) else 0
 lemma A5 {d p s M a:ℕ} (hp:p.Prime)
-  {A:Fin M->Ζ (Fin d) (Fin d) ℤ}
+  {A:Q M->Ζ (Q d) (Q d) ℤ}
   (hA:∀ i,ak (p^s) (A i))
   {lam ρ:Y} (yM:0<lam) (DC:0≤ρ) (Ln:ρ<1)
-  (nS:∀ w:Fin d->ℤ,w≠0→
-   ∑ i:Fin M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
+  (nS:∀ w:Q d->ℤ,w≠0→
+   ∑ i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
     ρ*(M:Y)):
-  ∀ T:ℕ,∀ w:Fin d->ℤ,w≠0->∀ K:ℤ,
+  ∀ T:ℕ,∀ w:Q d->ℤ,w≠0->∀ K:ℤ,
    dJ (p:=p) (s:=s) (a:=a) A T w K≤
     (Real.exp (lam*(a:Y))/(1-ρ))*(M:Y)^T:=by
  let C₀ :Y:=Real.exp (lam*(a:Y))/(1-ρ)
@@ -9365,14 +9366,14 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
   intro w hw K
   by_cases H4:K+(a:ℤ)≤(eb p w:ℤ)
   ·have iD:dJ (p:=p) (s:=s) (a:=a) A (T+1) w K=
-     ∑ i:Fin M,dJ (p:=p) (s:=s) (a:=a) A T ((A i)ᵀ *ᵥ w) (K+(s:ℤ)):=by
+     ∑ i:Q M,dJ (p:=p) (s:=s) (a:=a) A T ((A i)ᵀ *ᵥ w) (K+(s:ℤ)):=by
     unfold dJ
-    have Lo:∀ f:Fin (T+1)->Fin M,
-      (∑ t:Fin (T+1),
+    have Lo:∀ f:Q (T+1)->Q M,
+      (∑ t:Q (T+1),
        if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
        then (1:Y) else 0)=
-      ∑ t:Fin T,
+      ∑ t:Q T,
        if K+(s:ℤ)≤(eb p (eo A ((A (f 0))ᵀ *ᵥ w) t.val (fun j=>f ⟨j.val+1,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A ((A (f 0))ᵀ *ᵥ w) t.val (fun j=>f ⟨j.val+1,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(s:ℤ)+(a:ℤ)
        then (1:Y) else 0:=by
@@ -9406,13 +9407,13 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
      simp only [QW]
     simp_rw [Lo]
     have Gr:=Ds (wF T M)
-     (fun f:Fin (T+1)->Fin M=>
-      ∑ t:Fin T,
+     (fun f:Q (T+1)->Q M=>
+      ∑ t:Q T,
        if K+(s:ℤ)≤(eb p (eo A ((A (f 0))ᵀ *ᵥ w) t.val (fun j=>f ⟨j.val+1,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A ((A (f 0))ᵀ *ᵥ w) t.val (fun j=>f ⟨j.val+1,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(s:ℤ)+(a:ℤ)
        then (1:Y) else 0)
-     (fun pr:Fin M×(Fin T->Fin M)=>
-      ∑ t:Fin T,
+     (fun pr:Q M×(Q T->Q M)=>
+      ∑ t:Q T,
        if K+(s:ℤ)≤(eb p (eo A ((A pr.1)ᵀ *ᵥ w) t.val (fun j=>pr.2 ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A ((A pr.1)ᵀ *ᵥ w) t.val (fun j=>pr.2 ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(s:ℤ)+(a:ℤ)
        then (1:Y) else 0)
@@ -9420,42 +9421,42 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
     rw [Gr,kM]
    rw [iD]
    calc
-    (∑ i:Fin M,dJ (p:=p) (s:=s) (a:=a) A T ((A i)ᵀ *ᵥ w) (K+(s:ℤ)))
-      ≤∑ _i:Fin M,C₀ *(M:Y)^T:=
+    (∑ i:Q M,dJ (p:=p) (s:=s) (a:=a) A T ((A i)ᵀ *ᵥ w) (K+(s:ℤ)))
+      ≤∑ _i:Q M,C₀ *(M:Y)^T:=
      kq fun i _=>
       ih ((A i)ᵀ *ᵥ w) ((hA i).aA (SA hp.pos s) hw) (K+(s:ℤ))
     _=C₀ *(M:Y)^(T+1):=by rw [t_,Xc,g_,wk,Xm];ring
   ·have HB:(eb p w:ℤ)-K≤(a:ℤ):=by omega
-   unfold dJ;rw [iP];have mx:∀ t:Fin (T+1),
-     (∑ f:Fin (T+1)->Fin M,
+   unfold dJ;rw [iP];have mx:∀ t:Q (T+1),
+     (∑ f:Q (T+1)->Q M,
       if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
         (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
       then (1:Y) else 0)≤
      Real.exp (lam*(a:Y))*ρ^t.val*(M:Y)^(T+1):=by
     intro t
     have NQ:
-      (∑ f:Fin (T+1)->Fin M,
+      (∑ f:Q (T+1)->Q M,
        if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
        then (1:Y) else 0)=
       (M:Y)^(T+1-t.val)*
-       ∑ g:Fin t.val->Fin M,
+       ∑ g:Q t.val->Q M,
          if K≤(eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)∧
             (eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
          then (1:Y) else 0:=by
      have h1:=Ds (BR (show t.val≤T+1 by omega) M)
-      (fun f:Fin (T+1)->Fin M=>
+      (fun f:Q (T+1)->Q M=>
        if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
        then (1:Y) else 0)
-      (fun pr:(Fin t.val->Fin M)×(Fin (T+1-t.val)->Fin M)=>
+      (fun pr:(Q t.val->Q M)×(Q (T+1-t.val)->Q M)=>
        if K≤(eb p (eo A w t.val pr.1):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A w t.val pr.1):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
        then (1:Y) else 0)
       (fun _=>rfl)
      rw [h1,kM]
-     have hconst:∀ g:Fin t.val->Fin M,
-       (∑ _h:Fin (T+1-t.val)->Fin M,
+     have hconst:∀ g:Q t.val->Q M,
+       (∑ _h:Q (T+1-t.val)->Q M,
          if K≤(eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)∧
             (eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
          then (1:Y) else 0)=
@@ -9468,11 +9469,11 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
      simp_rw [hconst,<-ew]
     rw [NQ]
     have Jv:
-      (∑ g:Fin t.val->Fin M,
+      (∑ g:Q t.val->Q M,
        if K≤(eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)∧
           (eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
        then (1:Y) else 0)≤
-      ∑ g:Fin t.val->Fin M,
+      ∑ g:Q t.val->Q M,
        Real.exp (lam*(((eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)-K:ℤ):Y)):=by
      refine kq fun g _=> ?_
      split_ifs with hc
@@ -9492,7 +9493,7 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
     have NR:(M:Y)^(T+1-t.val)*(M:Y)^t.val=(M:Y)^(T+1):=by rw [← RJ];congr 1;omega
     calc
      (M:Y)^(T+1-t.val)*
-       (∑ g:Fin t.val->Fin M,
+       (∑ g:Q t.val->Q M,
          if K≤(eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)∧
             (eb p (eo A w t.val g):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
          then (1:Y) else 0)
@@ -9505,30 +9506,30 @@ lemma A5 {d p s M a:ℕ} (hp:p.Prime)
        (eu sx (by positivity)) (by positivity)
      _=Real.exp (lam*(a:Y))*ρ^t.val*((M:Y)^(T+1-t.val)*(M:Y)^t.val):=by rw [wV];ring
      _=Real.exp (lam*(a:Y))*ρ^t.val*(M:Y)^(T+1):=by rw [NR]
-   have NS:(∑ t:Fin (T+1),ρ^t.val)≤1/(1-ρ):=by
-    rw [u_ Lq];have QZ:(∑ t:Fin (T+1),ρ^t.val)=∑ k∈Finset.range (T+1),ρ^k:=
+   have NS:(∑ t:Q (T+1),ρ^t.val)≤1/(1-ρ):=by
+    rw [u_ Lq];have QZ:(∑ t:Q (T+1),ρ^t.val)=∑ k∈Finset.range (T+1),ρ^k:=
      aam (fun k=>ρ^k) (T+1)
     rw [QZ,geom_sum_mul_neg];have qX:0≤ρ^(T+1):=Y5 DC _;linarith
    calc
-    (∑ t:Fin (T+1),∑ f:Fin (T+1)->Fin M,
+    (∑ t:Q (T+1),∑ f:Q (T+1)->Q M,
       if K≤(eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)∧
         (eb p (eo A w t.val (fun j=>f ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(t.val:ℤ)<K+(a:ℤ)
       then (1:Y) else 0)
-      ≤∑ t:Fin (T+1),(Real.exp (lam*(a:Y))*ρ^t.val*(M:Y)^(T+1)):=
+      ≤∑ t:Q (T+1),(Real.exp (lam*(a:Y))*ρ^t.val*(M:Y)^(T+1)):=
      kq fun t _=>mx t
-    _=Real.exp (lam*(a:Y))*(M:Y)^(T+1)*(∑ t:Fin (T+1),ρ^t.val):=by rw [ew];refine b_ rfl fun t _=>by ring
+    _=Real.exp (lam*(a:Y))*(M:Y)^(T+1)*(∑ t:Q (T+1),ρ^t.val):=by rw [ew];refine b_ rfl fun t _=>by ring
     _≤Real.exp (lam*(a:Y))*(M:Y)^(T+1)*(1/(1-ρ)):=
      eu NS (by positivity)
     _=(Real.exp (lam*(a:Y))/(1-ρ))*(M:Y)^(T+1):=by ring
 lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
   {δ:Y} (kQ:0<δ):
-  ∃ (L m:ℕ) (B:Fin m->Ζ (Fin d) (Fin d) ℤ),c6 (p^a) L m B δ:=by
- have Q0:∃ (s M:ℕ) (A:Fin M->Ζ (Fin d) (Fin d) ℤ),
+  ∃ (L m:ℕ) (B:Q m->Ζ (Q d) (Q d) ℤ),c6 (p^a) L m B δ:=by
+ have Q0:∃ (s M:ℕ) (A:Q M->Ζ (Q d) (Q d) ℤ),
    1≤ s∧0<M∧(∀ i,ak (p^s) (A i))∧
-   ∀ w:Fin d->ℤ,w≠0→
+   ∀ w:Q d->ℤ,w≠0→
     (∀ i,-(s:ℤ)≤(eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ)∧
         (eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ)≤(s:ℤ))∧
-    (∑ i:Fin M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
+    (∑ i:Q M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
       -(1/(d:Y))*(M:Y):=by
   by_cases q0:p=2
   ·subst q0
@@ -9550,12 +9551,12 @@ lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
  have Ln:ρ<1:=by
   dsimp [ρ];have:0<c^2/(4*(s:Y)^2):=by positivity
   linarith
- have nS:∀ w:Fin d->ℤ,w≠0→
-   ∑ i:Fin M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
+ have nS:∀ w:Q d->ℤ,w≠0→
+   ∑ i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
     ρ*(M:Y):=by
   intro w hw
   obtain ⟨hb,hsum⟩:=rT w hw
-  have mx:∀ i:Fin M,
+  have mx:∀ i:Q M,
     Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))≤
       1+lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)+
       lam^2*(s:Y)^2:=by
@@ -9575,10 +9576,10 @@ lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
     exact eu this (eF lam)
    linarith
   calc
-   (∑ i:Fin M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)))
-      ≤∑ i:Fin M,(1+lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)+
+   (∑ i:Q M,Real.exp (lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)))
+      ≤∑ i:Q M,(1+lam*(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y)+
         lam^2*(s:Y)^2):=kq fun i _=>mx i
-   _=(M:Y)+lam*(∑ i:Fin M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))+
+   _=(M:Y)+lam*(∑ i:Q M,(((eb p ((A i)ᵀ *ᵥ w):ℤ)-(eb p w:ℤ)-(s:ℤ):ℤ):Y))+
       lam^2*(s:Y)^2*(M:Y):=by
     simp only [f_,t_,Xc,g_,
       wk,<-ew]
@@ -9595,12 +9596,12 @@ lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
   linarith [(kS kQ).mp NV]
  let m:ℕ:=T*M^T
  have Lv:0< m:=Sx Lu (SA hM T)
- let f7:=Fin T×(Fin T->Fin M)
+ let f7:=Q T×(Q T->Q M)
  have Fh:Fintype.card f7=m:=by simp [f7,m,BF,g_]
- let DD:f7≃Fin m:=(Ϛ f7).trans (finCongr Fh)
- let wP:f7->Ζ (Fin d) (Fin d) ℤ:=fun ⟨t,f⟩=>
+ let DD:f7≃Q m:=(Ϛ f7).trans (finCongr Fh)
+ let wP:f7->Ζ (Q d) (Q d) ℤ:=fun ⟨t,f⟩=>
   ((p:ℤ)^(s*(T-t.val)))•oN A t.val (fun j=>f ⟨j.val,by omega⟩)
- let B:Fin m->Ζ (Fin d) (Fin d) ℤ:=fun i=>wP (DD.symm i)
+ let B:Q m->Ζ (Q d) (Q d) ℤ:=fun i=>wP (DD.symm i)
  refine ⟨p^(s*T),m,B,SA hp.pos _,Lv, ?_, ?_, ?_⟩
  ·intro r hr hd
   have Uk:r∣p:=hr.dvd_of_dvd_pow hd;have Q5:r=p:=(Nat.prime_dvd_prime_iff_eq hr hp).mp Uk;rw [Q5];exact Xy p (by omega)
@@ -9635,7 +9636,7 @@ lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
    have Q7:s*(T-t.val)+s*t.val=s*T:=by rw [← V7,Nat.sub_add_cancel NW]
    push_cast
    omega
-  have bz:((univ.filter fun i:Fin m=>
+  have bz:((univ.filter fun i:Q m=>
       eO (((p^(s*T):ℕ):ℤ)^2) ((B i)ᵀ *ᵥ w)∧
       ¬ eO (((p^a:ℕ):ℤ)*((p^(s*T):ℕ):ℤ)^2) ((B i)ᵀ *ᵥ w)).card:Y)=
     dJ (p:=p) (s:=s) (a:=a) A T w ((s*T:ℕ):ℤ):=by
@@ -9649,7 +9650,7 @@ lemma mV {d p a:ℕ} (hd:5≤d) (hp:p.Prime) (ha:1≤a)
        (eb p (eo A w q.1.val (fun j=>q.2 ⟨j.val,by omega⟩)):ℤ)-(s:ℤ)*(q.1.val:ℤ)<
          ((s*T:ℕ):ℤ)+(a:ℤ)
       then (1:Y) else 0)
-    (fun i:Fin m=>
+    (fun i:Q m=>
       if eO (((p^(s*T):ℕ):ℤ)^2) ((B i)ᵀ *ᵥ w)∧
        ¬ eO (((p^a:ℕ):ℤ)*((p^(s*T):ℕ):ℤ)^2) ((B i)ᵀ *ᵥ w)
       then (1:Y) else 0)
@@ -9676,24 +9677,24 @@ open Matrix Set Filter Topology Submodule EuclideanSpace WithLp
 open scoped InnerProductSpace
 namespace aE.rU
 lemma qO (d:ℕ):
-  Dense {M:Α (Fin d) Y | ∀ i j,∃ q:ℚ,M.val i j=(q:Y)}:=by
+  Dense {M:Α (Q d) Y | ∀ i j,∃ q:ℚ,M.val i j=(q:Y)}:=by
  classical
- let eS (d:ℕ):((ο Y (Fin d))≃ₗᵢ[Y] (ο Y (Fin d)))≃*(Α (Fin d) Y):=
-  let h:=(ύ (𝕜:=Y) (n:=Fin d)).symm
-  let s:((ο Y (Fin d))→L[Y] (ο Y (Fin d)))≃⋆*Ζ (Fin d) (Fin d) Y:=
+ let eS (d:ℕ):((ο Y (Q d))≃ₗᵢ[Y] (ο Y (Q d)))≃*(Α (Q d) Y):=
+  let h:=(ύ (𝕜:=Y) (n:=Q d)).symm
+  let s:((ο Y (Q d))→L[Y] (ο Y (Q d)))≃⋆*Ζ (Q d) (Q d) Y:=
    {h.toAlgEquiv.toRingEquiv.toMulEquiv with map_star' :=fun x=>h.map_star' x}
   Unitary.linearIsometryEquiv.symm.trans (Unitary.mapEquiv s).toMulEquiv
- have ka (d:ℕ) (e:(ο Y (Fin d))≃ₗᵢ[Y] (ο Y (Fin d))) (x:(ο Y (Fin d))):
+ have ka (d:ℕ) (e:(ο Y (Q d))≃ₗᵢ[Y] (ο Y (Q d))) (x:(ο Y (Q d))):
    ύ (𝕜:=Y) ((eS d e).val) x=e x:=by
-  let h:=ύ (𝕜:=Y) (n:=Fin d)
+  let h:=ύ (𝕜:=Y) (n:=Q d)
   change h (h.symm _) x=_
   rw [VF]
   rfl
- have iY (d:ℕ) (v:(ο Y (Fin d))) (i j:Fin d):
+ have iY (d:ℕ) (v:(ο Y (Q d))) (i j:Q d):
    ((eS d ((Y ∙ v)ᗮ.reflection)).val i j)=
     (if i=j then 1 else 0)-2*v i*v j/(∑ k,(v k)^2):=by
   let g:=(Y ∙ v)ᗮ.reflection
-  have q:=congrArg (fun y:(ο Y (Fin d))=>y i) (ka d g (ϔ j 1))
+  have q:=congrArg (fun y:(ο Y (Q d))=>y i) (ka d g (ϔ j 1))
   rw [Submodule.reflection_orthogonal_apply,Submodule.reflection_singleton_apply] at q
   simp only [Matrix.ofLp_toEuclideanCLM,ϔ,PiLp.ofLp_single,Matrix.mulVec_single,
    MulOpposite.op_one,one_smul,Matrix.col_apply,PiLp.neg_apply,PiLp.sub_apply,
@@ -9703,7 +9704,7 @@ lemma qO (d:ℕ):
   change _=_ at q
   rw [q]
   ring
- let vN (d:ℕ):Submonoid ((Α (Fin d) Y)):={
+ let vN (d:ℕ):Submonoid ((Α (Q d) Y)):={
   carrier:={M | ∀ i j,∃ q:ℚ,M.val i j=(q:Y)}
   one_mem' :=by
    intro i j;use if i=j then 1 else 0
@@ -9712,14 +9713,14 @@ lemma qO (d:ℕ):
  }
  let R:=vN d
  let I:=eS d
- have refl (v:(ο Y (Fin d))):I ((Y ∙ v)ᗮ.reflection)∈R.topologicalClosure:=by
+ have refl (v:(ο Y (Q d))):I ((Y ∙ v)ᗮ.reflection)∈R.topologicalClosure:=by
   by_cases hv:v=0
   ·subst v
-   have he:((Y ∙ (0:(ο Y (Fin d))))ᗮ.reflection)=1:=by simp only [span_zero_singleton,bot_orthogonal_eq_top];exact LinearIsometryEquiv.ext fun y=>Submodule.reflection_mem_subspace_eq_self (by simp)
+   have he:((Y ∙ (0:(ο Y (Q d))))ᗮ.reflection)=1:=by simp only [span_zero_singleton,bot_orthogonal_eq_top];exact LinearIsometryEquiv.ext fun y=>Submodule.reflection_mem_subspace_eq_self (by simp)
    rw [he,map_one];exact R.topologicalClosure.one_mem
-  choose q hq using fun i:Fin d=>Real.exists_seq_rat_strictMono_tendsto (v i)
-  let aaT (n:ℕ):(ο Y (Fin d)):=toLp 2 fun i=>(q i n:Y)
-  let M (n:ℕ):=I ((Y ∙ aaT n)ᗮ.reflection);have oi (i:Fin d):Tendsto (fun n=>(q i n:Y)) atTop (𝓝 (v i)):=(hq i).2.2;have Ad:(∑ i,(v i)^2)≠0:=by rw [← fW];exact L3 _ (norm_ne_zero_iff.mpr hv)
+  choose q hq using fun i:Q d=>Real.exists_seq_rat_strictMono_tendsto (v i)
+  let aaT (n:ℕ):(ο Y (Q d)):=toLp 2 fun i=>(q i n:Y)
+  let M (n:ℕ):=I ((Y ∙ aaT n)ᗮ.reflection);have oi (i:Q d):Tendsto (fun n=>(q i n:Y)) atTop (𝓝 (v i)):=(hq i).2.2;have Ad:(∑ i,(v i)^2)≠0:=by rw [← fW];exact L3 _ (norm_ne_zero_iff.mpr hv)
   have qW:Tendsto M atTop (𝓝 (I ((Y ∙ v)ᗮ.reflection))):=by
    apply tendsto_subtype_rng.mpr;apply tendsto_pi_nhds.mpr;intro i;apply tendsto_pi_nhds.mpr;intro j;simp only [M,I,iY,aaT];exact tendsto_const_nhds.sub
     (((tendsto_const_nhds.mul (oi i)).mul (oi j)).div
@@ -9735,7 +9736,7 @@ lemma qO (d:ℕ):
  obtain ⟨_,hy,rfl⟩:=List.mem_map.mp hx
  obtain ⟨v,_,rfl⟩:=List.mem_map.mp hy
  exact refl v
-lemma b9 (d:ℕ):ϒ (Α (Fin d) Y):=by
+lemma b9 (d:ℕ):ϒ (Α (Q d) Y):=by
  apply isCompact_iff_compactSpace.mp;apply (isCompact_Icc (a:=(-1:Y)) (b:=1)).matrix.of_isClosed_subset
  ·exact isClosed_unitary
  ·intro M hM i j
@@ -9748,7 +9749,7 @@ lemma mX {X E:Type*} [ϖ X] [ϒ X]
   [NormedAddCommGroup E] [NormedSpace Y E] [CompleteSpace E]
   [Ϗ E] [ϗ E] (μ:Measure X) [IsProbabilityMeasure μ]
   (D:Set X) (hD:Dense D) (f:C(X,E)) {ε:Y} (hε:0<ε):
-  ∃ n:ℕ,0<n∧∃ u:Fin n->X,(∀ i,u i∈D)∧
+  ∃ n:ℕ,0<n∧∃ u:Q n->X,(∀ i,u i∈D)∧
    ‖(n:Y)⁻¹•(∑ i,f (u i))-∫ x,f x ∂μ‖<ε:=by
  classical
  let laws:=fun _:ℕ=>μ
@@ -9771,12 +9772,12 @@ lemma mX {X E:Type*} [ϖ X] [ϒ X]
  obtain ⟨ω,Um⟩:=hL.exists
  obtain ⟨N,hN⟩:=Metric.tendsto_atTop.mp Um ε hε
  let n:=N+1
- let avg (v:Fin n->X):E:=(n:Y)⁻¹•∑ i,f (v i)
+ let avg (v:Q n->X):E:=(n:Y)⁻¹•∑ i,f (v i)
  have DE:Ξ avg:=by dsimp [avg];fun_prop
  let U:=avg ⁻¹' Metric.ball (∫ x,f x ∂μ) ε
  have NY:IsOpen U:=DE.isOpen_preimage _ Metric.isOpen_ball
- have e9:U.Nonempty:=by refine ⟨fun i=>ω i, ?_⟩;change dist ((n:Y)⁻¹•∑ i:Fin n,f (ω (i:ℕ))) (∫ x,f x ∂μ)<ε;rw [aam (fun i=>f (ω i))];exact hN n (Zq _)
- have hd:Dense ((Set.univ:Set (Fin n)).pi (fun _=>D)):=dense_pi _ fun _ _=>hD
+ have e9:U.Nonempty:=by refine ⟨fun i=>ω i, ?_⟩;change dist ((n:Y)⁻¹•∑ i:Q n,f (ω (i:ℕ))) (∫ x,f x ∂μ)<ε;rw [aam (fun i=>f (ω i))];exact hN n (Zq _)
+ have hd:Dense ((Set.univ:Set (Q n)).pi (fun _=>D)):=dense_pi _ fun _ _=>hD
  obtain ⟨v,hv,Un⟩:=hd.exists_mem_open NY e9
  exact ⟨n,abX _,v,fun i=>hv i (Set.mem_univ _),
   by simpa [U,avg,Metric.mem_ball,aat] using Un⟩
@@ -9784,7 +9785,7 @@ lemma lM {X T:Type*} [ϖ X] [ϒ X]
   [Ϗ X] [OpensMeasurableSpace X] [ϖ T] [ϒ T]
   (μ:Measure X) [IsProbabilityMeasure μ] (D:Set X) (hD:Dense D)
   (K:C(X×T,Y)) {ε:Y} (hε:0<ε):
-  ∃ n:ℕ,0<n∧∃ u:Fin n->X,(∀ i,u i∈D)∧
+  ∃ n:ℕ,0<n∧∃ u:Q n->X,(∀ i,u i∈D)∧
    ∀ t, |(n:Y)⁻¹*(∑ i,K (u i,t))-∫ x,K (x,t) ∂μ| <ε:=by
  let:Ϗ C(T,Y):=borel _
  let:ϗ C(T,Y):=⟨rfl⟩
@@ -9799,23 +9800,23 @@ lemma lM {X T:Type*} [ϖ X] [ϒ X]
 end aE.A8
 open MeasureTheory TopologicalSpace
 namespace aE.rU
-lemma dK (d:ℕ) [Ϗ (Α (Fin d) Y)]
-  [ϗ (Α (Fin d) Y)] {T:Type*} [ϖ T] [ϒ T]:
-  ∃ μ:Measure (Α (Fin d) Y),μ.IsHaarMeasure∧IsProbabilityMeasure μ∧
-   ∀ K:C(Α (Fin d) Y×T,Y),∀ ε:Y,0<ε→
-    ∃ n:ℕ,0<n∧∃ R:Fin n->Α (Fin d) Y,
+lemma dK (d:ℕ) [Ϗ (Α (Q d) Y)]
+  [ϗ (Α (Q d) Y)] {T:Type*} [ϖ T] [ϒ T]:
+  ∃ μ:Measure (Α (Q d) Y),μ.IsHaarMeasure∧IsProbabilityMeasure μ∧
+   ∀ K:C(Α (Q d) Y×T,Y),∀ ε:Y,0<ε→
+    ∃ n:ℕ,0<n∧∃ R:Q n->Α (Q d) Y,
      (∀ a i j,∃ q:ℚ,(R a).val i j=(q:Y))∧
      ∀ t, |(n:Y)⁻¹*(∑ a,K (R a,t))-∫ x,K (x,t) ∂μ| <ε:=by
- let:ϒ (Α (Fin d) Y):=b9 d
- let μ:Measure (Α (Fin d) Y):=Measure.haarMeasure ⊤
+ let:ϒ (Α (Q d) Y):=b9 d
+ let μ:Measure (Α (Q d) Y):=Measure.haarMeasure ⊤
  let:IsProbabilityMeasure μ:=⟨Ya⟩
  exact ⟨μ,inferInstanceAs (Measure.haarMeasure _).IsHaarMeasure,inferInstance,
   fun K ε hε=>aE.A8.lM μ _ (qO d) K hε⟩
 end aE.rU
 end
 namespace aE.gF
-abbrev eU {R:Type} {n:ℕ} (v:Fin (4+n)->R) (i:Fin 4):R:=v (ϐ (Sum.inl i))
-abbrev ko {R:Type} {n:ℕ} (v:Fin (4+n)->R) (i:Fin n):R:=v (ϐ (Sum.inr i))
+abbrev eU {R:Type} {n:ℕ} (v:Q (4+n)->R) (i:Q 4):R:=v (ϐ (Sum.inl i))
+abbrev ko {R:Type} {n:ℕ} (v:Q (4+n)->R) (i:Q n):R:=v (ϐ (Sum.inr i))
 abbrev pairing {I:Type} [Fintype I] (w:I->ℤ) (θ:I->Y):Y:=2*V*∑ i,(w i:Y)*θ i
 abbrev avg {I:Type} [Fintype I] (f:I->Y):Y:=(1/(Fintype.card I:Y))*∑ i,f i
 abbrev pull {I:Type} [Fintype I] (A:Ζ I I ℤ) (θ:I->Y) (j:I):Y:=∑ i,(A i j:Y)*θ i
@@ -9823,42 +9824,42 @@ abbrev cP {I:Type} [Fintype I] (p:ℕ) (A:Ζ I I ℤ):Prop:=∀ w:I->ℤ,(∑ i,
 abbrev eV {I:Type} [Fintype I] (u:I->Y):Y:=∑ i,(u i)^2
 abbrev eY {I:Type} [Fintype I] (w:I->ℤ):Y:=Real.sqrt (eV (fun i=>(w i:Y)))
 def eA (d:ℕ) (t:Y):Y:=(∫ u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/(∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
-abbrev comparison {n:ℕ} (w:Fin (4+n)->ℤ) (u:Fin (4+n)->Y):Y:=Real.cos (pairing (ko w) (ko u))*eA 4 (eY (eU w)*Real.sqrt (eV (eU u)))
+abbrev comparison {n:ℕ} (w:Q (4+n)->ℤ) (u:Q (4+n)->Y):Y:=Real.cos (pairing (ko w) (ko u))*eA 4 (eY (eU w)*Real.sqrt (eV (eU u)))
 section
 open Finset Matrix MeasureTheory Set Filter Topology Submodule EuclideanSpace WithLp
 open scoped InnerProductSpace Topology Classical
 set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8000 in
 lemma cq {n:ℕ}
-  [Ϗ (Α (Fin (4+n)) Y)]
-  [ϗ (Α (Fin (4+n)) Y)]
-  [Ϗ (Α (Fin 4) Y)] [ϗ (Α (Fin 4) Y)]
-  (μ:Measure (Α (Fin (4+n)) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-  (ν:Measure (Α (Fin 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
-  (w:Fin (4+n)->ℤ) (u:Fin (4+n)->Y):
+  [Ϗ (Α (Q (4+n)) Y)]
+  [ϗ (Α (Q (4+n)) Y)]
+  [Ϗ (Α (Q 4) Y)] [ϗ (Α (Q 4) Y)]
+  (μ:Measure (Α (Q (4+n)) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+  (ν:Measure (Α (Q 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
+  (w:Q (4+n)->ℤ) (u:Q (4+n)->Y):
  (∫ A,comparison w (A.val.transpose *ᵥ u) ∂μ)=
      eA (4+n) (eY w*Real.sqrt (eV u)):=by
  classical
- let eS (d:ℕ):((ο Y (Fin d))≃ₗᵢ[Y] (ο Y (Fin d)))≃*(Α (Fin d) Y):=
-  let h:=(ύ (𝕜:=Y) (n:=Fin d)).symm
-  let s:((ο Y (Fin d))→L[Y] (ο Y (Fin d)))≃⋆*Ζ (Fin d) (Fin d) Y:=
+ let eS (d:ℕ):((ο Y (Q d))≃ₗᵢ[Y] (ο Y (Q d)))≃*(Α (Q d) Y):=
+  let h:=(ύ (𝕜:=Y) (n:=Q d)).symm
+  let s:((ο Y (Q d))→L[Y] (ο Y (Q d)))≃⋆*Ζ (Q d) (Q d) Y:=
    {h.toAlgEquiv.toRingEquiv.toMulEquiv with map_star' :=fun x=>h.map_star' x}
   Unitary.linearIsometryEquiv.symm.trans (Unitary.mapEquiv s).toMulEquiv
- have ka (d:ℕ) (e:(ο Y (Fin d))≃ₗᵢ[Y] (ο Y (Fin d))) (x:(ο Y (Fin d))):
+ have ka (d:ℕ) (e:(ο Y (Q d))≃ₗᵢ[Y] (ο Y (Q d))) (x:(ο Y (Q d))):
    ύ (𝕜:=Y) ((eS d e).val) x=e x:=by
-  let h:=ύ (𝕜:=Y) (n:=Fin d)
+  let h:=ύ (𝕜:=Y) (n:=Q d)
   change h (h.symm _) x=_
   rw [VF]
   rfl
- have fY (d:ℕ) [Ϗ (Α (Fin d) Y)]
-   [ϗ (Α (Fin d) Y)]
-   (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-   (u:ο Y (Fin d)) (hu:‖u‖=1):
-   let orbit:=fun A:Α (Fin d) Y=>ύ (𝕜:=Y) A.val u
+ have fY (d:ℕ) [Ϗ (Α (Q d) Y)]
+   [ϗ (Α (Q d) Y)]
+   (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+   (u:ο Y (Q d)) (hu:‖u‖=1):
+   let orbit:=fun A:Α (Q d) Y=>ύ (𝕜:=Y) A.val u
    let ν:=μ.map orbit
    IsProbabilityMeasure ν∧(∀ᵐ x ∂ν,‖x‖=1)∧
-     ∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e ν ν:=by
-  let orbit (A:(Α (Fin d) Y)):=ύ (𝕜:=Y) A.val u
+     ∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e ν ν:=by
+  let orbit (A:(Α (Q d) Y)):=ύ (𝕜:=Y) A.val u
   change IsProbabilityMeasure (μ.map orbit)∧_∧_
   have hc:Ξ orbit:=
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
@@ -9867,26 +9868,26 @@ lemma cq {n:ℕ}
   ·apply (eae hm.aemeasurable (by exact Vy (by fun_prop) (by fun_prop))).mpr
    apply nw;intro A;obtain ⟨e,rfl⟩:=(eS d).surjective A;change ‖ύ (𝕜:=Y) _ u‖=1;rw [ka,e.norm_map,hu]
   ·intro e
-   let A:=eS d e;have jP (B:(Α (Fin d) Y)):e (orbit B)= orbit (A*B):=by change e _=ύ (𝕜:=Y) (A.val*B.val) u;rw [KU];change e _=ύ (𝕜:=Y) A.val (orbit B);exact (ka d e _).symm
+   let A:=eS d e;have jP (B:(Α (Q d) Y)):e (orbit B)= orbit (A*B):=by change e _=ύ (𝕜:=Y) (A.val*B.val) u;rw [KU];change e _=ύ (𝕜:=Y) A.val (orbit B);exact (ka d e _).symm
    refine ⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw [Xh e.continuous.measurable hm];have tF:(e∘orbit)= orbit∘(fun B=>A*B):=funext jP;rw [tF,<-Xh hm (by fun_prop),Y9]
- have mY {d:ℕ} (j:Fin d)
-   [Ϗ (Α (Fin d) Y)] [ϗ (Α (Fin d) Y)]
-   (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+ have mY {d:ℕ} (j:Q d)
+   [Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]
+   (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
    (Φ:Y->Y)
-   (Cf:∀ (ν:Measure (ο Y (Fin d))) [IsProbabilityMeasure ν],
+   (Cf:∀ (ν:Measure (ο Y (Q d))) [IsProbabilityMeasure ν],
      (∀ᵐ x ∂ν,‖x‖=1)→
-     (∀ e:ο Y (Fin d)≃ₗᵢ[Y] ο Y (Fin d),MeasurePreserving e ν ν)→
-     ∀ (t:Y) (v:ο Y (Fin d)),
+     (∀ e:ο Y (Q d)≃ₗᵢ[Y] ο Y (Q d),MeasurePreserving e ν ν)→
+     ∀ (t:Y) (v:ο Y (Q d)),
        (∫ x,Real.cos (t *inner Y v x) ∂ν)=Φ (t *‖v‖)) (t:Y)
-   (w v:ο Y (Fin d)):
+   (w v:ο Y (Q d)):
    (∫ A,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=
      Φ (t *‖w‖*‖v‖):=by
-  obtain ⟨u,hu,Uo⟩:∃ u:ο Y (Fin d),‖u‖=1∧‖w‖•u=w:=by
+  obtain ⟨u,hu,Uo⟩:∃ u:ο Y (Q d),‖u‖=1∧‖w‖•u=w:=by
    by_cases hw:w=0
    · refine ⟨ϔ j 1, ?_,by simp [hw]⟩
      simp [ϔ,YH]
    · exact ⟨NormedSpace.normalize w,NormedSpace.norm_normalize hw,NormedSpace.norm_smul_normalize w⟩
-  let orbit (A:Α (Fin d) Y):=ύ (𝕜:=Y) A.val u
+  let orbit (A:Α (Q d) Y):=ύ (𝕜:=Y) A.val u
   have hc:Ξ orbit:=
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
   obtain ⟨hn,hs,hi⟩:=fY d μ u hu
@@ -9901,15 +9902,15 @@ lemma cq {n:ℕ}
       _=t *inner Y v (ύ (𝕜:=Y) A.val (‖w‖•u)):=by rw [Uo]
       _=_:=by rw [map_smul,real_inner_smul_right];dsimp [orbit];ring
  have mZ {d:ℕ}
-   [Ϗ (Α (Fin d) Y)] [ϗ (Α (Fin d) Y)]
+   [Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]
    {S:Type} [Ϗ S] [ϖ S] [ϗ S] [Ϙ S]
-   (μ:Measure (Α (Fin d) Y)) [IsProbabilityMeasure μ]
-   (ν:Measure S) [IsProbabilityMeasure ν] (f:C(S,ο Y (Fin d)))
-   (r c:Y) (hr:∀ s,‖f s‖=r) (t:Y) (v:ο Y (Fin d))
-   (h:∀ w:ο Y (Fin d),‖w‖=r→
+   (μ:Measure (Α (Q d) Y)) [IsProbabilityMeasure μ]
+   (ν:Measure S) [IsProbabilityMeasure ν] (f:C(S,ο Y (Q d)))
+   (r c:Y) (hr:∀ s,‖f s‖=r) (t:Y) (v:ο Y (Q d))
+   (h:∀ w:ο Y (Q d),‖w‖=r→
      (∫ A,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=c):
    (∫ A,(∫ s,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val (f s))) ∂ν) ∂μ)=c:=by
-  let K (A:Α (Fin d) Y) (s:S):=
+  let K (A:Α (Q d) Y) (s:S):=
    Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val (f s)))
   have hc:Ξ (Function.uncurry K):=by
    apply Real.continuous_cos.comp;apply continuous_const.mul;apply continuous_const.inner;apply (Eu 2 _).comp;exact (continuous_subtype_val.comp U7).matrix_mulVec
@@ -9921,26 +9922,26 @@ lemma cq {n:ℕ}
       _=∫ _s,c ∂ν:=s_ (nw _ fun s=>h _ (hr s))
       _=c:=by simp
  have d4 {d:ℕ} (hd:3≤d)
-   [Ϗ (Α (Fin d) Y)] [ϗ (Α (Fin d) Y)]
-   (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-   (t:Y) (w v:ο Y (Fin d)):
+   [Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]
+   (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+   (t:Y) (w v:ο Y (Q d)):
    (∫ A,Real.cos (t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=
      (∫ u in (-1:Y)..1,Real.cos ((t*‖w‖*‖v‖)*u)*(1-u^2)^(((d:Y)-3)/2))/
      (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2)):=by
-  let j:Fin d:=⟨0,by omega⟩
+  let j:Q d:=⟨0,by omega⟩
   exact mY j μ (fun s=>
    (∫ u in (-1:Y)..1,Real.cos (s*u)*(1-u^2)^(((d:Y)-3)/2))/
    (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))) (fun ν _ hs hi a b=>
    aY.a4 j hd ν hs hi a b) t w v
  have yV {d:ℕ}
-   [Ϗ (Α (Fin d) Y)] [ϗ (Α (Fin d) Y)]
-   (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant]
-   (t:Y) (w v:ο Y (Fin d)):
+   [Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]
+   (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant]
+   (t:Y) (w v:ο Y (Q d)):
    (∫ A,Real.sin (t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=0:=by
-  let f (A:Α (Fin d) Y):=Real.sin (t *inner Y v (ύ (𝕜:=Y) A.val w))
-  let g:=LinearIsometryEquiv.neg Y (E:=ο Y (Fin d))
+  let f (A:Α (Q d) Y):=Real.sin (t *inner Y v (ύ (𝕜:=Y) A.val w))
+  let g:=LinearIsometryEquiv.neg Y (E:=ο Y (Q d))
   let N:=eS d g
-  have hN (A:Α (Fin d) Y):f (N*A)=-f A:=by
+  have hN (A:Α (Q d) Y):f (N*A)=-f A:=by
    have h:ύ (𝕜:=Y) (N.val*A.val) w=-ύ (𝕜:=Y) A.val w:=by rw [KU];exact ka d g _
    change Real.sin (t *inner Y v (ύ (𝕜:=Y) (N.val*A.val) w))=_;rw [h];simp [f]
   have h:=integral_mul_left_eq_self (μ:=μ) f N
@@ -9949,13 +9950,13 @@ lemma cq {n:ℕ}
   change ∫ A,f A ∂μ=0
   linarith
  have pW {d:ℕ} (hd:3≤d)
-   [Ϗ (Α (Fin d) Y)] [ϗ (Α (Fin d) Y)]
-   (μ:Measure (Α (Fin d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-   (b t:Y) (w v:ο Y (Fin d)):
+   [Ϗ (Α (Q d) Y)] [ϗ (Α (Q d) Y)]
+   (μ:Measure (Α (Q d) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+   (b t:Y) (w v:ο Y (Q d)):
    (∫ A,Real.cos (b+t *inner Y v (ύ (𝕜:=Y) A.val w)) ∂μ)=
      Real.cos b*((∫ u in (-1:Y)..1,Real.cos ((t*‖w‖*‖v‖)*u)*(1-u^2)^(((d:Y)-3)/2))/
      (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))):=by
-  let p (A:Α (Fin d) Y):=t *inner Y v (ύ (𝕜:=Y) A.val w)
+  let p (A:Α (Q d) Y):=t *inner Y v (ύ (𝕜:=Y) A.val w)
   have nF:Ξ p:=continuous_const.mul (continuous_const.inner<|
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_))
   have uX:Integrable (fun A=>Real.cos (p A)) μ:=
@@ -9969,43 +9970,43 @@ lemma cq {n:ℕ}
   rw [aan (uX.const_mul _) (Rb.const_mul _),xu,xu]
   dsimp only [p]
   rw [d4 hd,yV,mul_zero,Ge]
- let joinBlocks {n:ℕ} (a:Fin 4->Y) (b:Fin n->Y) (i:Fin (4+n)):Y:=
+ let joinBlocks {n:ℕ} (a:Q 4->Y) (b:Q n->Y) (i:Q (4+n)):Y:=
   Sum.elim a b (finSumFinEquiv.symm i)
- have m1 {n:ℕ} (f:Fin (4+n)->Y):
+ have m1 {n:ℕ} (f:Q (4+n)->Y):
    ∑ i,f i=∑ i,eU f i+∑ i,ko f i:=by
   rw [← finSumFinEquiv.sum_comp f]
   simp [XJ,eU,ko]
- have G8 {n:ℕ} (h:Fin 4->Y) (b:Fin n->Y) (z:Fin (4+n)->Y):
+ have G8 {n:ℕ} (h:Q 4->Y) (b:Q n->Y) (z:Q (4+n)->Y):
    inner Y (toLp 2 z) (toLp 2 (joinBlocks h b))=
      (∑ i,eU z i*h i)+(∑ i,ko z i*b i):=by
   rw [YI,m1]
   simp [joinBlocks,eU,ko,j_]
- have Fj {n:ℕ} (h:Fin 4->Y) (b:Fin n->Y):
-   ‖(toLp 2 (joinBlocks h b):ο Y (Fin (4+n)))‖^2=
+ have Fj {n:ℕ} (h:Q 4->Y) (b:Q n->Y):
+   ‖(toLp 2 (joinBlocks h b):ο Y (Q (4+n)))‖^2=
      (∑ i,(h i)^2)+∑ i,(b i)^2:=by
   rw [fW,m1]
   simp [joinBlocks,eU,ko]
- have zF {d:ℕ} (w:Fin d->ℤ):
-   ‖(toLp 2 (fun i=>(w i:Y)):ο Y (Fin d))‖=eY w:=by
+ have zF {d:ℕ} (w:Q d->ℤ):
+   ‖(toLp 2 (fun i=>(w i:Y)):ο Y (Q d))‖=eY w:=by
   dsimp only [eY,eV]
   rw [← fW (toLp 2 (fun i=>(w i:Y))),Real.sqrt_sq (qv _)]
- have pF {d:ℕ} (u:Fin d->Y):
-   ‖(toLp 2 u:ο Y (Fin d))‖=Real.sqrt (eV u):=by
+ have pF {d:ℕ} (u:Q d->Y):
+   ‖(toLp 2 u:ο Y (Q d))‖=Real.sqrt (eV u):=by
   dsimp only [eV]
   rw [← fW (toLp 2 u),Real.sqrt_sq (qv _)]
  have cq {n:ℕ}
-   [Ϗ (Α (Fin (4+n)) Y)]
-   [ϗ (Α (Fin (4+n)) Y)]
-   [Ϗ (Α (Fin 4) Y)] [ϗ (Α (Fin 4) Y)]
-   (μ:Measure (Α (Fin (4+n)) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
-   (ν:Measure (Α (Fin 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
-   (w:Fin (4+n)->ℤ) (u:Fin (4+n)->Y):
+   [Ϗ (Α (Q (4+n)) Y)]
+   [ϗ (Α (Q (4+n)) Y)]
+   [Ϗ (Α (Q 4) Y)] [ϗ (Α (Q 4) Y)]
+   (μ:Measure (Α (Q (4+n)) Y)) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
+   (ν:Measure (Α (Q 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
+   (w:Q (4+n)->ℤ) (u:Q (4+n)->Y):
    (∫ A,comparison w (A.val.transpose *ᵥ u) ∂μ)=
      eA (4+n) (eY w*Real.sqrt (eV u)):=by
-  let yW:ο Y (Fin 4):=toLp 2 fun i=>((eU (R:=ℤ) w i:ℤ):Y)
-  let aaT (R:Α (Fin 4) Y):=
+  let yW:ο Y (Q 4):=toLp 2 fun i=>((eU (R:=ℤ) w i:ℤ):Y)
+  let aaT (R:Α (Q 4) Y):=
    ύ (𝕜:=Y) R.val yW
-  let aaG (R:Α (Fin 4) Y):ο Y (Fin (4+n)):=
+  let aaG (R:Α (Q 4) Y):ο Y (Q (4+n)):=
    toLp 2<| joinBlocks (aaT R).ofLp (fun i=>((ko (R:=ℤ) w i:ℤ):Y))
   have hV:Ξ aaT:=
    (Eu 2 _).comp (continuous_subtype_val.matrix_mulVec k_)
@@ -10013,15 +10014,15 @@ lemma cq {n:ℕ}
    apply (Eu 2 _).comp;apply W7;intro i;change Ξ (fun R=>Sum.elim (aaT R).ofLp (fun k=>((ko (R:=ℤ) w k:ℤ):Y)) (finSumFinEquiv.symm i));cases finSumFinEquiv.symm i with
    | inl k=>exact (VN k).comp ((Wo 2 _).comp hV)
    | inr k=>exact k_
-  have bB (R:Α (Fin 4) Y):‖aaG R‖=eY w:=by
+  have bB (R:Α (Q 4) Y):‖aaG R‖=eY w:=by
    have hv:‖aaT R‖=‖yW‖:=by obtain ⟨e,rfl⟩:=(eS 4).surjective R;change ‖ύ (𝕜:=Y) _ yW‖=_;rw [ka,e.norm_map]
    rw [← zF];apply (sq_eq_sq₀ (qv _) (qv _)).mp;rw [show ‖aaG R‖^2=_ from Fj _ _,<-fW,hv,
      fW yW,fW,m1]
   let c:=eA (4+n) (eY w*Real.sqrt (eV u))
-  let:Ϙ (Ζ (Fin 4) (Fin 4) Y):=
-   inferInstanceAs (Ϙ (Fin 4->Fin 4->Y))
-  let:Ϙ (Α (Fin 4) Y):=
-   (show Topology.IsEmbedding (fun R:Α (Fin 4) Y=>(R.val:Ζ (Fin 4) (Fin 4) Y)) from ⟨⟨rfl⟩,aa3⟩).secondCountableTopology
+  let:Ϙ (Ζ (Q 4) (Q 4) Y):=
+   inferInstanceAs (Ϙ (Q 4->Q 4->Y))
+  let:Ϙ (Α (Q 4) Y):=
+   (show Topology.IsEmbedding (fun R:Α (Q 4) Y=>(R.val:Ζ (Q 4) (Q 4) Y)) from ⟨⟨rfl⟩,aa3⟩).secondCountableTopology
   have Rc:=mZ μ ν (⟨aaG,hY⟩:C(_,_)) (eY w) c bB
    (2*V) (toLp 2 u) (fun x hx=>by rw [d4 (by omega:3≤4+n),hx,pF];simp only [c,eA,eG])
   change (∫ A,comparison w (A.val.transpose *ᵥ u) ∂μ)=c
@@ -10030,8 +10031,8 @@ lemma cq {n:ℕ}
   filter_upwards with A
   let z:=A.val.transpose *ᵥ u
   let b:=pairing (ko w) (ko z)
-  let A9:ο Y (Fin 4):=toLp 2 (eU z)
-  have Lx (R:Α (Fin 4) Y):
+  let A9:ο Y (Q 4):=toLp 2 (eU z)
+  have Lx (R:Α (Q 4) Y):
      (2*V)*inner Y (toLp 2 u) (ύ (𝕜:=Y) A.val (aaG R))=
      b+(2*V)*inner Y A9 (aaT R):=by
    have DF:inner Y (toLp 2 u) (ύ (𝕜:=Y) A.val (aaG R))=
@@ -10060,11 +10061,11 @@ set_option maxHeartbeats 12000000 in
 set_option maxRecDepth 8000 in
 lemma fA:
  let ct:Prop:=∀ n:ℕ,0<n->∀ L J:ℕ,0<L->0<J→
-   ∀ A:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ,(∀ l,cP L (A l))→
-   ∀ W:Ε (Fin (4+n)->ℤ),∀ T e:Y,0<T->0<e→
-   ∃ (k:ℕ) (H:Fin k->Α (Fin (4+n)) Y),0<k∧
+   ∀ A:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ,(∀ l,cP L (A l))→
+   ∀ W:Ε (Q (4+n)->ℤ),∀ T e:Y,0<T->0<e→
+   ∃ (k:ℕ) (H:Q k->Α (Q (4+n)) Y),0<k∧
     (∀ i s t,∃ q:ℚ,(H i).val s t=(q:Y))∧
-    ∀ u:Fin (4+n)->Y,eV u≤T->∀ w∈W,
+    ∀ u:Q (4+n)->Y,eV u≤T->∀ w∈W,
      |avg (fun i=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ u))))-
       eA (4+n) (eY w*(L*Real.sqrt (eV u)))| ≤e
  ct:=by
@@ -10112,11 +10113,11 @@ lemma fA:
   have hl:(L:Y)≠0:=by exact_mod_cast hL.ne'
   field_simp
  let ct:Prop:=∀ n:ℕ,0<n->∀ L J:ℕ,0<L->0<J→
-   ∀ A:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ,(∀ l,cP L (A l))→
-   ∀ W:Ε (Fin (4+n)->ℤ),∀ T e:Y,0<T->0<e→
-   ∃ (k:ℕ) (H:Fin k->Α (Fin (4+n)) Y),0<k∧
+   ∀ A:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ,(∀ l,cP L (A l))→
+   ∀ W:Ε (Q (4+n)->ℤ),∀ T e:Y,0<T->0<e→
+   ∃ (k:ℕ) (H:Q k->Α (Q (4+n)) Y),0<k∧
     (∀ i s t,∃ q:ℚ,(H i).val s t=(q:Y))∧
-    ∀ u:Fin (4+n)->Y,eV u≤T->∀ w∈W,
+    ∀ u:Q (4+n)->Y,eV u≤T->∀ w∈W,
      |avg (fun i=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ u))))-
       eA (4+n) (eY w*(L*Real.sqrt (eV u)))| ≤e
  have lN {G:Type} [Group G] [ϖ G]
@@ -10132,8 +10133,8 @@ lemma fA:
     ((ZC ⊤ _).mpr (by simp)).symm
    _=μ:=(ZC ⊤ _).mpr (by simp)
  have vO {d:ℕ} (L:ℕ) (hL:0<L)
-   (A:Ζ (Fin d) (Fin d) ℤ) (aaO H:Α (Fin d) Y)
-   (hO:∀ i j,aaO.val i j=(A i j:Y)/L) (u:Fin d->Y):
+   (A:Ζ (Q d) (Q d) ℤ) (aaO H:Α (Q d) Y)
+   (hO:∀ i j,aaO.val i j=(A i j:Y)/L) (u:Q d->Y):
    pull A (H.val.transpose *ᵥ u)=(H*aaO).val.transpose *ᵥ ((L:Y)•u):=by
   change _=(H.val*aaO.val).transpose *ᵥ ((L:Y)•u)
   rw [Matrix.transpose_mul,<-Matrix.mulVec_mulVec,Matrix.mulVec_smul,Matrix.mulVec_smul]
@@ -10145,31 +10146,31 @@ lemma fA:
   intro i _
   rw [hO]
   field_simp [show (L:Y)≠0 by exact_mod_cast hL.ne']
- have DG {d:ℕ} (s:Y) (hs:0≤ s) (u:Fin d->Y):
+ have DG {d:ℕ} (s:Y) (hs:0≤ s) (u:Q d->Y):
    Real.sqrt (eV (s•u))=s*Real.sqrt (eV u):=by
   dsimp only [eV]
   simp only [y_,c_,wV,←ew]
   rw [Real.sqrt_mul (eF _),Real.sqrt_sq hs]
  have m3 {n:ℕ}
-   [Ϗ (Α (Fin (4+n)) Y)] [ϗ (Α (Fin (4+n)) Y)]
-   [Ϗ (Α (Fin 4) Y)] [ϗ (Α (Fin 4) Y)]
-   (μ:Measure (Α (Fin (4+n)) Y))
+   [Ϗ (Α (Q (4+n)) Y)] [ϗ (Α (Q (4+n)) Y)]
+   [Ϗ (Α (Q 4) Y)] [ϗ (Α (Q 4) Y)]
+   (μ:Measure (Α (Q (4+n)) Y))
    [μ.IsHaarMeasure] [IsProbabilityMeasure μ]
-   (ν:Measure (Α (Fin 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
-   (L:ℕ) (hL:0<L) (A:Ζ (Fin (4+n)) (Fin (4+n)) ℤ)
-   (hA:cP L A) (w:Fin (4+n)->ℤ) (u:Fin (4+n)->Y):
+   (ν:Measure (Α (Q 4) Y)) [ν.IsMulLeftInvariant] [IsProbabilityMeasure ν]
+   (L:ℕ) (hL:0<L) (A:Ζ (Q (4+n)) (Q (4+n)) ℤ)
+   (hA:cP L A) (w:Q (4+n)->ℤ) (u:Q (4+n)->Y):
    (∫ H,comparison w (pull A (H.val.transpose *ᵥ u)) ∂μ)=
     eA (4+n) (eY w*(L*Real.sqrt (eV u))):=by
-  let:ϒ (Α (Fin (4+n)) Y):=b9 _
-  let:Ϙ (Ζ (Fin (4+n)) (Fin (4+n)) Y):=
-   inferInstanceAs (Ϙ (Fin (4+n)->Fin (4+n)->Y))
-  let:Ϙ (Α (Fin (4+n)) Y):=
-   (show Topology.IsEmbedding (fun R:Α (Fin (4+n)) Y=>(R.val:Ζ (Fin (4+n)) (Fin (4+n)) Y)) from ⟨⟨rfl⟩,aa3⟩).secondCountableTopology
+  let:ϒ (Α (Q (4+n)) Y):=b9 _
+  let:Ϙ (Ζ (Q (4+n)) (Q (4+n)) Y):=
+   inferInstanceAs (Ϙ (Q (4+n)->Q (4+n)->Y))
+  let:Ϙ (Α (Q (4+n)) Y):=
+   (show Topology.IsEmbedding (fun R:Α (Q (4+n)) Y=>(R.val:Ζ (Q (4+n)) (Q (4+n)) Y)) from ⟨⟨rfl⟩,aa3⟩).secondCountableTopology
   let:μ.IsMulRightInvariant:=lN μ
   obtain ⟨aaO,hO⟩:=j1 A L hL (fun z=>by exact_mod_cast hA z)
   simp_rw [vO L hL A aaO _ hO]
   rw [show (∫ H,comparison w ((H*aaO).val.transpose *ᵥ ((L:Y)•u)) ∂μ)=_ from
-   integral_mul_right_eq_self (fun H:Α (Fin (4+n)) Y=>
+   integral_mul_right_eq_self (fun H:Α (Q (4+n)) Y=>
     comparison w (H.val.transpose *ᵥ ((L:Y)•u))) aaO]
   rw [cq μ ν,DG _ (by positivity)]
  have lO:Ξ (eA 4):=by
@@ -10179,7 +10180,7 @@ lemma fA:
   ·fun_prop
   ·exact (Real.continuous_rpow_const (by norm_num:0≤(((4:ℕ):Y)-3)/2)).comp (by fun_prop)
  have f8 {n:ℕ} {P:Type} [ϖ P]
-   (w:P->Fin (4+n)->ℤ) (v:P->Fin (4+n)->Y)
+   (w:P->Q (4+n)->ℤ) (v:P->Q (4+n)->Y)
    (hw:Ξ w) (hv:Ξ v):Ξ (fun p=>comparison (w p) (v p)):=by
   dsimp only [comparison,pairing,eV,eY,eU,ko]
   apply Continuous.mul
@@ -10188,9 +10189,9 @@ lemma fA:
    fun_prop
  have fA:ct:=by
   classical
-  intro n hn L J hL hJ A hA W T e hT he;let M:=Real.sqrt T;let P:=↥W×(Fin (4+n)->↥(Χ (-M) M));let:ϒ ↥(Χ (-M) M):=isCompact_iff_compactSpace.mp isCompact_Icc;let:ϒ P:=inferInstanceAs (ϒ (↥W×(Fin (4+n)->↥(Χ (-M) M))));let G:=Α (Fin (4+n)) Y;let:Ϗ G:=borel _;let:ϗ G:=⟨rfl⟩;let:ϒ G:=b9 _;let:Ϗ (Α (Fin 4) Y):=borel _;let:ϗ (Α (Fin 4) Y):=⟨rfl⟩;let:ϒ (Α (Fin 4) Y):=b9 _;let ν:Measure (Α (Fin 4) Y):=Measure.haarMeasure ⊤;let:IsProbabilityMeasure ν:=⟨Ya⟩;let U (p:P) (i:Fin (4+n)):Y:=(p.2 i).val;have hU:Ξ U:=W7 fun i=>continuous_subtype_val.comp
+  intro n hn L J hL hJ A hA W T e hT he;let M:=Real.sqrt T;let P:=↥W×(Q (4+n)->↥(Χ (-M) M));let:ϒ ↥(Χ (-M) M):=isCompact_iff_compactSpace.mp isCompact_Icc;let:ϒ P:=inferInstanceAs (ϒ (↥W×(Q (4+n)->↥(Χ (-M) M))));let G:=Α (Q (4+n)) Y;let:Ϗ G:=borel _;let:ϗ G:=⟨rfl⟩;let:ϒ G:=b9 _;let:Ϗ (Α (Q 4) Y):=borel _;let:ϗ (Α (Q 4) Y):=⟨rfl⟩;let:ϒ (Α (Q 4) Y):=b9 _;let ν:Measure (Α (Q 4) Y):=Measure.haarMeasure ⊤;let:IsProbabilityMeasure ν:=⟨Ya⟩;let U (p:P) (i:Q (4+n)):Y:=(p.2 i).val;have hU:Ξ U:=W7 fun i=>continuous_subtype_val.comp
    ((VN i).comp PY)
-  let F (l:Fin J) (z:G×P):=comparison z.2.1.val (pull (A l) (z.1.val.transpose *ᵥ U z.2));have hF (l:Fin J):Ξ (F l):=by
+  let F (l:Q J) (z:G×P):=comparison z.2.1.val (pull (A l) (z.1.val.transpose *ᵥ U z.2));have hF (l:Q J):Ξ (F l):=by
    apply f8 (n:=n) (P:=G×P)
     (fun z:G×P=>z.2.1.val) (fun z:G×P=>pull (A l) (z.1.val.transpose *ᵥ U z.2))
    ·exact continuous_subtype_val.comp (continuous_fst.comp PY)
@@ -10199,18 +10200,18 @@ lemma fA:
     delta pull;fun_prop
   let K:C(G×P,Y):=⟨fun z=>avg (fun l=>F l z),by
    exact continuous_const.mul (Y_ _ fun l _=>hF l)⟩
-  obtain ⟨μ,vB,DH,yX⟩:=dK (T:=P) (4+n);let:μ.IsHaarMeasure:=vB;let:IsProbabilityMeasure μ:=DH;obtain ⟨k,hk,H,hH,ye⟩:=yX K e he;refine ⟨k,H,hk,hH,?_⟩;intro u hu w hw;have oi (i:Fin (4+n)):u i∈Χ (-M) M:=by
+  obtain ⟨μ,vB,DH,yX⟩:=dK (T:=P) (4+n);let:μ.IsHaarMeasure:=vB;let:IsProbabilityMeasure μ:=DH;obtain ⟨k,hk,H,hH,ye⟩:=yX K e he;refine ⟨k,H,hk,hH,?_⟩;intro u hu w hw;have oi (i:Q (4+n)):u i∈Χ (-M) M:=by
    have hi:(u i)^2≤eV u:=
     zy (s:=Finset.univ) (fun j _=>eF (u j)) (oI i)
    have ha: |u i| ≤M:=(Real.le_sqrt (nR _) hT.le).mpr (by simpa using hi.trans hu)
    exact abs_le.mp ha
-  let p:P:=(⟨w,hw⟩,fun i=>⟨u i,oi i⟩);have hm (l:Fin J):Integrable (fun R:G=>F l (R,p)) μ:=
+  let p:P:=(⟨w,hw⟩,fun i=>⟨u i,oi i⟩);have hm (l:Q J):Integrable (fun R:G=>F l (R,p)) μ:=
    ((hF l).comp (continuous_id.prodMk k_)).integrable_of_hasCompactSupport
     (kC _)
   have hc:(∫ R,K (R,p) ∂μ)=eA (4+n) (eY w*(L*Real.sqrt (eV u))):=by
-   change (∫ R,(1/(Fintype.card (Fin J):Y))*∑ l,F l (R,p) ∂μ)=_;rw [xu,U2 _ (fun l _=>hm l)];have hval (l:Fin J):(∫ R,F l (R,p) ∂μ)=_:=m3 μ ν L hL (A l) (hA l) w u
+   change (∫ R,(1/(Fintype.card (Q J):Y))*∑ l,F l (R,p) ∂μ)=_;rw [xu,U2 _ (fun l _=>hm l)];have hval (l:Q J):(∫ R,F l (R,p) ∂μ)=_:=m3 μ ν L hL (A l) (hA l) w u
    calc
-    _=1/(Fintype.card (Fin J):Y)*∑ _l:Fin J,eA (4+n) (eY w*(L*Real.sqrt (eV u))):=by congr 1;exact b_ rfl fun l _=>hval l
+    _=1/(Fintype.card (Q J):Y)*∑ _l:Q J,eA (4+n) (eY w*(L*Real.sqrt (eV u))):=by congr 1;exact b_ rfl fun l _=>hval l
     _=_:=by simp [g_,hJ.ne']
   have ha:=(ye p).le;rw [hc] at ha;simpa [K,F,p,U,avg,UC] using ha
  exact @fA
@@ -10222,21 +10223,21 @@ set_option maxRecDepth 8000 in
 set_option maxHeartbeats 12000000 in
 lemma iZ:
   (∀ n:ℕ,0<n->∀ L J:ℕ,0<L->0<J→
-    ∀ A:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ,(∀ l,cP L (A l))→
-    ∀ W:Ε (Fin (4+n)->ℤ),∀ T e:Y,0<T->0<e→
-    ∃ (k:ℕ) (H:Fin k->Α (Fin (4+n)) Y),0<k∧
+    ∀ A:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ,(∀ l,cP L (A l))→
+    ∀ W:Ε (Q (4+n)->ℤ),∀ T e:Y,0<T->0<e→
+    ∃ (k:ℕ) (H:Q k->Α (Q (4+n)) Y),0<k∧
      (∀ i s t,∃ q:ℚ,(H i).val s t=(q:Y))∧
-     ∀ u:Fin (4+n)->Y,eV u≤T->∀ w∈W,
+     ∀ u:Q (4+n)->Y,eV u≤T->∀ w∈W,
        |avg (fun i=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ u))))-
         eA (4+n) (eY w*(L*Real.sqrt (eV u)))| ≤e)→
-  (∀ n:ℕ,0<n->∀ W:Ε (Fin (4+n)->ℤ),
+  (∀ n:ℕ,0<n->∀ W:Ε (Q (4+n)->ℤ),
     (∀ w∈W,eU w≠0)->∀ e:Y,0<e→
-    ∃ (h J:ℕ) (R:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ),0<h∧0<J∧
+    ∃ (h J:ℕ) (R:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ),0<h∧0<J∧
     (∀ i,cP h (R i))∧
-    (∀ S:Ε (Fin J),e*J<S.card→
+    (∀ S:Ε (Q J),e*J<S.card→
      Ο (Matrix.of (fun (j:S) i=>
-       ((R j.val i (ϐ (Sum.inl (0:Fin 4)))):ℚ))).mulVec)∧
-    ∀ u:Fin (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
+       ((R j.val i (ϐ (Sum.inl (0:Q 4)))):ℚ))).mulVec)∧
+    ∀ u:Q (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
      eA (4+n) (eY w*((h:Y)*Real.sqrt (eV u)))| ≤e):=by
  classical
  intro tK
@@ -10311,14 +10312,14 @@ lemma iZ:
   rw [iP]
   simp_rw [← Wr,ident]
   simp
- let gF:Prop:=∀ n:ℕ,0<n->∀ W:Ε (Fin (4+n)->ℤ),
+ let gF:Prop:=∀ n:ℕ,0<n->∀ W:Ε (Q (4+n)->ℤ),
    (∀ w∈W,eU w≠0)->∀ e:Y,0<e→
-   ∃ (h J:ℕ) (R:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ),0<h∧0<J∧
+   ∃ (h J:ℕ) (R:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ),0<h∧0<J∧
    (∀ i,cP h (R i))∧
-   (∀ S:Ε (Fin J),e*J<S.card→
+   (∀ S:Ε (Q J),e*J<S.card→
     Ο (Matrix.of (fun (j:S) i=>
-     ((R j.val i (ϐ (Sum.inl (0:Fin 4)))):ℚ))).mulVec)∧
-   ∀ u:Fin (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
+     ((R j.val i (ϐ (Sum.inl (0:Q 4)))):ℚ))).mulVec)∧
+   ∀ u:Q (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
     eA (4+n) (eY w*((h:Y)*Real.sqrt (eV u)))| ≤e
  have Bb {I:Type} [Fintype I] [ϑ I] (H:Α I Y) (u:I->Y):
    (∑ i,((H.val*ᵥ u) i)^2)=∑ i,(u i)^2:=by
@@ -10427,36 +10428,36 @@ lemma iZ:
  have Fk {I:Type} [Fintype I] (r:Y) (u:I->Y):
    eV (fun i=>r*u i)=r^2*eV u:=by simp [eV,wV,ew]
  have vP {d k J:ℕ} [NeZero d] (h k₀ :ℕ) (e:Y)
-   (A:Fin J->Ζ (Fin d) (Fin d) ℤ) (B:Fin k->Ζ (Fin d) (Fin d) ℤ)
+   (A:Q J->Ζ (Q d) (Q d) ℤ) (B:Q k->Ζ (Q d) (Q d) ℤ)
    (hA:∀ j,cP h (A j)) (hB:∀ i,cP k₀ (B i))
-   (rank:∀ S:Ε (Fin J),e*J<S.card→
+   (rank:∀ S:Ε (Q J),e*J<S.card→
     Ο (Matrix.of (fun (j:S) i=>(A j.val i 0:ℚ))).mulVec)
    (hinv:∀ i,Ο ((B i).map (Int.castRingHom ℚ)).transpose.mulVec):
-   ∃ R:Fin (k*J)->Ζ (Fin d) (Fin d) ℤ,(∀ t,cP (k₀*h) (R t))∧
-    (∀ S:Ε (Fin (k*J)),e*(k*J:ℕ)<S.card→
+   ∃ R:Q (k*J)->Ζ (Q d) (Q d) ℤ,(∀ t,cP (k₀*h) (R t))∧
+    (∀ S:Ε (Q (k*J)),e*(k*J:ℕ)<S.card→
      Ο (Matrix.of (fun (j:S) i=>(R j.val i 0:ℚ))).mulVec)∧
-    ∀ f:Ζ (Fin d) (Fin d) ℤ->Y,avg (fun t=>f (R t))=
+    ∀ f:Ζ (Q d) (Q d) ℤ->Y,avg (fun t=>f (R t))=
      avg (fun i=>avg (fun j=>f (B i*A j))):=by
   classical
-  let E:Fin k×Fin J≃Fin (k*J):=finProdFinEquiv
-  let R (t:Fin (k*J)):=B (E.symm t).1*A (E.symm t).2
+  let E:Q k×Q J≃Q (k*J):=finProdFinEquiv
+  let R (t:Q (k*J)):=B (E.symm t).1*A (E.symm t).2
   refine ⟨R,fun t=>tL (hB _) (hA _),?_,?_⟩
   ·intro S hS
-   let U:=S.map E.symm.toEmbedding;have n6:U.card=S.card:=XY _;have h:=Bc (0:Fin d) e A B (by simpa using rank) hinv U
+   let U:=S.map E.symm.toEmbedding;have n6:U.card=S.card:=XY _;have h:=Bc (0:Q d) e A B (by simpa using rank) hinv U
     (by simpa only [BF,g_,n6] using hS)
    intro w w' Re;apply h;funext j;obtain ⟨t,ht,Pb⟩:=Finset.mem_map.mp j.property;have val:=IV Re ⟨t,ht⟩;change (∑ i,((B j.val.1*A j.val.2) i 0:ℚ)*w i)=
     ∑ i,((B j.val.1*A j.val.2) i 0:ℚ)*w' i
    change E.symm t=j.val at Pb;rw [← Pb];exact val
   ·intro f
-   rw [← m4 (fun t:Fin k×Fin J=>f (B t.1*A t.2))];simp only [avg,g_,BF];rw [E.symm.sum_comp (fun t:Fin k×Fin J=>f (B t.1*A t.2))]
+   rw [← m4 (fun t:Q k×Q J=>f (B t.1*A t.2))];simp only [avg,g_,BF];rw [E.symm.sum_comp (fun t:Q k×Q J=>f (B t.1*A t.2))]
  have d8 {d:ℕ} [NeZero d] (hd:2≤d)
    {ι:Type} [Fintype ι] (t:ι->ℚ) (ht:Ο t)
-   (n6:2*(d-1)<Fintype.card ι) (w:Fin d->ℚ)
-   (hz:∀ j,w 0*(∑ i:Fin d,(t j)^(2*i.val))-
-    2*∑ i:Fin d,w i*(t j)^i.val=0):w=0:=by
+   (n6:2*(d-1)<Fintype.card ι) (w:Q d->ℚ)
+   (hz:∀ j,w 0*(∑ i:Q d,(t j)^(2*i.val))-
+    2*∑ i:Q d,w i*(t j)^i.val=0):w=0:=by
   classical
-  let A:ℚ[X]:=∑ i:Fin d,monomial (2*i.val) (w 0)
-  let B:ℚ[X]:=∑ i:Fin d,monomial i.val (2*w i)
+  let A:ℚ[X]:=∑ i:Q d,monomial (2*i.val) (w 0)
+  let B:ℚ[X]:=∑ i:Q d,monomial i.val (2*w i)
   have Rf:A.natDegree≤2*(d-1):=
    Zf _ _ fun i _=>(ZZ _).trans (by have:=i.isLt;omega)
   have Rg:B.natDegree≤d-1:=
@@ -10466,7 +10467,7 @@ lemma iZ:
    ·intro j
     simp only [eval_sub,A,B,aaX,eval_monomial,ew,eG] at hz ⊢;simpa [ew,eG] using hz j
    ·exact SC ((natDegree_sub_le A B).trans (max_le Rf (by omega))) n6
-  let last:Fin d:=⟨d-1,by omega⟩
+  let last:Q d:=⟨d-1,by omega⟩
   have Fl:A.coeff (2*(d-1))=w 0:=
          by
    rw [show A=_ from rfl,Z7]
@@ -10514,12 +10515,12 @@ lemma iZ:
     change D^2*_-(4*D*S)*S+(4*S^2)*D=D^2*_;ring
  have i0 {d:ℕ} [NeZero d] (hd:2≤d)
    {ι:Type} [Fintype ι] (t:ι->ℤ) (ht:Ο t):
-   ∃ L:ℕ,0<L∧∃ A:ι->Ζ (Fin d) (Fin d) ℤ,
-    (∀ s (w:Fin d->ℤ),∑ i,((A s*ᵥ w) i)^2=(L:ℤ)^2*∑ i,(w i)^2)∧
+   ∃ L:ℕ,0<L∧∃ A:ι->Ζ (Q d) (Q d) ℤ,
+    (∀ s (w:Q d->ℤ),∑ i,((A s*ᵥ w) i)^2=(L:ℤ)^2*∑ i,(w i)^2)∧
     ∀ S:Ε ι,2*(d-1)<S.card→
-     Ο ((Matrix.of fun (s:S) (i:Fin d)=>(A s.val i 0:ℚ)).mulVec):=by
+     Ο ((Matrix.of fun (s:S) (i:Q d)=>(A s.val i 0:ℚ)).mulVec):=by
   classical
-  let u (s:ι) (i:Fin d):=(t s)^i.val
+  let u (s:ι) (i:Q d):=(t s)^i.val
   let D (s:ι):=∑ i,(u s i)^2
   have hD (s:ι):0<D s:=by apply Xb (fun i _=>eF _);exact ⟨0,mem_univ _,by simp [u]⟩
   let c (s:ι):=∏ j∈Finset.univ.erase s,D j
@@ -10527,25 +10528,25 @@ lemma iZ:
   let Z:=∏ s,D s
   have hZ:0<Z:=Xj fun s _=>hD s
   have Uq (s:ι):c s*D s=Z:=Finset.prod_erase_mul _ _ (mem_univ s)
-  let A (s:ι):Ζ (Fin d) (Fin d) ℤ:=Matrix.of fun i j=>
+  let A (s:ι):Ζ (Q d) (Q d) ℤ:=Matrix.of fun i j=>
    c s*((if i=j then D s else 0)-2*u s i*u s j)
   have rg:(Z.toNat:ℤ)=Z:=WD hZ.le
   refine ⟨Z.toNat,by omega,A, ?_, ?_⟩
   ·intro s w
-   have hh:=tM (u s) w;let A' :Ζ (Fin d) (Fin d) ℤ:=fun i j=>(if i=j then D s else 0)-2*u s i*u s j
-   change ∑ i,((A' *ᵥ w) i)^2=(D s)^2*∑ i,(w i)^2 at hh;have mw (i:Fin d):(A s*ᵥ w) i=c s*((A' *ᵥ w) i):=by simp only [A,A',Matrix.mulVec,dotProduct,Matrix.of_apply,ew,eG]
+   have hh:=tM (u s) w;let A' :Ζ (Q d) (Q d) ℤ:=fun i j=>(if i=j then D s else 0)-2*u s i*u s j
+   change ∑ i,((A' *ᵥ w) i)^2=(D s)^2*∑ i,(w i)^2 at hh;have mw (i:Q d):(A s*ᵥ w) i=c s*((A' *ᵥ w) i):=by simp only [A,A',Matrix.mulVec,dotProduct,Matrix.of_apply,ew,eG]
    simp only [mw,wV];rw [← ew,hh,rg,<-eG,<-wV,Uq]
   ·intro S hS
-   let M:Ζ S (Fin d) ℚ:=Matrix.of fun s i=>(A s.val i 0:ℚ)
+   let M:Ζ S (Q d) ℚ:=Matrix.of fun s i=>(A s.val i 0:ℚ)
    change Ο M.mulVec;change Ο M.toLin';apply LinearMap.ker_eq_bot.mp;rw [LinearMap.ker_eq_bot'];intro w hw;refine d8 hd (fun s:S=>(t s.val:ℚ)) ?_ (by simpa using hS) w ?_
    ·intro a b hab
     change (t a.val:ℚ)=t b.val at hab;exact Sy (ht (by exact_mod_cast hab))
    ·intro j
     have e:=IV hw j;change (∑ i,(A j.val i 0:ℚ)*w i)=0 at e;have Ur:(c j.val:ℚ)≠0:=by exact_mod_cast (hc j.val).ne'
-    have hr (i:Fin d):(A j.val i 0:ℚ)=
+    have hr (i:Q d):(A j.val i 0:ℚ)=
        (c j.val:ℚ)*((if i=0 then (D j.val:ℚ) else 0)-2*(t j.val:ℚ)^i.val):=by
      by_cases he:i=0<;>simp [A,u,he]
-    simp_rw [hr,eG] at e;rw [← ew] at e;have e' :=(mul_eq_zero.mp e).resolve_left Ur;have Us:(D j.val:ℚ)=∑ i:Fin d,(t j.val:ℚ)^(2*i.val):=by simp only [D,u,VZ,Int.cast_pow];apply b_ rfl;intro i _;rw [← WL,Nat.mul_comm]
+    simp_rw [hr,eG] at e;rw [← ew] at e;have e' :=(mul_eq_zero.mp e).resolve_left Ur;have Us:(D j.val:ℚ)=∑ i:Q d,(t j.val:ℚ)^(2*i.val):=by simp only [D,u,VZ,Int.cast_pow];apply b_ rfl;intro i _;rw [← WL,Nat.mul_comm]
     simp only [sub_mul,wD,ite_mul,zero_mul,aaf,
      oI,if_true] at e'
     rw [← Us,j_ (w 0)];convert e' using 2;rw [ew];apply b_ rfl;intro i _;ring
@@ -10626,18 +10627,18 @@ lemma iZ:
   obtain ⟨D,hD⟩:=Filter.eventually_atTop.1 ((Z6 W).mpr each)
   exact ⟨max 0 D,w_ _ _,fun t ht=>hD t ((uD _ _).trans ht)⟩
  have j4 {n J:ℕ} (hJ:0<J)
-   (R:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ)
-   (W:Ε (Fin (4+n)->ℤ)) (hW:∀ w∈W,eU w≠0)
+   (R:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ)
+   (W:Ε (Q (4+n)->ℤ)) (hW:∀ w∈W,eU w≠0)
    (e:Y) (he:0<e)
-   (rank:∀ S:Ε (Fin J),e*J<S.card→
+   (rank:∀ S:Ε (Q J),e*J<S.card→
     Ο (Matrix.of (fun (j:S) i=>
-     ((R j.val i (ϐ (Sum.inl (0:Fin 4)))):ℚ))).mulVec):
-   ∃ T:Y,0<T∧∀ u:Fin (4+n)->Y,T≤eV u->∀ w∈W,
+     ((R j.val i (ϐ (Sum.inl (0:Q 4)))):ℚ))).mulVec):
+   ∃ T:Y,0<T∧∀ u:Q (4+n)->Y,T≤eV u->∀ w∈W,
     |avg (fun j=>comparison w (pull (R j) u))| ≤2*e:=by
   classical
-  let A:=Matrix.of (fun (j:Fin J) i=>R j i (ϐ (Sum.inl (0:Fin 4))))
+  let A:=Matrix.of (fun (j:Q J) i=>R j i (ϐ (Sum.inl (0:Q 4))))
   obtain ⟨κ,Ut,Jy⟩:=j3 A (e*J) rank
-  have hL (w:Fin (4+n)->ℤ) (hw:w∈W):0<eY (eU w):=by
+  have hL (w:Q (4+n)->ℤ) (hw:w∈W):0<eY (eU w):=by
    apply Real.sqrt_pos.mpr;apply Xb
    ·exact fun i _=>eF _
    ·obtain ⟨i,hi⟩:=Function.ne_iff.mp (hW w hw)
@@ -10648,7 +10649,7 @@ lemma iZ:
   let B:=univ.filter (fun j=>(∑ i,(A j i:Y)*u i)^2≤κ*eV u)
   have hq:0<eV u:=yl (by positivity) hu
   have hb:(B.card:Y)≤e*J:=Jy u hq
-  have:Nonempty (Fin J):=⟨⟨0,hJ⟩⟩
+  have:Nonempty (Q J):=⟨⟨0,hJ⟩⟩
   apply m5 B e he.le _ _ _ (by simpa using hb)
   ·intro j
    dsimp only [comparison];rw [oe];exact ZM (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩) (nR _)
@@ -10656,7 +10657,7 @@ lemma iZ:
   ·intro j hj
    have hp:κ*eV u<(∑ i,(A j i:Y)*u i)^2:=by simpa only [B,VX,oI,Ws,not_le] using hj
    have EI:(∑ i,(A j i:Y)*u i)^2≤eV (eU (pull (R j) u)):=by
-    exact ZE (s:=univ) (f:=fun r:Fin 4=>(eU (pull (R j) u) r)^2)
+    exact ZE (s:=univ) (f:=fun r:Q 4=>(eU (pull (R j) u) r)^2)
      (fun r _=>eF _) (mem_univ 0)
    have z7:D≤Real.sqrt (eV (eU (pull (R j) u))):=by
     apply Real.le_sqrt_of_sq_le;have h1:D^2/κ≤eV u:=by linarith
@@ -10664,11 +10665,11 @@ lemma iZ:
    dsimp only [comparison];rw [oe];exact (Xv (nR _) (abs_le.mpr ⟨Real.neg_one_le_cos _,Real.cos_le_one _⟩)).trans
     (far _ z7 w hw)
  let ct:Prop:=∀ n:ℕ,0<n->∀ L J:ℕ,0<L->0<J→
-   ∀ A:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ,(∀ l,cP L (A l))→
-   ∀ W:Ε (Fin (4+n)->ℤ),∀ T e:Y,0<T->0<e→
-   ∃ (k:ℕ) (H:Fin k->Α (Fin (4+n)) Y),0<k∧
+   ∀ A:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ,(∀ l,cP L (A l))→
+   ∀ W:Ε (Q (4+n)->ℤ),∀ T e:Y,0<T->0<e→
+   ∃ (k:ℕ) (H:Q k->Α (Q (4+n)) Y),0<k∧
     (∀ i s t,∃ q:ℚ,(H i).val s t=(q:Y))∧
-    ∀ u:Fin (4+n)->Y,eV u≤T->∀ w∈W,
+    ∀ u:Q (4+n)->Y,eV u≤T->∀ w∈W,
      |avg (fun i=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ u))))-
       eA (4+n) (eY w*(L*Real.sqrt (eV u)))| ≤e
  have sK (bounded:ct):gF:=by
@@ -10677,28 +10678,28 @@ lemma iZ:
   obtain ⟨J,hJ⟩:=Wd ((2*(4+n-1):ℕ)/e);have Rh:(0:Y)<((2*(4+n-1):ℕ):Y):=by exact_mod_cast (show 0<2*(4+n-1) by omega)
   have jR:0<(J:Y):=(SV Rh he).trans hJ;have DI:0<J:=by exact_mod_cast jR
   have:NeZero J:=⟨DI.ne'⟩;obtain ⟨L,hL,A,n3,DJ⟩:=i0 (d:=4+n) (by omega)
-   (fun i:Fin J=>(i.val:ℤ)) (fun i j h=>WI (by change (i.val:ℤ)=(j.val:ℤ) at h;exact_mod_cast h))
-  have H5 (l:Fin J):cP L (A l):=fun w=>by exact_mod_cast n3 l w
-  have rank (S:Ε (Fin J)) (hs:e*J<S.card):
+   (fun i:Q J=>(i.val:ℤ)) (fun i j h=>WI (by change (i.val:ℤ)=(j.val:ℤ) at h;exact_mod_cast h))
+  have H5 (l:Q J):cP L (A l):=fun w=>by exact_mod_cast n3 l w
+  have rank (S:Ε (Q J)) (hs:e*J<S.card):
     Ο (Matrix.of (fun (j:S) i=>
-     ((A j.val i (0:Fin (4+n))):ℚ))).mulVec:=by
+     ((A j.val i (0:Q (4+n))):ℚ))).mulVec:=by
    apply DJ
    have lo:=(TF he).mp hJ
    exact_mod_cast (show ((2*(4+n-1):ℕ):Y)<S.card by linarith)
-  have f0:ϐ (Sum.inl (0:Fin 4))=(0:Fin (4+n)):=WI rfl;obtain ⟨LA,N0,tail⟩:=j4 DI A W hw e he (by simpa only [f0] using rank);have Ri (w:Fin (4+n)->ℤ) (h:w∈W):0<eY w:=by obtain ⟨i,hi⟩:=Function.ne_iff.mp (hw w h);apply Real.sqrt_pos.mpr;apply Xb (fun i _=>eF _);refine ⟨ϐ (Sum.inl i),mem_univ _,Xr ?_⟩;change (w (ϐ (Sum.inl i)):Y)≠0;exact_mod_cast (show w (ϐ (Sum.inl i))≠0 from hi)
+  have f0:ϐ (Sum.inl (0:Q 4))=(0:Q (4+n)):=WI rfl;obtain ⟨LA,N0,tail⟩:=j4 DI A W hw e he (by simpa only [f0] using rank);have Ri (w:Q (4+n)->ℤ) (h:w∈W):0<eY w:=by obtain ⟨i,hi⟩:=Function.ne_iff.mp (hw w h);apply Real.sqrt_pos.mpr;apply Xb (fun i _=>eF _);refine ⟨ϐ (Sum.inl i),mem_univ _,Xr ?_⟩;change (w (ϐ (Sum.inl i)):Y)≠0;exact_mod_cast (show w (ϐ (Sum.inl i))≠0 from hi)
   obtain ⟨D,hD,decay⟩:=fQ (4+n) (by omega) W eY Ri e he;let T:=max LA (D^2);have Uv:0<T:=N0.trans_le (w_ _ _);obtain ⟨k,H,hk,Rj,compact⟩:=bounded n hn L J hL DI A H5 W T e Uv he;have:NeZero k:=⟨hk.ne'⟩;obtain ⟨M,hM,B,Rk,hB,hinv⟩:=bW H Rj;obtain ⟨R,bB,LB,heq⟩:=vP L M e A B H5 hB rank hinv;refine ⟨M*L,k*J,R,Sx hM hL,Sx hk DI,bB,?_,?_⟩
   ·intro S hS
    rw [f0];apply LB;have hp:0≤((k*J:ℕ):Y):=by positivity
    have KC:e≤ε:=by dsimp [e];linarith
    exact (ez KC hp).trans_lt hS
-  intro u w k5;let v (s:Fin (4+n)):=(M:Y)*u s;have N1 (i:Fin k):pull (B i) u=(H i).val.transpose *ᵥ v:=
+  intro u w k5;let v (s:Q (4+n)):=(M:Y)*u s;have N1 (i:Q k):pull (B i) u=(H i).val.transpose *ᵥ v:=
    j2 M _ _ (Rk i) u
   have rad:(M*L:ℕ)*Real.sqrt (eV u)=(L:Y)*Real.sqrt (eV v):=by change ((M*L:ℕ):Y)*_=(L:Y)*Real.sqrt (eV (fun s=>(M:Y)*u s));rw [Fk,Real.sqrt_mul (eF _),Real.sqrt_sq (nD _)];push_cast;ring
   rw [heq (fun C=>comparison w (pull C u)),rad];simp only [Bd,N1];by_cases hbound:eV v≤T
   ·have h:=compact v hbound w k5
    exact h.trans (by dsimp [e];linarith)
   ·have Fm:T≤eV v:=eag hbound
-   have hq:LA≤eV v:=(w_ _ _).trans Fm;have Fn:=qQ (fun i:Fin k=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ v)))) (2*e)
+   have hq:LA≤eV v:=(w_ _ _).trans Fm;have Fn:=qQ (fun i:Q k=>avg (fun l=>comparison w (pull (A l) ((H i).val.transpose *ᵥ v)))) (2*e)
     (fun i=>tail _ (by rwa [rV]) w k5)
    have Rl:D^2≤eV v:=(uD _ _).trans Fm;have CQ:D≤Real.sqrt (eV v):=Real.le_sqrt_of_sq_le Rl;have Uw:(1:Y)≤L:=by exact_mod_cast hL
    have N2:=CQ.trans (Xw (Real.sqrt_nonneg _) Uw);have Fo:=decay _ N2 w k5;refine (abs_sub _ _).trans ?_;dsimp only [e] at Fn Fo;linarith only [Fn,Fo,hε]
@@ -10722,22 +10723,22 @@ def H1:Prop:=
  let eM (N:ℕ):Ε c7:=
   let I:=Finset.Icc (-(N:ℤ)) (N:ℤ)
   ((I×ˢ (I×ˢ (I×ˢ I))).map j5.symm.toEmbedding).filter (fun q=>Quaternion.normSq q=N)
- let xG (q:Κ ℤ):Fin 4->ℤ:= ![q.re,q.imI,q.imJ,q.imK]
+ let xG (q:Κ ℤ):Q 4->ℤ:= ![q.re,q.imI,q.imJ,q.imK]
  let kG (p:ℕ):=↥(eM (p^2))
- let rW (p:ℕ) (θ:Fin 4->Y):Y:=
+ let rW (p:ℕ) (θ:Q 4->Y):Y:=
   avg (fun z:kG p=>phase (xG z.val) θ)
  ∀ (e:Y),0<e->∃ (q:ℕ) (C:Y),0<q∧0<C∧
-   ∃ P:ℕ,∀ p:ℕ,P≤p->p.Prime->2<p->∀ θ:Fin 4->Y,
-   (∀ z:Fin 4->ℤ,(C/p)^2≤eV (fun i=>θ i-(z i:Y)/q))-> |rW p θ| ≤e
+   ∃ P:ℕ,∀ p:ℕ,P≤p->p.Prime->2<p->∀ θ:Q 4->Y,
+   (∀ z:Q 4->ℤ,(C/p)^2≤eV (fun i=>θ i-(z i:Y)/q))-> |rW p θ| ≤e
 def H2:Prop:=
- let sq (u:Fin 4->Y):=∑ j,(u j)^2
+ let sq (u:Q 4->Y):=∑ j,(u j)^2
  let cb (r:Y):=
   (∫ x in (-1:Y)..1,Real.cos (2*V*r*x)*(1-x^2)^(((4:Y)-3)/2))/
   (∫ x in (-1:Y)..1,(1-x^2)^(((4:Y)-3)/2))
  ∀ T e:Y,0<T->0<e->∃ n:ℕ,0<n∧
-  ∃ aaO:Fin n->Α (Fin 4) Y,
+  ∃ aaO:Q n->Α (Q 4) Y,
    (∀ i k j,∃ q:ℚ,(aaO i).val k j=(q:Y))∧
-   ∀ u v:Fin 4->Y,sq u≤T->sq v=1→
+   ∀ u v:Q 4->Y,sq u≤T->sq v=1→
     |(n:Y)⁻¹*∑ i,Real.cos (2*V*(∑ k,u k*((aaO i).val*ᵥ v) k))-
      cb (Real.sqrt (sq u))| ≤e
 end OMA.aV
@@ -10748,7 +10749,7 @@ set_option maxRecDepth 8000 in
 set_option maxHeartbeats 24000000 in
 lemma main:H1->H2->OMA.ek.H2:=by
  classical
- intro minor xf;let c8:=Fin 4->Y;let bQ:=Fin 4->ℤ;let kJ (u:c8):Y:=∑ i,(u i)^2;let cb (r:Y):Y:=
+ intro minor xf;let c8:=Q 4->Y;let bQ:=Q 4->ℤ;let kJ (u:c8):Y:=∑ i,(u i)^2;let cb (r:Y):Y:=
   (∫ x in (-1:Y)..1,Real.cos (2*V*r*x)*(1-x^2)^(((4:Y)-3)/2))/
   (∫ x in (-1:Y)..1,(1-x^2)^(((4:Y)-3)/2))
  let dL (v:bQ) (θ:c8):Y:=
@@ -10761,12 +10762,12 @@ lemma main:H1->H2->OMA.ek.H2:=by
   ∀ z:bQ,(C/(r:Y))^2≤kJ (fun i=>θ i-(z i:Y)/q)
  let vQ:Prop:=∀ e:Y,0<e→
   ∃ (q:ℕ) (C:Y),0<q∧0<C∧∀ M:Y,
-   ∃ (r N:ℕ) (x:Fin N->bQ),
+   ∃ (r N:ℕ) (x:Q N->bQ),
     M<r∧0<r∧0<N∧cQ r x∧
     ∀ θ,lP q C r θ-> |a5 x θ| ≤e
  let s6:Prop:=∀ e:Y,0<e→
   ∃ (q:ℕ) (C:Y),0<q∧0<C∧∀ T M:Y,
-   ∃ (r N:ℕ) (x:Fin N->bQ),
+   ∃ (r N:ℕ) (x:Q N->bQ),
     M<r∧0<r∧0<N∧cQ r x∧
     (∀ u:c8,kJ u≤T→
       |a5 x (fun k=>u k/(r:Y))-cb (Real.sqrt (kJ u))| ≤e)∧
@@ -10775,29 +10776,29 @@ lemma main:H1->H2->OMA.ek.H2:=by
    OMA.ek.H2:=by
   classical
   have Jz:=aE.gF.iZ aE.gF.fA
-  let ky (x:Fin 4->ℤ):Ζ (Fin 4) (Fin 4) ℤ:=
+  let ky (x:Q 4->ℤ):Ζ (Q 4) (Q 4) ℤ:=
    !![x 0,-x 1,-x 2,-x 3;
      x 1,x 0,-x 3,x 2;
      x 2,x 3,x 0,-x 1;
      x 3,-x 2,x 1,x 0]
-  have G9 (x w:Fin 4->ℤ):
+  have G9 (x w:Q 4->ℤ):
     (∑ i,((ky x*ᵥ w) i)^2)=(∑ i,(x i)^2)*(∑ i,(w i)^2):=by
    simp [ky,Matrix.mulVec,dotProduct,Wm]
    ring
-  let oO (n p:ℕ) (x:Fin 4->ℤ):Ζ (Fin 4 ⊕ Fin n) (Fin 4 ⊕ Fin n) ℤ:=
+  let oO (n p:ℕ) (x:Q 4->ℤ):Ζ (Q 4 ⊕ Q n) (Q 4 ⊕ Q n) ℤ:=
    Matrix.fromBlocks (ky x) 0 0 (Matrix.diagonal (fun _=>(p:ℤ)))
-  let np (n p:ℕ) (x:Fin 4->ℤ):Ζ (Fin (4+n)) (Fin (4+n)) ℤ:=
+  let np (n p:ℕ) (x:Q 4->ℤ):Ζ (Q (4+n)) (Q (4+n)) ℤ:=
    (oO n p x).submatrix finSumFinEquiv.symm finSumFinEquiv.symm
-  have Fp (n p:ℕ) (x:Fin 4->ℤ)
-    (hn:(∑ i,(x i)^2)=(p:ℤ)^2) (w:Fin 4 ⊕ Fin n->ℤ):
+  have Fp (n p:ℕ) (x:Q 4->ℤ)
+    (hn:(∑ i,(x i)^2)=(p:ℤ)^2) (w:Q 4 ⊕ Q n->ℤ):
     (∑ i,((oO n p x*ᵥ w) i)^2)=(p:ℤ)^2*(∑ i,(w i)^2):=by
    dsimp only [oO]
    rw [Matrix.fromBlocks_mulVec]
    simp only [zero_mulVec,R_,Wt,XJ,ab0,ab1,
     Matrix.mulVec_diagonal,wV,← ew,G9,hn,V7]
    rfl
-  have yY (n p:ℕ) (x:Fin 4->ℤ)
-    (hn:(∑ i,(x i)^2)=(p:ℤ)^2) (w:Fin (4+n)->ℤ):
+  have yY (n p:ℕ) (x:Q 4->ℤ)
+    (hn:(∑ i,(x i)^2)=(p:ℤ)^2) (w:Q (4+n)->ℤ):
     (∑ i,(((np n p x*ᵥ w) i:ℤ):Y)^2)=
       (p:Y)^2*(∑ i,(w i:Y)^2):=by
    suffices h:(∑ i,((np n p x*ᵥ w) i)^2)=(p:ℤ)^2*(∑ i,(w i)^2) by exact_mod_cast h
@@ -10818,22 +10819,22 @@ lemma main:H1->H2->OMA.ek.H2:=by
    apply fT rfl
    intro i _
    ring
-  let eU {R:Type} {n:ℕ} (v:Fin (4+n)->R) (i:Fin 4):R:=
+  let eU {R:Type} {n:ℕ} (v:Q (4+n)->R) (i:Q 4):R:=
    v (ϐ (Sum.inl i))
-  let ko {R:Type} {n:ℕ} (v:Fin (4+n)->R) (i:Fin n):R:=
+  let ko {R:Type} {n:ℕ} (v:Q (4+n)->R) (i:Q n):R:=
    v (ϐ (Sum.inr i))
   let pairing {I:Type} [Fintype I] (w:I->ℤ) (θ:I->Y):Y:=
    2*V*∑ i,(w i:Y)*θ i
   let phase {I:Type} [Fintype I] (w:I->ℤ) (θ:I->Y):Y:=
    Real.cos (pairing w θ)
-  have Be (n p:ℕ) (x:Fin 4->ℤ) (w:Fin (4+n)->ℤ) (θ:Fin (4+n)->Y):
+  have Be (n p:ℕ) (x:Q 4->ℤ) (w:Q (4+n)->ℤ) (θ:Q (4+n)->Y):
     pairing (np n p x*ᵥ w) θ=
       pairing (ky x*ᵥ eU w) (eU θ)+p*pairing (ko w) (ko θ):=by
    dsimp only [pairing]
    dsimp only [np]
    rw [Matrix.submatrix_mulVec_equiv]
    simp only [Equiv.symm_symm,Tv]
-   rw [← finSumFinEquiv.sum_comp (fun i:Fin (4+n)=>
+   rw [← finSumFinEquiv.sum_comp (fun i:Q (4+n)=>
     (((oO n p x*ᵥ (w∘ϐ)) (finSumFinEquiv.symm i)):Y)*θ i)]
    simp only [Rs,XJ,oO,Matrix.fromBlocks_mulVec,
     zero_mulVec,R_,Wt,ab0,ab1,Matrix.mulVec_diagonal,
@@ -10841,10 +10842,10 @@ lemma main:H1->H2->OMA.ek.H2:=by
    change _=2*V*(∑ i,((ky x*ᵥ ((w∘ϐ)∘ Sum.inl)) i:Y)*θ (ϐ (Sum.inl i)))+_
    simp_rw [eG (p:Y),← N5]
    ring
-  have Bf (x:Fin 4->ℤ):ky (-x)=-ky x:=by ext i j;fin_cases i<;>fin_cases j<;>simp [ky]
+  have Bf (x:Q 4->ℤ):ky (-x)=-ky x:=by ext i j;fin_cases i<;>fin_cases j<;>simp [ky]
   have s7 {I:Type} [Fintype I] (w:I->ℤ) (θ:I->Y):
     pairing (-w) θ=-pairing w θ:=by simp [pairing]
-  have zH (n p:ℕ) (x:Fin 4->ℤ) (w:Fin (4+n)->ℤ) (θ:Fin (4+n)->Y):
+  have zH (n p:ℕ) (x:Q 4->ℤ) (w:Q (4+n)->ℤ) (θ:Q (4+n)->Y):
     phase (np n p x*ᵥ w) θ+phase (np n p (-x)*ᵥ w) θ=
     2*phase (ky x*ᵥ eU w) (eU θ)*
       Real.cos (p*pairing (ko w) (ko θ)):=by
@@ -10854,7 +10855,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   have lQ {I α:Type} [Fintype I] [Fintype α] [Nonempty α]
     (p:ℕ) (A:α->Ζ I I ℤ)
     (norm:∀ a (w:I->ℤ),(∑ i,((A a*ᵥ w) i:Y)^2)=(p:Y)^2*(∑ i,(w i:Y)^2)):
-    ∃ (j:ℕ) (G:Fin j->Ζ I I ℤ) (neg:Fin j->Fin j),0<j∧
+    ∃ (j:ℕ) (G:Q j->Ζ I I ℤ) (neg:Q j->Q j),0<j∧
       Function.Involutive neg∧(∀ i,G (neg i)=-(G i))∧
       (∀ i (w:I->ℤ),(∑ t,((G i*ᵥ w) t:Y)^2)=(p:Y)^2*(∑ t,(w t:Y)^2))∧
       ∀ (w:I->ℤ) (θ:I->Y),
@@ -10863,7 +10864,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
    classical
    let e:=(Ϛ (α ⊕ α)).symm
    let f:α ⊕ α->Ζ I I ℤ:=Sum.elim A (fun a=>-A a)
-   let neg (i:Fin (Fintype.card (α ⊕ α))):=e.symm ((e i).swap)
+   let neg (i:Q (Fintype.card (α ⊕ α))):=e.symm ((e i).swap)
    refine ⟨_,fun i=>f (e i),neg,VM,?_,?_,?_,?_⟩
    ·intro i
     simp [neg]
@@ -10905,11 +10906,11 @@ lemma main:H1->H2->OMA.ek.H2:=by
     _≤∑ _i:I,a:=VT (fun i _=>h i)
     _=_:=by simp [j_]
   have yZ {ι κ:Type} [Fintype ι] [Fintype κ] [Nonempty ι] [Nonempty κ]
-    (n h p:ℕ) (R:ι->Ζ (Fin (4+n)) (Fin (4+n)) ℤ) (x:κ->Fin 4->ℤ)
+    (n h p:ℕ) (R:ι->Ζ (Q (4+n)) (Q (4+n)) ℤ) (x:κ->Q 4->ℤ)
     (hR:∀ i,cP h (R i)) (hx:∀ j,(∑ s,(x j s)^2)=(p:ℤ)^2):
-    ∃ (j:ℕ) (G:Fin j->Ζ (Fin (4+n)) (Fin (4+n)) ℤ) (neg:Fin j->Fin j),
+    ∃ (j:ℕ) (G:Q j->Ζ (Q (4+n)) (Q (4+n)) ℤ) (neg:Q j->Q j),
       0<j∧Function.Involutive neg∧(∀ i,G (neg i)=-(G i))∧(∀ i,cP (h*p) (G i))∧
-      ∀ (w:Fin (4+n)->ℤ) (θ:Fin (4+n)->Y),
+      ∀ (w:Q (4+n)->ℤ) (θ:Q (4+n)->Y),
        avg (fun i=>phase (G i*ᵥ w) θ)=
         avg (fun i=>(Real.cos (p*pairing (ko w) (ko (pull (R i) θ))))*
          avg (fun j=>phase (ky (x j)*ᵥ eU w) (eU (pull (R i) θ)))):=by
@@ -10919,7 +10920,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
    obtain ⟨j,G,neg,hj,inv,hs,bB,he⟩:=lQ (h*p) M hn
    refine ⟨j,G,neg,hj,inv,hs,bB,?_⟩
    intro w θ
-   change (1/(Fintype.card (Fin j):Y))*_=_
+   change (1/(Fintype.card (Q j):Y))*_=_
    rw [g_,he]
    change avg (fun i=>phase (M i*ᵥ w) θ)=_
    rw [m4]
@@ -10968,10 +10969,10 @@ lemma main:H1->H2->OMA.ek.H2:=by
    have As:=abs_sum_le_sum_abs (s:=univ) (f:=f)
    nlinarith only [As,sum,sparse]
   have vS {ι:Type} [Fintype ι] (n:ℕ)
-    (R:ι->Ζ (Fin (4+n)) (Fin (4+n)) ℤ):
-    ∃ K:Y,0<K∧∀ i (θ:Fin (4+n)->Y),
+    (R:ι->Ζ (Q (4+n)) (Q (4+n)) ℤ):
+    ∃ K:Y,0<K∧∀ i (θ:Q (4+n)->Y),
       eV (eU (pull (R i) θ))≤K*eV θ:=by
-   let row (i:ι):=∑ a:Fin 4,∑ s,(R i s (ϐ (Sum.inl a)):Y)^2
+   let row (i:ι):=∑ a:Q 4,∑ s,(R i s (ϐ (Sum.inl a)):Y)^2
    have non (i:ι):0≤row i:=by dsimp [row];positivity
    refine ⟨1+∑ i,row i,by linarith [XH (s:=univ) (fun i _=>non i)],?_⟩
    intro i θ
@@ -11160,31 +11161,31 @@ lemma main:H1->H2->OMA.ek.H2:=by
   let eA (d:ℕ) (t:Y):Y:=
    (∫ u in (-1:Y)..1,Real.cos (2*V*t*u)*(1-u^2)^(((d:Y)-3)/2))/
    (∫ u in (-1:Y)..1,(1-u^2)^(((d:Y)-3)/2))
-  let comparison {n:ℕ} (w:Fin (4+n)->ℤ) (u:Fin (4+n)->Y):Y:=
+  let comparison {n:ℕ} (w:Q (4+n)->ℤ) (u:Q (4+n)->Y):Y:=
    Real.cos (pairing (ko w) (ko u))*
     eA 4 (eY (eU w)*Real.sqrt (eV (eU u)))
-  let gF:Prop:=∀ n:ℕ,0<n->∀ W:Ε (Fin (4+n)->ℤ),
+  let gF:Prop:=∀ n:ℕ,0<n->∀ W:Ε (Q (4+n)->ℤ),
     (∀ w∈W,eU w≠0)->∀ e:Y,0<e→
-    ∃ (h J:ℕ) (R:Fin J->Ζ (Fin (4+n)) (Fin (4+n)) ℤ),0<h∧0<J∧
+    ∃ (h J:ℕ) (R:Q J->Ζ (Q (4+n)) (Q (4+n)) ℤ),0<h∧0<J∧
     (∀ i,cP h (R i))∧
-    (∀ S:Ε (Fin J),e*J<S.card→
+    (∀ S:Ε (Q J),e*J<S.card→
       Ο (Matrix.of (fun (j:S) i=>
-       ((R j.val i (ϐ (Sum.inl (0:Fin 4)))):ℚ))).mulVec)∧
-    ∀ u:Fin (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
+       ((R j.val i (ϐ (Sum.inl (0:Q 4)))):ℚ))).mulVec)∧
+    ∀ u:Q (4+n)->Y,∀ w∈W, |avg (fun i=>comparison w (pull (R i) u))-
       eA (4+n) (eY w*((h:Y)*Real.sqrt (eV u)))| ≤e
-  let Shell:Prop:=∀ W:Ε (Fin 4->ℤ),(∀ w∈W,w≠0)->∀ e:Y,0<e→
+  let Shell:Prop:=∀ W:Ε (Q 4->ℤ),(∀ w∈W,w≠0)->∀ e:Y,0<e→
     ∃ (q:ℕ) (C:Y),0<q∧0<C∧∀ T M:Y,
-    ∃ (p N:ℕ) (x:Fin N->Fin 4->ℤ),M<p∧0<p∧0<N∧
+    ∃ (p N:ℕ) (x:Q N->Q 4->ℤ),M<p∧0<p∧0<N∧
     (∀ j,(∑ s,(x j s)^2)=(p:ℤ)^2)∧
-    (∀ w∈W,∀ u:Fin 4->Y,eV u≤T→
+    (∀ w∈W,∀ u:Q 4->Y,eV u≤T→
       |avg (fun j=>phase (ky (x j)*ᵥ w) (fun i=>u i/p))-
        eA 4 (eY w*Real.sqrt (eV u))| ≤e)∧
-    ∀ w∈W,∀ θ:Fin 4->Y,(∀ z:Fin 4->ℤ,(C/p)^2≤eV (fun i=>θ i-(z i:Y)/q))→
+    ∀ w∈W,∀ θ:Q 4->Y,(∀ z:Q 4->ℤ,(C/p)^2≤eV (fun i=>θ i-(z i:Y)/q))→
       |avg (fun j=>phase (ky (x j)*ᵥ w) θ)| ≤e
-  have Fq (n:ℕ) (hn:0<n) (W:Ε (Fin (4+n)->ℤ))
+  have Fq (n:ℕ) (hn:0<n) (W:Ε (Q (4+n)->ℤ))
     (hW:∀ w∈W,eU w≠0) (e:Y) (he:0<e):
     ∃ t:Y,0≤t∧∀ w∈W, |eA (4+n) (eY w*t)| ≤e:=by
-   have hr (w:Fin (4+n)->ℤ) (hw:w∈W):0<eY w:=by
+   have hr (w:Q (4+n)->ℤ) (hw:w∈W):0<eY w:=by
     apply Real.sqrt_pos.mpr;apply Xb
     · exact fun i _=>eF _
     · have h:=hW w hw
@@ -11196,16 +11197,16 @@ lemma main:H1->H2->OMA.ek.H2:=by
    have ht:Tendsto (eA (4+n)) atTop (𝓝 0):=by
     dsimp only [eA];simpa using (OMA.ek.decay _ hc).div_const
       (∫ u in (-1:Y)..1,(1-u^2)^((((4+n:ℕ):Y)-3)/2))
-   have each (w:Fin (4+n)->ℤ) (hw:w∈W):
+   have each (w:Q (4+n)->ℤ) (hw:w∈W):
       ∀ᶠ t:Y in atTop, |eA (4+n) (eY w*t)| ≤e:=by
     have h:=(ht.comp (tendsto_id.const_mul_atTop (hr w hw))).norm
     simpa [Function.comp_def,Real.norm_eq_abs] using h.eventually_le_const (by simpa using he:‖(0:Y)‖<e)
    exact ((yE (0:Y)).and ((Z6 W).mpr each)).exists
   have zK (LD:gF) (shell:Shell)
-    (n:ℕ) (hn:0<n) (W:Ε (Fin (4+n)->ℤ)) (hw:∀ w∈W,eU w≠0)
+    (n:ℕ) (hn:0<n) (W:Ε (Q (4+n)->ℤ)) (hw:∀ w∈W,eU w≠0)
     (δ:Y) (kQ:0<δ):
     ∃ q:ℕ,0<q∧∀ γ:Y,0<γ→
-    ∃ (L j:ℕ) (G:Fin j->Ζ (Fin (4+n)) (Fin (4+n)) ℤ) (neg:Fin j->Fin j),
+    ∃ (L j:ℕ) (G:Q j->Ζ (Q (4+n)) (Q (4+n)) ℤ) (neg:Q j->Q j),
       0<L∧0<j∧Function.Involutive neg∧(∀ i,G (neg i)=-(G i))∧(∀ i,cP L (G i))∧
       ∀ θ,away q γ θ->∃ τ:Y,0≤τ∧∀ w∈W,
        |avg (fun i=>phase (G i*ᵥ w) θ)-eA (4+n) (eY w*τ)| ≤δ:=by
@@ -11215,10 +11216,10 @@ lemma main:H1->H2->OMA.ek.H2:=by
    obtain ⟨h,J,R,hh,hJ,n3,DJ,hr⟩:=LD n hn W hw e he
    have:NeZero J:=⟨hJ.ne'⟩
    let W4:=W.image eU
-   have w4 (w:Fin 4->ℤ) (h:w∈W4):w≠0:=by obtain ⟨v,hv,rfl⟩:=mem_image.mp h;exact hw v hv
+   have w4 (w:Q 4->ℤ) (h:w∈W4):w≠0:=by obtain ⟨v,hv,rfl⟩:=mem_image.mp h;exact hw v hv
    obtain ⟨q,C,hq,hC,ar⟩:=shell W4 w4 e he
-   let A:Ζ (Fin J) (Fin (4+n)) ℤ:=
-    Matrix.of (fun i s=>R i s (ϐ (Sum.inl (0:Fin 4))))
+   let A:Ζ (Q J) (Q (4+n)) ℤ:=
+    Matrix.of (fun i s=>R i s (ϐ (Sum.inl (0:Q 4))))
    obtain ⟨D,hD,aaT,hV,split⟩:=vT A (e*J) DJ
    obtain ⟨K,hK,HW⟩:=vS n R
    obtain ⟨H6,N6,Ha⟩:=Fq n hn W hw e he
@@ -11235,13 +11236,13 @@ lemma main:H1->H2->OMA.ek.H2:=by
    intro θ good
    rcases split q hq θ γ (C/p) err good with near|few
    ·obtain ⟨z,hz⟩:=near
-    let fB (s:Fin (4+n)):=θ s-(z s:Y);let u (s:Fin (4+n)):=(p:Y)*fB s;refine ⟨(h:Y)*Real.sqrt (eV u),by positivity,?_⟩;intro w k5;have h4:eU w∈W4:=mem_image_of_mem _ k5;have shifted:avg (fun i=>phase (G i*ᵥ w) θ)=avg (fun i=>phase (G i*ᵥ w) fB):=by congr 1;funext i;exact (wv _ z θ).symm
-    rw [shifted,repr];have Ux (i:Fin J):
+    let fB (s:Q (4+n)):=θ s-(z s:Y);let u (s:Q (4+n)):=(p:Y)*fB s;refine ⟨(h:Y)*Real.sqrt (eV u),by positivity,?_⟩;intro w k5;have h4:eU w∈W4:=mem_image_of_mem _ k5;have shifted:avg (fun i=>phase (G i*ᵥ w) θ)=avg (fun i=>phase (G i*ᵥ w) fB):=by congr 1;funext i;exact (wv _ z θ).symm
+    rw [shifted,repr];have Ux (i:Q J):
        |Real.cos (p*pairing (ko w) (ko (pull (R i) fB)))*
         avg (fun j=>phase (ky (x j)*ᵥ eU w) (eU (pull (R i) fB)))-
         comparison w (pull (R i) u)| ≤e:=by
       let b:=eU (pull (R i) fB)
-      let s:Fin 4->Y:=fun l=>(p:Y)*b l
+      let s:Q 4->Y:=fun l=>(p:Y)*b l
       have hs:eV s=(p:Y)^2*eV b:=by simp [s,eV,wV,ew]
       have AI:eV fB≤aaT*(C/p)^2:=hz
       have bound:=(HW i fB).trans (eu AI hK.le)
@@ -11268,13 +11269,13 @@ lemma main:H1->H2->OMA.ek.H2:=by
    ·refine ⟨H6,N6,?_⟩
     intro w k5;have h4:eU w∈W4:=mem_image_of_mem _ k5;let B:=Finset.univ.filter (fun j=>∃ z:ℤ,
       ((∑ i,(A j i:Y)*θ i)-(z:Y)/q)^2≤(C/p)^2)
-    let val (i:Fin J):=Real.cos (p*pairing (ko w) (ko (pull (R i) θ)))*
+    let val (i:Q J):=Real.cos (p*pairing (ko w) (ko (pull (R i) θ)))*
       avg (fun j=>phase (ky (x j)*ᵥ eU w) (eU (pull (R i) θ)))
-    have upper (i:Fin J): |val i| ≤1:=by
+    have upper (i:Q J): |val i| ≤1:=by
       dsimp only [val];rw [oe];exact (SE (Real.abs_cos_le_one _) (qQ _ 1 (fun _=>Real.abs_cos_le_one _))
        (nR _) Zr).trans_eq (A_ _)
-    have sm (i:Fin J) (hi:i∉B): |val i| ≤e:=by
-      have far (z:Fin 4->ℤ):(C/(p:Y))^2≤eV (fun s=>eU (pull (R i) θ) s-(z s:Y)/q):=by
+    have sm (i:Q J) (hi:i∉B): |val i| ≤e:=by
+      have far (z:Q 4->ℤ):(C/(p:Y))^2≤eV (fun s=>eU (pull (R i) θ) s-(z s:Y)/q):=by
        have h0:(C/(p:Y))^2≤((∑ l,(A i l:Y)*θ l)-(z 0:Y)/q)^2:=by by_contra! hh;exact hi (Finset.mem_filter.mpr ⟨mem_univ _,z 0,hh.le⟩)
        exact h0.trans (zy (s:=univ)
         (f:=fun s=>(eU (pull (R i) θ) s-(z s:Y)/q)^2) (fun _ _=>eF _) (mem_univ 0))
@@ -11288,9 +11289,9 @@ lemma main:H1->H2->OMA.ek.H2:=by
    intro d hd
    obtain ⟨n,rfl⟩:∃ n:ℕ,d=4+n:=⟨d-4,by omega⟩
    intro W δ kQ first
-   have hw (w:Fin (4+n)->ℤ) (h:w∈W):eU w≠0:=by
+   have hw (w:Q (4+n)->ℤ) (h:w∈W):eU w≠0:=by
     obtain ⟨i,hi,hn⟩:=first w h
-    let k:Fin 4:=⟨i.val,hi⟩;have eq:ϐ (Sum.inl k)=i:=WI rfl;intro z;have he:=IV z k;exact hn (by simpa only [eU,eq,VA] using he)
+    let k:Q 4:=⟨i.val,hi⟩;have eq:ϐ (Sum.inl k)=i:=WI rfl;intro z;have he:=IV z k;exact hn (by simpa only [eU,eq,VA] using he)
    obtain ⟨q,hq,h⟩:=zK hD hS n (by omega) W hw δ kQ
    refine ⟨q,hq,?_⟩
    intro γ sX
@@ -11301,24 +11302,24 @@ lemma main:H1->H2->OMA.ek.H2:=by
    refine ⟨τ,ht,?_⟩
    intro w k5
    simpa only [avg,g_,phase,pairing,eA,eY,eV] using hw w k5
-  let kB (w:Fin 4->ℤ):Ζ (Fin 4) (Fin 4) ℤ:=
+  let kB (w:Q 4->ℤ):Ζ (Q 4) (Q 4) ℤ:=
    !![w 0,-w 1,-w 2,-w 3;
      w 1,w 0,w 3,-w 2;
      w 2,-w 3,w 0,w 1;
      w 3,w 2,-w 1,w 0]
-  have tO (w x:Fin 4->ℤ):
+  have tO (w x:Q 4->ℤ):
     ky x*ᵥ w=kB w*ᵥ x:=by
    funext i
    fin_cases i<;>simp [ky,kB,Matrix.mulVec,dotProduct,Wm]<;>ring
-  have fR {K:Type} [CommRing K] (w:Fin 4->ℤ) (u:Fin 4->K):
+  have fR {K:Type} [CommRing K] (w:Q 4->ℤ) (u:Q 4->K):
     (∑ i,((((kB w)ᵀ.map (Int.castRingHom K))*ᵥ u) i)^2)=
       (∑ i,(w i:K)^2)*(∑ i,(u i)^2):=by
    simp [kB,Matrix.mulVec,dotProduct,Wm,Matrix.transpose_apply]
    ring
-  have fS (w:Fin 4->ℤ) (u:Fin 4->Y):
+  have fS (w:Q 4->ℤ) (u:Q 4->Y):
     eV (pull (kB w) u)=eV (fun i=>(w i:Y))*eV u:=by
    exact fR w u
-  have fM (w:Fin 4->ℤ) (hw:w≠0):
+  have fM (w:Q 4->ℤ) (hw:w≠0):
     Ο (((kB w)ᵀ.map (Int.castRingHom ℚ)).mulVec):=by
    intro x y h
    have hzero:(((kB w)ᵀ.map (Int.castRingHom ℚ))*ᵥ (x-y))=0:=by rw [Matrix.mulVec_sub,h,X0]
@@ -11339,7 +11340,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
    classical
    intro W hW e he;obtain ⟨q,C,hq,hC,estimates⟩:=hs e he;obtain ⟨D,hD,K,hK,N8⟩:=pG (fun w:W=>(kB w.val)ᵀ)
     (fun w=>fM w.val (hW w.val w.property))
-   refine ⟨D*q,Real.sqrt K*C,Sx hD hq,mul_pos (Real.sqrt_pos.mpr hK) hC, ?_⟩;intro T M;let L:Y:=∑ w∈W,eV (fun i=>(w i:Y));obtain ⟨p,N,x,hM,hp,hN,bB,LJ,LK⟩:=estimates (L*max T 0) M;have DE (w:Fin 4->ℤ) (θ:Fin 4->Y):
+   refine ⟨D*q,Real.sqrt K*C,Sx hD hq,mul_pos (Real.sqrt_pos.mpr hK) hC, ?_⟩;intro T M;let L:Y:=∑ w∈W,eV (fun i=>(w i:Y));obtain ⟨p,N,x,hM,hp,hN,bB,LJ,LK⟩:=estimates (L*max T 0) M;have DE (w:Q 4->ℤ) (θ:Q 4->Y):
       avg (fun j=>phase (ky (x j)*ᵥ w) θ)=a5 x (pull (kB w) θ):=by
     simp_rw [tO,fl]
     rfl
@@ -11394,7 +11395,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   have LM:m≤p:=((w_ _ _).trans (uD _ _)).trans hp
   have W1:3≤p:=((uD _ _).trans (uD _ _)).trans hp
   let S:=↥(uj p)
-  let x (i:Fin (Fintype.card S)):=n9 ((Ϛ S).symm i).val
+  let x (i:Q (Fintype.card S)):=n9 ((Ϛ S).symm i).val
   have Rn:0<Fintype.card S:=Fintype.card_pos_iff.mpr
    (by obtain ⟨z,hz⟩:=i1 p prime.pos;exact ⟨⟨z,hz⟩⟩)
   refine ⟨p,Fintype.card S,x,hm.trans_le (by exact_mod_cast LM),prime.pos,Rn,?_,?_⟩
@@ -11416,7 +11417,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
       (∫ u in (-1:Y)..1,g u)
   exact eventually_atTop.mp (by simpa only [Real.norm_eq_abs,norm_zero] using
    limit.norm.eventually_le_const (by simpa using he:‖(0:Y)‖<e))
- let dB:=Ζ (Fin 4) (Fin 4) ℤ;let wQ (B:dB) (u:c8):c8:=fun i=>∑ j,(B j i:Y)*u j
+ let dB:=Ζ (Q 4) (Q 4) ℤ;let wQ (B:dB) (u:c8):c8:=fun i=>∑ j,(B j i:Y)*u j
  let aQ {I:Type} [Fintype I] (f:I->Y):Y:=
   (1/(Fintype.card I:Y))*∑ i,f i
  let cR (B:dB) (m:ℕ) (u v:c8):Y:=
@@ -11424,7 +11425,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
  let z2 (B:dB) (m:ℕ):Prop:=
   B.transpose *B=(m:ℤ)^2•1∧B*B.transpose=(m:ℤ)^2•1
  let jG:Prop:=∀ T:Y,0<T->∀ e:Y,0<e→
-  ∃ (m J:ℕ) (B:Fin J->dB),0< m∧0<J∧(∀ i,z2 (B i) m)∧
+  ∃ (m J:ℕ) (B:Q J->dB),0< m∧0<J∧(∀ i,z2 (B i) m)∧
    ∀ (u v:c8),kJ u≤T->kJ v=1→
     |aQ (fun i=>cR (B i) m u v)-cb (Real.sqrt (kJ u))| ≤e
  have rY {ι:Type} [Fintype ι] (r:ι->ℚ):
@@ -11475,9 +11476,9 @@ lemma main:H1->H2->OMA.ek.H2:=by
    exact rZ m (A:=(aaO k).val) (C:=(aaO k).valᵀ)
     (scale k) (fun i j=>scale k j i) (by simpa only [Matrix.star_eq_conjTranspose,Matrix.conjTranspose_eq_transpose_of_trivial] using (aaO k).property.2)
  have qy (shell:∀ (T e:Y),0<T->0<e→
-   ∃ n:ℕ,0<n∧∃ aaO:Fin n->Α (Fin 4) Y,
+   ∃ n:ℕ,0<n∧∃ aaO:Q n->Α (Q 4) Y,
     (∀ i k j,∃ q:ℚ,(aaO i).val k j=(q:Y))∧
-    ∀ u v:Fin 4->Y,kJ u≤T->kJ v=1→
+    ∀ u v:Q 4->Y,kJ u≤T->kJ v=1→
       |(n:Y)⁻¹*∑ i,Real.cos (2*V*(∑ k,u k*((aaO i).val*ᵥ v) k))-
        cb (Real.sqrt (kJ u))| ≤e):jG:=by
   intro T hT e he
@@ -11487,7 +11488,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   refine ⟨m,N,B,hm,hN,fun i=>⟨Hd i,Ft i⟩, ?_⟩
   intro u v hu hv
   have Rp:(0:Y)< m:=by exact_mod_cast hm
-  have component (i:Fin N) (j:Fin 4):
+  have component (i:Q N) (j:Q 4):
     (∑ k,(B i j k:Y)*v k)/(m:Y)=((aaO i).val*ᵥ v) j:=by
    apply (Z_ Rp.ne').mpr
    change (∑ k,(B i j k:Y)*v k)=(∑ k,(aaO i).val j k*v k)*(m:Y)
@@ -11496,35 +11497,35 @@ lemma main:H1->H2->OMA.ek.H2:=by
    intro k _
    rw [entries];ring
   simpa only [aQ,g_,UC,cR,component] using bound u v hu hv
- let oE (u:Fin 4->Y):Y:=∑ i,(u i)^2;let qS (B:Ζ (Fin 4) (Fin 4) ℤ) (u:Fin 4->Y) (i:Fin 4):Y:=
+ let oE (u:Q 4->Y):Y:=∑ i,(u i)^2;let qS (B:Ζ (Q 4) (Q 4) ℤ) (u:Q 4->Y) (i:Q 4):Y:=
   ∑ j,(B j i:Y)*u j
- let m8 (B:Ζ (Fin 4) (Fin 4) ℤ):Ζ (Fin 4) (Fin 4) Y:=
+ let m8 (B:Ζ (Q 4) (Q 4) ℤ):Ζ (Q 4) (Q 4) Y:=
   fun i j=>(B i j:Y)
- have vV {B D:Ζ (Fin 4) (Fin 4) ℤ} {m:ℕ}
-   (h:B*D=(m:ℤ)^2•(1:Ζ (Fin 4) (Fin 4) ℤ)):
-   m8 B*m8 D=(m:Y)^2•(1:Ζ (Fin 4) (Fin 4) Y):=by
+ have vV {B D:Ζ (Q 4) (Q 4) ℤ} {m:ℕ}
+   (h:B*D=(m:ℤ)^2•(1:Ζ (Q 4) (Q 4) ℤ)):
+   m8 B*m8 D=(m:Y)^2•(1:Ζ (Q 4) (Q 4) Y):=by
   ext i j
   change (∑ k,(B i k:Y)*(D k j:Y))=_
-  have hh:=congrArg (fun A:Ζ (Fin 4) (Fin 4) ℤ=>A i j) h
+  have hh:=congrArg (fun A:Ζ (Q 4) (Q 4) ℤ=>A i j) h
   change (B*D) i j=_ at hh
   by_cases e:i=j
   ·subst j
    simp [Matrix.mul_apply,m8,c_] at hh ⊢;exact_mod_cast hh
   ·simp [Matrix.mul_apply,m8,c_,e] at hh ⊢
    exact_mod_cast hh
- have Bh {B:Ζ (Fin 4) (Fin 4) ℤ} {m:ℕ}
-   (h:B*B.transpose=(m:ℤ)^2•(1:Ζ (Fin 4) (Fin 4) ℤ))
-   (u:Fin 4->Y):oE (qS B u)=(m:Y)^2* oE u:=by
+ have Bh {B:Ζ (Q 4) (Q 4) ℤ} {m:ℕ}
+   (h:B*B.transpose=(m:ℤ)^2•(1:Ζ (Q 4) (Q 4) ℤ))
+   (u:Q 4->Y):oE (qS B u)=(m:Y)^2* oE u:=by
   let R:=m8 B
   have hr:R*R.transpose=(m:Y)^2•1:=vV h
-  have H8 (v:Fin 4->Y):oE v=dotProduct v v:=by simp [oE,dotProduct,Qx]
+  have H8 (v:Q 4->Y):oE v=dotProduct v v:=by simp [oE,dotProduct,Qx]
   rw [H8,H8]
   change (R.transpose *ᵥ u) ⬝ᵥ (R.transpose *ᵥ u)=_
   rw [Matrix.dotProduct_mulVec,Matrix.vecMul_transpose,Matrix.mulVec_mulVec,hr,
    Matrix.smul_mulVec,Matrix.one_mulVec,XW,c_]
- have tP {B:Ζ (Fin 4) (Fin 4) ℤ} {m:ℕ}
-   (left:B.transpose*B=(m:ℤ)^2•(1:Ζ (Fin 4) (Fin 4) ℤ))
-   (z:Fin 4->ℤ):(∑ j,((B*ᵥ z) j)^2)=(m:ℤ)^2*(∑ j,(z j)^2):=by
+ have tP {B:Ζ (Q 4) (Q 4) ℤ} {m:ℕ}
+   (left:B.transpose*B=(m:ℤ)^2•(1:Ζ (Q 4) (Q 4) ℤ))
+   (z:Q 4->ℤ):(∑ j,((B*ᵥ z) j)^2)=(m:ℤ)^2*(∑ j,(z j)^2):=by
   have trans:(B*ᵥ z) ᵥ*B=B.transpose *ᵥ (B*ᵥ z):=by simpa only [Matrix.transpose_transpose] using Matrix.vecMul_transpose B.transpose (B*ᵥ z)
   calc
    _=(B*ᵥ z) ⬝ᵥ (B*ᵥ z):=by simp [dotProduct,Qx]
@@ -11532,19 +11533,19 @@ lemma main:H1->H2->OMA.ek.H2:=by
     rw [Matrix.dotProduct_mulVec,trans,Matrix.mulVec_mulVec,left,
       Matrix.smul_mulVec,Matrix.one_mulVec,XW,c_]
     simp [dotProduct,Qx]
- have r0 {B:Ζ (Fin 4) (Fin 4) ℤ} {m:ℕ} (hm:0< m)
-   (left:B.transpose*B=(m:ℤ)^2•(1:Ζ (Fin 4) (Fin 4) ℤ))
-   (right:B*B.transpose=(m:ℤ)^2•(1:Ζ (Fin 4) (Fin 4) ℤ))
-   {C q p:Y} (hq:0<q) (hp:0<p) (θ:Fin 4->Y)
-   (far:∀ z:Fin 4->ℤ,(C/((m:Y)*p))^2≤oE (fun i=>θ i-(z i:Y)/((m:Y)^2*q))):
-   ∀ v:Fin 4->ℤ,(C/p)^2≤oE (fun i=>qS B θ i-(v i:Y)/q):=by
+ have r0 {B:Ζ (Q 4) (Q 4) ℤ} {m:ℕ} (hm:0< m)
+   (left:B.transpose*B=(m:ℤ)^2•(1:Ζ (Q 4) (Q 4) ℤ))
+   (right:B*B.transpose=(m:ℤ)^2•(1:Ζ (Q 4) (Q 4) ℤ))
+   {C q p:Y} (hq:0<q) (hp:0<p) (θ:Q 4->Y)
+   (far:∀ z:Q 4->ℤ,(C/((m:Y)*p))^2≤oE (fun i=>θ i-(z i:Y)/((m:Y)^2*q))):
+   ∀ v:Q 4->ℤ,(C/p)^2≤oE (fun i=>qS B θ i-(v i:Y)/q):=by
   intro v
   let R:=m8 B
-  let w (i:Fin 4):Y:=v i
+  let w (i:Q 4):Y:=v i
   let z:=B*ᵥ v
   have mr:0<(m:Y):=by exact_mod_cast hm
   have hl:R.transpose *R=(m:Y)^2•1:=vV left
-  have Oa (i:Fin 4):(z i:Y)=(R*ᵥ w) i:=by simp [z,R,w,Matrix.mulVec,dotProduct,m8]
+  have Oa (i:Q 4):(z i:Y)=(R*ᵥ w) i:=by simp [z,R,w,Matrix.mulVec,dotProduct,m8]
   let x:=θ-(((m:Y)^2*q)⁻¹•(R*ᵥ w))
   have hx:(fun i=>θ i-(z i:Y)/((m:Y)^2*q))=x:=by funext i;simp only [x,TB,y_,c_,Oa,Qi];ring
   have mapped:qS B x=fun i=>qS B θ i-(v i:Y)/q:=by
@@ -11557,16 +11558,16 @@ lemma main:H1->H2->OMA.ek.H2:=by
   calc
    (C/p)^2=(m:Y)^2*(C/((m:Y)*p))^2:=by field_simp [hp.ne',mr.ne']
    _≤_:=eu h (eF _)
- have uo (u:Fin 4->Y) (i:Fin 4):(u i)^2≤oE u:=
+ have uo (u:Q 4->Y) (i:Q 4):(u i)^2≤oE u:=
   zy (fun j _=>eF (u j)) (oI i)
  have lR {C T p q:Y} (hC:0≤C) (hp:0<p) (hq:0<q)
-   (u:Fin 4->Y) (lo:C≤Real.sqrt (oE u)) (hi:Real.sqrt (oE u)≤Real.sqrt T)
-   (Hf:2*q*max (Real.sqrt T) C≤p) (z:Fin 4->ℤ):
+   (u:Q 4->Y) (lo:C≤Real.sqrt (oE u)) (hi:Real.sqrt (oE u)≤Real.sqrt T)
+   (Hf:2*q*max (Real.sqrt T) C≤p) (z:Q 4->ℤ):
    (C/p)^2≤oE (fun i=>u i/p-(z i:Y)/q):=by
   have Ob:0≤oE u:=DB (fun i _=>eF (u i))
   by_cases hz:z=0
   ·subst z
-   have he:oE (fun i=>u i/p-((0:Fin 4->ℤ) i:Y)/q)= oE u/p^2:=by simp [oE,WJ,Tp]
+   have he:oE (fun i=>u i/p-((0:Q 4->ℤ) i:Y)/q)= oE u/p^2:=by simp [oE,WJ,Tp]
    rw [he,WJ];apply kI _ (eF _);exact (VJ hC lo 2).trans_eq (Real.sq_sqrt Ob)
   ·obtain ⟨i,UA⟩:∃ i,z i≠0:=by
     by_contra! h;exact hz (funext h)
@@ -11611,15 +11612,15 @@ lemma main:H1->H2->OMA.ek.H2:=by
   simp only [aQ,<-ew]
   rw [iP]
   ring
- let qh {J N:ℕ} (B:Fin J->dB) (x:Fin N->bQ) (k:Fin (J*N)):bQ:=
+ let qh {J N:ℕ} (B:Q J->dB) (x:Q N->bQ) (k:Q (J*N)):bQ:=
   let ij:=finProdFinEquiv.symm k
   B ij.1*ᵥ x ij.2
- have lS {J N:ℕ} (B:Fin J->dB) (x:Fin N->bQ) (θ:c8):
+ have lS {J N:ℕ} (B:Q J->dB) (x:Q N->bQ) (θ:c8):
    a5 (qh B x) θ=
    aQ (fun i=>aQ (fun j=>dL (B i*ᵥ x j) θ)):=by
-  let f (ij:Fin J×Fin N):=dL (B ij.1*ᵥ x ij.2) θ
+  let f (ij:Q J×Q N):=dL (B ij.1*ᵥ x ij.2) θ
   have eq:=finProdFinEquiv.symm.sum_comp f
-  change (1/(Fintype.card (Fin (J*N)):Y))*(∑ k,f (finProdFinEquiv.symm k))=_
+  change (1/(Fintype.card (Q (J*N)):Y))*(∑ k,f (finProdFinEquiv.symm k))=_
   rw [eq,kM]
   simp only [aQ,g_,m_,← ew]
   dsimp [f]
@@ -11636,7 +11637,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   apply b_ rfl
   intro j _
   ring
- have pH {J N:ℕ} (B:Fin J->dB) (x:Fin N->bQ) (θ:c8):
+ have pH {J N:ℕ} (B:Q J->dB) (x:Q N->bQ) (θ:c8):
    a5 (qh B x) θ=aQ (fun i=>a5 x (wQ (B i) θ)):=by
   rw [lS]
   simp only [a5,aQ,BU]
@@ -11656,7 +11657,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   have hR:(∑ j,(z j:Y)^2)=(p:Y)^2:=by exact_mod_cast hn
   simp only [kJ,WJ,← Tp,hR]
   exact eaa (by positivity)
- have uL {m p J N:ℕ} (B:Fin J->dB) (x:Fin N->bQ)
+ have uL {m p J N:ℕ} (B:Q J->dB) (x:Q N->bQ)
    (hp:0<p) (hN:0<N) (sphere:cQ p x) (u:c8) {e:Y}
    (LP:∀ v:c8,kJ v=1→
     |aQ (fun i=>cR (B i) m u v)-cb (Real.sqrt (kJ u))| ≤e):
@@ -11666,14 +11667,14 @@ lemma main:H1->H2->OMA.ek.H2:=by
   simp only [m_,vX]
   rw [vW]
   exact tQ (fun j=>LP _ (wY hp (x j) (sphere j)))
- have pY {J N m p:ℕ} (B:Fin J->dB) (x:Fin N->bQ)
+ have pY {J N m p:ℕ} (B:Q J->dB) (x:Q N->bQ)
    (gram:∀ i,z2 (B i) m) (sphere:cQ p x):
    cQ (m*p) (qh B x):=by
   intro k
   let ij:=finProdFinEquiv.symm k
   change (∑ j,(((B ij.1)*ᵥ (x ij.2)) j)^2)=_
   rw [tP (gram ij.1).1,sphere ij.2,m_,wV]
- have uM {J N m p q:ℕ} {C e:Y} (B:Fin J->dB) (x:Fin N->bQ)
+ have uM {J N m p q:ℕ} {C e:Y} (B:Q J->dB) (x:Q N->bQ)
    (hm:0< m) (hp:0<p) (hJ:0<J) (hq:0<q)
    (gram:∀ i,z2 (B i) m) (raw:∀ θ,lP q C p θ-> |a5 x θ| ≤e)
    (θ:c8) (far:lP (m^2*q) C (m*p) θ): |a5 (qh B x) θ| ≤e:=by
@@ -11685,7 +11686,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   apply r0 hm (gram i).1 (gram i).2 (by exact_mod_cast hq) (by exact_mod_cast hp)
   intro z
   simpa only [m_,Yd,kJ,oE] using far z
- have i2 {J N m p q:ℕ} {C T e:Y} (B:Fin J->dB) (x:Fin N->bQ)
+ have i2 {J N m p q:ℕ} {C T e:Y} (B:Q J->dB) (x:Q N->bQ)
    (hm:0< m) (hp:0<p) (hJ:0<J) (hq:0<q) (hC:0≤C)
    (gram:∀ i,z2 (B i) m) (raw:∀ θ,lP q C p θ-> |a5 x θ| ≤e)
    (u:c8) (lo:C≤Real.sqrt (kJ u)) (hi:kJ u≤T)
@@ -11696,7 +11697,7 @@ lemma main:H1->H2->OMA.ek.H2:=by
   rw [pH]
   apply dG
   intro i
-  let v (k:Fin 4):=qS (B i) u k/(m:Y)
+  let v (k:Q 4):=qS (B i) u k/(m:Y)
   have norm:oE v=kJ u:=calc
    _= oE (qS (B i) u)/(m:Y)^2:=by simp [oE,v,WJ,Tp]
    _=_:=by change oE (qS (B i) u)/(m:Y)^2= oE u;rw [Bh (gram i).2];field_simp [mr]
@@ -11750,20 +11751,20 @@ section
 open MeasureTheory Matrix Set Filter TopologicalSpace WithLp
 open scoped InnerProductSpace
 namespace aE.Child
-def kJ (u:(Fin 4->Y)):Y:=∑ i,(u i)^2
+def kJ (u:(Q 4->Y)):Y:=∑ i,(u i)^2
 def cb (r:Y):Y:=
  (∫ x in (-1:Y)..1,Real.cos (2*V*r*x)*(1-x^2)^(((4:Y)-3)/2))/
  (∫ x in (-1:Y)..1,(1-x^2)^(((4:Y)-3)/2))
-abbrev E4:=ο Y (Fin 4)
-abbrev O4:=Α (Fin 4) Y
+abbrev E4:=ο Y (Q 4)
+abbrev O4:=Α (Q 4) Y
 def oJ:(E4≃ₗᵢ[Y] E4)≃*O4:=
- let h:=(ύ (𝕜:=Y) (n:=Fin 4)).symm
- let e:(E4→L[Y] E4)≃⋆*Ζ (Fin 4) (Fin 4) Y:=
+ let h:=(ύ (𝕜:=Y) (n:=Q 4)).symm
+ let e:(E4→L[Y] E4)≃⋆*Ζ (Q 4) (Q 4) Y:=
   {h.toAlgEquiv.toRingEquiv.toMulEquiv with map_star' :=h.map_star' }
  Unitary.linearIsometryEquiv.symm.trans (Unitary.mapEquiv e).toMulEquiv
 lemma oF (e:E4≃ₗᵢ[Y] E4) (x:E4):
   ύ (𝕜:=Y) (oJ e).val x=e x:=by
- let h:=ύ (𝕜:=Y) (n:=Fin 4)
+ let h:=ύ (𝕜:=Y) (n:=Q 4)
  change h (h.symm _) x=_
  rw [VF]
  rfl
@@ -11783,15 +11784,15 @@ lemma sM [Ϗ O4] [ϗ O4]
   refine ⟨e.continuous.measurable, ?_⟩;change Measure.map e (Measure.map orbit μ)=Measure.map orbit μ;rw [Xh e.continuous.measurable hc.measurable,show e∘orbit=
     orbit∘(fun A=>H*A) from funext eq,
    <-Xh hc.measurable (by fun_prop),Y9]
- have h:=aY.a4 (0:Fin 4) (by decide) ν hs hi
+ have h:=aY.a4 (0:Q 4) (by decide) ν hs hi
   (2*V) u
  change (∫ x,Real.cos (2*V*inner Y u x) ∂μ.map orbit)=_ at h
  rw [Y6 hc.measurable.aemeasurable (by fun_prop)] at h
  exact h
 lemma j6 (T e:Y) (W3:0<T) (he:0<e):
-  ∃ n:ℕ,0<n∧∃ aaO:Fin n->Α (Fin 4) Y,
+  ∃ n:ℕ,0<n∧∃ aaO:Q n->Α (Q 4) Y,
    (∀ i k j,∃ q:ℚ,(aaO i).val k j=(q:Y))∧
-   ∀ u v:Fin 4->Y,kJ u≤T->kJ v=1→
+   ∀ u v:Q 4->Y,kJ u≤T->kJ v=1→
     |(n:Y)⁻¹*∑ i,Real.cos (2*V*(∑ k,u k*((aaO i).val*ᵥ v) k))-
      cb (Real.sqrt (kJ u))| ≤e:=by
  classical
@@ -11819,7 +11820,7 @@ lemma j6 (T e:Y) (W3:0<T) (he:0<e):
  intro u v hu hv
  let U:E4:=toLp 2 u
  let aaT:E4:=toLp 2 v
- have normSq (w:Fin 4->Y):‖(toLp 2 w:E4)‖=Real.sqrt (kJ w):=by dsimp only [kJ];rw [← fW (toLp 2 w),Real.sqrt_sq (qv _)]
+ have normSq (w:Q 4->Y):‖(toLp 2 w:E4)‖=Real.sqrt (kJ w):=by dsimp only [kJ];rw [← fW (toLp 2 w),Real.sqrt_sq (qv _)]
  have hU:U∈ball:=by change dist (toLp 2 u) (0:E4)≤Real.sqrt T;rw [Xi,normSq];exact Real.sqrt_le_sqrt hu
  have hV:‖aaT‖=1:=by simpa [aaT,normSq,hv]
  have UD:aaT∈sphere:=by change dist aaT (0:E4)=1;simpa only [Xi] using hV
@@ -11905,7 +11906,7 @@ lemma f9 {a b c d:K}
   (a=c∧b=d)∨(a=d∧b=c):=by
  have cross:(a+b)*(c*d)=(c+d)*(a*b):=by field_simp [ha,hb,hc,hd] at hrec;linear_combination hrec
  rw [← hs] at cross
- have prod:c*d=a*b:=n8 hn cross
+ have prod:=n8 hn cross
  have roots:(a-c)*(a-d)=0:=by linear_combination a*hs+prod
  rcases mul_eq_zero.mp roots with hit | hit
  ·left
@@ -12129,9 +12130,9 @@ lemma zN {m n:ℕ} (hm:0< m) (hn:0<n) (cop:m.Coprime n)
   have eq:=congrArg (Int.castRingHom (O n)) oo;have inv:(m:O n)*(r:O n)=1:=by simpa using eq
   exact (IsUnit.mul_iff.mp (inv▸Zb)).2
  let e:=ϓ cop
- have im:IsUnit (e a):=ha.map e.toMonoidHom
- have left:IsUnit (e a).1:=im.map (MonoidHom.fst _ _)
- have right:IsUnit (e a).2:=im.map (MonoidHom.snd _ _)
+ have im:=ha.map e.toMonoidHom
+ have left:=im.map (MonoidHom.fst _ _)
+ have right:=im.map (MonoidHom.snd _ _)
  rw [BW cop r s oo,JI]
  exact SE (hA _ _ (sm.mul left)) (hB _ _ (rn.mul right)) (qv _)
   ((qv _).trans (hA _ 0 (sm.mul left)))
@@ -12180,12 +12181,12 @@ lemma lT (h:Odd q) (s:(O q)ˣ) (b:O q):
  simp only [aH,kY,phase,x9,<-N5]
  congr 1
  exact PU (Equiv.addRight t) (fun x:O q=>ώ ((s:O q)*x^2))
-def wR (h:Odd q) (b:Fin 4->O q):O q:=
+def wR (h:Odd q) (b:Q 4->O q):O q:=
  -(∑ i,b i^2)*(qb h)^2
 lemma pZ (h:Odd q)
   (fourth:∀ s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
-  (s:(O q)ˣ) (b:Fin 4->O q):
-  ∏ i:Fin 4,aH q s (b i)=
+  (s:(O q)ˣ) (b:Q 4->O q):
+  ∏ i:Q 4,aH q s (b i)=
    (q:ℂ)^2*ώ (wR h b*(↑(s⁻¹):O q)):=by
  simp_rw [lT h s]
  rw [Qw]
@@ -12270,12 +12271,12 @@ lemma lU (H L:ℕ) [NeZero H] [NeZero L] (a b:O (H*L)):
  let S:= oS H L a b
  have hL:=Uy (NeZero.ne L)
  have UE (u:S):D (u.val:O (H*L))∈T:=by obtain h:=(mem_filter.mp u.property).2;have red:=(xI H L _).mp h;simp only [aaY,KU,map_pow,Zp] at red;exact mem_filter.mpr ⟨mem_univ _,u.val.isUnit.map D,red⟩
- let f (u:S):T×Fin H:=
+ let f (u:S):T×Q H:=
   (⟨D (u.val:O (H*L)),UE u⟩,
    ⟨(u.val:O (H*L)).val/L,(Nat.div_lt_iff_lt_mul hL).mpr (VO _)⟩)
  have f_inj:Ο f:=by
-  intro u v h;have hc:D (u.val:O (H*L))=D (v.val:O (H*L)):=congrArg (fun z:T×Fin H=>z.1.val) h;have hd:(u.val:O (H*L)).val/L=(v.val:O (H*L)).val/L:=
-   congrArg (fun z:T×Fin H=>z.2.val) h
+  intro u v h;have hc:=congrArg (fun z:T×Q H=>z.1.val) h;have hd:(u.val:O (H*L)).val/L=(v.val:O (H*L)).val/L:=
+   congrArg (fun z:T×Q H=>z.2.val) h
   have comp (x:O (H*L)):(D x).val=x.val % L:=by
    calc
     _=(D (x.val:O (H*L))).val:=by rw [U9]
@@ -12392,7 +12393,7 @@ lemma sN (A ε:Y) (hA:1≤A) (hε:0<ε):
  have growth:Tendsto (fun n:ℕ=>(n:Y)^ε) atTop atTop:=
   (tendsto_rpow_atTop hε).comp SU
  obtain ⟨T,hT⟩:=eventually_atTop.mp (growth.eventually_ge_atTop A)
- have H9:0<A:=yl Wp hA
+ have H9:=yl Wp hA
  refine ⟨A^T,SA H9 _,fun q hq=> ?_⟩
  let S:=q.primeFactors
  have small:S.filter (fun p=>p<T)⊆range T:=
@@ -12578,20 +12579,20 @@ namespace OMA.af
 open Finset
 def bq (q:ℕ) [NeZero q] (n:ℕ):ℂ:=
  ώ (n:O q)
-def oU (n:ℕ) [NeZero n]:Fin n≃O n where
+def oU (n:ℕ) [NeZero n]:Q n≃O n where
  toFun i:=(i.val:O n)
  invFun x:=⟨x.val,VO x⟩
  left_inv i:=WI (by simp [YL,YM i.isLt])
  right_inv:=U9
 lemma pI (q c:ℕ) [NeZero q]:
-  kY q (c:O q)=∑ i:Fin q,bq q (c*i.val^2):=by
+  kY q (c:O q)=∑ i:Q q,bq q (c*i.val^2):=by
  unfold kY
  rw [← PU (oU q)]
  apply fT rfl
  intro i _
  simp [bq,oU]
 lemma lX (m n:ℕ) (f:ℕ->ℂ):
-  ∑ x:Fin (m*n),f x.val=∑ i:Fin m,∑ j:Fin n,f (j.val+n*i.val):=by
+  ∑ x:Q (m*n),f x.val=∑ i:Q m,∑ j:Q n,f (j.val+n*i.val):=by
  rw [← PU finProdFinEquiv,kM]
  rfl
 lemma lY {q n:ℕ} [NeZero q] [NeZero n] (m x:ℕ) (hn:n=q*m):
@@ -12607,9 +12608,9 @@ lemma lY {q n:ℕ} [NeZero q] [NeZero n] (m x:ℕ) (hn:n=q*m):
  push_cast
  rw [Av]
  field_simp
-lemma y3 (q d:ℕ) [NeZero q]:∑ i:Fin q,bq q (d*i.val)=
+lemma y3 (q d:ℕ) [NeZero q]:∑ i:Q q,bq q (d*i.val)=
   if (d:O q)=0 then (q:ℂ) else 0:=by
- have eq:∑ i:Fin q,bq q (d*i.val)=
+ have eq:∑ i:Q q,bq q (d*i.val)=
    ∑ x:O q,ώ ((d:O q)*x):=by
   rw [← PU (oU q)]
   apply fT rfl
@@ -12640,18 +12641,18 @@ lemma tT (p r c:ℕ) [Fact p.Prime] [NeZero r] (ho:2<p)
  have h2:(2:O p)≠0:=by
   exact_mod_cast (E_ 2 p).not.mpr
    (Ye (by decide) ho)
- have Hg (a:Fin p):(↑(2*c*a.val):O p)=0↔a=0:=by
+ have Hg (a:Q p):(↑(2*c*a.val):O p)=0↔a=0:=by
   simp only [m_,Xu,mul_eq_zero,hc,h2,false_or];rw [E_];constructor
   ·intro hd
    apply WI;exact Nat.eq_zero_of_dvd_of_lt hd a.isLt
   ·rintro rfl
    simp
- have UK (b:Fin r):bq (p*(r*p)) (c*(p*b.val)^2)=bq r (c*b.val^2):=by rw [show c*(p*b.val)^2=(p*p)*(c*b.val^2) by ring];exact lY (p*p) _ (by ring)
+ have UK (b:Q r):bq (p*(r*p)) (c*(p*b.val)^2)=bq r (c*b.val^2):=by rw [show c*(p*b.val)^2=(p*p)*(c*b.val^2) by ring];exact lY (p*p) _ (by ring)
  rw [pI,pI,lX p (r*p) (fun x=>bq (p*(r*p)) (c*x^2))]
- have split (t:Fin p):=lX r p
+ have split (t:Q p):=lX r p
   (fun x=>bq (p*(r*p)) (c*(x+(r*p)*t.val)^2))
  simp_rw [split]
- change (∑ t:Fin p,∑ b:Fin r,∑ a:Fin p,
+ change (∑ t:Q p,∑ b:Q r,∑ a:Q p,
   bq (p*(r*p)) (c*(a.val+p*b.val+(r*p)*t.val)^2))=_
  rw [iP,ew]
  apply fT rfl
@@ -12688,7 +12689,7 @@ lemma p3 (hF:ringChar F≠2) (ψ:AddChar F ℂ) (LS:ψ≠1):
 lemma jv (hF:ringChar F≠2) (ψ:AddChar F ℂ)
   (hp:ψ.IsPrimitive) (s:F) (hs:s≠0):
   (qr ψ s 0)^4=(Fintype.card F:ℂ)^2:=by
- have he:ψ.mulShift s≠1:=hp hs
+ have he:=hp hs
  have hq:=gaussSum_sq
   ((MulChar.ringHomComp_ne_one_iff (show Ο (Int.castRingHom ℂ) from
    Int.cast_injective)).mpr (quadraticChar_ne_one hF))
@@ -12745,7 +12746,7 @@ lemma Fx (t:O q):conj (ώ t)=ώ (-t):=by change conj (ZMod.toCircle t:ℂ)=((ZMo
 lemma u7:(#(univ.filter fun x:O q=>2*x=0))≤2:=by
  classical
  have subset:(univ.filter fun x:O q=>2*x=0)⊆{0,((q/2:ℕ):O q)}:=by
-  intro x hx;have eq:-x=x:=neg_eq_iff_add_eq_zero.mpr (by simpa [two_mul] using (mem_filter.mp hx).2);rcases (ZMod.neg_eq_self_iff x).mp eq with hz | hh
+  intro x hx;have eq:=neg_eq_iff_add_eq_zero.mpr (by simpa [two_mul] using (mem_filter.mp hx).2);rcases (ZMod.neg_eq_self_iff x).mp eq with hz | hh
   ·simp [hz]
   ·have val:q/2=x.val:=by omega
    simp [val]
@@ -12837,12 +12838,12 @@ lemma qz:Τ bg:=by
    _=17*(((ordProj[2] q:ℕ):Y)^(1/4:Y)*
     ((q:Y)^(1/16:Y)*(q:Y)^(-5/4+1/16:Y))):=by ring
    _=_:=by rw [← Real.rpow_add iI];norm_num
-lemma lZ (C δ:Y) (kQ:0<δ):∃ Q:ℕ,0<Q∧
-  ∀ S:Ε ℕ,(∀ q∈S,Q≤q)->(∑ q∈S,C*bg q)<δ:=by
+lemma lZ (C δ:Y) (kQ:0<δ):∃ aa2:ℕ,0<aa2∧
+  ∀ S:Ε ℕ,(∀ q∈S,aa2≤q)->(∑ q∈S,C*bg q)<δ:=by
  obtain ⟨T,hT⟩:=summable_iff_vanishing_norm.mp (qz.mul_left C) δ kQ
  refine ⟨T.sup id+1,abX _, ?_⟩
  intro S hS
- have KA:Disjoint S T:=Finset.disjoint_left.mpr fun {q} hq ht=>
+ have KA:=Finset.disjoint_left.mpr fun {q} hq ht=>
   (Nat.not_succ_le_self (T.sup id)) ((hS q hq).trans (Finset.le_sup (f:=id) ht))
  exact (VP _).trans_lt (hT S KA)
 lemma xK (p:ℕ) (hp:0<p):
@@ -12857,13 +12858,13 @@ end
 section
 namespace OMA.af
 open Finset OMA.au
-def ao (q:ℕ) [NeZero q] (t n:O q) (b:Fin 4->O q):ℂ:=
+def ao (q:ℕ) [NeZero q] (t n:O q) (b:Q 4->O q):ℂ:=
  ∑ s:(O q)ˣ,ώ (t*(↑(s⁻¹):O q))*
-  (ώ (-(s:O q)*n)*∏ i:Fin 4,aH q s (b i))
+  (ώ (-(s:O q)*n)*∏ i:Q 4,aH q s (b i))
 variable {q:ℕ} [NeZero q]
 lemma cu (h:Odd q)
   (fourth:∀ s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
-  (t n:O q) (b:Fin 4->O q):
+  (t n:O q) (b:Q 4->O q):
   ao q t n b=(q:ℂ)^2*cW q (-n) (wR h b+t):=by
  unfold ao cW
  rw [ew]
@@ -12877,7 +12878,7 @@ lemma cu (h:Odd q)
 lemma iy (h:Odd q)
   (fourth:∀ s:(O q)ˣ,(kY q s)^4=(q:ℂ)^2)
   {T:Y} (bound:aN q T)
-  (t n:O q) (hn:IsUnit n) (b:Fin 4->O q):
+  (t n:O q) (hn:IsUnit n) (b:Q 4->O q):
   ‖ao q t n b‖≤(q:Y)^2*T:=by
  rw [cu h fourth,JI,aaw,Complex.norm_natCast]
  exact eu (bound _ _ hn.neg) (eF _)
@@ -12907,13 +12908,13 @@ lemma r5 {p:ℕ} [Fact p.Prime] (d:O p):
   _=∑ x∈univ \ {(0:O p)},f x:=by rw [← er,Finset.sum_map];rfl
   _=_:=by have eq:=Finset.sum_sdiff ({(0:O p)}:Ε (O p)).subset_univ (f:=f);rw [sum_singleton,tot] at eq;simpa only [f,mul_zero,Z3] using eq_sub_of_add_eq eq
 lemma c9 (p:ℕ) [Fact p.Prime] (ki:Odd p)
-  (t:O p) (b:Fin 4->O p):
+  (t:O p) (b:Q 4->O p):
   ao p t ((p:O p)^2) b=
    (p:ℂ)^2*((if wR ki b+t=0 then (p:ℂ) else 0)-1):=by
  rw [cu ki (fun s=>g8 ki _ s.isUnit)]
  simp only [Yu,zero_pow (by decide:2≠0),neg_zero,r5]
 lemma oq (p:ℕ) [Fact p.Prime] (ki:Odd p)
-  (t:O p) (b:Fin 4->O p):
+  (t:O p) (b:Q 4->O p):
   ‖ao p t ((p:O p)^2) b‖/(p:Y)^4≤(p:Y)⁻¹:=by
  have hp:0<(p:Y):=by exact_mod_cast (Wg:p.Prime).pos
  have sY:1≤(p:Y):=by exact_mod_cast (Wg:p.Prime).one_le
@@ -12935,7 +12936,7 @@ namespace OMA.af
 open OMA.au
 lemma da (ε:Y) (hε:0<ε):
   ∃ C>(0:Y),∀ (q:ℕ) [NeZero q],Odd q→
-   ∀ t n:O q,IsUnit n->∀ b:Fin 4->O q,
+   ∀ t n:O q,IsUnit n->∀ b:Q 4->O q,
     ‖ao q t n b‖/(q:Y)^4≤C*(q:Y)^(-5/4+ε):=by
  obtain ⟨C,hC,bounds⟩:=j9 ε hε
  refine ⟨C,hC,?_⟩
@@ -12965,7 +12966,7 @@ lemma d5 {R:Type*} [CommRing R] (v u:Rˣ) (w:R):
   _=((v:R)*(↑(v⁻¹):R))*((v:R)*(w*(↑(u⁻¹):R))):=by ring
   _=_:=by rw [show (v:R)*(↑(v⁻¹):R)=1 from v.val_inv,A_]
 lemma l1 (h:m.Coprime n) (r t:ℤ)
-  (oo:(m:ℤ)*r+(n:ℤ)*t=1) (w N:O (m*n)) (b:Fin 4->O (m*n)):
+  (oo:(m:ℤ)*r+(n:ℤ)*t=1) (w N:O (m*n)) (b:Q 4->O (m*n)):
   let e:=ϓ h
   ao (m*n) w N b=
    ao m ((t:O m)^2*(e w).1) (e N).1 (fun i=>(t:O m)*(e (b i)).1)*
@@ -12981,9 +12982,9 @@ lemma l1 (h:m.Coprime n) (r t:ℤ)
  let φ:=(Units.mapEquiv e.toMulEquiv).trans MulEquiv.prodUnits
  let xL:=φ.toEquiv.trans (Equiv.prodCongr (Equiv.mulLeft ht.unit) (Equiv.mulLeft hr.unit))
  let f (u:(O m)ˣ):=ώ (((t:O m)^2*(e w).1)*(↑(u⁻¹):O m))*
-  (ώ (-(u:O m)*(e N).1)*∏ i:Fin 4,aH m u ((t:O m)*(e (b i)).1))
+  (ώ (-(u:O m)*(e N).1)*∏ i:Q 4,aH m u ((t:O m)*(e (b i)).1))
  let g (v:(O n)ˣ):=ώ (((r:O n)^2*(e w).2)*(↑(v⁻¹):O n))*
-  (ώ (-(v:O n)*(e N).2)*∏ i:Fin 4,aH n v ((r:O n)*(e (b i)).2))
+  (ώ (-(v:O n)*(e N).2)*∏ i:Q 4,aH n v ((r:O n)*(e (b i)).2))
  change _=(∑ u,f u)*(∑ v,g v)
  rw [XU,<-kM
   (fun z:(O m)ˣ ×(O n)ˣ =>f z.1*g z.2)]
@@ -13017,14 +13018,14 @@ end
 section
 open Finset
 namespace OMA.af
-lemma uc {q:ℕ} [NeZero q] (t n:O q) (b:Fin 4->O q):
+lemma uc {q:ℕ} [NeZero q] (t n:O q) (b:Q 4->O q):
   ‖ao q t n b‖≤4*(q:Y)^3:=by
  have n6:(Fintype.card (O q)ˣ:Y)≤q:=by have h:=SI _ (Zh (α:=O q));rw [ZMod.card] at h;exact_mod_cast h
  unfold ao
  apply (XP _ _).trans
  simp only [JI,Qu,JR,A_,norm_prod]
  calc
-  _≤∑ _:(O q)ˣ,∏ _:Fin 4,Real.sqrt (2*(q:Y)):=by apply kq;intro s _;apply Finset.prod_le_prod (fun _ _=>qv _);exact fun i _=>Real.le_sqrt_of_sq_le (wZ s (b i))
+  _≤∑ _:(O q)ˣ,∏ _:Q 4,Real.sqrt (2*(q:Y)):=by apply kq;intro s _;apply Finset.prod_le_prod (fun _ _=>qv _);exact fun i _=>Real.le_sqrt_of_sq_le (wZ s (b i))
   _=(Fintype.card (O q)ˣ:Y)*(2*q)^2:=by simp only [aal,N_,g_,t_,wk];rw [show 4=2*2 by rfl,WL,Real.sq_sqrt (by positivity)]
   _≤(q:Y)*(2*q)^2:=by gcongr
   _=_:=by ring
@@ -13048,9 +13049,9 @@ lemma gG {m k:ℕ} [NeZero m] [NeZero k]
   _=_:=by rw [m_,Real.mul_rpow hm.le hk.le];ring
 lemma l2 {m k:ℕ} [NeZero m] [NeZero k]
   (cop:m.Coprime k) {C ε:Y} (hC:0≤C) (hε:0≤ε)
-  (Hi:∀ t n:O k,IsUnit n->∀ b:Fin 4->O k,
+  (Hi:∀ t n:O k,IsUnit n->∀ b:Q 4->O k,
    ‖ao k t n b‖/(k:Y)^4≤C*(k:Y)^(-5/4+ε))
-  (w n:O (m*k)) (hn:IsUnit n) (b:Fin 4->O (m*k)):
+  (w n:O (m*k)) (hn:IsUnit n) (b:Q 4->O (m*k)):
   ‖ao (m*k) w n b‖/(((m*k:ℕ):Y)^4)≤
    (4*C)*(m:Y)^(1/4:Y)*((m*k:ℕ):Y)^(-5/4+ε):=by
  let r:=m.gcdA k
@@ -13061,7 +13062,7 @@ lemma l2 {m k:ℕ} [NeZero m] [NeZero k]
  rw [l1 cop r t oo]
  exact gG hC hε (uc _ _ _) (Hi _ _ UN _)
 lemma dY (ε:Y) (hε:0<ε):
-  ∃ C>(0:Y),∀ q:ℕ,∀ [NeZero q] (t n:O q),IsUnit n->∀ b:Fin 4->O q,
+  ∃ C>(0:Y),∀ q:ℕ,∀ [NeZero q] (t n:O q),IsUnit n->∀ b:Q 4->O q,
    ‖ao q t n b‖/(q:Y)^4≤C*((ordProj[2] q:ℕ):Y)^(1/4:Y)*(q:Y)^(-5/4+ε):=by
  obtain ⟨C,hC,bounds⟩:=da ε hε
  refine ⟨4*C,by positivity, ?_⟩
@@ -13073,7 +13074,7 @@ lemma dY (ε:Y) (hε:0<ε):
  have hk:Nat.Coprime 2 k:=Nat.coprime_ordCompl Uu (NeZero.ne q)
  have cop:Nat.Coprime m k:=hk.pow_left _
  have combined (q' :ℕ) [NeZero q'] (eq:q' =m*k) (T N:O q') (hN:IsUnit N)
-   (B:Fin 4->O q'):
+   (B:Q 4->O q'):
    ‖ao q' T N B‖/(q':Y)^4≤(4*C)*(m:Y)^(1/4:Y)*(q':Y)^(-5/4+ε):=by
   subst q'
   exact l2 cop hC.le hε.le (bounds k hk.odd_of_left) T N hN B
@@ -13084,13 +13085,13 @@ section
 namespace OMA.af
 open Finset Filter
 open scoped Topology
-def bH (p q:ℕ) (t:O q) (b:Fin 4->O q):Y:=
+def bH (p q:ℕ) (t:O q) (b:Q 4->O q):Y:=
  if h:q=0 then 0 else
   letI:NeZero q:=⟨h⟩
   (1+Real.log q)*(‖ao q t ((p:O q)^2) b‖/(q:Y)^4)
 lemma i5:∃ C>(0:Y),∀ (p:ℕ) [Fact p.Prime],
   Odd p->∀ (S:Ε ℕ),(∀ q∈S,0<q∧q≤p)→
-  ∀ (t:∀ q:ℕ,O q) (b:∀ q:ℕ,Fin 4->O q),
+  ∀ (t:∀ q:ℕ,O q) (b:∀ q:ℕ,Q 4->O q),
    (∑ q∈S,bH p q (t q) (b q))≤
     (∑ q∈S,C*bg q)+17*(p:Y)^(-15/16:Y):=by
  obtain ⟨C,hC,coeff⟩:=dY (1/16:Y) (by norm_num)
@@ -13111,19 +13112,19 @@ lemma i5:∃ C>(0:Y),∀ (p:ℕ) [Fact p.Prime],
     exact (eu h iF).trans_eq (by unfold bg;ring)
   _≤_:=by rw [Tr];refine Y0 GO ?_;change (∑ q∈S,if q=p then E else 0)≤E;by_cases UO:p∈S<;>simp [UO,hE]
 lemma iz (δ:Y) (kQ:0<δ):
-  ∃ Q:ℕ,0<Q∧∀ (p:ℕ) [Fact p.Prime],Odd p->Q≤p→
-   ∀ (S:Ε ℕ),(∀ q∈S,Q≤q∧q≤p)→
-   ∀ (t:∀ q:ℕ,O q) (b:∀ q:ℕ,Fin 4->O q),
+  ∃ aa2:ℕ,0<aa2∧∀ (p:ℕ) [Fact p.Prime],Odd p->aa2≤p→
+   ∀ (S:Ε ℕ),(∀ q∈S,aa2≤q∧q≤p)→
+   ∀ (t:∀ q:ℕ,O q) (b:∀ q:ℕ,Q 4->O q),
     (∑ q∈S,bH p q (t q) (b q))<δ:=by
  obtain ⟨C,_,bound⟩:=i5
- obtain ⟨Q,hQ,tail⟩:=lZ C (δ/2) (by linarith)
+ obtain ⟨aa2,hQ,tail⟩:=lZ C (δ/2) (by linarith)
  have van:Tendsto (fun p:ℕ=>17*(p:Y)^(-15/16:Y)) atTop (𝓝 0):=by have h:=(tendsto_rpow_neg_atTop (by norm_num:(0:Y)<15/16)).comp SU;convert (EO (x:=(17:Y))).mul h using 1<;>norm_num
  obtain ⟨P,hP⟩:=eventually_atTop.mp (van.eventually_lt_const (show 0<δ/2 by linarith))
- refine ⟨max Q P,yl hQ (w_ _ _), ?_⟩
+ refine ⟨max aa2 P,yl hQ (w_ _ _), ?_⟩
  intro p _ ho hp S hs t b
- have qs (q) (hq:q∈S):=(w_ Q P).trans (hs q hq).1
+ have qs (q) (hq:q∈S):=(w_ aa2 P).trans (hs q hq).1
  have H:=bound p ho S (fun q hq=>⟨hQ.trans_le (qs q hq),(hs q hq).2⟩) t b
- exact H.trans_lt (by linarith [tail S qs,hP p ((uD Q P).trans hp)])
+ exact H.trans_lt (by linarith [tail S qs,hP p ((uD aa2 P).trans hp)])
 end OMA.af
 end
 section
@@ -13236,7 +13237,7 @@ lemma d6 (a:O q) (L:ℕ) (hL:L≤q) (y:O q):
  let j:=(y-a).val
  have vk:y=a+(j:O q):=by rw [show (j:O q)=y-a by exact U9 _];ring
  have unique (i:ℕ) (hi:i<L) (eq:y=a+(i:O q)):i=j:=by
-  have e:(i:O q)=(j:O q):=add_left_cancel (eq.symm.trans vk);have h:=congrArg ZMod.val e;simpa [YL,YM (hi.trans_le hL),
+  have e:=add_left_cancel (eq.symm.trans vk);have h:=congrArg ZMod.val e;simpa [YL,YM (hi.trans_le hL),
    YM (show j<q from (y-a).val_lt)] using h
  rw [aT]
  by_cases hj:j<L
@@ -13266,15 +13267,15 @@ lemma tU (a:O q) (L:ℕ) (hL:L≤q):
   (fun k hk=>l4 a L (mem_erase.mp hk).1)
  linarith [nonzero.trans (wx q),r6 a L hL]
 def aW (q:ℕ) [NeZero q] (a:O q) (L:ℕ)
-  (n:O q) (b:Fin 4->O q):ℂ:=
+  (n:O q) (b:Q 4->O q):ℂ:=
  ∑ s:(O q)ˣ,aT a L (↑(s⁻¹):O q)*
-  (ώ (-(s:O q)*n)*∏ i:Fin 4,aH q s (b i))
-lemma gj (a:O q) (L:ℕ) (n:O q) (b:Fin 4->O q):
+  (ώ (-(s:O q)*n)*∏ i:Q 4,aH q s (b i))
+lemma gj (a:O q) (L:ℕ) (n:O q) (b:Q 4->O q):
   aW q a L n b=
    ∑ k:O q,aU a L k*ao q (-k) n b:=
  l5 univ a L (fun s:(O q)ˣ =>(↑(s⁻¹):O q)) _
 lemma cD (a:O q) (L:ℕ) (hL:L≤q)
-  (n:O q) (b:Fin 4->O q):∃ t:O q,‖aW q a L n b‖≤
+  (n:O q) (b:Q 4->O q):∃ t:O q,‖aW q a L n b‖≤
    2*(1+Real.log q)*‖ao q t n b‖:=by
  obtain ⟨t,_,ht⟩:=WE univ
   (fun t:O q=>‖ao q t n b‖) univ_nonempty
@@ -13286,22 +13287,22 @@ lemma cD (a:O q) (L:ℕ) (hL:L≤q)
   _≤∑ k:O q,‖aU a L k‖*‖ao q t n b‖:=by apply VT;intro k _;rw [JI];exact eu (ht (-k) (mem_univ _)) (qv _)
   _=_:=nA .. |>.symm
   _≤_:=ez cF (qv _)
-def aM (p q:ℕ) (a:O q) (L:ℕ) (b:Fin 4->O q):Y:=
+def aM (p q:ℕ) (a:O q) (L:ℕ) (b:Q 4->O q):Y:=
  if h:q=0 then 0 else
   letI:NeZero q:=⟨h⟩
   ‖aW q a L ((p:O q)^2) b‖/(q:Y)^4
 lemma di (δ:Y) (kQ:0<δ):
-  ∃ Q:ℕ,0<Q∧∀ (p:ℕ) [Fact p.Prime],Odd p->Q≤p→
-   ∀ (S:Ε ℕ),(∀ q∈S,Q≤q∧q≤p)→
-   ∀ (a:∀ q:ℕ,O q) (L:ℕ->ℕ) (b:∀ q:ℕ,Fin 4->O q),
+  ∃ aa2:ℕ,0<aa2∧∀ (p:ℕ) [Fact p.Prime],Odd p->aa2≤p→
+   ∀ (S:Ε ℕ),(∀ q∈S,aa2≤q∧q≤p)→
+   ∀ (a:∀ q:ℕ,O q) (L:ℕ->ℕ) (b:∀ q:ℕ,Q 4->O q),
     (∀ q∈S,L q≤q)->(∑ q∈S,aM p q (a q) (L q) (b q))<δ:=by
- obtain ⟨Q,hQ,tail⟩:=iz (δ/2) (by linarith)
- refine ⟨Q,hQ,?_⟩
+ obtain ⟨aa2,hQ,tail⟩:=iz (δ/2) (by linarith)
+ refine ⟨aa2,hQ,?_⟩
  intro p _ ho hp S hs a L b hL
  have choice (q:ℕ):∃ t:O q,q∈S→
    aM p q (a q) (L q) (b q)≤2*bH p q t (b q):=by
   by_cases hq:q∈S
-  ·have ke:0<q:=hQ.trans_le (hs q hq).1
+  ·have ke:=hQ.trans_le (hs q hq).1
    let:NeZero q:=⟨ke.ne'⟩;obtain ⟨t,ht⟩:=cD (a q) (L q) (hL q hq) ((p:O q)^2) (b q);refine ⟨t,fun _=> ?_⟩;rw [aM,bH,V9 ke.ne',V9 ke.ne']
    calc
     _≤_:=kI ht (by positivity:0≤(q:Y)^4)
@@ -13317,7 +13318,7 @@ end
 section
 namespace OMA.aI
 open Finset OMA.af
-abbrev oV (q:ℕ):=O q×Fin (q+1)×(Fin 4->O q)
+abbrev oV (q:ℕ):=O q×Q (q+1)×(Q 4->O q)
 def kO (p q:ℕ):oV q:=
  if h:q=0 then default else
   letI:NeZero q:=⟨h⟩
@@ -13332,7 +13333,7 @@ lemma nM (p q:ℕ):0≤eL p q:=by
  ·simp only [eL,aM,V9 hz]
   positivity
 lemma gX (p q:ℕ) [NeZero q] (a:O q) (L:ℕ)
-  (hL:L≤q) (b:Fin 4->O q):
+  (hL:L≤q) (b:Q 4->O q):
   aM p q a L b≤eL p q:=by
  let S:=(univ:Ε (oV q))
  let f:=fun D:oV q=>aM p q D.1 D.2.1.val D.2.2
@@ -13341,10 +13342,10 @@ lemma gX (p q:ℕ) [NeZero q] (a:O q) (L:ℕ)
  rw [kO,V9 (NeZero.ne q)]
  exact (Classical.choose_spec H).2 (a,⟨L,Nat.lt_succ_of_le hL⟩,b) (mem_univ _)
 lemma sO (δ:Y) (kQ:0<δ):
-  ∃ Q:ℕ,0<Q∧∀ (p:ℕ) [Fact p.Prime],Odd p->Q≤p→
-   ∀ S:Ε ℕ,(∀ q∈S,Q≤q∧q≤p)->(∑ q∈S,eL p q)<δ:=by
- obtain ⟨Q,hQ,tail⟩:=di δ kQ
- refine ⟨Q,hQ,?_⟩
+  ∃ aa2:ℕ,0<aa2∧∀ (p:ℕ) [Fact p.Prime],Odd p->aa2≤p→
+   ∀ S:Ε ℕ,(∀ q∈S,aa2≤q∧q≤p)->(∑ q∈S,eL p q)<δ:=by
+ obtain ⟨aa2,hQ,tail⟩:=di δ kQ
+ refine ⟨aa2,hQ,?_⟩
  intro p _ ki hP S hS
  exact tail p ki hP S hS (fun q=>(kO p q).1) (fun q=>(kO p q).2.1.val)
   (fun q=>(kO p q).2.2) (fun q _=>Nat.le_of_lt_succ (kO p q).2.1.isLt)
@@ -13380,14 +13381,14 @@ section
 namespace OMA.aI
 open OMA.af
 lemma sP (p q:ℕ) [NeZero q] (a:O q) (L:ℕ) (hL:L≤q)
-  (D:(Fin 4->ℤ)->ℂ) (hD:Τ fun k=>‖D k‖):
-  ‖∑' k:Fin 4->ℤ,aW q a L ((p:O q)^2) (fun i=>(k i:O q))*D k‖≤
+  (D:(Q 4->ℤ)->ℂ) (hD:Τ fun k=>‖D k‖):
+  ‖∑' k:Q 4->ℤ,aW q a L ((p:O q)^2) (fun i=>(k i:O q))*D k‖≤
    (eL p q*(q:Y)^4)*∑' k,‖D k‖:=by
  let B:=eL p q*(q:Y)^4
- let W:=fun k:Fin 4->ℤ=>aW q a L ((p:O q)^2) (fun i=>(k i:O q))
+ let W:=fun k:Q 4->ℤ=>aW q a L ((p:O q)^2) (fun i=>(k i:O q))
  have hq:(0:Y)<q:=by exact_mod_cast NeZero.pos q
- have bound (k:Fin 4->ℤ):‖W k*D k‖≤B*‖D k‖:=by have h:=gX p q a L hL (fun i=>(k i:O q));rw [aM,V9 (NeZero.ne q)] at h;have hW:‖W k‖≤B:=(kS (SA hq 4)).mp h;rw [JI];exact ez hW (qv _)
- have major:Τ (fun k=>B*‖D k‖):=hD.mul_left B
+ have bound (k:Q 4->ℤ):‖W k*D k‖≤B*‖D k‖:=by have h:=gX p q a L hL (fun i=>(k i:O q));rw [aM,V9 (NeZero.ne q)] at h;have hW:‖W k‖≤B:=(kS (SA hq 4)).mp h;rw [JI];exact ez hW (qv _)
+ have major:=hD.mul_left B
  have hm:=major.of_nonneg_of_le (fun k=>qv (W k*D k)) bound
  calc
   _≤∑' k,‖W k*D k‖:=aaE hm
@@ -13453,10 +13454,10 @@ section
 namespace el
 open Matrix Quaternion
 variable {K:Type*} [Field K]
-def matrixOf (a b:K) (x:Κ K):Ζ (Fin 2) (Fin 2) K:=
+def matrixOf (a b:K) (x:Κ K):Ζ (Q 2) (Q 2) K:=
  !![x.re+a*x.imJ+b*x.imK,x.imI+b*x.imJ-a*x.imK;
   -x.imI+b*x.imJ-a*x.imK,x.re-a*x.imJ-b*x.imK]
-def os (a b:K) (hab:a^2+b^2=-1):Κ K→+*Ζ (Fin 2) (Fin 2) K where
+def os (a b:K) (hab:a^2+b^2=-1):Κ K→+*Ζ (Q 2) (Q 2) K where
  toFun:=matrixOf a b
  map_zero' :=by ext i j;fin_cases i<;>fin_cases j<;>simp [matrixOf]
  map_one' :=by ext i j;fin_cases i<;>fin_cases j<;>simp [matrixOf]
@@ -13481,7 +13482,7 @@ lemma DS (a b:K) (hab:a^2+b^2=-1) (x:Κ K):
  rw [Matrix.adjugate_fin_two]
  ext i j
  fin_cases i<;>fin_cases j<;>simp [matrixOf]<;>ring
-def n5 (a b:K) (m:Ζ (Fin 2) (Fin 2) K):Κ K:=
+def n5 (a b:K) (m:Ζ (Q 2) (Q 2) K):Κ K:=
  ⟨(m 0 0+m 1 1)/2,(m 0 1-m 1 0)/2,
   -(a*(m 0 0-m 1 1)+b*(m 0 1+m 1 0))/2,
   -(b*(m 0 0-m 1 1)-a*(m 0 1+m 1 0))/2⟩
@@ -13504,8 +13505,8 @@ section
 namespace el
 open Matrix
 variable {K:Type*} [Field K]
-abbrev M2 (K:Type*):=Ζ (Fin 2) (Fin 2) K
-abbrev V2 (K:Type*):=Fin 2->K
+abbrev M2 (K:Type*):=Ζ (Q 2) (Q 2) K
+abbrev V2 (K:Type*):=Q 2->K
 def a7 (l:Option K) (M:M2 K):Prop:=
  match l with
  | none=>∀ j,M 0 j=0
@@ -13693,7 +13694,7 @@ end
 section
 namespace sQ
 open Matrix
-abbrev Mat (p:ℕ):=Ζ (Fin 2) (Fin 2) (O p)
+abbrev Mat (p:ℕ):=Ζ (Q 2) (Q 2) (O p)
 def invariant {p:ℕ} (W:Mat p):Option (O p)->Prop
  | none=>W 0 1=0
  | some r=>W 1 0+W 1 1*r=r*(W 0 0+W 0 1*r)
@@ -13892,12 +13893,12 @@ end
 section
 namespace OMA.aB
 open Finset
-def e6 (k:ℕ) (θ:Fin 4->Y):Y:=
- sInf (Set.range fun z:Fin 4->ℤ=>Real.sqrt (∑ i,(θ i-(z i:Y)/k)^2))
-lemma o3 (k:ℕ) (θ:Fin 4->Y):0≤e6 k θ:=
+def e6 (k:ℕ) (θ:Q 4->Y):Y:=
+ sInf (Set.range fun z:Q 4->ℤ=>Real.sqrt (∑ i,(θ i-(z i:Y)/k)^2))
+lemma o3 (k:ℕ) (θ:Q 4->Y):0≤e6 k θ:=
  le_csInf (Set.range_nonempty _) (fun _ ⟨_,h⟩=>h▸Real.sqrt_nonneg _)
 lemma gJ {k q:ℕ} (hk:0<k) (hq:0<q) (hdiv:k∣q)
-  {R:Y} {θ:Fin 4->Y} (Ha:∀ z:Fin 4->ℤ,R^2≤∑ i,(θ i-(z i:Y)/q)^2):
+  {R:Y} {θ:Q 4->Y} (Ha:∀ z:Q 4->ℤ,R^2≤∑ i,(θ i-(z i:Y)/q)^2):
   R≤e6 k θ:=by
  apply le_csInf (Set.range_nonempty _)
  rintro _ ⟨z,rfl⟩
@@ -13905,7 +13906,7 @@ lemma gJ {k q:ℕ} (hk:0<k) (hq:0<q) (hdiv:k∣q)
  have W5:(k:Y)≠0:=by exact_mod_cast hk.ne'
  have iI:(q:Y)≠0:=by exact_mod_cast hq.ne'
  have Ca:(q:Y)=(k:Y)*m:=by exact_mod_cast hm
- have same (i:Fin 4):(((z i*(m:ℤ):ℤ):Y)/q)=(z i:Y)/k:=by push_cast;field_simp;rw [Ca];ring
+ have same (i:Q 4):(((z i*(m:ℤ):ℤ):Y)/q)=(z i:Y)/k:=by push_cast;field_simp;rw [Ca];ring
  have H:=Ha (fun i=>z i*(m:ℤ))
  simp_rw [same] at H
  exact Real.le_sqrt_of_sq_le H
@@ -13917,12 +13918,12 @@ namespace OMA.aB
 open Finset
 open scoped BigOperators
 abbrev kG (p:ℕ):=↥(el.eM (p^2))
-def coordinates (z:Κ ℤ):Fin 4->ℤ:= ![z.re,z.imI,z.imJ,z.imK]
-def u9 (p:ℕ) (θ:Fin 4->Y) (z:kG p):Y:=
+def coordinates (z:Κ ℤ):Q 4->ℤ:= ![z.re,z.imI,z.imJ,z.imK]
+def u9 (p:ℕ) (θ:Q 4->Y) (z:kG p):Y:=
  2*V*∑ i,(coordinates z.val i:Y)*θ i
-def i8 (p:ℕ) (θ:Fin 4->Y):Y:=
+def i8 (p:ℕ) (θ:Q 4->Y):Y:=
  (1/(Fintype.card (kG p):Y))*∑ z,Real.cos (u9 p θ z)
-def o4 (p:ℕ) (θ:Fin 4->Y):ℂ:=
+def o4 (p:ℕ) (θ:Q 4->Y):ℂ:=
  ∑ z,Complex.exp (((u9 p θ z:Y):ℂ)*ό)
 end OMA.aB
 end
@@ -13930,17 +13931,17 @@ section
 namespace OMA.aB
 open Finset Filter
 open scoped Topology
-def se (M:ℕ->(Fin 4->Y)->Y):Prop:=
+def se (M:ℕ->(Q 4->Y)->Y):Prop:=
  ∀ e:Y,0<e->∃ (q:ℕ) (C:Y),0<q∧0<C∧
-  ∃ P:ℕ,∀ p:ℕ,P≤p->p.Prime->2<p->∀ θ:Fin 4->Y,
-   (∀ z:Fin 4->ℤ,(C/p)^2≤∑ i,(θ i-(z i:Y)/q)^2)-> |M p θ| ≤e
+  ∃ P:ℕ,∀ p:ℕ,P≤p->p.Prime->2<p->∀ θ:Q 4->Y,
+   (∀ z:Q 4->ℤ,(C/p)^2≤∑ i,(θ i-(z i:Y)/q)^2)-> |M p θ| ≤e
 end OMA.aB
 end
 section
 end
 section
 namespace OMA.aB
-def nq (N:ℕ) (θ:Fin 4->Y):ℂ:=
+def nq (N:ℕ) (θ:Q 4->Y):ℂ:=
  ∑ z:↥(el.eM N),Complex.exp
   (((2*V*∑ i,(coordinates z.val i:Y)*θ i:Y):ℂ)*ό)
 end OMA.aB
@@ -13950,9 +13951,9 @@ namespace OMA.ah
 open Finset
 open OMA.aB
 def box (N:ℕ):Ε ℤ:=Icc (-(N:ℤ)) (N:ℤ)
-def nL (N:ℕ):Ε (Fin 4->↥(box N)):=
+def nL (N:ℕ):Ε (Q 4->↥(box N)):=
  univ.filter (fun x=>∑ i,(x i).val^2=(N:ℤ))
-lemma sg {N:ℕ} (z:↥(el.eM N)) (i:Fin 4):
+lemma sg {N:ℕ} (z:↥(el.eM N)) (i:Q 4):
   coordinates z.val i∈box N:=by
  have h:=z.property
  simp only [el.eM,VX,mem_map_equiv,mem_product] at h
@@ -13978,10 +13979,10 @@ def qI (N:ℕ):↥(el.eM N)≃↥(nL N) where
   simpa [Xq,aah] using h⟩
  left_inv z:=by rfl
  right_inv x:=by apply Sy;funext i;apply Sy;fin_cases i<;>rfl
-lemma gY (N:ℕ) (θ:Fin 4->Y):
+lemma gY (N:ℕ) (θ:Q 4->Y):
   (∑ x∈nL N,Complex.exp (((2*V*∑ i,((x i).val:Y)*θ i:Y):ℂ)*ό))=
    OMA.aB.nq N θ:=by
- let f (x:Fin 4->↥(box N)):=Complex.exp (((2*V*∑ i,((x i).val:Y)*θ i:Y):ℂ)*ό)
+ let f (x:Q 4->↥(box N)):=Complex.exp (((2*V*∑ i,((x i).val:Y)*θ i:Y):ℂ)*ό)
  symm
  calc
   _=∑ z:↥(el.eM N),f ((qI N z).val):=rfl
@@ -13997,17 +13998,17 @@ def bP (θ:Y) (k:ℤ):ℂ:=
 def pe (N:ℕ) (c:ℂ) (θ:Y) (α:ς):ℂ:=
  pa (fun k:↥(box N)=>k.val^2)
   (fun k=>Complex.exp (c*(k.val:ℂ)^2)*bP θ k.val) α
-lemma pg (N:ℕ) (θ:Fin 4->Y) (x:Fin 4->↥(box N)):
+lemma pg (N:ℕ) (θ:Q 4->Y) (x:Q 4->↥(box N)):
   ∏ i,bP (θ i) (x i).val=
    Complex.exp (((2*V*∑ i,((x i).val:Y)*θ i:Y):ℂ)*ό):=by
  unfold bP
  rw [← Complex.exp_sum,<-nA,<-Complex.ofReal_sum,<-ew]
-lemma tX {N:ℕ} (c:ℂ) {x:Fin 4->↥(box N)} (hx:x∈nL N):
+lemma tX {N:ℕ} (c:ℂ) {x:Q 4->↥(box N)} (hx:x∈nL N):
   ∏ i,Complex.exp (c*((x i).val:ℂ)^2)=Complex.exp (c*(N:ℂ)):=by
  have deg:∑ i,(x i).val^2=(N:ℤ):=(mem_filter.mp hx).2
  have RA:∑ i,((x i).val:ℂ)^2=(N:ℂ):=by exact_mod_cast deg
  rw [← Complex.exp_sum,<-ew,RA]
-lemma ld (N:ℕ) (c:ℂ) (θ:Fin 4->Y):
+lemma ld (N:ℕ) (c:ℂ) (θ:Q 4->Y):
   fourierCoeff (fun α:ς=>∏ i,pe N c (θ i) α) (N:ℤ)=
    Complex.exp (c*(N:ℂ))*OMA.aB.nq N θ:=by
  classical
@@ -14026,13 +14027,13 @@ def kj (ρ:Y) (n:ℤ):Y:=Real.exp (-ρ*(n:Y)^2)
 lemma e5 (ρ:Y) (n:ℤ):0≤kj ρ n:=
  (Real.exp_pos _).le
 lemma kR (ρ:Y) (k1:0<ρ):Τ (kj ρ):=by have hs:=summable_pow_mul_jacobiTheta₂_term_bound 0 (T:=ρ/V) (SV k1 Real.pi_pos) 0;apply hs.congr;intro n;simp only [X5,A_,mul_zero,zero_mul,Ge,kj];congr 1;field_simp<;>ring
-def zl (I:Type*):(Fin 4->I)≃(((I×I)×I)×I) where
+def zl (I:Type*):(Q 4->I)≃(((I×I)×I)×I) where
  toFun x:=(((x 0,x 1),x 2),x 3)
  invFun z:= ![z.1.1.1,z.1.1.2,z.1.2,z.2]
  left_inv x:=by funext i;fin_cases i<;>rfl
  right_inv _:=rfl
 lemma ot (ρ:Y) (k1:0<ρ):
-  Τ (fun x:Fin 4->ℤ=>∏ i,kj ρ (x i)):=by
+  Τ (fun x:Q 4->ℤ=>∏ i,kj ρ (x i)):=by
  let g:=kj ρ
  have h:=kR ρ k1
  have h₂ :=h.mul_of_nonneg h (e5 ρ) (e5 ρ)
@@ -14042,8 +14043,8 @@ lemma ot (ρ:Y) (k1:0<ρ):
   (e5 ρ _)) (e5 ρ _)) (e5 ρ)
  exact (RB.comp_injective (zl ℤ).injective).congr
   (fun x=>(V4 (fun i=>g (x i))).symm)
-lemma l8 (w:Fin 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
-  (∏ i,(∑' k,w i k))=∑' x:Fin 4->ℤ,∏ i,w i (x i):=by
+lemma l8 (w:Q 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
+  (∏ i,(∑' k,w i k))=∑' x:Q 4->ℤ,∏ i,w i (x i):=by
  let f₂ (z:ℤ×ℤ):=w 0 z.1*w 1 z.2
  let f₃ (z:(ℤ×ℤ)×ℤ):=f₂ z.1*w 2 z.2
  let f₄ (z:((ℤ×ℤ)×ℤ)×ℤ):=f₃ z.1*w 3 z.2
@@ -14051,7 +14052,7 @@ lemma l8 (w:Fin 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
  have h₃ :Τ (fun z=>‖f₃ z‖):=h₂.mul_norm (hw 2)
  have e₂ :(∑' n,w 0 n)*(∑' n,w 1 n)=∑' z,f₂ z:=Xk (hw 0) (hw 1)
  have e₃ :(∑' z,f₂ z)*(∑' n,w 2 n)=∑' z,f₃ z:=Xk h₂ (hw 2)
- have RD:(∑' z,f₃ z)*(∑' n,w 3 n)=∑' z,f₄ z:=Xk h₃ (hw 3)
+ have RD:=Xk h₃ (hw 3)
  rw [V4,e₂,e₃,RD,← (zl ℤ).tsum_eq f₄]
  exact Jx (fun x=>(V4 (fun i=>w i (x i))).symm)
 end OMA.ah
@@ -14080,10 +14081,10 @@ end
 section
 namespace OMA.ah
 open Finset
-def energy (x:Fin 4->ℤ):ℤ:=∑ i,(x i)^2
-def unbox {N:ℕ} (v:Fin 4->↥(box N)):Fin 4->ℤ:=fun i=>(v i).val
+def energy (x:Q 4->ℤ):ℤ:=∑ i,(x i)^2
+def unbox {N:ℕ} (v:Q 4->↥(box N)):Q 4->ℤ:=fun i=>(v i).val
 lemma v7 (N:ℕ):Ο (@unbox N):=by intro x y eq;funext i;exact Sy (IV eq i)
-lemma wh (N:ℕ) (x:Fin 4->ℤ):
+lemma wh (N:ℕ) (x:Q 4->ℤ):
   energy x=(N:ℤ)↔x∈(nL N).image unbox:=by
  classical
  constructor
@@ -14092,8 +14093,8 @@ lemma wh (N:ℕ) (x:Fin 4->ℤ):
   let v:=qI N ⟨z,hz⟩;refine mem_image.mpr ⟨v.val,v.property,?_⟩;funext i;fin_cases i<;>rfl
  ·rintro hx
   obtain ⟨y,hy,rfl⟩:=mem_image.mp hx;exact (mem_filter.mp hy).2
-lemma DW (N:ℕ) (a:(Fin 4->ℤ)->ℂ):
-  (∑' x:Fin 4->ℤ,if energy x=(N:ℤ) then a x else 0)=∑ y∈nL N,a (unbox y):=by
+lemma DW (N:ℕ) (a:(Q 4->ℤ)->ℂ):
+  (∑' x:Q 4->ℤ,if energy x=(N:ℤ) then a x else 0)=∑ y∈nL N,a (unbox y):=by
  classical
  let S:=(nL N).image unbox
  rw [tsum_eq_sum (s:=S) (fun x hx=>Qz (fun he=>hx ((wh N x).mp he)))]
@@ -14118,14 +14119,14 @@ lemma nO (ρ θ:Y) (k:ℤ) (α:ς):
 lemma tY (ρ θ:Y) (k:ℤ):aR ρ θ k=
   Complex.exp (-(ρ:ℂ)*(k:ℂ)^2)*bP θ k:=by
  simp [aR,kj,Complex.ofReal_exp]
-lemma d9 (N:ℕ) (ρ:Y) (k1:0<ρ) (θ:Fin 4->Y):
+lemma d9 (N:ℕ) (ρ:Y) (k1:0<ρ) (θ:Q 4->Y):
   fourierCoeff (fun α:ς=>∏ i,kA ρ (θ i) α) (N:ℤ)=
    Complex.exp (-(ρ:ℂ)*(N:ℂ))*OMA.aB.nq N θ:=by
  classical
- let A (x:Fin 4->ℤ):=∏ i,aR ρ (θ i) (x i)
- have hA:Τ (fun x:Fin 4->ℤ=>‖A x‖):=by simpa only [A,norm_prod,dO] using ot ρ k1
+ let A (x:Q 4->ℤ):=∏ i,aR ρ (θ i) (x i)
+ have hA:Τ (fun x:Q 4->ℤ=>‖A x‖):=by simpa only [A,norm_prod,dO] using ot ρ k1
  have expand:(fun α:ς=>∏ i,kA ρ (θ i) α)=
-   fun α:ς=>∑' x:Fin 4->ℤ,A x*fourier (energy x) α:=by
+   fun α:ς=>∑' x:Q 4->ℤ,A x*fourier (energy x) α:=by
   funext α
   unfold kA
   rw [l8 _ (fun i=>by simpa only [nO] using kR ρ k1)]
@@ -14148,25 +14149,25 @@ section
 namespace OMA.aI
 open OMA.ah OMA.aB AddCircle MeasureTheory Finset
 open scoped Interval
-def kP (p:ℕ) (θ:Fin 4->Y) (x:Y):ℂ:=
+def kP (p:ℕ) (θ:Q 4->Y) (x:Y):ℂ:=
  fourier (-((p^2:ℕ):ℤ)) (x:ς)*
-  ∏ i:Fin 4,kA (1/(p:Y)^2) (θ i) (x:ς)
+  ∏ i:Q 4,kA (1/(p:Y)^2) (θ i) (x:ς)
 lemma ub (ρ θ:Y) (k1:0<ρ):
   Ξ (kA ρ θ):=
  continuous_tsum (fun k=>continuous_const.mul (map_continuous (fourier (k^2))))
   (kR ρ k1) (fun k x=>(nO ρ θ k x).le)
-lemma qT {p:ℕ} (hp:0<p) (θ:Fin 4->Y):
+lemma qT {p:ℕ} (hp:0<p) (θ:Q 4->Y):
   Ξ (kP p θ):=by
  have hc:=AddCircle.continuous_mk' (1:Y)
  apply ((map_continuous (fourier (-((p^2:ℕ):ℤ)))).comp hc).mul
  apply aaZ
  intro i _
  exact (ub _ _ (by positivity)).comp hc
-lemma uf (p:ℕ) (θ:Fin 4->Y):
+lemma uf (p:ℕ) (θ:Q 4->Y):
   Function.Periodic (kP p θ) 1:=by
  intro x
  simp only [kP,AddCircle.coe_add_period]
-lemma oX {p:ℕ} (hp:0<p) (θ:Fin 4->Y):
+lemma oX {p:ℕ} (hp:0<p) (θ:Q 4->Y):
   (∫ x in (0:Y)..1,kP p θ x)=
    Complex.exp (-1)*nq (p^2) θ:=by
  have h:=d9 (p^2) (1/(p:Y)^2) (by positivity) θ
@@ -14182,9 +14183,9 @@ section
 namespace OMA.ah
 open Finset AddCircle
 lemma ph (q:ℕ) [NeZero q] (f:ℤ->ℂ) (hf:Τ f):
-  (∑' n:ℤ,f n)=∑ r:Fin q,∑' m:ℤ,f ((r.val:ℤ)+(q:ℤ)*m):=by
- let e:ℤ≃Fin q×ℤ:=(Int.divModEquiv q).trans (Equiv.prodComm _ _)
- let g:=fun p:Fin q×ℤ=>f (e.symm p)
+  (∑' n:ℤ,f n)=∑ r:Q q,∑' m:ℤ,f ((r.val:ℤ)+(q:ℤ)*m):=by
+ let e:ℤ≃Q q×ℤ:=(Int.divModEquiv q).trans (Equiv.prodComm _ _)
+ let g:=fun p:Q q×ℤ=>f (e.symm p)
  have hg:Τ g:=e.symm.summable_iff.mpr hf
  calc
   _=∑' p,g p:=(e.symm.tsum_eq f).symm
@@ -14207,7 +14208,7 @@ lemma zT (q:ℕ) [NeZero q] (a k:ℤ) (ρ θ β:Y):
  ring
 lemma lf (q:ℕ) [NeZero q] (a:ℤ) (ρ θ β:Y) (k1:0<ρ):
   kA ρ θ ((((a:Y)/q+β:Y)):ς)=
-   ∑ r:Fin q,ώ ((a*(r.val:ℤ)^2:ℤ):O q)*
+   ∑ r:Q q,ώ ((a*(r.val:ℤ)^2:ℤ):O q)*
     (∑' m:ℤ,gk (eB ρ β) θ ((r.val:ℤ)+(q:ℤ)*m)):=by
  let α:ς:=(((a:Y)/q+β:Y):ς)
  let f (k:ℤ):=aR ρ θ k*fourier (k^2) α
@@ -14251,7 +14252,7 @@ lemma v8 (q:ℕ) (hq:0<q) (r:ℤ) (θ:Y) (t:ℂ) (ht:0<t.re):
   rw [ar];positivity
  let F (m:ℤ):=exp (-(V:ℂ)*A*m^2+2*(V:ℂ)*B*m)
  let G (k:ℤ):=exp (-(V:ℂ)/A*(k+I*B)^2)
- have ps:(∑' m,F m)=1/A^(1/2:ℂ)*(∑' k,G k):=Complex.tsum_exp_neg_quadratic hA B
+ have ps:=Complex.tsum_exp_neg_quadratic hA B
  calc
   _=exp c*(∑' m,F m):=by rw [← Nq];apply Jx;intro m;dsimp only [F];rw [← Complex.exp_add];congr 1;dsimp [c,A,B];ring
   _=(1/A^(1/2:ℂ))*(exp c*(∑' k,G k)):=by rw [ps];ring
@@ -14266,11 +14267,11 @@ def aK (q:ℕ) (t:ℂ) (θ:Y) (k:ℤ):ℂ:=
 def eZ (q:ℕ) (t:ℂ):ℂ:=1/((q:ℂ)^2*t)^(1/2:ℂ)
 lemma fE (q:ℕ) [NeZero q] (a:ℤ) (ρ θ β:Y) (k1:0<ρ):
   kA ρ θ ((((a:Y)/q+β:Y)):ς)=
-   eZ q (eB ρ β)*∑ r:Fin q,∑' k:ℤ,
+   eZ q (eB ρ β)*∑ r:Q q,∑' k:ℤ,
     ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)*aK q (eB ρ β) θ k:=by
  let t:=eB ρ β
- have hq:0<q:=Uy (NeZero.ne q)
- have ht:0<t.re:=nc k1 β
+ have hq:=Uy (NeZero.ne q)
+ have ht:=nc k1 β
  rw [lf q a ρ θ β k1,N5]
  apply fT rfl
  intro r _
@@ -14324,7 +14325,7 @@ end
 section
 namespace OMA.ah
 open Finset OMA.af
-lemma zV {q:ℕ} [NeZero q] (r:Fin q):
+lemma zV {q:ℕ} [NeZero q] (r:Q q):
   ZMod.finEquiv q r=(r.val:O q):=by
  cases q with
  | zero=>exact Fin.elim0 r
@@ -14333,10 +14334,10 @@ lemma zV {q:ℕ} [NeZero q] (r:Fin q):
   rw [YL,YM r.isLt]
   rfl
 lemma Bp (q:ℕ) [NeZero q] (a k:ℤ):
-  (∑ r:Fin q,ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q))=
+  (∑ r:Q q,ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q))=
    aH q a k:=by
  calc
-  _=∑ r:Fin q,ώ ((a:O q)*(ZMod.finEquiv q r)^2+(k:O q)*(ZMod.finEquiv q r)):=by apply fT rfl;intro r _;simp [zV]
+  _=∑ r:Q q,ώ ((a:O q)*(ZMod.finEquiv q r)^2+(k:O q)*(ZMod.finEquiv q r)):=by apply fT rfl;intro r _;simp [zV]
   _=_:=PU (ZMod.finEquiv q).toEquiv
    (fun x:O q=>ώ ((a:O q)*x^2+(k:O q)*x))
 lemma wy (q:ℕ) [NeZero q] (a k:O q):
@@ -14349,12 +14350,12 @@ lemma fF (q:ℕ) [NeZero q] (a:ℤ) (ρ θ β:Y) (k1:0<ρ):
    eZ q (eB ρ β)*∑' k:ℤ,
     aH q (a:O q) (k:O q)*aK q (eB ρ β) θ k:=by
  let t:=eB ρ β
- let χ (r:Fin q) (k:ℤ):=ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)
+ let χ (r:Q q) (k:ℤ):=ώ ((a*(r.val:ℤ)^2+k*r.val:ℤ):O q)
  have Oq:=k6 q t (nc k1 β) θ
- have mw (r:Fin q):Τ (fun k:ℤ=>χ r k*aK q t θ k):=by apply Summable.of_norm;simpa only [χ,JI,Qu,JR,A_] using Oq
+ have mw (r:Q q):Τ (fun k:ℤ=>χ r k*aK q t θ k):=by apply Summable.of_norm;simpa only [χ,JI,Qu,JR,A_] using Oq
  rw [fE q a ρ θ β k1]
  congr 1
- change (∑ r:Fin q,∑' k:ℤ,χ r k*aK q t θ k)=_
+ change (∑ r:Q q,∑' k:ℤ,χ r k*aK q t θ k)=_
  rw [← WH (s:=univ) (fun r _=>mw r)]
  apply Jx
  intro k
@@ -14366,13 +14367,13 @@ section
 namespace OMA.ah
 open Finset OMA.af
 lemma dC (q:ℕ) [NeZero q] (a:ℤ) (ρ β:Y) (k1:0<ρ)
-  (θ:Fin 4->Y):
+  (θ:Q 4->Y):
   (∏ i,kA ρ (θ i) ((((a:Y)/q+β:Y)):ς))=
-   eZ q (eB ρ β)^4*∑' k:Fin 4->ℤ,
+   eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,
     (∏ i,aH q (a:O q) (k i:O q))*(∏ i,aK q (eB ρ β) (θ i) (k i)):=by
  let t:=eB ρ β
- let f (i:Fin 4) (k:ℤ):=aH q a k*aK q t (θ i) k
- have row (i:Fin 4):Τ (fun k=>‖f i k‖):=by
+ let f (i:Q 4) (k:ℤ):=aH q a k*aK q t (θ i) k
+ have row (i:Q 4):Τ (fun k=>‖f i k‖):=by
   apply ((k6 q t (nc k1 β) (θ i)).mul_left (q:Y)).of_nonneg_of_le
    (fun k=>qv _)
   intro k;change ‖aH q a k*aK q t (θ i) k‖≤_;rw [JI];exact ez (wy q _ _) (qv _)
@@ -14391,11 +14392,11 @@ section
 namespace OMA.ah
 open Finset OMA.af
 def bu (q:ℕ) [NeZero q] (a:(O q)ˣ) (ρ β:Y)
-  (θ:Fin 4->Y):ℂ:=
+  (θ:Q 4->Y):ℂ:=
  ∏ i,kA ρ (θ i) ((((a:O q).val:Y)/q+β:Y):ς)
-lemma cS (w:Fin 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
-  Τ (fun k:Fin 4->ℤ=>‖∏ i,w i (k i)‖):=by
- let pair (k:Fin 4->ℤ):=(((k 0,k 1),k 2),k 3)
+lemma cS (w:Q 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
+  Τ (fun k:Q 4->ℤ=>‖∏ i,w i (k i)‖):=by
+ let pair (k:Q 4->ℤ):=(((k 0,k 1),k 2),k 3)
  have inj:Ο pair:=by
   intro x y h;funext i;fin_cases i
   ·exact congrArg (fun z:((ℤ×ℤ)×ℤ)×ℤ=>z.1.1.1) h
@@ -14404,12 +14405,12 @@ lemma cS (w:Fin 4->ℤ->ℂ) (hw:∀ i,Τ (fun k=>‖w i k‖)):
   ·exact congrArg (fun z:((ℤ×ℤ)×ℤ)×ℤ=>z.2) h
  have hp:=(((hw 0).mul_norm (hw 1)).mul_norm (hw 2)).mul_norm (hw 3)
  exact (hp.comp_injective inj).congr (fun k=>congrArg norm (V4 (fun i=>w i (k i))).symm)
-lemma qJ (q:ℕ) [NeZero q] (A:(Fin 4->O q)->ℂ)
-  (t:ℂ) (ht:0<t.re) (θ:Fin 4->Y):
-  Τ (fun k:Fin 4->ℤ=>‖A (fun i=>(k i:O q))*
+lemma qJ (q:ℕ) [NeZero q] (A:(Q 4->O q)->ℂ)
+  (t:ℂ) (ht:0<t.re) (θ:Q 4->Y):
+  Τ (fun k:Q 4->ℤ=>‖A (fun i=>(k i:O q))*
    (∏ i,aK q t (θ i) (k i))‖):=by
- let B:=∑ s:Fin 4->O q,‖A s‖
- have bounded (s:Fin 4->O q):‖A s‖≤B:=
+ let B:=∑ s:Q 4->O q,‖A s‖
+ have bounded (s:Q 4->O q):‖A s‖≤B:=
   ZE (fun z _=>qv (A z)) (mem_univ s)
  have h:=cS _ (fun i=>k6 q t ht (θ i))
  apply (h.mul_left B).of_nonneg_of_le (fun k=>qv _)
@@ -14417,14 +14418,14 @@ lemma qJ (q:ℕ) [NeZero q] (A:(Fin 4->O q)->ℂ)
  rw [JI]
  exact ez (bounded _) (qv _)
 lemma fa (q:ℕ) [NeZero q] (S:Ε (O q)ˣ)
-  (W:(O q)ˣ ->ℂ) (ρ β:Y) (k1:0<ρ) (θ:Fin 4->Y):
+  (W:(O q)ˣ ->ℂ) (ρ β:Y) (k1:0<ρ) (θ:Q 4->Y):
   (∑ a∈S,W a*bu q a ρ β θ)=
-   eZ q (eB ρ β)^4*∑' k:Fin 4->ℤ,
+   eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,
     (∑ a∈S,W a*∏ i,aH q a (k i:O q))*
      (∏ i,aK q (eB ρ β) (θ i) (k i)):=by
  let t:=eB ρ β
- let C (a:(O q)ˣ) (k:Fin 4->ℤ):=∏ i,aH q a (k i:O q)
- let D (k:Fin 4->ℤ):=∏ i,aK q t (θ i) (k i)
+ let C (a:(O q)ˣ) (k:Q 4->ℤ):=∏ i,aH q a (k i:O q)
+ let D (k:Q 4->ℤ):=∏ i,aK q t (θ i) (k i)
  let P:=eZ q t^4
  have row (a:(O q)ˣ):bu q a ρ β θ=P*(∑' k,C a k*D k):=by
   simpa only [bu,P,C,D,t,Dg,U9] using
@@ -14451,21 +14452,21 @@ lemma lg (q:ℕ) [NeZero q] (a:(O q)ˣ) (N:ℤ) (β:Y):
  push_cast
  ring
 lemma fb (q:ℕ) [NeZero q] (start:O q) (L:ℕ)
-  (n:O q) (ρ β:Y) (k1:0<ρ) (θ:Fin 4->Y):
+  (n:O q) (ρ β:Y) (k1:0<ρ) (θ:Q 4->Y):
   (∑ a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)*
    (ώ (-(a:O q)*n)*bu q a ρ β θ))=
-   eZ q (eB ρ β)^4*∑' k:Fin 4->ℤ,
+   eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,
     aW q start L n (fun i=>(k i:O q))*
      (∏ i,aK q (eB ρ β) (θ i) (k i)):=by
  simpa only [aW,eG] using fa q univ
   (fun a=>aT start L ((a⁻¹:(O q)ˣ):O q)*
    ώ (-(a:O q)*n)) ρ β k1 θ
 lemma cT (q:ℕ) [NeZero q] (start:O q) (L:ℕ)
-  (N:ℤ) (ρ β:Y) (k1:0<ρ) (θ:Fin 4->Y):
+  (N:ℤ) (ρ β:Y) (k1:0<ρ) (θ:Q 4->Y):
   (∑ a:(O q)ˣ,aT start L ((a⁻¹:(O q)ˣ):O q)*
    (fourier (-N) ((((a:O q).val:Y)/q+β:Y):ς)*bu q a ρ β θ))=
    fourier (-N) ((β:Y):ς)*(eZ q (eB ρ β)^4*
-    ∑' k:Fin 4->ℤ,aW q start L (N:O q) (fun i=>(k i:O q))*
+    ∑' k:Q 4->ℤ,aW q start L (N:O q) (fun i=>(k i:O q))*
      (∏ i,aK q (eB ρ β) (θ i) (k i))):=by
  rw [← fb q start L (N:O q) ρ β k1 θ,N5]
  apply fT rfl
@@ -14541,7 +14542,7 @@ lemma fO {ρ β q:Y} (k1:0<ρ) (hq:0<q)
   1/5≤a3 ρ β q:=by
  rw [cU ρ β q k1 hq]
  have hπ:1≤V:=by linarith [Real.pi_gt_three]
- have hb:ρ/V≤ρ:=div_le_self k1.le hπ
+ have hb:=div_le_self k1.le hπ
  have hs:=(Zt (SV k1 Real.pi_pos).le k1.le).mpr hb
  have Ad:0<q^2*((ρ/V)^2+4*β^2):=by positivity
  apply (u_ Ad).mpr
@@ -14611,9 +14612,9 @@ section
 open MeasureTheory
 namespace OMA.bE
 open OMA.ah
-def lh (p:Y) (q:ℕ) (θ:Fin 4->Y) (β:Y):Y:=
+def lh (p:Y) (q:ℕ) (θ:Q 4->Y) (β:Y):Y:=
  (‖eB (1/p^2) β‖^2)⁻¹*
- ∑' k:Fin 4->ℤ,‖∏ i,aK q (eB (1/p^2) β) (θ i) (k i)‖
+ ∑' k:Q 4->ℤ,‖∏ i,aK q (eB (1/p^2) β) (θ i) (k i)‖
 end OMA.bE
 end
 section
@@ -14632,32 +14633,32 @@ end
 section
 namespace OMA.ah
 open Finset OMA.aB
-def cv (w:Fin 4->Y) (k:Fin 4->ℤ):Y:=
+def cv (w:Q 4->Y) (k:Q 4->ℤ):Y:=
  ∑ i,((k i:Y)-w i)^2
 lemma sR (a:Y) (ha:0<a):
-  Τ (fun k:Fin 4->ℤ=>Real.exp (-a*∑ i,(k i:Y)^2)):=by
+  Τ (fun k:Q 4->ℤ=>Real.exp (-a*∑ i,(k i:Y)^2)):=by
  apply (ot a ha).congr
  intro k
  change (∏ i,Real.exp (-a*(k i:Y)^2))=_
  rw [ew,Real.exp_sum]
 lemma l9 (a:Y) (ha:0<a):
-  ∃ C>(0:Y),∀ w:Fin 4->Y,
-   Τ (fun k:Fin 4->ℤ=>Real.exp (-a*∑ i,((k i:Y)-w i)^2))∧
-   (∑' k:Fin 4->ℤ,Real.exp (-a*∑ i,((k i:Y)-w i)^2))≤C:=by
- let g (k:Fin 4->ℤ):=Real.exp (-(a/2)*∑ i,(k i:Y)^2)
+  ∃ C>(0:Y),∀ w:Q 4->Y,
+   Τ (fun k:Q 4->ℤ=>Real.exp (-a*∑ i,((k i:Y)-w i)^2))∧
+   (∑' k:Q 4->ℤ,Real.exp (-a*∑ i,((k i:Y)-w i)^2))≤C:=by
+ let g (k:Q 4->ℤ):=Real.exp (-(a/2)*∑ i,(k i:Y)^2)
  have hg:Τ g:=sR (a/2) (by positivity)
  have hsum:0≤∑' k,g k:=tsum_nonneg fun k=>(Real.exp_pos _).le
  refine ⟨Real.exp (4*a)*(∑' k,g k)+1,by positivity,fun w=> ?_⟩
- let R (i:Fin 4):=round (w i)
- let E:(Fin 4->ℤ)≃(Fin 4->ℤ):=
+ let R (i:Q 4):=round (w i)
+ let E:(Q 4->ℤ)≃(Q 4->ℤ):=
   {
    toFun:=fun k=>k-R
    invFun:=fun k=>k+R
    left_inv:=by intro k;simp
    right_inv:=by intro k;simp}
- let F (k:Fin 4->ℤ):=Real.exp (-a*cv w k)
- have Pf (k:Fin 4->ℤ):F k≤Real.exp (4*a)*g (E k):=by
-  have one (i:Fin 4):((E k i:ℤ):Y)^2/2≤((k i:Y)-w i)^2+1:=by
+ let F (k:Q 4->ℤ):=Real.exp (-a*cv w k)
+ have Pf (k:Q 4->ℤ):F k≤Real.exp (4*a)*g (E k):=by
+  have one (i:Q 4):((E k i:ℤ):Y)^2/2≤((k i:Y)-w i)^2+1:=by
    change (((k i-R i:ℤ):Y)^2)/2≤_;rw [Int.cast_sub];have nZ:(w i-(R i:Y))^2≤1:=by
     have b: |w i-(R i:Y)| ≤1:=(abs_sub_round (w i)).trans (by norm_num)
     simpa using sq_le_sq' (abs_le.mp b).1 (abs_le.mp b).2
@@ -14670,9 +14671,9 @@ lemma l9 (a:Y) (ha:0<a):
   _≤∑' k,Real.exp (4*a)*g (E k):=Bq.tsum_le_tsum Pf zm
   _=Real.exp (4*a)*(∑' k,g k):=by rw [Nq,E.tsum_eq]
   _≤_:=by linarith
-lemma DY (q:ℕ) (hq:0<q) (θ:Fin 4->Y) (k:Fin 4->ℤ):
+lemma DY (q:ℕ) (hq:0<q) (θ:Q 4->Y) (k:Q 4->ℤ):
   ((q:Y)*e6 q θ)^2≤cv (fun i=>q*θ i) k:=by
- let U (z:Fin 4->ℤ):=∑ i,(θ i-(z i:Y)/q)^2
+ let U (z:Q 4->ℤ):=∑ i,(θ i-(z i:Y)/q)^2
  have hn:0≤U k:=XH fun i _=>eF _
  have lo:e6 q θ≤Real.sqrt (U k):=
   csInf_le ⟨0,Set.forall_mem_range.mpr (fun z=>Real.sqrt_nonneg _)⟩ (Set.mem_range_self k)
@@ -14684,19 +14685,19 @@ lemma DY (q:ℕ) (hq:0<q) (θ:Fin 4->Y) (k:Fin 4->ℤ):
   _≤(q:Y)^2*U k:=eu sq (eF _)
   _=_:=by unfold U cv;rw [N5];apply fT rfl;intro i _;field_simp;ring
 lemma gZ (z3:Y) (LY:0<z3):
-  ∃ C>(0:Y),∀ (η:Y),z3≤η->∀ (q:ℕ),0<q->∀ θ:Fin 4->Y,
-   (∑' k:Fin 4->ℤ,Real.exp (-η*∑ i,((k i:Y)-(q:Y)*θ i)^2))≤
+  ∃ C>(0:Y),∀ (η:Y),z3≤η->∀ (q:ℕ),0<q->∀ θ:Q 4->Y,
+   (∑' k:Q 4->ℤ,Real.exp (-η*∑ i,((k i:Y)-(q:Y)*θ i)^2))≤
     C*Real.exp (-(η/2)*((q:Y)*e6 q θ)^2):=by
  obtain ⟨C,hC,uniform⟩:=l9 (z3/2) (by positivity)
  refine ⟨C,hC,fun η hη q hq θ=> ?_⟩
- let w (i:Fin 4):=(q:Y)*θ i
+ let w (i:Q 4):=(q:Y)*θ i
  let D:=cv w
  let δ:=(q:Y)*e6 q θ
  let A:=Real.exp (-(η/2)*δ^2)
- let G (k:Fin 4->ℤ):=Real.exp (-(z3/2)*D k)
- let F (k:Fin 4->ℤ):=Real.exp (-η*D k)
+ let G (k:Q 4->ℤ):=Real.exp (-(z3/2)*D k)
+ let F (k:Q 4->ℤ):=Real.exp (-η*D k)
  obtain ⟨hg,hbound⟩:=uniform w
- have major (k:Fin 4->ℤ):F k≤A*G k:=by
+ have major (k:Q 4->ℤ):F k≤A*G k:=by
   have h₁ :δ^2≤D k:=DY q hq θ k;have h₂ :0≤D k:=XH fun i _=>eF _
   have hp:0≤η:=LY.le.trans hη;dsimp only [F,A,G];rw [← Real.exp_add];apply Real.exp_le_exp.mpr;nlinarith [eu h₁ hp,ez hη h₂]
  have hG:Τ G:=hg
@@ -14713,7 +14714,7 @@ section
 namespace OMA.ah
 open Finset OMA.aB
 lemma fH (ρ β:Y):eB ρ β=nN ρ β:=by simp [eB,nN]
-lemma pj (q:ℕ) [NeZero q] (ρ β:Y) (θ:Fin 4->Y) (k:Fin 4->ℤ):
+lemma pj (q:ℕ) [NeZero q] (ρ β:Y) (θ:Q 4->Y) (k:Q 4->ℤ):
   ‖∏ i,aK q (eB ρ β) (θ i) (k i)‖=
    Real.exp (-a3 ρ β (q:Y)*∑ i,((k i:Y)-(q:Y)*θ i)^2):=by
  rw [norm_prod]
@@ -14738,7 +14739,7 @@ open scoped Topology
 namespace OMA.bE
 open OMA.ah OMA.aB
 lemma mb:
-  ∃ K>(0:Y),∀ (p:Y) (q:ℕ) [NeZero q] (θ:Fin 4->Y) (β:Y),
+  ∃ K>(0:Y),∀ (p:Y) (q:ℕ) [NeZero q] (θ:Q 4->Y) (β:Y),
    0<p->(q:Y)≤p-> |β|≤1/((q:Y)*p)→
    lh p q θ β≤K*k9 p (e6 q θ) β:=by
  obtain ⟨K,hK,loc⟩:=gZ (1/5) (by norm_num)
@@ -14782,7 +14783,7 @@ def eP (left:Bool) (a:(O q)ˣ):O q:=
 omit [NeZero q] in
 lemma g9 (left:Bool) (a:(O q)ˣ):
   (a:O q)*eP left a=if left then 1 else-1:=by
- have hi:(a:O q)*(↑(a⁻¹):O q)=1:=a.val_inv
+ have hi:=a.val_inv
  cases left<;>simp [eP,hi]
 lemma xO {P:ℕ} (r:O 1):eC P r=P:=by have hval:=VO (r-(kD P 1:O 1));unfold eC kD at *;omega
 def k7 (P q K:ℕ):ℕ:=min q (K+1-kD P q)
@@ -14951,24 +14952,24 @@ namespace OMA.aI
 open OMA.ah OMA.bE OMA.af OMA.aD OMA.aB
 open Finset MeasureTheory AddCircle Set
 open scoped Interval
-def gN (p q:ℕ) [NeZero q] (θ:Fin 4->Y) (β:Y):ℂ:=
+def gN (p q:ℕ) [NeZero q] (θ:Q 4->Y) (β:Y):ℂ:=
  ∑ s:(O q)ˣ,cK p β s*kP p θ (β+((s:O q).val:Y)/q)
-lemma w1 {p q:ℕ} [NeZero q] (hp:0<p) (uP:q≤p) (θ:Fin 4->Y) (β:Y):
+lemma w1 {p q:ℕ} [NeZero q] (hp:0<p) (uP:q≤p) (θ:Q 4->Y) (β:Y):
   ‖gN p q θ β‖≤eL p q*lh p q θ β:=by
  let ρ:=1/(p:Y)^2
  have k1:0<ρ:=by dsimp [ρ];positivity
  let a:=(nt p q β).1
  let L:=(nt p q β).2
- let D (k:Fin 4->ℤ):=∏ i:Fin 4,aK q (eB ρ β) (θ i) (k i)
- let M (k:Fin 4->ℤ):=aW q a L ((p:O q)^2) (fun i=>(k i:O q))
- have hd:Τ (fun k=>‖D k‖):=cS _
+ let D (k:Q 4->ℤ):=∏ i:Q 4,aK q (eB ρ β) (θ i) (k i)
+ let M (k:Q 4->ℤ):=aW q a L ((p:O q)^2) (fun i=>(k i:O q))
+ have hd:=cS _
   (fun i=>k6 q _ (nc k1 β) (θ i))
  have hL:L≤q:=(uw uP β).1
- have hsum:‖∑' k:Fin 4->ℤ,M k*D k‖≤
+ have hsum:‖∑' k:Q 4->ℤ,M k*D k‖≤
    (eL p q*(q:Y)^4)*∑' k,‖D k‖:=sP p q a L hL D hd
  have eq:gN p q θ β=
    fourier (-((p^2:ℕ):ℤ)) (β:ς)*
-    (eZ q (eB ρ β)^4*∑' k:Fin 4->ℤ,M k*D k):=by
+    (eZ q (eB ρ β)^4*∑' k:Q 4->ℤ,M k*D k):=by
   have hcast:(((p^2:ℕ):ℤ):O q)=(p:O q)^2:=by norm_cast
   have four:=cT q a L ((p^2:ℕ):ℤ) ρ β k1 θ
   rw [hcast] at four
@@ -14981,10 +14982,10 @@ lemma w1 {p q:ℕ} [NeZero q] (hp:0<p) (uP:q≤p) (θ:Fin 4->Y) (β:Y):
     ((eL p q*(q:Y)^4)*∑' k,‖D k‖):=
    eu hsum (by positivity)
   _=_:=by change _=eL p q*((‖eB ρ β‖^2)⁻¹*∑' k,‖D k‖);rw [aae];field_simp
-def ta (p q:ℕ) [NeZero q] (θ:Fin 4->Y):ℂ:=
+def ta (p q:ℕ) [NeZero q] (θ:Q 4->Y):ℂ:=
  ∫ β in (-eT p q)..eT p q,gN p q θ β
 lemma sV:∃ K>(0:Y),∀ (p q:ℕ) [NeZero q],0<p->q≤p→
-  ∀ θ:Fin 4->Y,‖ta p q θ‖/(p:Y)^2≤
+  ∀ θ:Q 4->Y,‖ta p q θ‖/(p:Y)^2≤
    K*eL p q*a9 ((p:Y)*e6 q θ):=by
  obtain ⟨K,hK,major⟩:=mb
  refine ⟨K,hK,?_⟩
@@ -14997,7 +14998,7 @@ lemma sV:∃ K>(0:Y),∀ (p q:ℕ) [NeZero q],0<p->q≤p→
  have vl:=((oY zh d).const_mul (K*eL p q)).restrict (s:=I)
  have estimate:‖∫ β in I,gN p q θ β‖≤∫ β in I,(K*eL p q)*k9 p d β:=by
   apply norm_integral_le_of_norm_le vl;filter_upwards [Xf (μ:=volume) (yf:MeasurableSet I)] with β Cr
-  have RG: |β|≤1/((q:Y)*p):=abs_le.mpr ⟨Cr.1.le,Cr.2⟩
+  have RG:=abs_le.mpr ⟨Cr.1.le,Cr.2⟩
   exact (w1 hp uP θ β).trans
    ((eu (major p q θ β zh RF RG) (nM p q)).trans_eq (by ring))
  rw [ta,p_ (by linarith:-eT p q≤eT p q)]
@@ -15013,7 +15014,7 @@ namespace OMA.aI
 open Finset Filter OMA.aB
 open scoped Topology
 lemma oB {p:ℕ} (hp:p.Prime) (ki:2<p)
-  (θ:Fin 4->Y):
+  (θ:Q 4->Y):
   |i8 p θ| ≤‖nq (p^2) θ‖/(p:Y)^2:=by
  have Hm:0<(p:Y):=by exact_mod_cast hp.pos
  have card:(Fintype.card (kG p):Y)=8*(1+p+(p:Y)^2):=by exact_mod_cast el.l7 hp ki
@@ -15032,24 +15033,24 @@ lemma p5 (E:Y->Y) (anti:AntitoneOn E (Set.Ici 0))
  exact VT fun q hq=>eu
   (anti hR (hR.trans (far q hq)) (far q hq)) (hw q hq)
 def xR (E:Y->Y):Prop:=
- ∀ δ:Y,0<δ->∃ Q:ℕ,0<Q∧∃ A:Y,∃ P:ℕ,
-  ∀ p:ℕ,P≤p->p.Prime->2<p->∀ R:Y,0<R->∀ θ:Fin 4->Y,
-   (∀ k:ℕ,0<k->k≤Q->R≤(p:Y)*e6 k θ)→
+ ∀ δ:Y,0<δ->∃ aa2:ℕ,0<aa2∧∃ A:Y,∃ P:ℕ,
+  ∀ p:ℕ,P≤p->p.Prime->2<p->∀ R:Y,0<R->∀ θ:Q 4->Y,
+   (∀ k:ℕ,0<k->k≤aa2->R≤(p:Y)*e6 k θ)→
    ‖nq (p^2) θ‖/(p:Y)^2≤A*E R+δ
 lemma pl (E:Y->Y) (hE:Tendsto E atTop (𝓝 0))
   (split:xR E):OMA.aV.H1:=by
  change se i8
  intro e he
- obtain ⟨Q,hQ,A,P,Fz⟩:=split (e/2) (by linarith)
+ obtain ⟨aa2,hQ,A,P,Fz⟩:=split (e/2) (by linarith)
  have small:Tendsto (fun R:Y=>A*E R) atTop (𝓝 0):=by simpa using hE.const_mul A
  obtain ⟨RI,Ov⟩:=eventually_atTop.mp (small.eventually_lt_const (show 0<e/2 by linarith))
  let R:=max RI 1
  have hR:0<R:=yl Wp (uD _ _)
  have cF:A*E R<e/2:= Ov R (w_ _ _)
- refine ⟨Q.factorial,R,ZG _,hR,P,?_⟩
+ refine ⟨aa2.factorial,R,ZG _,hR,P,?_⟩
  intro p U3 hp ki θ outside
  have Hm:(0:Y)<p:=by exact_mod_cast hp.pos
- have far (k:ℕ) (hk:0<k) (U4:k≤Q):R≤(p:Y)*e6 k θ:=by have g:=gJ hk (ZG _) (Nat.dvd_factorial hk U4) outside;simpa only [j_ (e6 k θ)] using (kS Hm).mp g
+ have far (k:ℕ) (hk:0<k) (U4:k≤aa2):R≤(p:Y)*e6 k θ:=by have g:=gJ hk (ZG _) (Nat.dvd_factorial hk U4) outside;simpa only [j_ (e6 k θ)] using (kS Hm).mp g
  exact (oB hp ki θ).trans<|
   (Fz p U3 hp ki R hR θ far).trans (by linarith)
 end OMA.aI
@@ -15064,12 +15065,12 @@ lemma gO:AntitoneOn a9 (Set.Ici 0):=by
   (nP (by positivity) (by norm_num) (by norm_num) R)
  intro u;unfold kg;apply eu _ (by positivity);apply Real.exp_le_exp.mpr;exact mul_le_mul_of_nonpos_left nZ (Zd (by norm_num) (by positivity))
 def lk:Prop:=
- ∃ K>(0:Y),∀ p:ℕ,p.Prime->2<p->∀ θ:Fin 4->Y,
+ ∃ K>(0:Y),∀ p:ℕ,p.Prime->2<p->∀ θ:Q 4->Y,
   ‖nq (p^2) θ‖/(p:Y)^2≤
    K*∑ q∈Icc 1 p,eL p q*a9 ((p:Y)*e6 q θ)
 lemma o0 (bound:lk):xR a9:=by
  obtain ⟨K,hK,bound⟩:=bound;obtain ⟨B,hB,total⟩:=r7;let M:=a9 0+1;have hM:0<M:=by dsimp [M];linarith [uR 0]
- intro δ kQ;let τ:=δ/(K*M);have p8:0<τ:=SV kQ (mul_pos hK hM);obtain ⟨Q,hQ,tail⟩:=sO τ p8;refine ⟨Q,hQ,K*B,Q,?_⟩;intro p U6 hp ki R hR θ far;let:Fact p.Prime:=⟨hp⟩;have L0:=hp.odd_of_ne_two (by omega);let S:=Icc 1 p;let H:=S.filter (fun q=>q≤Q);let T:=S.filter (fun q=>¬ q≤Q);let r (q:ℕ):=(p:Y)*e6 q θ;let w:=eL p;let f (q:ℕ):=w q*a9 (r q);have bounds {q:ℕ} (hq:q∈S):0<q∧q≤p:=mem_Icc.mp hq;have JH (q:ℕ) (hq:q∈H):R≤r q:=by obtain ⟨hs,hle⟩:=mem_filter.mp hq;exact far q (bounds hs).1 hle
+ intro δ kQ;let τ:=δ/(K*M);have p8:0<τ:=SV kQ (mul_pos hK hM);obtain ⟨aa2,hQ,tail⟩:=sO τ p8;refine ⟨aa2,hQ,K*B,aa2,?_⟩;intro p U6 hp ki R hR θ far;let:Fact p.Prime:=⟨hp⟩;have L0:=hp.odd_of_ne_two (by omega);let S:=Icc 1 p;let H:=S.filter (fun q=>q≤aa2);let T:=S.filter (fun q=>¬ q≤aa2);let r (q:ℕ):=(p:Y)*e6 q θ;let w:=eL p;let f (q:ℕ):=w q*a9 (r q);have bounds {q:ℕ} (hq:q∈S):0<q∧q≤p:=mem_Icc.mp hq;have JH (q:ℕ) (hq:q∈H):R≤r q:=by obtain ⟨hs,hle⟩:=mem_filter.mp hq;exact far q (bounds hs).1 hle
  have head:∑ q∈H,f q≤B*a9 R:=by
   calc
    _≤(∑ q∈H,w q)*a9 R:=p5 a9 gO
@@ -15095,7 +15096,7 @@ section
 namespace OMA.aI
 open Finset MeasureTheory OMA.aB OMA.bE
 def dH:Prop:=
- ∃ K>(0:Y),∀ p:ℕ,p.Prime->2<p->∀ θ:Fin 4->Y,
+ ∃ K>(0:Y),∀ p:ℕ,p.Prime->2<p->∀ θ:Q 4->Y,
   ∃ I:ℕ->ℂ,
    (∫ x in (0:Y)..1,kP p θ x)=∑ q∈Icc 1 p,I q∧
    ∀ q∈Icc 1 p,‖I q‖/(p:Y)^2≤
@@ -15216,7 +15217,7 @@ structure Order (P:ℕ) where
  exhaustive:∀ x∈fractions P,∃ i≤last,center i=x
 def order (P:ℕ) (hP:0<P):Order P:=by
  let s:=fractions P;have hz:(0:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,0,by decide,by norm_num⟩;have hu:(1:ℚ)∈s:=aZ.mpr ⟨1,by decide,hP,1,by decide,by norm_num⟩;have hn:1<s.card:=Finset.one_lt_card.mpr ⟨0,hz,1,hu,by norm_num⟩;let N:=s.card-1;have n6:s.card=N+1:=by dsimp [N];omega
- let e:=s.orderEmbOfFin n6;let idx (i:ℕ):Fin (N+1):=⟨min i N,by omega⟩;let f (i:ℕ):ℚ:=e (idx i);have all (x:ℚ) (h:x∈s):∃ i≤N,f i=x:=by
+ let e:=s.orderEmbOfFin n6;let idx (i:ℕ):Q (N+1):=⟨min i N,by omega⟩;let f (i:ℕ):ℚ:=e (idx i);have all (x:ℚ) (h:x∈s):∃ i≤N,f i=x:=by
   have h' :x∈Set.range e:=by rw [show Set.range e=(s:Set ℚ) from s.range_orderEmbOfFin n6];exact h
   obtain ⟨j,hj⟩:=h';have Pk:j.val≤N:=by have:=j.isLt;omega
   refine ⟨j.val,Pk,?_⟩;have eq:idx j.val=j:=WI (XO Pk);exact (congrArg e eq).trans hj
@@ -15288,7 +15289,7 @@ lemma tg {P q:ℕ} {a:ℤ} (hq:0<q) (hp:q≤P)
  have p:(0:Y)<q:=by exact_mod_cast hq
  have a0:0≤a:=by exact_mod_cast (nonneg_of_mul_nonneg_left (show (0:Y)≤a*(q:Y)⁻¹ by simpa [kl,Qi] using h0) (inv_pos.mpr p))
  have aq:a≤q:=by exact_mod_cast (show (a:Y)≤q by simpa using (kS p).mp h1)
- have ca:(a.toNat:ℤ)=a:=WD a0
+ have ca:=WD a0
  refine aZ.mpr ⟨q,hq,hp,a.toNat,by omega,?_⟩
  unfold nQ
  congr 1
@@ -15497,7 +15498,7 @@ lemma Order.pz {P:ℕ} (o:Order P):
   Function.Bijective o.px:=by
  constructor
  ·intro a b eq
-  have he:o.center a.val= o.center b.val:=congrArg Subtype.val eq;apply Sy;rcases YE a.val b.val with hl|heq|hr
+  have he:=congrArg Subtype.val eq;apply Sy;rcases YE a.val b.val with hl|heq|hr
   ·exact False.elim ((o.strict hl (mem_Ioo.mp b.property).2.le).ne he)
   ·exact heq
   ·exact False.elim ((o.strict hr (mem_Ioo.mp a.property).2.le).ne he.symm)
