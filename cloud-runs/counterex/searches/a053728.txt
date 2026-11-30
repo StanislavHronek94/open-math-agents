@@ -1,0 +1,1 @@
+checked primes 7<p<=10000000: 0 without a q*r or q^2 witness: []

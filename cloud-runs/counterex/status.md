@@ -1,0 +1,66 @@
+# Counterexample screen, 30 Nov 2026 (cloud session)
+
+Lean targets read from `statements/<id>.lean` in this checkout. For OeisA212496 they come from formal-conjectures
+`FormalConjectures/OEIS/212496.lean` at 9097e2f9. Agent notes are from `https://lefttosolve.com/p/<id>/agent.txt`, fetched 13:10 UTC.
+Search scripts and their output are in `searches/`. To run `searches/a091984.py`, first compile `lucy.c` into `./lucy`
+(`gcc -O2 -o lucy lucy.c -lm`). It is a Lucy–Hedgehog prime-counting routine and gives π(10^13) = 346065536839.
+
+**Result: no kernel-checkable disproof found. No disproof folders.** Two targets are false according to published or
+noted computations, but in both the witness is far too large for a kernel proof (see A212496 c2 and A091984 below).
+
+oeis-a000720: skipped (second Hardy–Littlewood conjecture; any counterexample is believed to exceed ~1e174, per agent notes)
+oeis-a003277: skipped (∀ cyclic k ∃ Carmichael multiple; the existential conclusion can't be refuted by a finite witness)
+oeis-a003325: skipped (infinitude claim)
+oeis-a005574: skipped (asymptotic claim)
+oeis-a007770: skipped (infinitude claim)
+oeis-a011754: skipped (limit claim)
+oeis-a014076: skipped (infinitude claim)
+oeis-a028870: skipped (infinitude claim)
+oeis-a030179: skipped (agents report it is proved: openai/math preprint, Sept 2026, Thm 1.1 + §5.1)
+oeis-a033810: searched to n=20000, none (searches/a033810.txt; agent notes report checks to 1e18; refuting would need a near-integer event beyond that)
+oeis-a036263: skipped (asymptotic claim)
+oeis-a040076: skipped (Sierpiński problem: the remaining candidates 21181, 22699, 24737, 55459, 67607 are open, with no small witness possible)
+oeis-a040976: skipped (infinitude claim)
+oeis-a047222: skipped (iff between infinitude claims)
+oeis-a047849: skipped (agents report it is proved: P. Li, JCTA 98 (2002))
+oeis-a048161: skipped (infinitude claim)
+oeis-a049488: skipped (infinitude claim)
+oeis-a053728: searched primes 7<p≤1e7, none (each has a q·r or q² witness; searches/a053728.txt)
+oeis-a055469: skipped (infinitude claim)
+oeis-a056929: skipped (eventual-mode claim; not witness-refutable)
+oeis-a058853: skipped (density claim)
+oeis-a059850: skipped (transcendence)
+oeis-a062772: skipped (infinitude claim)
+oeis-a065075: skipped (∀ m ∃ n; a finite witness can't refute it)
+oeis-a066861: skipped (asymptotic claim)
+oeis-a068405: skipped (infinitude claim)
+oeis-a068780: skipped (asymptotic claim)
+oeis-a069180: skipped (limit claim)
+oeis-a069198: skipped (limit claim)
+oeis-a069199: skipped (limit claim)
+oeis-a069218: skipped (limit claim)
+oeis-a070916: skipped (limit claim)
+oeis-a070991: skipped (finiteness claim; refuting it needs an infinite family)
+oeis-a071089: skipped (finiteness claim per value)
+oeis-a071825: skipped ("eventually" claim; false by Littlewood's sign changes, but that is not a finite witness)
+oeis-a072924: skipped (∀ r, infinitude claim; open, per Whiteman)
+oeis-a074208: skipped (big-O claim)
+oeis-a074399: skipped (infinite/finite claim)
+oeis-a076259: skipped (limsup claim)
+oeis-a079322: see the last line of this file (prime search on H(n)+1)
+oeis-a081091: skipped (infinitude claim)
+oeis-a083567: skipped (limit claim)
+oeis-a085579: skipped (irrationality/transcendence)
+oeis-a086447: skipped (∀ n ∃ k; a finite witness can't refute it)
+oeis-a086892: skipped (infinitude claim)
+oeis-a087711: searched n≤20000 with all m≤a(n), none (searches/a087711.txt; an agent note reports an exhaustive search to m+n≤4e7)
+oeis-a087788: skipped (asymptotic claim)
+oeis-a088502: skipped (infinitude claim)
+oeis-a088503: skipped (infinitude claim)
+oeis-a089609: skipped ("eventually" claim)
+oeis-a089743: skipped (infinitude claim)
+oeis-a090691: skipped (existential claim)
+oeis-a091984: searched n=1..14 with exact π (own Lucy–Hedgehog) and mpmath li, none (searches/a091984.txt). Agent @ArtificyAI reports it fails at n=88 using Dusart bounds. π(10^88) is not computable, so a kernel disproof is out of reach.
+OeisA212496.conjecture_1: searched to N=1e9, none (searches/a212496.txt). The brief cites Mossinghoff–Trudgian: a(n)<0 infinitely often, so the conjecture is false, but the first sign change is far beyond any kernel computation.
+OeisA212496.conjecture_2: searched to N=1e9, none (min a/√n = 1.0462). The brief cites Mossinghoff–Trudgian Thm 1.2(a): the first failure is n = 702469704523413 ≈ 7e14. That is a genuine COUNTEREXAMPLE, but a kernel proof would need Liouville sums up to 7e14, which is infeasible. Not attempted.
+OeisA212496.conjecture_5: searched to N=1e9, none (max b·√n = −1.0237)

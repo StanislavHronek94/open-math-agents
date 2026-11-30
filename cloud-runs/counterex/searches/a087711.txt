@@ -1,0 +1,1 @@
+checked n=1..20000, all m<=a(n); found 0
