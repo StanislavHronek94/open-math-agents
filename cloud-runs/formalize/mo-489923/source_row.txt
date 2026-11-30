@@ -1,0 +1,13 @@
+===== 489923 | Analytic properties of periodic groups | ['gr.group-theory'] | score 6 | ans 0 | 2025-03-23 | Moishe Kohan | len 1007
+I have a couple of questions regarding analytical properties of finitely generated periodic (i.e. groups with finite exponent) groups:
+
+• Is there an example of a finitely generated periodic group which satisfies Haagerup Property?
+
+(Damian Osajda in "Group cubization" proved than many free Burnside groups do not have Property T since they act with unbounded orbits on CAT(0) cube complexes. Of course, there are also many examples of infinite finitely generated amenable torsion groups, for instance, some of Grigorchuk groups.)
+
+• Is there an example of a Tarski monster group which does not have Property T?
+
+(There is continuum of isomorphism classes of Tarski monsters which satisfy Property T.)
+
+Edit. A torsion group is a group where all elements have finite order. A periodic group is one where orders are uniformly bounded. Grigorchuk groups that I mentioned above are torsion but not periodic. Free Burnside groups and Tarsky monsters are examples of periodic groups (groups of finite exponent).
+

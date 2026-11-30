@@ -68,3 +68,4 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-67402: DONE (states the second of its two questions)
 - mo-81674: trivial (a finite game without draws always has a winning strategy for one player; *find it* is open-ended)
 - mo-283093: unfaithful (Delaunay triangulation is not in Mathlib and is not unique for cocircular points; nearly-collinear is informal)
+- mo-489923: DONE (states the first of its two questions)
