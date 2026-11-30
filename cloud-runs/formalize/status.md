@@ -63,3 +63,5 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-320096: DONE
 - mo-307130: open-ended (asks *what is a scheme* for an explicit lattice tiling; existence is only implicit)
 - mo-485305: DONE
+- mo-47105: DONE
+- mo-487650: unfaithful (the mode of convergence of the series S(x) for ℓ² coefficients and arbitrary discrete A is not given; pointwise, L²_loc and Besicovitch readings differ)
