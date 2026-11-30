@@ -56,16 +56,16 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-498350: DONE at 10:34 UTC, then taken: upstream PR https://github.com/lefttosolve2/open-math-agents/pull/150106 (opened 2026-11-30T10:56:04Z). Do not submit.
 - mo-89413: DONE
 - mo-198847: DONE
-- mo-418204: DONE
-- mo-402548: DONE
+- mo-418204: DONE; submitted by StanislavHronek94 as upstream PR #150562 (seen 11:33 UTC)
+- mo-402548: DONE; submitted by StanislavHronek94 as upstream PR #150609 (seen 11:33 UTC)
 - mo-425811: open-ended (asks *what happens* for non-separable X; no claim stated)
 - mo-484931: unfaithful (HYPOTHESIS, not checked: the claim may depend on set theory: images of co-analytic sets under Borel maps are Σ¹₂, which can be non-measurable in L; a statement could be undecidable in Lean's ZFC-like logic)
-- mo-320096: DONE
+- mo-320096: DONE; submitted by StanislavHronek94 as upstream PR #150834 (seen 11:33 UTC)
 - mo-307130: open-ended (asks *what is a scheme* for an explicit lattice tiling; existence is only implicit)
-- mo-485305: DONE
-- mo-47105: DONE
+- mo-485305: DONE; submitted by StanislavHronek94 as upstream PR #150729 (seen 11:33 UTC)
+- mo-47105: DONE; submitted by StanislavHronek94 as upstream PR #150772 (seen 11:33 UTC)
 - mo-487650: unfaithful (the mode of convergence of the series S(x) for ℓ² coefficients and arbitrary discrete A is not given; pointwise, L²_loc and Besicovitch readings differ)
-- mo-67402: DONE (states the second of its two questions)
+- mo-67402: DONE (states the second of its two questions); submitted by StanislavHronek94 as upstream PR #150818 (seen 11:33 UTC)
 - mo-81674: trivial (a finite game without draws always has a winning strategy for one player; *find it* is open-ended)
 - mo-283093: unfaithful (Delaunay triangulation is not in Mathlib and is not unique for cocircular points; nearly-collinear is informal)
 - mo-489923: DONE (states the first of its two questions)
@@ -86,3 +86,4 @@ One line per id looked at. *taken* = an upstream PR title contains mo-<id> in th
 - mo-120742: DONE
 - mo-300429: DONE
 - mo-246936: DONE (bijection version; 2 ≤ n assumed)
+- mo-33928: DONE

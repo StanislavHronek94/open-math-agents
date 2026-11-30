@@ -1,0 +1,6 @@
+===== 33928 | A question about connected inner limiting sets | ['gn.general-topology'] | score 3 | ans 1 | 2010-07-30 | Garabed Gulbenkian | len 379
+Let M be a finite-dimensional Euclidean space or an infinite-dimensional separable Banach space.
+An inner limiting subset of M is a countable intersection of open subsets of M-these sets are
+usually called "G-delta" sets nowadays. Does every infinite connected inner limiting subset of M
+contain an infinite connected proper subset H and a point p that is not a limit point of H?
+
