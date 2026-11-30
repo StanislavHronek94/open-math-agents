@@ -37,8 +37,8 @@
 ## Conventions (each also in the module docstring)
 
 1. Topological group: `[Group G] [TopologicalSpace G] [IsTopologicalGroup G]`, `G : Type`, no separation axiom. Justification: the source states none. Passing to G/cl{1} changes nothing: open sets of G are unions of cosets of cl{1}, so plays and strategies correspond. So the Hausdorff reading is equivalent.
-2. Choquet game: I plays non-empty open U n with U (n+1) ⊆ V n; II plays non-empty open V n ⊆ U n; II wins iff ⋂ V n ≠ ∅. This is the standard game (Kechris, *Classical Descriptive Set Theory*, 8.11).
-3. Strong Choquet game: I plays (x n, U n) with U n open, x n ∈ U n, U (n+1) ⊆ V n; II plays open V n with x n ∈ V n ⊆ U n; II wins iff ⋂ V n ≠ ∅ (Kechris 8.14).
+2. Choquet game: I plays non-empty open U n with U (n+1) ⊆ V n; II plays non-empty open V n ⊆ U n; II wins iff ⋂ V n ≠ ∅. This is the standard Choquet game (as in Kechris, *Classical Descriptive Set Theory*; section number not checked here).
+3. Strong Choquet game: I plays (x n, U n) with U n open, x n ∈ U n, U (n+1) ⊆ V n; II plays open V n with x n ∈ V n ⊆ U n; II wins iff ⋂ V n ≠ ∅ (standard strong Choquet game, same reference).
 4. Strategy of II: a function of the list of I's moves so far (II's own moves are determined by the strategy, so this loses nothing). *Winning* = (a) legal answer to every legal partial play, and (b) every infinite legal play has non-empty ⋂ V n.
 
 ## Findings
