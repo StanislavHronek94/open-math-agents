@@ -1,52 +1,55 @@
 # Formalize run 2026-11-30: status
 
-One line per id looked at. Taken checks: raw upstream statements file (404 = absent) and GitHub search `repo:lefttosolve2/open-math-agents is:pr "mo-<id>"` count; raw outputs in `taken_checks.txt`.
+One line per id looked at. *taken* = an upstream PR title contains mo-<id> in the full PR-title harvest of 30 Nov 2026 ~10:30 UTC (`pr_title_ids.json`, 11,932 ids, made by `pr_title_harvest.py`), or the raw upstream statements file exists. Earlier per-id search counts (`taken_checks.txt`) also matched PR bodies and are superseded for that reason.
 
-- mo-97040: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-286057: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-57081: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-471718: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-168455: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-377343: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-172220: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-56670: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-86468: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-126139: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-196474: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-209824: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-427805: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-116789: taken (3 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-383213: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-419970: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-434972: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-507471: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-162432: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-487515: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-337847: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-422317: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-234343: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-402900: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-406409: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-397393: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-281987: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-185349: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-471583: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-508845: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-408279: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-234032: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-325977: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-498188: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-234014: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-220222: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-237252: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-327708: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-375886: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-427079: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-330682: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-512148: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-253627: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-403555: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-168327: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-450720: taken (2 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-306974: taken (1 PR(s) found by search, 30 Nov ~10:00 UTC)
-- mo-114714: slip (stated conjecture fails numerically at s ≈ 0.1606 + 31.6992i; see mo-114714/note.md)
+- mo-97040: taken
+- mo-286057: taken
+- mo-57081: taken
+- mo-471718: taken
+- mo-168455: taken
+- mo-377343: taken
+- mo-172220: taken
+- mo-56670: taken
+- mo-86468: taken
+- mo-196474: taken
+- mo-209824: taken
+- mo-427805: taken
+- mo-140324: taken
+- mo-116789: taken
+- mo-383213: taken
+- mo-419970: taken
+- mo-434972: taken
+- mo-507471: taken
+- mo-162432: taken
+- mo-487515: taken
+- mo-337847: taken
+- mo-422317: taken
+- mo-234343: taken
+- mo-402900: taken
+- mo-406409: taken
+- mo-397393: taken
+- mo-281987: taken
+- mo-185349: taken
+- mo-471583: taken
+- mo-508845: taken
+- mo-408279: taken
+- mo-234032: taken
+- mo-325977: taken
+- mo-498188: taken
+- mo-234014: taken
+- mo-220222: taken
+- mo-237252: taken
+- mo-327708: taken
+- mo-375886: taken
+- mo-427079: taken
+- mo-330682: taken
+- mo-512148: taken
+- mo-253627: taken
+- mo-403555: taken
+- mo-168327: taken
+- mo-450720: taken
+- mo-306974: taken
+- mo-126139: unfaithful (a.s. convergence of M_n over n needs a joint law of the graphs G_n, which the source does not give; also a heavy random-graph setup)
+- mo-114714: slip (the stated conjecture fails numerically at s ≈ 0.1606 + 31.6992i; see mo-114714/note.md)
+- mo-510810, mo-48187, mo-470946, mo-427041, mo-122345, mo-437635, mo-504613, mo-198298, mo-440876, mo-266531, mo-514920, mo-342343, mo-501062, mo-405202, mo-317422, mo-40991, mo-250290, mo-98434, mo-168099, mo-233393, mo-32775, mo-316838, mo-44524, mo-251560, mo-346655, mo-166074, mo-259430, mo-186126: taken (dump filter candidates)
+- mo-271482: DONE
